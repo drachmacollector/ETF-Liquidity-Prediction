@@ -54,3 +54,17 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 
 ## 2026-11-19 — P08 — session 1
 - Pricing panel (315k rows, 106 instruments); known facts reproduced except SILVERAG Oct 2025 (explained, D-020); NSE T-2 NAV band verified from prices 2020-2026 and inferred locks added (D-019); NAV-basis break supported. VERIFIED. Next: P09.
+
+## 2026-12-03 — P09/P10 — session 2 (review and completion)
+- Reviewed the previous session's uncommitted P09/P10 work against the System Specification and phase documents before continuing.
+- Found and fixed: F3 constraints never ending when a separate resolving event closed them; a one-day look-ahead on NAV-spike days in the gap features; calendar features seeing unannounced closures; peer features undefined for small subgroups (asset-class fallback); operational-event linking by substring; two F9 robustness bugs; an acceptance test citing an unrecorded decision (D-021 now written). D-021 to D-025.
+- The rebuild-determinism test deleted `data/curated/` and then failed (calendar end = today + 30 days; XSHG covers only to 2026). Rebuilt the store; pricing panel identical to P08. Calendars now end at DATA_CUTOFF + 30 days; `esw rebuild` restores the old store on failure (D-025).
+- P09: `esw build labels`, label card, unmatched-incident reasons, analogue anchors refined (D-024; three large shifts flagged for MI-08). Gate passed (US dev 72, lockbox 30, India 277). VERIFIED.
+- P10: `esw build features`, reports, unit tests per family + registry meta-test, future-injection and rebuild-equality tests. 93 features (69 core); transfer risks noted. VERIFIED.
+
+## 2026-12-03 — P11 — session 1
+- Built the evaluation harness (`esw.evaluation`: dataset with lockbox guard, folds/embargo/purge, metrics, event metrics, month-block bootstrap, leakage detector, baselines B0–B3, report, pre-registration writer); CLI `esw evaluate baselines`, `esw prereg`.
+- Development run `20261203-103713_baselines_dev`: 80,401 OOF rows, 91 positives, 19 onsets (base rate 0.11%). PR-AUC B0 0.0015, B1 0.0046, B2 0.0059, B3 0.0057 (wide CIs; I-007). Best baselines: PR-AUC B2; Brier/log loss B3; recall at HIGH budget B3.
+- Found while verifying: a chain-counted alert budget lets a constant always-on alert pass (B0 "won" recall) → budget counted in alert days per the spec text (D-026); recall ties broken by fewer false chains.
+- Pre-registration Part A written and hashed (D-P11-PREREG-A); `.gitattributes` keeps its bytes. OQ-26 (cost-avoided reference day) opened.
+- Status: P11 VERIFIED_WITH_PENDING (MI-10 requested, optional). P12 not started: MI-08 is its entry condition (D-016). Stopped here for user input: MI-08, MI-09, MI-10.

@@ -1,0 +1,95 @@
+id,family,core,markets,lookback,unit,inputs,description,missing_share_US,missing_share_IN
+f1_abs_z,GAP,True,"IN,US",250.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,|z(t)|,0.10112849731673088,0.2310695019998557
+f1_absz_max20,GAP,True,"IN,US",270.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,max |z| over 20 days,0.10286828591401975,0.2207215511506184
+f1_absz_max5,GAP,True,"IN,US",255.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,max |z| over 5 days,0.10126515744823998,0.21536722801561411
+f1_band_width_rel,GAP,True,"IN,US",250.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,band width / s,0.10096030023179661,0.21224120103559663
+f1_days_since_absz_gt3,GAP,True,"IN,US",250.0,days,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,trading days since the last |z| > 3 (capped at 250),0.0,0.027100249280613022
+f1_excess_bps_rel,GAP,True,"IN,US",250.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,excess over the empirical band / s,0.10112849731673088,0.2310695019998557
+f1_n_absz_gt2_20,GAP,True,"IN,US",270.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,days with |z| > 2 in the last 20,0.0017976063452350291,0.03185341338099856
+f1_n_absz_gt2_5,GAP,True,"IN,US",255.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,days with |z| > 2 in the last 5,0.0001997340383594477,0.02764530013866735
+f1_prem_bps_abs_level,GAP,True,"IN,US",1.0,bps,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,|prem(t)| in bps,0.07716041271359715,0.16723442797713992
+f1_prem_std20_rel,GAP,True,"IN,US",270.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,std of prem over 20 days / s,0.10102863029755116,0.21592029432746335
+f1_rt_dd_count20,GAP,True,"IN,US",270.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,"real-time threshold crossings |dev| >= max(ABS_FLOOR, K*s) in the last 20 days (unfrozen)",0.0017976063452350291,0.03185341338099856
+f1_sign_consistency5,GAP,True,"IN,US",255.0,share,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,share of the last 5 days with sign(dev) equal to today's,0.08514977424797507,0.18845133417228416
+f1_z,GAP,True,"IN,US",250.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,"z(t) = (prem - b) / s, baseline and scale from prior valid days",0.10112849731673088,0.2310695019998557
+f1_z_mean20,GAP,True,"IN,US",270.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,mean z over 20 days,0.10286828591401975,0.2207215511506184
+f1_z_mean5,GAP,True,"IN,US",255.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,mean z over 5 days,0.10126515744823998,0.21536722801561411
+f1_z_slope5,GAP,True,"IN,US",255.0,z/day,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,OLS slope of z on day index over the last 5 days,0.10212191134962392,0.2860234532178039
+f2_creation_on_prem20,CRE,False,US,270.0,count,nav_daily.shares_out; pricing_panel.prem_bps; band_*,days in last 20 with prem > band_hi and share growth,0.2800849395278918,
+f2_disc_no_redemption5,CRE,False,US,255.0,count,nav_daily.shares_out; pricing_panel.prem_bps; band_*,days in last 5 with prem < band_lo and no share decline,0.27901793927034,
+f2_prem_no_creation5,CRE,False,US,255.0,count,nav_daily.shares_out; pricing_panel.prem_bps; band_*,days in last 5 with prem > band_hi and no share growth (pipe not responding),0.27901793927034,
+f2_so_chg1,CRE,False,US,2.0,pct,nav_daily.shares_out; pricing_panel.prem_bps; band_*,% change in shares outstanding over 1 days,0.2789180722511603,
+f2_so_chg20,CRE,False,US,21.0,pct,nav_daily.shares_out; pricing_panel.prem_bps; band_*,% change in shares outstanding over 20 days,0.2818142158073723,
+f2_so_chg20_pctile,CRE,False,US,9999.0,pct,nav_daily.shares_out; pricing_panel.prem_bps; band_*,percentile of the 20-day shares change within own history to date,0.2908075036924516,
+f2_so_chg20_z,CRE,False,US,270.0,z,nav_daily.shares_out; pricing_panel.prem_bps; band_*,20-day shares change standardised vs own trailing 250 days,0.2908075036924516,
+f2_so_chg5,CRE,False,US,6.0,pct,nav_daily.shares_out; pricing_panel.prem_bps; band_*,% change in shares outstanding over 5 days,0.27952778668404704,
+f2_so_flat_days20,CRE,False,US,21.0,count,nav_daily.shares_out; pricing_panel.prem_bps; band_*,days in last 20 with no change in shares outstanding,0.2800849395278918,
+f3_constraint_active,CRE,True,"IN,US",1.0,flag,operational_event,an active creation/subscription constraint applies to the instrument (known by τ(t)),0.0,0.0
+f3_constraint_age,CRE,True,"IN,US",1.0,days,operational_event,trading days since the active constraint became known (0 on the first row it is known; null if none),0.9989435120602566,0.9629525725598955
+f3_headroom_days,CRE,False,US,21.0,days,capacity; nav_daily.shares_out,registered remaining / average daily net creations over 20 days (capped 250),1.0,
+f3_peer_constraint_active,CRE,True,"IN,US",1.0,flag,operational_event; instrument.subgroup,any other instrument in the same market and subgroup has an active constraint,0.0,0.0
+f3_reg_headroom_pct,CRE,False,US,1.0,pct,capacity.registered_shares_remaining; nav_daily.shares_out,"registered shares remaining / shares outstanding (8-K disclosures, by known_at; null otherwise)",1.0,
+f4_amihud20_log,LIQ,True,"IN,US",21.0,log,px_daily.close; px_daily.volume; px_daily.traded_value,log mean |ret_px| / traded value over 20 days,0.002528212432918272,0.02208257520499523
+f4_amihud20_z,LIQ,True,"IN,US",271.0,z,px_daily,Amihud illiquidity standardised vs own 250 days,0.014312520696125685,0.05468142578892104
+f4_edge_spread21,LIQ,True,"IN,US",21.0,bps,px_daily.open; px_daily.high; px_daily.low; px_daily.close,EDGE bid-ask spread estimate over the last 21 days (bidask.edge_rolling),0.004404661161716241,0.08177365961573914
+f4_edge_spread21_z,LIQ,True,"IN,US",271.0,z,px_daily.open; px_daily.high; px_daily.low; px_daily.close,EDGE spread standardised vs own trailing 250 days,0.016188969424923653,0.11691340905265352
+f4_hl_range5_z,LIQ,True,"IN,US",255.0,z,px_daily.open; px_daily.high; px_daily.low; px_daily.close,"mean (high - low)/close over 5 days, standardised vs own 250",0.012183776339926308,0.044718216721839704
+f4_ntrades_z,LIQ,False,IN,61.0,z,px_daily.n_trades,India: log(number of trades) vs own 60 days,,0.09851794259331992
+f4_stale_close_flag,LIQ,True,"IN,US",2.0,flag,px_daily.close; px_daily.volume,close equals previous close and volume = 0 (or no trade),0.0,0.0
+f4_volume_z,LIQ,True,"IN,US",61.0,z,px_daily.volume,log volume vs own trailing 60-day mean and std,0.005266671222004383,0.02686780112056044
+f4_zero_vol_days20,LIQ,True,"IN,US",20.0,count,px_daily.volume,days in the last 20 with zero or missing volume,0.0017976063452350291,0.004905457722488959
+f5_absdiv_mean5_z,STL,True,"IN,US",255.0,z,pricing_panel.div_bps,"mean |div| over 5 days, standardised vs own 250",0.08952815461517033,0.19593776801673626
+f5_corr_px_nav20,STL,True,"IN,US",21.0,corr,ret_px; ret_nav,rolling 20-day correlation of price and NAV returns,0.08014591097118048,0.18078054489054898
+f5_div_bps,STL,True,"IN,US",2.0,bps,pricing_panel.ret_px; ret_nav,ret_px - ret_nav today (bps),0.07748103840675312,0.1857661571509871
+f5_home_closed_next,STL,True,"IN,US",1.0,flag,calendar,home market scheduled closed on the next listing-market trading day,0.0,0.0
+f5_home_closed_today,STL,True,"IN,US",1.0,flag,calendar,home market of the underlying closed on t (scheduled calendar); 0 for domestic funds,0.0,0.0
+f5_lead_corr60,STL,True,"IN,US",61.0,corr,ret_px; ret_nav,rolling 60-day correlation of ret_px(t-1) with ret_nav(t) (NAV lagging the price),0.08511823729454988,0.18698450612781442
+f5_nav_unchanged_run,STL,True,"IN,US",20.0,days,nav_daily.nav,consecutive days NAV unchanged (capped 20),0.0,0.027100249280613022
+f5_post_strike_move_abs,STL,False,US,1.0,bps,pricing_panel.post_strike_move_bps,|underlying move between NAV strike and ETF close| (gold funds),0.9311127814016074,
+f5_unsched_closure_active,STL,True,"IN,US",1.0,flag,operational_event,active unscheduled market closure known by τ(t),0.0,0.0
+f6_lp_chg20,UND,True,"IN,US",25.0,bps,lp,change in f6_lp_med5 over 20 days,0.9313440523933919,0.7669586963665947
+f6_lp_med5,UND,True,"IN,US",5.0,bps,pricing_panel.lp_bps_med5; post_strike_move_bps,"Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)",0.9310286828591402,0.7571798427367965
+f6_lp_z,UND,True,"IN,US",255.0,z,lp,f6_lp_med5 standardised vs own 250,0.9319590229851829,0.7860274609447014
+f6_nav_absret_max5,UND,True,"IN,US",5.0,pct,ret_nav,max |ret_nav| over 5 days,0.07770705323963355,0.1440938128712157
+f6_nav_dd20,UND,True,"IN,US",20.0,pct,nav,NAV drawdown from its 20-day high,0.07792255575470558,0.15533949454548368
+f6_nav_rv20,UND,True,"IN,US",21.0,ann. vol,ret_nav,realised volatility of NAV returns over 20 days (annualised),0.07901058064787414,0.14642630992553643
+f6_nav_rv5,UND,True,"IN,US",6.0,ann. vol,ret_nav,realised volatility of NAV returns over 5 days (annualised),0.07770705323963355,0.1440938128712157
+f6_nav_rv_ratio,UND,True,"IN,US",61.0,ratio,ret_nav,rv5 / rv60,0.0831419215465722,0.15873003150073342
+f6_roll_yield,UND,False,US,1.0,ann.,"series_daily.wti_c1/c2, hh_c1/c2","(front - second)/front x 12 for futures funds (EIA curve; null after 2024-04-05, D-017)",0.8732214472307926,
+f6_und_ret5,UND,True,"IN,US",6.0,pct,series_daily (mapped underlying),5-day return of the mapped underlying,0.21367337177337545,0.006957413893987608
+f6_und_rv20_z,UND,True,"IN,US",271.0,z,series_daily (mapped underlying),"20-day realised vol of the mapped underlying, standardised vs own 250",0.22376519686943175,0.041840668809464646
+f7_flow_lastmonth_pct,DEM,False,US,45.0,pct,nav_daily.shares_out,"net flow % in the last published month (month-end shares outstanding, available from the 10th of the next month); India AUM unavailable (D-018)",0.28454216227865003,
+f7_own_minus_peer_z,DEM,True,"IN,US",250.0,z,peers,z - peer median z,0.10796676005108986,0.282945518960556
+f7_peer_share_absz_gt2,DEM,True,"IN,US",250.0,share,peers,share of peers with |z| > 2,0.10785112455519755,0.2742647825006613
+f7_peer_turnover_surge,DEM,True,"IN,US",65.0,ratio,peers,"median turnover surge across same-market, same-subgroup peers (self excluded)",0.10776176985382623,0.23334589087761204
+f7_peer_z_dispersion,DEM,True,"IN,US",250.0,z,peers,interquartile range of peers' z,0.10785112455519755,0.2742647825006613
+f7_peer_z_median,DEM,True,"IN,US",250.0,z,peers,median z across peers,0.10785112455519755,0.2742647825006613
+f7_ret_px20,DEM,True,"IN,US",21.0,pct,px_daily.close,20-day price return,0.004063010832943501,0.035083641260349956
+f7_ret_px5,DEM,True,"IN,US",6.0,pct,px_daily.close,5-day price return,0.0010722564164559823,0.02663535296050786
+f7_turnover_surge5,DEM,True,"IN,US",65.0,ratio,px_daily,mean traded value over 5 days / median over the prior 60 days,0.004099803945272874,0.02272381150858856
+f7_volume_surge1,DEM,True,"IN,US",61.0,ratio,px_daily.volume,today's volume / median over the prior 60 days,0.0041365970576022456,0.0275731610545131
+f8_breadth_absz_gt2,MKT,True,"IN,US",250.0,share,pricing_panel.z,share of eligible instruments in the market with |z| > 2 today,0.008199607890545748,0.03794515826513518
+f8_global_vix_chg5,MKT,True,"IN,US",6.0,pts,series_daily.vix,5-day change in VIX,0.0009986701917972384,0.002725254290271644
+f8_global_vix_z,MKT,True,"IN,US",250.0,z,series_daily.vix,US VIX standardised vs trailing 250 days (as of τ(t)),0.011784308263207413,0.032158000625205393
+f8_home_fx_ret5,MKT,True,"IN,US",6.0,pct,series_daily FX,5-day move of the home currency vs the listing currency,0.02755278497579539,0.002725254290271644
+f8_home_fx_rv20_z,MKT,True,"IN,US",271.0,z,series_daily FX,20-day FX volatility standardised vs own 250,0.04033576343080004,0.03760850920574868
+f8_local_equity_dd20,MKT,True,"IN,US",20.0,pct,idx_spx / idx_nifty50,drawdown of the local broad market from its 20-day high,0.0007989361534377908,0.008480350115021762
+f8_local_vol_z,MKT,True,"IN,US",250.0,z,series_daily.vix / india_vix,"local implied volatility (VIX in the US, India VIX in India) vs 250 days",0.011784308263207413,0.04410102677963113
+f8_us_credit_chg20,MKT,True,"IN,US",21.0,pct pts,series_daily.baa10y,20-day change in Baa-10y spread,0.0039946807671889534,0.010901017161086575
+f9_days_to_holiday,CAL,True,"IN,US",0.0,days,calendar,trading days to the next listing-market weekday holiday (capped 10; ad hoc closures only once announced),0.0,0.0
+f9_dow,CAL,True,"IN,US",0.0,0-4,calendar,day of week (Mon = 0),0.0,0.0
+f9_index_rebalance_window,CAL,False,US,0.0,flag,calendar,within 3 trading days of a quarterly third-Friday (Mar/Jun/Sep/Dec),0.0,
+f9_india_budget_window,CAL,False,IN,0.0,flag,hand table,India: within 3 days of a Union Budget,,0.0
+f9_india_festival_window,CAL,False,IN,0.0,flag,hand table,"India: within 10 days of Dhanteras/Diwali (Akshaya Tritiya omitted: no verified date table, D-022)",,0.0
+f9_month_end_window,CAL,True,"IN,US",0.0,flag,calendar,within 2 trading days of month end (calendar as known at τ(t)),0.0,0.0
+f9_post_long_break,CAL,True,"IN,US",1.0,flag,calendar,first trading day after a closure of 3+ calendar days,0.0,0.0
+f10_age_log,CTX,True,"IN,US",0.0,log days,px_daily,log trading days since the first price,0.0,0.0
+f10_asset_class,CTX,True,"IN,US",0.0,cat,instrument.group,transfer-safe asset class,0.0,0.0
+f10_group,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical group,0.0,0.0
+f10_in_band_regime,CTX,False,IN,0.0,cat,band_regime,India band regime (base rule and initial band),,0.0
+f10_legal_form,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical legal_form,0.0,0.0
+f10_log_aum,CTX,False,US,45.0,log USD,nav_daily,log AUM (NAV x shares) at the last published month end (10th of next month); India AUM unavailable (D-018),0.28135167382380305,
+f10_nav_basis,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical nav_basis,0.0,0.0
+f10_physical,CTX,True,"IN,US",0.0,flag,instrument.group,1 for physically backed funds,0.0,0.0
+f10_subgroup,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical subgroup,0.0,0.0
+f6_roll_window,,False,,,,,OMITTED: USCF/Teucrium roll calendars are not published as dated tables; an approximate window would be invented (D-022),,

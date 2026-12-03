@@ -1,0 +1,172 @@
+{
+  "best": {
+    "pr_auc": "B2",
+    "brier": "B3",
+    "log_loss": "B3",
+    "event_recall_high_budget": "B3"
+  },
+  "info": {
+    "folds": [
+      {
+        "year": 2010,
+        "role": "tuning",
+        "train_end": "2009-12-17",
+        "train_rows": 23488,
+        "train_pos": 197,
+        "test_rows": 6705,
+        "test_pos": 5,
+        "test_onsets": 1
+      },
+      {
+        "year": 2011,
+        "role": "tuning",
+        "train_end": "2010-12-17",
+        "train_rows": 30175,
+        "train_pos": 202,
+        "test_rows": 7237,
+        "test_pos": 25,
+        "test_onsets": 5
+      },
+      {
+        "year": 2012,
+        "role": "tuning",
+        "train_end": "2011-12-16",
+        "train_rows": 37403,
+        "train_pos": 227,
+        "test_rows": 7479,
+        "test_pos": 16,
+        "test_onsets": 4
+      },
+      {
+        "year": 2013,
+        "role": "tuning",
+        "train_end": "2012-12-17",
+        "train_rows": 44864,
+        "train_pos": 243,
+        "test_rows": 7775,
+        "test_pos": 10,
+        "test_onsets": 2
+      },
+      {
+        "year": 2014,
+        "role": "tuning",
+        "train_end": "2013-12-17",
+        "train_rows": 52639,
+        "train_pos": 253,
+        "test_rows": 7812,
+        "test_pos": 0,
+        "test_onsets": 0
+      },
+      {
+        "year": 2015,
+        "role": "tuning",
+        "train_end": "2014-12-17",
+        "train_rows": 60451,
+        "train_pos": 253,
+        "test_rows": 7860,
+        "test_pos": 10,
+        "test_onsets": 2
+      },
+      {
+        "year": 2016,
+        "role": "tuning",
+        "train_end": "2015-12-17",
+        "train_rows": 68302,
+        "train_pos": 263,
+        "test_rows": 8007,
+        "test_pos": 15,
+        "test_onsets": 3
+      },
+      {
+        "year": 2017,
+        "role": "confirmation",
+        "train_end": "2016-12-16",
+        "train_rows": 76309,
+        "train_pos": 278,
+        "test_rows": 9012,
+        "test_pos": 0,
+        "test_onsets": 0
+      },
+      {
+        "year": 2018,
+        "role": "confirmation",
+        "train_end": "2017-12-15",
+        "train_rows": 85276,
+        "train_pos": 278,
+        "test_rows": 9288,
+        "test_pos": 5,
+        "test_onsets": 1
+      },
+      {
+        "year": 2019,
+        "role": "confirmation",
+        "train_end": "2018-12-17",
+        "train_rows": 94555,
+        "train_pos": 283,
+        "test_rows": 9226,
+        "test_pos": 5,
+        "test_onsets": 1
+      }
+    ],
+    "leakage": [
+      {
+        "year": 2010,
+        "max_ap": 0.12363831445223002,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2011,
+        "max_ap": 0.11790265776612753,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2012,
+        "max_ap": 0.10328096136374705,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2013,
+        "max_ap": 0.0965749439360901,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2014,
+        "max_ap": 0.09098503086832285,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2015,
+        "max_ap": 0.09020508387430767,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2016,
+        "max_ap": 0.08479802971138445,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2017,
+        "max_ap": 0.07986254938994046,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2018,
+        "max_ap": 0.0796233382930252,
+        "feature": "f1_rt_dd_count20"
+      },
+      {
+        "year": 2019,
+        "max_ap": 0.0775934850237597,
+        "feature": "f1_rt_dd_count20"
+      }
+    ],
+    "b3_C": 0.001,
+    "b3_grid": {
+      "0.001": 0.025623911101618175,
+      "0.01": 0.02574636204234555,
+      "0.1": 0.02630987420431196,
+      "1.0": 0.026420357679137613,
+      "10.0": 0.02643146923106593
+    }
+  }
+}

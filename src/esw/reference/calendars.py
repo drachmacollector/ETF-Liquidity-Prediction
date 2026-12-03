@@ -2,7 +2,9 @@
 
 Markets (System Specification §4.1, §6.3 `calendar`):
 
-* `XNYS` (US, canonical): `exchange_calendars`, 2004-01-01 to today + 30 days; early closes are `half`.
+* `XNYS` (US, canonical): `exchange_calendars`, 2004-01-01 to DATA_CUTOFF + 30 days (today + 30 before
+  the cutoff is frozen, so rebuilds do not depend on the day they run), clipped to the last year each
+  library calendar records; early closes are `half`.
 * `XNSE` (India, **preliminary**): `exchange_calendars` `XBOM` sessions (NSE and BSE share holidays),
   corrected by `reference/calendar_overrides_in.csv` (special sessions and holiday corrections,
   each checked against NSE bhavcopy presence). P05/P07 replace it with the bhavcopy-derived calendar.
@@ -43,11 +45,17 @@ MISSING_MARKETS = {
 }
 
 
-def _end_date(today: dt.date | None = None) -> pd.Timestamp:
-    return pd.Timestamp(today or dt.date.today()) + pd.Timedelta(days=30)
+def _end_date(today: dt.date | None = None, cutoff: dt.date | None = None) -> pd.Timestamp:
+    anchor = today or cutoff or dt.date.today()
+    return pd.Timestamp(anchor) + pd.Timedelta(days=30)
 
 
 def _library_calendar(market: str, code: str, start: str, end: pd.Timestamp) -> pd.DataFrame:
+    bound = xc.resolve_alias(code)
+    cls = xc.calendar_utils._default_calendar_factories[bound]
+    bmax = cls.bound_max() if hasattr(cls, "bound_max") else None
+    if bmax is not None and end > pd.Timestamp(bmax):
+        end = pd.Timestamp(bmax).normalize()
     cal = xc.get_calendar(code, start=start, end=end.strftime("%Y-%m-%d"))
     days = pd.date_range(start, end, freq="D")
     sessions = set(cal.sessions)
@@ -108,7 +116,7 @@ def athens_calendar(reference_dir: Path) -> pd.DataFrame | None:
 
 def build_calendar_frame(settings: Settings | None = None, today: dt.date | None = None) -> pd.DataFrame:
     settings = settings or get_settings()
-    end = _end_date(today)
+    end = _end_date(today, settings.params.DATA_CUTOFF)
     ref = settings.path("reference")
     parts = [_library_calendar(m, c, s, end) for m, (c, s) in LIBRARY_MARKETS.items()]
     parts.append(india_calendar(ref, end))

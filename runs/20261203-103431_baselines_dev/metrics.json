@@ -1,0 +1,14 @@
+{
+  "b3_C": 0.001,
+  "best_brier": "B3",
+  "best_event_recall_high_budget": "B1",
+  "best_log_loss": "B3",
+  "best_pr_auc": "B2",
+  "oof_max_date": "2019-12-17",
+  "oof_pos": 91,
+  "oof_rows": 80401,
+  "pr_auc_B0": 0.0014648260268924156,
+  "pr_auc_B1": 0.004555019285827966,
+  "pr_auc_B2": 0.0058964491996356125,
+  "pr_auc_B3": 0.0056519440156288835
+}

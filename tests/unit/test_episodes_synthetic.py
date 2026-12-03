@@ -95,3 +95,27 @@ def test_timing_suspect():
     b, thr = np.zeros(n), np.full(n, 200.0)
     assert fprem_timing(close, nav, b, thr, [3, 4, 5])
     assert not fprem_timing(close, np.full(n, 100.0), b, thr, [3, 4, 5])
+
+
+def test_freeze_equivalence_onset_baseline():
+    """T09.2: rows of a run are judged against the pre-onset baseline, and once the run is confirmed the
+    baseline stays frozen at the onset values (the retroactive freeze changes nothing for the first
+    PERSIST_MIN - 1 days)."""
+    x = _calm()
+    x[200:230] = 900
+    daily, eps = _run(x)
+    assert len(eps) == 1 and eps[0]["onset"] == 200
+    b, s = daily["b_lab_bps"].to_numpy(), daily["s_lab_bps"].to_numpy()
+    assert (b[200:230] == b[200]).all() and (s[200:230] == s[200]).all()
+    # the onset values equal the statistics of the pre-onset history alone
+    ref, _ = _run(np.append(x[:200], 0.0))
+    assert b[200] == ref["b_lab_bps"].iloc[200] and s[200] == ref["s_lab_bps"].iloc[200]
+
+
+def test_structural_release_unfreezes():
+    x = _calm(500)
+    x[200:] += 800
+    daily, eps = _run(x)
+    b = daily["b_lab_bps"].to_numpy()
+    assert (b[200 : 200 + P.FREEZE_MAX] == b[200]).all()
+    assert b[200 + P.FREEZE_MAX + 5] > b[200] + 100  # rolling again after absorption

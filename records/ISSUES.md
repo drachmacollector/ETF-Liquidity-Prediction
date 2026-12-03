@@ -38,6 +38,18 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Symptom: monthly samples miss ETFs with no trades on the sample day (e.g., ICICI's Sensex ETF appears first in Aug 2014 under SPICE although it listed in 2003). `listing_date` is the first appearance found by bisection, so for thin ETFs it can be late.
 - Plan: P05 scans every bhavcopy and replaces `listing_date` with the first appearance in the full history; the inception date (first NAV) is the fallback for NAV-clock coverage.
 
+### I-007 — Few episode onsets in the 2010–2019 development test folds [OPEN]
+- Found: 2026-12-03 · Phase: P11 · Severity: medium
+- Symptom: 72 US development onsets pass the P09 gate, but most lie in 2006–2009 (2008 bond crisis), which are training-only years. The 2010–2019 test folds hold 91 positive rows (about 20 onsets with a scored pre-onset row).
+- Impact: development-period event metrics and model-vs-baseline comparisons have wide intervals; P12 tuning on PR-AUC is noisy. The lockbox (30 onsets) carries most of the evidence.
+- Options: accept and report (CIs and onset counts beside every metric; done in P11 and stated in pre-registration A2); widening the universe would need new data (P01/P04) and a logged decision before P11 freezes. Decision for the user at MI-11.
+
+### I-008 — Cross-sectional z features used peers' late NAV [RESOLVED 2026-12-03]
+
+- Found by the future-injection test (T10.5) on Indian dates: `f7_peer_z_median`, `f7_peer_z_dispersion`, `f7_peer_share_absz_gt2` and `f8_breadth_absz_gt2` counted the z of other instruments whose NAV for t is published after τ(t).
+- Fix: those instruments are excluded from the cross-section (`nav_late`). Features rebuilt (run `20261203-*_features`, latest). US feature panel unchanged cell for cell, so the P11 baseline run and the Part A hash are unaffected; only Indian values moved.
+- The test now draws dates with at least the median cross-section and 5 Indian dates (>= 105 pairs).
+
 ## Resolved
 
 _None yet._

@@ -25,6 +25,7 @@ outputs/*
 # Models and heavy run artefacts
 models/
 runs/*/predictions.parquet
+runs/*/oof_*.parquet
 runs/*/*.pkl
 runs/*/models/
 

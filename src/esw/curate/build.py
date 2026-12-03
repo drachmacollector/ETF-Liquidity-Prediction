@@ -481,6 +481,19 @@ def build_all(settings: Settings | None = None, clean: bool = True) -> dict:
 def rebuild(settings: Settings | None = None) -> dict:
     settings = settings or get_settings()
     cur = settings.path("curated")
+    backup = cur.with_name(cur.name + ".bak")
+    if backup.exists():
+        shutil.rmtree(backup)
     if cur.exists():
-        shutil.rmtree(cur)
-    return build_all(settings)
+        cur.rename(backup)  # restored if the build fails, so a failed rebuild never leaves no store
+    try:
+        res = build_all(settings)
+    except BaseException:
+        if cur.exists():
+            shutil.rmtree(cur)
+        if backup.exists():
+            backup.rename(cur)
+        raise
+    if backup.exists():
+        shutil.rmtree(backup)
+    return res

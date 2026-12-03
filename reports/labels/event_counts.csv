@@ -1,0 +1,4 @@
+period,onsets,groups,years,clusters,structural,timing_suspect,y_rows,y_positive_rate
+India,277,5,18,88,18,40,81069,0.012766902268437998
+US dev,72,4,12,33,0,23,104465,0.0027569042262958884
+US lockbox,30,4,4,10,0,8,64965,0.0020164704071423075

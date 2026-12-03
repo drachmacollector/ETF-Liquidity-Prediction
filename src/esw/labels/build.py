@@ -151,7 +151,7 @@ def link(
         evs = ev[
             (ev["effective_at"] >= lo)
             & (ev["effective_at"] <= hi)
-            & ev["instrument_ids"].str.contains(e["instrument_id"], regex=False)
+            & ev["instrument_ids"].str.split(";").apply(lambda ids, x=e["instrument_id"]: x in ids)
         ]
         eps.at[i, "op_event_ids"] = ";".join(evs["event_id"]) or None
     for col, typ in (("sec_trigger_date", "sec"), ("sebi_trigger_date", "sebi")):
@@ -201,9 +201,15 @@ def event_counts(eps: pd.DataFrame, daily: pd.DataFrame, settings: Settings) -> 
         )
         .reset_index()
     )
-    d = daily[daily["instrument_id"].str.startswith("US:") & (daily["date"] <= pd.Timestamp(s.DEV_END))]
-    y = d["y"].dropna()
-    out["us_dev_positive_rate"] = float(y.mean()) if len(y) else np.nan
+    dd = daily[["instrument_id", "date", "y"]].dropna(subset=["y"])
+    per = np.where(
+        dd["instrument_id"].str.startswith("IN:"),
+        "India",
+        np.where(dd["date"] <= pd.Timestamp(s.DEV_END), "US dev", "US lockbox"),
+    )
+    rate = dd.groupby(per)["y"].agg(["mean", "size"])
+    out["y_rows"] = out["period"].map(rate["size"]).astype("Int64")
+    out["y_positive_rate"] = out["period"].map(rate["mean"])
     return out
 
 
@@ -215,3 +221,49 @@ def variant_grid(settings: Settings) -> list[tuple[str, LabelParams]]:
         vid = f"floor{int(floor)}_k{k:g}_pm{pm}"
         out.append((vid, replace(base, ABS_FLOOR_BPS=floor, K_MULT=k, PERSIST_MIN=pm)))
     return out
+
+
+def build_labels(settings: Settings | None = None, variants: bool = True) -> dict:
+    """Default labels + secondary triggers + links + counts; optionally the sensitivity grid."""
+    settings = settings or get_settings()
+    out = settings.path("derived") / "labels"
+    out.mkdir(parents=True, exist_ok=True)
+    panel = _panel(settings)
+    base = LabelParams.from_settings(settings.params)
+    daily, eps, trig = label_panel(panel, base)
+    trig = pd.concat([trig, op_event_triggers(settings, panel)], ignore_index=True)
+    cal = pd.read_parquet(settings.path("curated") / "calendar.parquet")
+    cal_days = {
+        m: pd.DatetimeIndex(sorted(g.loc[g["is_trading"], "date"]))
+        for m, g in cal.groupby("market")
+        if m in ("XNYS", "XNSE")
+    }
+    eps, inc_rep = link(eps, trig, settings, cal_days)
+    if len(trig):
+        trig["related_episode_id"] = None
+        for i, t in trig.iterrows():
+            e = eps[
+                (eps["instrument_id"] == t["instrument_id"])
+                & (eps["onset"] <= t["trigger_date"] + pd.Timedelta(days=10))
+                & (eps["end"] >= t["trigger_date"] - pd.Timedelta(days=10))
+            ]
+            if len(e):
+                trig.at[i, "related_episode_id"] = e["episode_id"].iloc[0]
+    daily.to_parquet(out / "daily_labels.parquet", index=False)
+    eps.to_parquet(out / "episodes.parquet", index=False)
+    trig.to_parquet(out / "secondary_triggers.parquet", index=False)
+    counts = event_counts(eps, daily, settings)
+    res = {"daily": daily, "episodes": eps, "triggers": trig, "incidents": inc_rep, "counts": counts}
+    if variants:
+        vc = []
+        for vid, p in variant_grid(settings):
+            d, e, _ = label_panel(panel, p, with_secondary=False)
+            vd = out / "variants" / vid
+            vd.mkdir(parents=True, exist_ok=True)
+            d.to_parquet(vd / "daily_labels.parquet", index=False)
+            e.to_parquet(vd / "episodes.parquet", index=False)
+            c = event_counts(e, d, settings) if len(e) else pd.DataFrame()
+            c["variant"] = vid
+            vc.append(c)
+        res["variant_counts"] = pd.concat(vc, ignore_index=True)
+    return res

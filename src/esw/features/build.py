@@ -1,0 +1,164 @@
+"""P10: build the point-in-time feature panels `data/derived/features/features_{us,in}.parquet`.
+
+Inputs: the pricing panel (everything in it for date t is known by τ(t), except Indian NAVs uploaded
+after τ(t) — those rows get their NAV-dependent features nulled), curated operational events, capacity
+and calendars, and external series joined as of τ(t) through `esw.features.pit`.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from esw.config import Settings, get_settings
+from esw.features import (  # noqa: F401  (register features)
+    f1_gap,
+    f2_creation,
+    f3_capacity,
+    f4_liquidity,
+    f5_staleness,
+    f6_underlying,
+    f7_demand,
+    f8_market,
+    f9_calendar,
+    f10_context,
+)
+from esw.features.pit import MIC, asof_series, decision_times, trading_days
+from esw.features.registry import REGISTRY, FeatureContext
+
+SERIES_IDS = [
+    "vix", "india_vix", "baa10y", "usd_broad", "usdinr", "usdinr_yf", "usdjpy", "usdhkd", "usdbrl", "usdmxn", "usdtry",
+    "eurusd", "gold_usd_fut", "silver_usd_fut", "wti_fut", "hh_fut", "brent_fut", "rbob_fut", "copper_usd_fut",
+    "wti_c1", "wti_c2", "hh_c1", "hh_c2", "idx_spx", "idx_ndx", "idx_nyfang", "idx_n225", "idx_hsi", "idx_bvsp",
+    "idx_mxx", "idx_xu100", "idx_athex", "idx_nifty50",
+]  # fmt: skip
+NAV_DEPENDENT_FAMILIES = {"GAP"}
+NAV_DEPENDENT = {
+    "f2_so_chg1", "f2_prem_no_creation5", "f2_disc_no_redemption5", "f2_creation_on_prem20", "f5_div_bps",
+    "f5_absdiv_mean5_z", "f5_nav_unchanged_run", "f5_corr_px_nav20", "f5_lead_corr60", "f6_nav_rv5", "f6_nav_rv20",
+    "f6_nav_rv_ratio", "f6_nav_dd20", "f6_nav_absret_max5", "f7_peer_z_median", "f7_own_minus_peer_z",
+    "f7_peer_z_dispersion", "f7_peer_share_absz_gt2", "f8_breadth_absz_gt2",
+}  # fmt: skip
+
+
+def _read(settings: Settings, name: str) -> pd.DataFrame:
+    return pd.read_parquet(settings.path("curated") / f"{name}.parquet")
+
+
+def _band_code(df: pd.DataFrame, bands: pd.DataFrame) -> pd.Series:
+    from esw.pricing.locks import GROUP_MAP
+
+    out = pd.Series("unknown", index=df.index, dtype="object")
+    b = bands[bands["exchange"] == "NSE"]
+    for r in b.itertuples(index=False):
+        end = r.effective_to if pd.notna(r.effective_to) else pd.Timestamp("2100-01-01")
+        m = df["group"].map(GROUP_MAP).eq(r.group) & (df["date"] >= r.effective_from) & (df["date"] <= end)
+        out[m] = f"{r.base_rule}_{int(r.band_init_pct)}{'' if r.verified == 'y' else '_unverified'}"
+    return out
+
+
+def _pit_gap(df: pd.DataFrame) -> pd.DataFrame:
+    """The pricing panel masks NAV-spike days (`valid = False`), and a spike is recognised by the NAV
+    reversing on t+1 (P07). At τ(t) that reversal is unknown, so for features the gap on those days is
+    recomputed from data of t alone; the baseline, scale and band (built from earlier rows, whose
+    spike flags are known by τ(t)) are kept."""
+    df = df.copy()
+    m = (
+        df["nav_spike"].fillna(False).astype(bool)
+        & (df["close"] > 0)
+        & (df["nav"] > 0)
+        & (df["lock_class"] != "confirmed_locked")
+    )
+    if m.any():
+        prem = 1e4 * (df.loc[m, "close"] / df.loc[m, "nav"] - 1)
+        df.loc[m, "prem_bps"] = prem
+        df.loc[m, "dev_bps"] = prem - df.loc[m, "b_bps"]
+        df.loc[m, "z"] = df.loc[m, "dev_bps"] / df.loc[m, "s_bps"]
+        hi, lo = df.loc[m, "band_hi_bps"], df.loc[m, "band_lo_bps"]
+        ex = np.where(prem > hi, prem - hi, np.where(prem < lo, prem - lo, 0.0))
+        df.loc[m, "excess_bps"] = pd.Series(ex, index=prem.index).where(hi.notna() & lo.notna())
+    return df
+
+
+def context(
+    market: str,
+    settings: Settings,
+    panel: pd.DataFrame | None = None,
+    cutoff_tau: pd.Timestamp | None = None,
+    overrides: dict[str, pd.DataFrame] | None = None,
+) -> FeatureContext:
+    """Build the context for one market. Tests: `cutoff_tau` drops every input row not known by then;
+    `overrides` replaces curated tables (series_daily, operational_event, capacity, nav_daily) by name."""
+    overrides = overrides or {}
+
+    def _cur(settings: Settings, name: str) -> pd.DataFrame:  # overridable reader (tests)
+        return overrides[name] if name in overrides else _read(settings, name)
+
+    if panel is None:
+        panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
+    df = panel[panel["market"] == market].sort_values(["instrument_id", "date"]).reset_index(drop=True)
+    inst = _cur(settings, "instrument")[["instrument_id", "subgroup", "legal_form"]]
+    df = df.merge(inst, on="instrument_id", how="left")
+    days = trading_days(market, settings)
+    df["tau"] = decision_times(df["date"], market, days).astype("datetime64[ns, UTC]")
+    nav = _cur(settings, "nav_daily")[["instrument_id", "date", "known_at"]].rename(
+        columns={"known_at": "nav_known_at"}
+    )
+    df = df.merge(nav, on=["instrument_id", "date"], how="left")
+    df["nav_late"] = df["nav_known_at"] > df["tau"]
+    df = _pit_gap(df)
+    if market == "IN":
+        df["band_regime_code"] = _band_code(df, _cur(settings, "band_regime"))
+    series = _cur(settings, "series_daily")
+    ev = _cur(settings, "operational_event")
+    cap = _cur(settings, "capacity")
+    if cutoff_tau is not None:
+        series = series[series["known_at"] <= cutoff_tau]
+        ev = ev[ev["known_at"] <= cutoff_tau]
+        ev = ev.assign(ended_known_at=ev["ended_known_at"].where(ev["ended_known_at"] <= cutoff_tau))
+        cap = cap[cap["known_at"] <= cutoff_tau]
+    sx = asof_series(series, SERIES_IDS, df["tau"])
+    cal = _cur(settings, "calendar")
+    cals = {m: pd.DatetimeIndex(sorted(g.loc[g["is_trading"], "date"])) for m, g in cal.groupby("market")}
+    return FeatureContext(market, df, sx, ev, cap, cals, inst, listing_mic=MIC[market])
+
+
+def compute(ctx: FeatureContext) -> pd.DataFrame:
+    df = ctx.df
+    out = pd.DataFrame({"instrument_id": df["instrument_id"], "date": df["date"], "market": ctx.market})
+    for fid, spec in REGISTRY.items():
+        if ctx.market not in spec.markets:
+            continue
+        v = spec.fn(ctx)
+        v = v.reindex(df.index) if isinstance(v, pd.Series) else pd.Series(v, index=df.index)
+        if not spec.categorical:
+            v = pd.to_numeric(v, errors="coerce").replace([np.inf, -np.inf], np.nan)
+        out[fid] = v
+    late = df["nav_late"].fillna(False).to_numpy()
+    if late.any():
+        for fid, spec in REGISTRY.items():
+            if fid in out and (spec.family in NAV_DEPENDENT_FAMILIES or fid in NAV_DEPENDENT):
+                out.loc[late, fid] = np.nan
+    out["asset_class"] = out["f10_asset_class"]
+    # scorable at τ(t): gap and scale defined from data known by then (else INSUFFICIENT_DATA, Spec §4.12)
+    out["scorable"] = (df["prem_bps"].notna() & df["s_bps"].notna() & ~df["nav_late"].fillna(False)).astype(
+        bool
+    )
+    for fam in sorted({s.family for s in REGISTRY.values()}):
+        cols = [f for f, s in REGISTRY.items() if s.family == fam and f in out and not s.categorical]
+        if cols:
+            out[f"{fam}_missing"] = out[cols].isna().all(axis=1).astype(float)
+    return out
+
+
+def build_features(settings: Settings | None = None, markets=("US", "IN")) -> dict[str, pd.DataFrame]:
+    settings = settings or get_settings()
+    panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
+    res = {}
+    for m in markets:
+        f = compute(context(m, settings, panel))
+        p = settings.path("derived") / "features" / f"features_{m.lower()}.parquet"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        f.sort_values(["instrument_id", "date"]).reset_index(drop=True).to_parquet(p, index=False)
+        res[m] = f
+    return res

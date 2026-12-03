@@ -146,3 +146,45 @@ Format, scope and approval rules: [`docs/process/Documentation_Logging_and_Phase
 - Investigation: the data are right (bhavcopy and AMFI agree with mfapi). Reported 5-10% premiums were against intraday iNAV. Several peers did exceed +300 bps against NAV on 9 Oct (Tata 1,550, Zerodha 753, HDFC 690, UTI 606, ABSL 429), but the Mirae NAV moved with the domestic market (154 to 173 over 9-14 Oct). The squeeze shows mainly in Layer 1: domestic silver spot vs import parity +443 bps (9 Oct) rising to +2,047 bps (13 Oct).
 - Decision: keep definitions; record the measured value; the incident note in `reference/incidents.csv` is updated. The acceptance test asserts the measured range.
 - Reversible: n/a (measurement)
+
+### D-021 — UNG 2009 episode starts 7 Aug 2009 (AC-09.3 window not met for UNG); accepted with evidence
+- Date: 2026-12-03 · Phase: P09 · Decided by: agent (P09 forbids tuning label parameters for nicer results)
+- Expected: onset within ±10 trading days of the documented start (creation suspension, 7 Jul 2009).
+- Measured: under the frozen definition (floor 200 bps, K = 3, s ≈ 50–57 bps, PERSIST_MIN 3) July 2009 shows only isolated crossings (13 Jul +256 bps, 15 Jul +390 bps, 29 and 31 Jul ~+205 bps, each followed by days near +100 bps). The persistent episode begins on 7 Aug 2009 (+365 bps, rising to +1,300 bps by 18 Aug), 22 trading days after 7 Jul. The data agree with the 8-K narrative: the premium built up gradually after the suspension and became persistent in August.
+- Decision: keep the definitions; record the measured onset. The acceptance test checks that the UNG episode exists between 7 Jul and 28 Aug 2009. USO 2020 (onset 7 Apr 2020) and LQD 2020 (onset 9 Mar 2020) meet the ±10-day window.
+- Reversible: n/a (measurement)
+
+### D-022 — P10 feature-set deviations from the T10.2 table
+- Date: 2026-12-03 · Phase: P10 · Decided by: agent (P10 T10.2 allows omissions with a logged reason)
+- (1) `f6_roll_window` omitted: USCF/Teucrium roll calendars are not published as dated tables; any window would be invented. (2) `f7_flow_lastmonth_pct` and `f10_log_aum` are US-only and not core: Indian monthly AUM was not acquired (D-018), so the "same definition in both markets" condition of the core set fails. (3) `f9_india_festival_window` covers Dhanteras/Diwali only (Akshaya Tritiya dates not verified). (4) Peer features fall back to the asset class within the market when the subgroup has fewer than 2 eligible peers (P10 §9 risk handling); this lifts US peer coverage on scorable rows from 51% to ~100%. (5) AC-10.4 coverage is measured on scorable rows (gap and scale defined at τ(t); otherwise `INSUFFICIENT_DATA`, Spec §4.12) from 2010-01-01; full-panel shares are reported beside it.
+- Reversible: yes
+
+### D-023 — Point-in-time corrections found while reviewing the P10 feature code
+- Date: 2026-12-03 · Phase: P10 · Decided by: agent (Spec §7 point-in-time rules)
+- (1) NAV-spike days: the pricing panel marks a NAV spike using the NAV reversal on t+1 (P07), so `prem_bps`/`z` were blank on exactly those days, a one-day look-ahead. Features now recompute the gap on spike days from data of t (`features.build._pit_gap`); earlier spike flags are known by τ(t) and stay excluded from the baseline. 14 rows affected. (2) Unscheduled exchange closures: the XNYS calendar contains ad hoc closures (2004 Reagan, 2007 Ford, 2012 Sandy, 2018 Bush, 2025 Carter); `f9_days_to_holiday` and `f9_month_end_window` now see them only once announced (conservative announcement dates in `f9_calendar.ADHOC`). (3) Constraint events: a constraint ended only by its own `ended_known_at`, so constraints closed by a separate resolving event (e.g. OE-IN-2022-MIRAE-01 by -02) stayed active for years. A constraint now ends at the earlier of `ended_known_at` and the first later resolving event of the same instrument (`creation_resumed`/`registration_effective` for creation constraints and risk warnings, `subscription_resume_fof` for subscription halts); with neither, it lapses after 90 calendar days, except `industry_cap_stop`. `f3_constraint_age` counts trading days (spec), not calendar days. (4) `f1_rt_dd_count20` reads ABS_FLOOR_BPS and K_MULT from settings instead of hard-coded values.
+- Reversible: yes
+
+### D-024 — Analogue anchors refined to the data-detected onsets (P09 T09.5)
+- Date: 2026-12-03 · Phase: P09 · Decided by: agent (T09.5 instruction; logged change to `reference/incidents.csv`)
+- `analogue_anchor_date` = onset − 1 trading day of the earliest linked episode, for the 12 incidents with a linked episode. Previous values (approximate onset − 1 calendar day): INC-US-2008-BOND 2008-09-30 → 2008-09-17; INC-US-2009-UNG 2009-07-06 → 2009-08-06; INC-US-2013-TAPER 2013-06-18 → 2013-06-19; INC-US-2020-BOND 2020-03-08 → 2020-03-06; INC-US-2020-USO 2020-04-20 → 2020-04-06; INC-IN-2013-GOLD 2013-07-21 → 2013-08-21; INC-IN-2020-COVID 2020-03-08 → 2020-02-27; INC-IN-2022-INTL 2022-02-01 → 2022-03-11; INC-IN-2024-INTL 2024-03-31 → 2024-03-27; INC-IN-2025-SILVER 2025-10-08 → 2025-10-03; INC-IN-2026-CRASH 2026-01-31 → 2026-01-16; INC-IN-2026-INTL 2025-10-31 → 2026-04-15.
+- Three shifts exceed 20 trading days (UNG 2009, IN 2013 gold, IN 2026 international: the last is open-ended, so any later episode links). They are flagged in the label card for the user's catalogue review (MI-08). Mechanism labels are untouched (D-016).
+- Reversible: yes
+
+### D-025 — Curated rebuild made safe and day-independent
+- Date: 2026-12-03 · Phase: P09 (maintenance of P02/P07 code) · Decided by: agent
+- Context: the rebuild-determinism test deleted `data/curated/` and then failed, because the calendar end date was "today + 30 days" and the XSHG calendar in `exchange_calendars` only covers to 2026-12-31. The store was rebuilt from staged data; `DATA_CUTOFF` is unchanged (2026-11-16) and the rebuilt pricing panel is identical to the P08 panel (`assert_frame_equal`).
+- Decision: calendars end at DATA_CUTOFF + 30 days (today + 30 only before the cutoff is frozen), clipped to each library calendar's recorded range; `esw rebuild` moves the old store aside and restores it if the build fails.
+- Reversible: yes
+
+### D-026 — P11 harness choices: alert budget counted in alert days; best-baseline tie-break; development end purge
+- Date: 2026-12-03 · Phase: P11 · Decided by: agent (operationalising Spec §4.13 at the freeze; values unchanged; for the user's review at MI-11)
+- (1) Alert budget: System Specification §4.13 says "≤ 1 HIGH alert per eligible ETF-quarter" (the settings comment said "alert chains"). Counted in chains, a constant always-on alert is a single chain and passes the budget: in the first development run, climatology (B0) switched a whole asset class on permanently and "won" event recall. The budget is therefore counted in **alert days** (scored days at or above the threshold) per eligible instrument-quarter (HIGH, ≤ 1.0) and instrument-month (WATCH, ≤ 1.0). Alert chains remain the unit for false-alert rates and alerts per week (P11 T11.3). (2) "Best baseline" for event recall: highest recall at the HIGH budget; ties broken by fewer false alert chains per instrument-quarter, then by PR-AUC (B1, B2 and B3 each warn 5 of 19 development onsets; B3 has the fewest false chains). (3) Development rows whose label window reaches past DEV_END are dropped, so no development label depends on lockbox data; P11/P12 datasets refuse lockbox or Indian rows unless built with `frozen=True`.
+- Reversible: until MI-11 (a change re-hashes Part A)
+
+### D-P11-PREREG-A — Pre-registration Part A frozen
+- Date: 2026-12-03 · Phase: P11 · Decided by: agent (P11 T11.8); user sign-off at MI-11
+- File: `config/pre_registration.md` (Part A complete, Part B and appendix empty), written by `esw prereg --baseline-run 20261203-103713_baselines_dev`; stored without end-of-line conversion (`.gitattributes`).
+- SHA-256: b9930d16fbd196a23cd53243ae608fe9b9032e57d9e2ba26c6433c979dd952a7
+- Best baselines (development OOF): PR-AUC B2; Brier B3; log loss B3; event recall at the HIGH budget B3 (D-026 tie-break).
+- Pending inputs that would re-hash Part A before MI-11 (each with a logged decision): MI-10 (alert budgets; defaults kept, stated as assumptions); OQ-26 (premium-cost-avoided reference day); I-007 (power).
+- Reversible: until MI-11

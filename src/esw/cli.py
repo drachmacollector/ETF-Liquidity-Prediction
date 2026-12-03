@@ -260,5 +260,152 @@ def build_pricing() -> None:
     typer.echo(rep["facts"].to_string(index=False))
 
 
+@build_app.command("labels")
+def build_labels_cmd(
+    variant: str = typer.Option(
+        "all", "--variant", help="default (primary labels only) or all (plus the §4.13 grid)."
+    ),
+) -> None:
+    """P09: labels, episodes, secondary triggers, sensitivity variants, linking, event counts, label card."""
+    from esw.labels.build import build_labels
+    from esw.labels.report import (
+        _cal,
+        explain_unmatched,
+        gate_result,
+        label_card,
+        plot_episodes,
+        refine_anchors,
+    )
+
+    settings = get_settings()
+    rep = settings.path("reports") / "labels"
+    rep.mkdir(parents=True, exist_ok=True)
+    with RunContext(phase="P09", purpose="build labels", slug="labels", settings=settings) as run:
+        res = build_labels(settings, variants=(variant == "all"))
+        cal = _cal(settings)
+        inc = explain_unmatched(res["incidents"], res["daily"], settings, cal)
+        anchors = refine_anchors(res["episodes"], settings, cal)
+        res["counts"].to_csv(rep / "event_counts.csv", index=False)
+        inc.to_csv(rep / "incident_linking.csv", index=False)
+        anchors.to_csv(rep / "anchor_refinements.csv", index=False)
+        if "variant_counts" in res:
+            res["variant_counts"].to_csv(rep / "variant_event_counts.csv", index=False)
+        import pandas as pd
+
+        panel = pd.read_parquet(
+            settings.path("derived") / "pricing" / "pricing_panel.parquet",
+            columns=["instrument_id", "date", "prem_bps"],
+        )
+        figs = plot_episodes(res["episodes"], res["daily"], panel, rep / "figures", settings.params.SEED)
+        from esw.labels.episodes import LabelParams
+
+        card = label_card(
+            settings,
+            LabelParams.from_settings(settings.params),
+            res["episodes"],
+            res["daily"],
+            res["triggers"],
+            res["counts"],
+            res.get("variant_counts"),
+            inc,
+            anchors,
+            figs,
+            run.run_id,
+        )
+        (rep / "label_card.md").write_text(card, encoding="utf-8")
+        c = res["counts"].set_index("period")
+        gate = gate_result(res["counts"])
+        run.log_metrics(
+            {
+                **{f"onsets_{k.replace(' ', '_').lower()}": int(v) for k, v in c["onsets"].items()},
+                **{f"gate_{k.replace(' ', '_').lower()}": bool(v) for k, v in gate.items()},
+                "episodes": len(res["episodes"]),
+                "anchors_refined": len(anchors),
+            }
+        )
+    typer.echo(res["counts"].to_string(index=False))
+
+
+@build_app.command("features")
+def build_features_cmd(
+    market: str = typer.Option("all", "--market", help="US, IN or all."),
+) -> None:
+    """P10: point-in-time feature panels, feature dictionary, availability matrix and EDA."""
+    import pandas as pd
+
+    from esw.features.build import build_features
+    from esw.features.report import write_reports
+
+    settings = get_settings()
+    markets = ("US", "IN") if market.lower() == "all" else (market.upper(),)
+    with RunContext(phase="P10", purpose="build features", slug="features", settings=settings) as run:
+        res = build_features(settings, markets)
+        metrics = {f"rows_{m}": len(f) for m, f in res.items()}
+        if set(res) == {"US", "IN"}:
+            cut = pd.Timestamp(settings.params.DATA_CUTOFF)
+            # evaluation windows: US development folds test from 2010 (P11 T11.2) to DATA_CUTOFF; India 2010 on
+            windows = {m: (pd.Timestamp("2010-01-01"), cut) for m in res}
+            rep = write_reports(
+                res, settings.path("reports") / "features", windows, settings.params.SEED, run.run_id
+            )
+            cov = rep["coverage"]
+            metrics |= {
+                "features_registered": len(rep["dictionary"]),
+                "core_features": len(cov),
+                "core_below_80pct": int((~cov["meets_80pct"]).sum()),
+                "transfer_risk_cells": int(rep["scale_free"]["transfer_risk"].sum()),
+            }
+        run.log_metrics(metrics)
+    typer.echo(metrics)
+
+
+evaluate_app = typer.Typer(no_args_is_help=True, help="Evaluation harness (P11 baselines; P14/P15 later).")
+app.add_typer(evaluate_app, name="evaluate")
+
+
+@evaluate_app.command("baselines")
+def evaluate_baselines_cmd() -> None:
+    """P11 T11.7: baselines B0-B3 on all US development folds (rows <= DEV_END only)."""
+    from esw.evaluation.report import run
+
+    settings = get_settings()
+    with RunContext(
+        phase="P11", purpose="baselines on development folds", slug="baselines_dev", settings=settings
+    ) as r:
+        res = run(settings, r.dir, settings.path("reports") / "evaluation", r.run_id)
+        prob = res["prob"].set_index(["metric", "baseline"])["value"]
+        r.log_metrics(
+            {
+                "oof_rows": len(res["oof"]),
+                "oof_pos": int(res["oof"]["y"].sum()),
+                "oof_max_date": str(res["oof"]["date"].max().date()),
+                "b3_C": res["info"]["b3_C"],
+                **{f"pr_auc_{b}": float(prob["pr_auc"][b]) for b in ("B0", "B1", "B2", "B3")},
+                **{f"best_{k}": v for k, v in res["best"].items()},
+            }
+        )
+    typer.echo(res["best"])
+
+
+@app.command("prereg")
+def prereg_cmd(
+    baseline_run: str = typer.Option(..., "--baseline-run", help="Run ID of the development baseline run."),
+    mi10: str = typer.Option(
+        "not done when Part A was written (MI-10 requested); default budgets kept",
+        "--mi10",
+        help="MI-10 outcome.",
+    ),
+) -> None:
+    """P11 T11.8: write Part A of config/pre_registration.md and print its SHA-256."""
+    from esw.evaluation.prereg import write_part_a
+
+    settings = get_settings()
+    out = settings.path("config") / "pre_registration.md"
+    run_dir = settings.path("runs") / baseline_run
+    h = write_part_a(settings, run_dir, out, mi10)
+    typer.echo(f"{out}")
+    typer.echo(f"SHA-256 {h}")
+
+
 if __name__ == "__main__":
     app()
