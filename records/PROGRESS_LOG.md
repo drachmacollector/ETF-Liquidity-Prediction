@@ -68,3 +68,9 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Found while verifying: a chain-counted alert budget lets a constant always-on alert pass (B0 "won" recall) → budget counted in alert days per the spec text (D-026); recall ties broken by fewer false chains.
 - Pre-registration Part A written and hashed (D-P11-PREREG-A); `.gitattributes` keeps its bytes. OQ-26 (cost-avoided reference day) opened.
 - Status: P11 VERIFIED_WITH_PENDING (MI-10 requested, optional). P12 not started: MI-08 is its entry condition (D-016). Stopped here for user input: MI-08, MI-09, MI-10.
+
+### 2026-12-03 — Test suite closure for P09–P11
+
+- Full suite: 233 passed, 1 failed (future injection, IN). The failure exposed I-008: peer and market-breadth z features counted instruments whose NAV for t arrives after τ(t). Fixed; features rebuilt; US panel unchanged cell for cell, so the P11 baseline run and the Part A hash (re-checked) stand.
+- Re-run after the fix: future injection US and IN, feature unit tests: 16 passed. Acceptance suites: passed. `ruff check` clean.
+- Committed `ce33bb4` (P09–P11) and pushed. Blocked on MI-08 (P12 entry condition).
