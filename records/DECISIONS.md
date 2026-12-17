@@ -188,3 +188,55 @@ Format, scope and approval rules: [`docs/process/Documentation_Logging_and_Phase
 - Best baselines (development OOF): PR-AUC B2; Brier B3; log loss B3; event recall at the HIGH budget B3 (D-026 tie-break).
 - Pending inputs that would re-hash Part A before MI-11 (each with a logged decision): MI-10 (alert budgets; defaults kept, stated as assumptions); OQ-26 (premium-cost-avoided reference day); I-007 (power).
 - Reversible: until MI-11
+
+---
+
+## Revised direction after the Mirae Asset review (17 Dec 2026)
+
+Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae Asset (Head of ETF Products, Quant Analyst, Head of ETF Sales). Their feedback is summarised in [`docs/stakeholder/Meeting_2026-12-16_Summary.md`](../docs/stakeholder/Meeting_2026-12-16_Summary.md) and turned into requirements in [`docs/stakeholder/Requirements_Traceability.md`](../docs/stakeholder/Requirements_Traceability.md). The user chose among options the agent put to them; their choices are recorded as given.
+
+### D-027 — Commodity-first scope
+- Date: 2026-12-17 · Phase: between P11 and P12 · Decided by: user
+- User's choice: "Commodity-first (Recommended)": "Core = US commodity ETFs (gold, silver, oil, gas, broad) + all Indian gold/silver ETFs. Bond, international and control ETFs stay only as contrast/control for the breakdown-warning module. Indian international ETFs (incl. Mirae FANG+) become a deterministic premium monitor, not a model target. We also test Siddharth's 'where it works' claim empirically."
+- Why: the Head of ETF Products argued that premiums in commodity ETFs (US and Indian gold/silver) are driven by supply and demand, while Indian equity ETF premiums are steered by market-maker funding (meeting items S2–S4, S9, S10).
+- Consequences: universe tiers in System Specification v2.0 §5; new phases P12–P22; the "where it works" hypothesis (H-WHERE) is pre-registered so the claim is tested, not assumed.
+- Reversible: yes (D-034)
+
+### D-028 — India development/lockbox split
+- Date: 2026-12-17 · Decided by: user (touches the lockbox)
+- User's choice: "India lockbox from 2024 (Recommended)": "India development data = 2007–2023 (includes silver ETFs 2022–23, the 2013 gold episode, Mar 2020). India lockbox = 2024-01-01 → cutoff (Apr 2024 overseas stop, Oct 2025 silver, Feb 2026 crash, Apr 2026 NAV-basis change). US lockbox (2020+) unchanged. Needs your sign-off as it touches the lockbox."
+- Decision: `INDIA_DEV_END = 2023-12-31`, `INDIA_LOCKBOX_START = 2024-01-01`. Indian rows dated ≤ 2023-12-31 may be used for modelling choices (they are no longer part of the lockbox). Indian rows from 2024-01-01 and US rows from 2020-01-01 stay locked until MI-11.
+- Why: Indian gold/silver ETFs became a primary target; models built for them need Indian development data.
+- Consequences: System Specification v2.0 §4.22; the dataset guard (`LockboxError`) is extended in P16; prior exposure to Indian 2024+ data is disclosed (D-033).
+
+### D-029 — Explicit trading signals allowed (internal use)
+- Date: 2026-12-17 · Decided by: user
+- User's choice: "Explicit trading signals": "Directional signals (e.g., 'premium unsustainable: hedge/sell') for internal use, with backtested P&L. Requires relaxing the current no-advice language rule in CLAUDE.md."
+- Decision: outputs may carry directional signal states (System Specification v2.0 §4.21), each shown with its backtested, cost-adjusted record. Still banned in every output: "guaranteed", "risk-free", "assured", "sure profit" and return promises. Every output carries "Model estimate for internal research. Not investment advice." Any client-facing use needs Mirae compliance review (SEBI research-analyst and investment-adviser rules; MF advertising code). Replaces the CLAUDE.md rule "no buy/sell/recommend wording".
+- Reversible: yes
+
+### D-030 — Interpretable scorecard as the primary model; gradient boosting as challenger
+- Date: 2026-12-17 · Decided by: user
+- User's choice: "Scorecard primary, GBM challenger (Recommended)": "Interpretable logistic/points scorecard as the headline model, LightGBM as a pre-registered challenger, both reported; a feature-evidence report (per-feature predictive power with confidence ranges). The GBM is adopted only if it clearly beats the scorecard."
+- Consequences: System Specification v2.0 §8; P17. Qualified by D-034.
+
+### D-031 — Supersede pre-registration Part A v1 and the old P12–P17 phase plan
+- Date: 2026-12-17 · Decided by: agent (follows D-027–D-030)
+- Context: Part A (hash `b9930d16fbd196a23cd53243ae608fe9b9032e57d9e2ba26c6433c979dd952a7`, D-P11-PREREG-A) was never signed (MI-11), so it may be replaced. Its target, universe and hypotheses no longer match the project.
+- Decision: Part A v1 is superseded. It stays in git history and is archived as `config/archive/pre_registration_v1_partA.md` when P16 writes Part A v2 (new decision ID `D-P16-PREREG-A`). The old phase documents P12–P17 are moved to `archive/v2_breakdown_only_phases/`; new phase documents P12–P22 replace them. P00–P11 stay VERIFIED; their outputs are reused.
+- Reversible: n/a
+
+### D-032 — MI-10 satisfied by the 16 Dec 2026 meeting
+- Date: 2026-12-17 · Decided by: agent (MI-10 guide: a stakeholder conversation with the Mirae ETF team)
+- Decision: MI-10 is DONE. Lead time and alert budgets were not discussed, so the defaults (≤ 1 HIGH alert day per eligible ETF-quarter, ≤ 1 WATCH+ per ETF-month) stay documented assumptions. Open stakeholder questions (feasible trades, costs, signal wording, alert budgets, internal data) move to the new MI-14.
+
+### D-033 — Disclosure of Indian 2024+ data already examined
+- Date: 2026-12-17 · Decided by: agent (honest-reporting rule)
+- Context: before D-028 all Indian data were locked, yet some Indian 2024+ values were examined as measurement checks, never for modelling choices: P08 known facts (SILVERAG 9–16 Oct 2025 maximum +200 bps; MAFANG April 2026 median +1,815 bps), the NAV-basis break report (Apr 2025–Nov 2026), P08 lock-class findings (1 Feb 2026), and P09 label counts and the top-20 episode table (incl. Indian international ETFs 2024–2026 and silver ETFs Jan–Feb 2026).
+- Decision: Part A v2 includes a contamination statement listing these exposures. Any India-lockbox result that could plausibly have been shaped by them (e.g. the Oct 2025 silver replay) is reported as descriptive, not as confirmatory evidence. Recorded as I-010.
+
+### D-034 — Standing directive: results over the plan
+- Date: 2026-12-17 · Decided by: user
+- User's words: "Just because the planning docs specify a particular path to be followed dont necessarily constrain yourself to that. If after implementing something you have suitable reason to believe that a different implementation or architecture or model (for instance logistic regression, just becasue navjeet mentioned it as an example, that doesn't mean you need to constrain yourself to that. If you have reason to believe that you can get better results by something else, justify your reasoning, make a plan, ask for approval & explain why, and if given the go ahead you have full creative freedom to do so) then do not exclude it. I know certain decisions were taken by the user, but if it turns out that they arent providing the best possible result, you're allowed to propose changes or pivots. The biggest end goal is to 1. Build something that can in the end help in making money and 2. Have an actual impact. Whatever may be the cost or the time required. We need results. Thats what matters. There is no time constraint for this project."
+- Decision: the planning documents (including D-027–D-030) set the starting path, not a ceiling. When evidence suggests a better implementation, architecture, model, target or direction, the agent writes a short justified proposal (evidence, expected gain, what changes, effect on the pre-registration), asks for approval, and after approval proceeds with full freedom. Integrity rules still hold: proposals that touch the lockbox or the pre-registration are made before the affected held-out data are opened, and every change is logged.
+- Consequences: CLAUDE.md "Guiding principles"; process document §5; each phase walkthrough has a "Better alternatives considered" section.
