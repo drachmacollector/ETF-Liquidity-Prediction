@@ -98,7 +98,9 @@ Rules: factual, past tense, link evidence paths, distinguish done from attempted
 
 **What counts as significant:** any choice between documented alternatives; any deviation from a phase document; any parameter change; any waiver of an acceptance criterion; any user decision; any change to universe, labels, features or evaluation after they were first built.
 
-**Delegated scope:** the executing agent may decide implementation details (library function choice, file layout within a module, parser workarounds) without user approval, but must log them if they matter for reproducibility. Changes to definitions, parameters marked "frozen at P11", universe membership after P07, pre-registration content, or anything touching the lockbox require **user approval** (record "Decided by: user").
+**Delegated scope:** the executing agent may decide implementation details (library function choice, file layout within a module, parser workarounds) without user approval, but must log them if they matter for reproducibility. Changes to definitions, parameters marked "frozen at P11" (or frozen in Part A v2 at P16), universe membership after P07, pre-registration content, or anything touching either lockbox (US from 2020-01-01; India from 2024-01-01, D-028) require **user approval** (record "Decided by: user").
+
+**Better alternatives (D-034, standing user directive).** The planned methods are a starting point. When evidence from the build suggests a different implementation, architecture, model, target or direction would give better results, the agent writes a short proposal (evidence, expected gain, what changes, effect on the pre-registration and lockboxes), asks the user, and after approval logs a decision and proceeds. Proposals that touch the lockbox or the pre-registration are made before the affected held-out data are opened. Every walkthrough records the alternatives considered, including those not proposed and why.
 
 ---
 
@@ -120,8 +122,8 @@ A `blocker` issue sets the phase status to `BLOCKED_ON_ISSUE`.
 1. Every training, tuning, evaluation or report-generation command runs inside `RunContext` (System Specification §12.5) and therefore creates a run folder and a registry row automatically.
 2. The executing agent adds a one-paragraph note to the run folder's `README.md` ("why this run, what was learned") for any run referenced in a walkthrough or report.
 3. Failed runs are kept (status `failed`) with the error in the README; they are evidence too.
-4. Runs touching the lockbox (P14/P15) must record the pre-registration hash in their README; the code does this automatically.
-5. Reports cite run IDs for every number (P17 traceability).
+4. Runs touching a lockbox (P19, P20) must record the pre-registration hash in their README; the code does this automatically.
+5. Reports cite run IDs for every number (P22 traceability).
 
 ---
 
@@ -150,7 +152,7 @@ A phase is never `VERIFIED` merely because code exists. The Global Definition of
 
 ## 10. Walkthrough standard
 
-Use [`templates/WALKTHROUGH_TEMPLATE.md`](templates/WALKTHROUGH_TEMPLATE.md). A good walkthrough lets a fresh agent answer, without reading code: What exists now and where? What was decided and why? What differs from the plan? What is broken or uncertain? What exactly should happen next? Keep it factual and specific (paths, counts, run IDs, dates). Length: usually 1–3 pages; longer for P07, P09, P12, P14, P15.
+Use [`templates/WALKTHROUGH_TEMPLATE.md`](templates/WALKTHROUGH_TEMPLATE.md). A good walkthrough lets a fresh agent answer, without reading code: What exists now and where? What was decided and why? What differs from the plan? What is broken or uncertain? What exactly should happen next? Keep it factual and specific (paths, counts, run IDs, dates). Length: usually 1–3 pages; longer for P07, P09, P12, P13, P14, P17, P19, P20.
 
 For long phases, write a dated checkpoint section in the same walkthrough file at least every three working sessions.
 
@@ -180,3 +182,12 @@ For long phases, write a dated checkpoint section in the same walkthrough file a
 | [`templates/PRE_REGISTRATION_TEMPLATE.md`](templates/PRE_REGISTRATION_TEMPLATE.md) | `config/pre_registration.md` (P11–P13) |
 | [`templates/MANUAL_INTERVENTION_TEMPLATE.md`](templates/MANUAL_INTERVENTION_TEMPLATE.md) | New MI guides discovered during the build |
 | Decision and issue formats | §5 and §6 above |
+
+---
+
+## 13. Rules added with the revised direction (v2.0, 17 Dec 2026)
+
+1. **Output language (D-029).** Directional internal signals are allowed (System Specification §4.21) and always appear with their track record, horizon and risks. Banned everywhere: "guaranteed", "risk-free", "assured", "sure profit", promises of returns. Every brief, view, signal sheet and report carries "Model estimate for internal research. Not investment advice." Client-facing use needs Mirae compliance review. A banned-word test runs over templates and rendered outputs.
+2. **Two lockboxes (D-028).** Development uses US rows ≤ 2019-12-31 and Indian rows ≤ 2023-12-31 only, including for pooled models. Reports written before MI-11 may show lockbox-period *counts* but no lockbox-period results.
+3. **Stakeholder traceability.** Each phase walkthrough lists the requirements (R/P/B IDs in `docs/stakeholder/Requirements_Traceability.md`) it delivered; P22 audits the table.
+4. **Commits.** Commit and push regularly with short messages of two or three lines (user instruction, 17 Dec 2026), not one large commit at the end; phase-completion commits still start with the phase ID (D-003).

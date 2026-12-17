@@ -42,6 +42,15 @@ Numbers that matter for later phases (coverage, counts, metrics, verdicts), each
 | ID | Issue | Status | Resolution / workaround |
 |---|---|---|---|
 
+## 7b. Better alternatives considered (D-034)
+
+| Alternative | Evidence | Proposed to the user? | Outcome / decision ID |
+|---|---|---|---|
+
+## 7c. Requirements delivered
+
+R/P/B IDs from `docs/stakeholder/Requirements_Traceability.md` delivered or advanced in this phase.
+
 ## 8. Unresolved problems and open questions
 
 What remains uncertain, who must resolve it, and by which phase.
