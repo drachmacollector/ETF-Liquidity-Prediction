@@ -5,6 +5,7 @@ Nothing in this folder is current. **Do not use these files for building or as a
 | Folder | What it holds | Why it is superseded |
 |---|---|---|
 | `v1_gold_silver_premium_forecaster/` | The "final" v1 Research Document and Technical Master Specification (4–5 Nov 2026), the Masterclass notes, flowcharts, presentation notes (`points.md`), and the external review "Errors and inconsistencies…" | v1 forecast **next-day premium intervals for Indian gold/silver ETFs only**. The project changed direction in Nov 2026 (see `docs/source/`): it now forecasts **the onset of arbitrage breakdowns 1–5 days ahead**, is built and validated on US ETFs first, and is then tested for transfer to Indian ETFs. |
+| `v2_breakdown_only_phases/` | The v1.2 phase documents P12–P17 (model development, explainability, US lockbox, India transfer, brief and dashboard, final validation) written for the breakdown-onset-only plan | Superseded on 17 Dec 2026 by the revised direction (D-027–D-034, D-031): new phases P12–P22 in `docs/technical/phases/`. Procedures in them (LightGBM tuning ranges, SHAP tag rule, analogue finder, lockbox guard, replays, reproducibility audit) are referenced by the new phases. |
 | `v0_early_drafts/old docs/` | Earlier drafts (v0/v2 master specs, deep-research report, early Mirae research) and Mirae logo files | Replaced by v1, then by the current set. |
 
 ## What was carried forward, and where
