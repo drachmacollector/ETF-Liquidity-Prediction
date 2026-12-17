@@ -1,38 +1,53 @@
 # CLAUDE.md — Operating instructions for Claude Code sessions
 
-This repository builds the **ETF Arbitrage-Stress Early Warning System**: a research prototype that forecasts, 1–5 trading days ahead, the onset of persistent ETF price–NAV dislocations, explains them by mechanism, links them to past incidents, is validated on US ETFs, and is tested for transfer to Indian ETFs. It is not investment advice and not a trading system.
+This repository builds the **ETF Arbitrage-Stress Early Warning System**, revised on 17 Dec 2026 after a review with Mirae Asset (D-027–D-034). It is a commodity-first research prototype. For US commodity ETFs and Indian gold/silver ETFs it:
+- explains every link between the global metal or energy price and the ETF screen price (gap waterfall);
+- measures and forecasts the spot–futures basis;
+- forecasts whether an elevated premium or discount will revert within 1, 3 or 5 days;
+- warns of persistent price–NAV breakdowns;
+- turns all of this into explicit internal trading signals, with their out-of-sample, cost-adjusted track record.
+
+It is validated on held-out US (2020+) and Indian (2024+) data. Its outputs are internal research, not investment advice to clients.
+
+## Guiding principles (user directive D-034)
+
+- The end goals are (1) to build something that can actually help make money and (2) to have real impact. Results matter more than following the plan. There is no time constraint.
+- The documents set the starting path, not a ceiling. If evidence shows a different implementation, architecture, model, target or direction would do better (including choices the user made, e.g. scorecard-first), write a short justified proposal, ask for approval, then proceed with full freedom. Log it.
+- Integrity still holds: lockboxes, pre-registration, point-in-time data, honest reporting.
 
 ## Read first (every session)
 
-1. `records/STATUS.md` — where the project is.
-2. Last 3 entries of `records/PROGRESS_LOG.md`; open items in `records/ISSUES.md` and `records/MANUAL_ACTIONS.md`.
+1. `records/STATUS.md`: where the project is.
+2. The last 3 entries of `records/PROGRESS_LOG.md`, plus open items in `records/ISSUES.md` and `records/MANUAL_ACTIONS.md`.
 3. The latest file in `records/walkthroughs/`.
-4. The current phase document in `docs/technical/phases/`.
-5. `docs/technical/00_System_Specification.md` for any definition, parameter, schema or convention.
+4. The current phase document in `docs/technical/phases/` (P12–P22 are the v2.0 plan; P00–P11 are verified foundations).
+5. `docs/technical/00_System_Specification.md` (v2.0) for any definition, parameter, schema or convention.
+6. `docs/stakeholder/` for what Mirae asked for and the requirement trace (R/P/B IDs).
 
-Document map: `docs/00_INDEX.md`. Rationale and facts: `docs/research/ETF_Stress_Research_Document.md`.
+Document map: `docs/00_INDEX.md`. Rationale and facts: `docs/research/ETF_Stress_Research_Document.md` (v2.0; Part II §17–§23 for the revised direction).
 
 ## Non-negotiable rules
 
-- **Follow the phase order and gates** (System Specification §13). Do not start a phase until its prerequisites are `VERIFIED`. Never mark a phase `VERIFIED` because code exists: tests, acceptance report, walkthrough and record updates are required (System Specification §14).
-- **Definitions live in the System Specification.** Do not invent or tweak parameters, label rules or metrics. Changes need a logged decision; parameters marked "frozen at P11" and anything touching the pre-registration or lockbox need **user approval**.
-- **Point-in-time discipline.** Features use only data with `known_at ≤ decision time` through `esw.features.pit`. `esw.features` must never import `esw.labels`. Never use `effective_at` as `known_at`.
-- **Lockbox.** No use of US data from 2020-01-01 or of any Indian data for modelling choices before MI-11 sign-off. P12 runs must end at `DEV_END`. The lockbox evaluation runs once with `--frozen`.
-- **Report results whatever they are.** Negative results are valid outcomes.
-- **Raw data are immutable**; every downloaded or manually dropped file is logged in `data/manifests/ingest_log.jsonl`. Be polite to servers (rate limits and back-off from settings).
-- **Automate first (D-010, user's instruction).** Prefer automated downloads over manual steps. Using a browser-like user agent and headers, session cookies, or a site's own page-issued tokens to fetch publicly downloadable files is allowed: use `PoliteSession(browser=True)`. Only raise a manual intervention when automation genuinely fails. Exception: SEC EDGAR keeps the declared generic project user agent (its fair-access policy requires one).
-- **Secrets** only in `.env` (gitignored). Never print, log or commit them. Never ask the user to paste keys into chat. Do not put the user's email or personal details in request headers unless the user explicitly chose that in MI-07.
-- **Manual interventions:** when user action is needed, set the MI to `REQUESTED` in `records/MANUAL_ACTIONS.md`, point the user to the guide in `docs/manual/`, continue with independent work, and verify the result when the user reports it done.
-- **Commits (D-003):** at the end of every phase, once it is VERIFIED, commit and push to `origin main` (https://github.com/drachmacollector/ETF-Liquidity-Prediction). Keep messages short and plain, starting with the phase ID, e.g. `P04: download US ETF prices and NAV history`. Record-only updates: `Update project records`. No attribution lines. Before committing, confirm nothing gitignored (`.env`, `data/raw/`, `data/manual_drop/`, `.venv/`) is staged.
-- **Language in outputs:** descriptive only; no buy/sell/recommend wording; every brief and view carries "Model estimate. Not investment advice."
+- **Phase order and gates** (System Specification §13). Never mark a phase `VERIFIED` because code exists: tests, acceptance report, walkthrough and record updates are required (§14).
+- **Definitions live in the System Specification.** Do not tweak parameters, targets, trade definitions or metrics silently. Changes need a logged decision. Anything frozen in the pre-registration, and anything touching a lockbox, needs **user approval**.
+- **Point-in-time discipline.** Features use only data with `known_at ≤ decision time`, through `esw.features.pit`. `esw.features` must never import `esw.labels` or trade-outcome labels. Never use `effective_at` as `known_at`.
+- **Two lockboxes (D-028).** US data from 2020-01-01 and Indian data from 2024-01-01 must not inform any modelling choice before MI-11 sign-off. This includes pooled models: before MI-11, training uses US rows ≤ 2019-12-31 and Indian rows ≤ 2023-12-31 only. Lockbox evaluations run once with `--frozen`. Earlier exposure to Indian 2024+ values is disclosed (D-033).
+- **Report results whatever they are.** Negative results are valid outcomes and get the same prominence.
+- **Raw data are immutable.** Every downloaded or manually dropped file is logged in `data/manifests/ingest_log.jsonl`. Be polite to servers (rate limits and back-off from settings).
+- **Automate first (D-010).** Prefer automated downloads. A browser-like user agent, headers, session cookies and page-issued tokens are allowed for publicly downloadable files (`PoliteSession(browser=True)`). Raise a manual intervention only when automation genuinely fails. Exception: SEC EDGAR keeps the declared generic project user agent.
+- **Secrets** only in `.env` (gitignored). Never print, log or commit them, and never ask the user to paste keys into chat. Do not put the user's email or personal details in request headers.
+- **Stakeholder material.** The raw meeting transcript and pitch PDF in `docs/` are gitignored (they name third parties). Commit role-based summaries only (`docs/stakeholder/`).
+- **Manual interventions:** set the MI to `REQUESTED` in `records/MANUAL_ACTIONS.md`, point the user to its guide in `docs/manual/`, continue with independent work, and verify the result when the user reports it done.
+- **Commits (D-003 + user instruction of 17 Dec 2026):** commit and push to `origin main` (https://github.com/drachmacollector/ETF-Liquidity-Prediction) **regularly, after each logical piece of work**, with short messages of 2–3 lines, not one large commit at the end. Phase-completion commits start with the phase ID, e.g. `P13: build the gap waterfall and basis tables`. Record-only updates: `Update project records`. No attribution lines. Before committing, confirm that nothing gitignored (`.env`, `data/raw/`, `data/manual_drop/`, `.venv/`, the raw transcript and pitch PDF) is staged.
+- **Language in outputs (D-029):** directional internal signals are allowed (e.g. "Premium rich: sell/hedge candidate"), always with their track record, horizon and risks. Never write "guaranteed", "risk-free", "assured", "sure profit" or any promise of returns. Every brief, view, signal sheet and report carries "Model estimate for internal research. Not investment advice." Anything client-facing needs Mirae compliance review.
 
 ## Recording work
 
 - End of every session: append to `records/PROGRESS_LOG.md`; update `records/STATUS.md`.
 - Decisions → `records/DECISIONS.md`; problems → `records/ISSUES.md`; open questions → `records/OPEN_QUESTIONS.md`.
-- Every model/evaluation command runs inside `RunContext` (creates `runs/<run_id>/` and a `runs/registry.csv` row).
-- End of every phase: `records/acceptance/PXX_acceptance.md` and `records/walkthroughs/PXX_walkthrough.md` from the templates in `docs/process/templates/`.
+- Every model, evaluation or backtest command runs inside `RunContext` (creates `runs/<run_id>/` and a `runs/registry.csv` row).
+- End of every phase: write `records/acceptance/PXX_acceptance.md` and `records/walkthroughs/PXX_walkthrough.md` from the templates in `docs/process/templates/`, including the "Better alternatives considered" and "Requirements delivered" sections.
 
 ## Environment
 
-Windows 11, Python 3.11, package `esw` in `src/esw/`, CLI `python -m esw <command>`. No Makefile. Use `pathlib`; keep code OS-neutral. Tests: `pytest -q`; lint: `ruff check .` and `ruff format --check .`.
+Windows 11, Python 3.11, package `esw` in `src/esw/`, CLI `python -m esw <command>` (`.venv/Scripts/python.exe -m esw …`). No Makefile. Use `pathlib`; keep code OS-neutral. Tests: `pytest -q` (note: `tests/integration/test_rebuild_determinism.py` rebuilds `data/curated/`); lint: `ruff check .` and `ruff format --check .`.
