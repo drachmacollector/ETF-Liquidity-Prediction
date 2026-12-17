@@ -4,10 +4,10 @@
 | Field | Value |
 |---|---|
 | Document ID | RD-01 |
-| Version | 1.1 (P01 corrections: Indian NAV basis before Apr 2026; data-source results) |
-| Research as-of date | 17 November 2026 (IST) |
+| Version | 2.0 (17 Dec 2026: revised direction after the Mirae Asset review; Part II §17–§23 added; §1 rewritten) |
+| Research as-of date | 17 November 2026 (v1.1 evidence); 17 December 2026 (v2.0 additions) |
 | Status | **Active: single source of truth for the "why" and "what"**. The "how" lives in [`docs/technical/`](../technical/). |
-| Source proposals | [`docs/source/ETF Arbitrage-Stress Early Warning System.pdf`](../source/) (the proposal) and [`docs/source/ETF_Stress_Early_Warning_Brief.pdf`](../source/) (the one-page brief prepared for the Mirae Asset ETF team) |
+| Source proposals | [`docs/source/ETF Arbitrage-Stress Early Warning System.pdf`](../source/) (the proposal), [`docs/source/ETF_Stress_Early_Warning_Brief.pdf`](../source/) (the one-page brief prepared for the Mirae Asset ETF team), and the 16 Dec 2026 review: [`docs/stakeholder/`](../stakeholder/) |
 | Supersedes | Everything in [`archive/`](../../archive/) |
 | Change control | Edits after the first build phase begins must be logged in [`records/DECISIONS.md`](../../records/DECISIONS.md) and bump the minor version. |
 
@@ -47,57 +47,79 @@ Open questions use IDs `OQ-xx` (register in §13 and live tracker in [`records/O
 15. Glossary
 16. Source register
 
+**Part II — Revised direction (v2.0)**
+
+17. The commodity price chain and the gap waterfall
+18. Spot–futures basis and cost of carry
+19. Who can arbitrage what: India and the US
+20. Targets, contra trades and costs: turning gaps into decisions
+21. Model strategy: interpretable first, stronger only with evidence
+22. Macro and supply–demand drivers of gold, silver and energy
+23. Pitch, build and revised plan: reassessment
+
 ---
 
 ## 1. Executive summary
 
+> **v2.0 (17 Dec 2026).** Rewritten after the Mirae Asset review of 16 Dec 2026 ([meeting summary](../stakeholder/Meeting_2026-12-16_Summary.md), decisions D-027–D-034). Sections 2–16 keep the v1.1 evidence base; Part II (§17–§23) adds the revised direction. Where they differ, Part II and the System Specification v2.0 win.
+
 ### 1.1 The problem in one paragraph
 
-An exchange-traded fund (ETF) is designed to trade close to the value of what it holds (its net asset value, NAV). The mechanism that keeps it close is **arbitrage through creation and redemption**: specialised firms (Authorised Participants in the US, Market Makers in India) create new units when the ETF trades rich and redeem units when it trades cheap. That mechanism usually works so well that gaps stay inside a narrow band set by transaction costs. **Large, persistent gaps arise when the mechanism is blocked**: the fund cannot issue new units (registration limits, regulatory caps, sanctions), the basket cannot be sourced (a physical squeeze), the NAV is stale or uncertain (closed foreign markets, untraded bonds), or the local underlying market itself breaks away from the global one. These events forced subscription suspensions, investor advisories and reputational damage in the US (UNG 2009, USO 2020, bond ETFs in March 2020, Russia ETFs in 2022) and in India (silver ETFs in October 2025, international ETFs under the overseas-investment cap from 2022 onwards). Issuers today mostly see them after the fact.
+A commodity ETF should trade at the value of what it holds, and that value should follow the world price of the commodity. For an Indian investor buying a silver ETF, the price they pay sits at the end of a chain: London (or New York) price → rupee conversion → import duty → **domestic premium or discount** (Indian supply and demand) → domestic spot → **MCX futures** (the hedge that market makers actually trade) → the fund's NAV → the **ETF's own premium or discount** on NSE. Every link can open a gap, the gaps move daily, and almost nobody outside a trading desk can say which link moved. When a link breaks (creation capped, physical metal scarce, a market closed, market makers out of funding), the ETF price can sit 5–20% away from fair value for days or months, as in UNG 2009, USO 2020, Indian silver ETFs in October 2025 and Indian international ETFs since 2022. These gaps are a cost to investors, a reputational and operational risk to the fund house, and **an opportunity for whoever can measure and anticipate them**. Professional ETF-arbitrage desks trade exactly this; Mirae's product, sales and risk teams today see the gaps after the fact.
 
-### 1.2 The question the project answers
+### 1.2 The questions the project answers
 
-> **For each ETF, each trading day: what is the probability that a material, persistent dislocation between its market price and its NAV begins within the next 1 to 5 trading days; which part of the arbitrage pipe is under strain; and which past incident does the current pattern most resemble?**
+For each commodity ETF (US and Indian gold/silver first), every trading day:
+
+1. **Where is the gap?** Decompose today's ETF price into the links of the chain (the *gap waterfall*, §17), and explain any period's disconnect between global and Indian prices (e.g. "global gold fell X%, Indian gold Y%: here is how much came from the rupee, duty, the domestic premium, the futures basis and the ETF premium").
+2. **Is today's premium/discount sustainable?** Probability that an elevated premium (or discount) reverts by at least half within 1, 3 and 5 trading days, and the expected change (§20.1).
+3. **Is the spot–futures basis out of line?** Fair value of the futures from cost of carry, mispricing, implied financing rate vs T-bill/MIBOR, and the probability that the mispricing closes (§18).
+4. **Is the arbitrage mechanism about to break?** Probability that a large, persistent dislocation starts within 1, 3 and 5 days, with the strained mechanism and the closest past incident (the original early warning, now multi-horizon).
+5. **What can be done about it, and what is it worth?** A defined contra position (e.g. holder sells the rich ETF and buys futures or a cheaper peer ETF; buyer buys the cheap ETF and sells futures), with its **out-of-sample, cost-adjusted P&L**: average net earning per signal, hit rate, capacity (§20).
 
 ### 1.3 The solution in brief [REC]
 
-1. A **breakdown-onset forecaster**: a gradient-boosted tree classifier (LightGBM) trained on a pooled panel of US ETFs from 2004 onwards, producing a **calibrated probability** that a dislocation episode (defined objectively in §11.3 and in the System Specification) starts within the next 5 trading days.
-2. A **root-cause explainer**: SHAP contributions grouped into mechanism families (creation constraint, stale NAV, underlying squeeze, liquidity drain, demand surge, market-wide stress), producing a root-cause tag per alert that is validated against hand-labelled incidents.
-3. An **analogue finder**: a nearest-neighbour search over the pre-onset signatures of catalogued past incidents ("pattern resembles silver, Oct 2025"), restricted to incidents that were known at the time.
-4. **Deterministic monitors** that need no machine learning but carry direct business value: current premium level, the SEC 2%/7-day disclosure counter, the SEBI direct-redemption counter (discount >1% for 7 days), and distance to the Indian price band.
-5. A **daily ETF Stress Brief** and a small dashboard, generated from templates so every number traces to data.
+1. **Deterministic layer (no ML):** gap waterfall, spot–futures basis monitor, regulatory counters (SEC 2%/7 days; SEBI direct-redemption 1%/7 days), band distance, structural-premium monitor for Indian international ETFs.
+2. **Forecast layer:** per target and horizon, an **interpretable scorecard** (binned logistic model with points per feature) as the primary model, a gradient-boosted challenger adopted only if it clearly wins, and simple named baselines that both must beat ("alert when today's gap is already big"; rule-based bucket score; persistence) (§21).
+3. **Trading layer:** contra-trade definitions, a full Indian and US cost model, walk-forward P&L backtests, and **explicit internal trading signals** with their track record (D-029).
+4. **Explanation layer:** reason codes in plain language (scorecard points, SHAP for the challenger), mechanism tags, closest past incident, and the waterfall narrative.
+5. **Delivery:** a daily brief and signal sheet, a dashboard (Mirae gold/silver page first; US commodity page for Mirae's global business, including Global X), a forward (live) log, and a management deck.
 
-The system is **built and validated on US ETFs**, where two decades of daily NAV, price and shares-outstanding data cover many stress episodes, and **then tested on Indian ETFs**, which the model never trains on. That transfer test is the scientific centre of the project.
+### 1.4 Where it is expected to work, and how that is tested
 
-### 1.4 What changed since the v1 project, and why
+The Mirae panel's view: the approach should work where premiums are driven by supply, demand and arbitrage capital: **US commodity ETFs** (deep, well-funded market makers) and **Indian gold/silver ETFs** (bullion traders act as market makers). It should not work well for **Indian equity and international ETFs**, whose premiums are steered by AMC–market-maker arrangements and market makers' funding limits. The project adopts this as its scope (D-027) and **tests it** as a pre-registered hypothesis (H-WHERE) rather than assuming it.
 
-| v1 (archived) | Revised direction | Reason |
-|---|---|---|
-| Predict tomorrow's premium (quantile intervals) for Indian gold/silver ETFs | Predict the **onset of a breakdown** within 1–5 days, for any ETF | Daily premium noise is mostly timing artefacts and mean reversion. The business events are breakdowns, which are rarer, larger and longer-lasting. |
-| India only, ~4 years of silver data, 1–2 events | **US first** (2004–2026, dozens of episodes), India as an out-of-sample transfer test | Too few Indian events to train and validate honestly. |
-| Features: premium history, volume, metal volatility, peers | Features organised around **why arbitrage fails**: creation activity, capacity headroom, NAV staleness, liquidity, local-vs-global gaps | Precursors of breakdowns are mechanism-specific. |
-| One number per ETF | Probability + **root-cause tag** + **closest past incident** + deterministic regulatory counters | The people who act (product, sales, compliance) need the "why" and a precedent. |
+### 1.5 What changed and why
 
-### 1.5 The most important corrections to the proposal
+| v1 (archived, Nov 2026) | v1.1 build (P00–P11) | v2.0 (this version) | Why the change |
+|---|---|---|---|
+| Next-day premium intervals, Indian gold/silver | Breakdown onset in 5 days, all asset classes, US-trained, India zero-shot | Commodity-first; waterfall + basis + premium reversion + breakdown (1/3/5 days) + contra-trade P&L + signals | Mirae asked for practical, money-linked outputs on commodities (S1, S6–S15); the onset target alone is rare (0.11% of US development ETF-days) and gives weak, hard-to-act-on probabilities |
+| India only | US train, India test | US and India both developed (India dev ≤ 2023, lockbox 2024+) | Indian gold/silver are Mirae's core interest (D-028) |
+| Quantile regression | LightGBM primary | Interpretable scorecard primary; GBM challenger; better models allowed with evidence (D-030, D-034) | The quant analyst asked to see how outputs are reached (N1–N4) |
+| Descriptive only | Descriptive, no buy/sell wording | Explicit internal trading signals with track record (D-029) | The Head of ETF Products asked for actionable calls (S15) |
 
-The proposal and the brief are directionally sound, but this research found several statements that would mislead the build if taken literally. §12 lists them in full. The five that matter most:
+Why v2 is not a return to v1: v1 forecast the premium **unconditionally** every day, which persistence wins and nobody acts on. v2 forecasts the **resolution of an already elevated gap** (will it revert, by how much, how fast) and attaches a tradeable position and its cost. That is conditional, rarer than "every day" but far more common than a breakdown onset, and directly valued in money.
 
-1. **SEC Rule 6c-11 does not cover the core commodity ETFs.** GLD, SLV, USO and UNG are grantor trusts or commodity pools, not 1940-Act investment companies, so the rule's 2%/7-day website disclosure does not apply to them. [K, OQ-01] The rule is still a good *template* for the label definition, but it is **not a ready-made label dataset**: the disclosures are website postings kept for one year, not an archive.
-2. **"Premium exceeds 2% *or* 3× normal range" will fire constantly on calm ETFs.** For SPY, 3× normal range is a few basis points. The label must use the **larger** of an absolute floor and a relative threshold (§11.3).
-3. **There is no free historical iNAV, bid/ask or order-book depth for India, and no free historical daily bid/ask for the US.** Spread must be estimated from daily open/high/low/close prices (EDGE estimator, §9.4); order-book depth and news attention are out of scope. [V/K]
-4. **India has no public daily creation/redemption or units-outstanding data**, so the US "creation activity" signal cannot be used in the transfer model. The model that is transferred to India must use only features available in both markets (§9.6, §11.6).
-5. **Since 1 April 2026 Indian gold and silver ETF NAVs use exchange-polled domestic spot prices** (SEBI circular of 26 Feb 2026) [V]. Before that, NAVs were based on the LBMA AM price converted to rupees plus duties [R]. So in October 2025 the domestic silver squeeze appeared as an *ETF premium to NAV*; the same squeeze today would sit *inside* NAV. Any Indian label that spans 1 April 2026 is measuring two different things unless both layers of the gap are tracked separately (§4.3).
+### 1.6 The most important facts and corrections (carried from v1.1, still valid)
 
-### 1.6 What success looks like
+1. SEC Rule 6c-11 does not cover commodity trusts/pools (GLD, SLV, USO, UNG) or UITs; its 2%/7-day rule is a template, not a label dataset [V].
+2. Dislocation thresholds must use the larger of an absolute floor and a relative scale [REC].
+3. No free historical iNAV, bid/ask or order-book depth; spreads are estimated from daily OHLC (EDGE) [V/K].
+4. India publishes no daily units outstanding; creation activity is US only [A, strongly supported].
+5. Since 1 Apr 2026 Indian gold/silver NAVs use exchange-polled domestic spot (SEBI circular, 26 Feb 2026) [V]; before that NAV was import parity plus a small notional delivery premium (D-005). A domestic squeeze appeared in the ETF premium before April 2026 and appears inside NAV after it, which is why the waterfall tracks every link separately.
+6. Measured in this repository (P08): the October 2025 silver squeeze was mainly a **domestic (Layer-1) premium** (+2,047 bps over import parity on 13 Oct 2025); the Mirae Silver ETF's premium to official NAV peaked near +200 bps, while some peers exceeded +600 to +1,500 bps (D-020). **Peer dispersion and the domestic premium, not one fund's premium alone, are where the opportunity was.**
 
-Success is **useful lead time at a tolerable false-alarm rate, measured against simple baselines, on data the model never saw**. Concretely (numeric gates are frozen in the pre-registration in phase P11):
+### 1.7 What success looks like
 
-- On the US lockbox period (1 Jan 2020 – latest), the model beats the best baseline on precision–recall AUC and Brier skill, with bootstrap confidence intervals that exclude zero improvement.
-- At the pre-registered alert budget, it warns ahead of a meaningful share of episode onsets, with median lead time ≥ 1 trading day.
-- On Indian ETFs, the transferred model shows skill above Indian baselines, or the project explains plainly why it does not.
-- Root-cause tags agree with hand-labelled mechanisms well above chance.
+Success is **money and decisions, measured out of sample, against simple baselines, with uncertainty shown**:
 
-A negative result on any of these is a legitimate, reportable outcome. The project is a research prototype, **not investment advice and not a trading system**.
+- Premium-reversion and basis forecasts that beat persistence and the rule-based baselines on the US lockbox (2020+) and the India lockbox (2024+).
+- Contra-trade signals with a **positive average net earning per signal after all costs**, with a month-block bootstrap 95% interval above zero, on out-of-sample data, plus realistic capacity.
+- A breakdown early warning that beats "alert when today's gap is already big" at a tolerable alert budget.
+- A waterfall that reconciles to the rupee (every link sums to the total gap) and explains named episodes (2013 Indian gold, Oct 2025 silver, Jan–Feb 2026 crash).
+- An honest verdict on where it works (H-WHERE).
+
+Negative results are reported as prominently as positive ones. Outputs are internal research: "Model estimate for internal research. Not investment advice."
 
 ---
 
@@ -606,9 +628,13 @@ Roughly 50–70 working days across 18 phases (about 10–14 weeks full-time, lo
 
 ### 11.1 Why forecast breakdown onsets rather than daily premiums
 
+> **v2.0 note.** Still true for *unconditional* daily premiums. v2.0 adds *conditional* targets (reversion of an already elevated premium, basis mispricing) that are actionable and valued in money; see §1.5 and §20.
+
 Daily premium changes are dominated by timing noise and mean reversion; forecasting them well is easy and nearly useless (persistence wins). The decisions people take (pausing FoF subscriptions, warning distributors) respond to **breakdowns**, which are rare, large and persistent. Predicting their onset 1–5 days ahead is harder, more valuable, and directly evaluable by lead time and false-alarm rate.
 
 ### 11.2 Why US first, India second
+
+> **v2.0 note.** India gold/silver is now developed on Indian data up to 2023 and tested on 2024+ (D-028); the US-to-India zero-shot test is kept for the breakdown module.
 
 The US offers two decades of daily NAV and price data for many ETFs with documented breakdowns spanning every mechanism in §3, plus public shares-outstanding data to observe the arbitrage pipe directly. India offers few breakdowns and no creation data. Training on India alone would overfit one or two events. Training on the US and testing on India answers a sharper question: **are the warning signs of arbitrage failure universal?**
 
@@ -625,6 +651,8 @@ The full specification is in System Specification §4.6–4.8. In short:
 - **Sensitivity:** the absolute floor (100/300 bps), the multiplier (2.5/4) and the persistence (2/5 days) are varied in P14 to show that conclusions do not hinge on one choice.
 
 ### 11.4 Why LightGBM, and why it must beat simple baselines
+
+> **v2.0 note.** Superseded as to the primary model by §21 (interpretable scorecard primary, gradient boosting as challenger; D-030, D-034). The baseline logic below still applies.
 
 Tree ensembles handle mixed-scale tabular features, missing values (important for missing-aware transfer features) and interactions (a premium *with* falling creation activity means more than either alone), and they train quickly enough for walk-forward refits. With few events, deep learning is not justified. But a model is only worth its complexity if it beats:
 
@@ -706,6 +734,18 @@ Status is tracked live in [`records/OPEN_QUESTIONS.md`](../../records/OPEN_QUEST
 | OQ-21 | Date and wording of Mirae's overseas-ETF investor caution | Report accuracy | Cafemutual article and Mirae notices | Cite without a date | P17 |
 | OQ-22 | What lead time and alert budget would Mirae's teams find useful? | Thresholds and framing | Stakeholder conversation (MI-10) | 1–5 days; ≤ 1 High alert per ETF-quarter outside episodes | P11 |
 | OQ-23 | Tiingo terms and rate limits for this use | Data access | MI-02/MI-07 | Use fallbacks | P04 |
+| OQ-27 | Can MCX gold/silver futures daily history (all contracts, 2005+) be downloaded, and since when? | India basis module (§18) | P12 probe of the MCX bhavcopy archive; vendor or manual export (MI-13) | Basis starts where data start; stated | P12 |
+| OQ-28 | Free source for COMEX/NYMEX contract-level history (and the energy curve after Apr 2024)? | US basis and curve features | P12 probe | Front continuous futures + expiry calendar; curve missing-aware | P12 |
+| OQ-29 | Is IBJA daily rate history downloadable? | Street vs MCX spot (§17.4) | P12 probe; MI-13 | MCX spot only | P12 |
+| OQ-30 | Indian rates history (91-day T-bill, MIBOR, repo) sources and publication times | Fair value and implied-rate spread | RBI DBIE, FBIL; P12 | RBI DBIE monthly/weekly series; flagged | P12 |
+| OQ-31 | Dated Indian cost schedule (exchange charges, STT/CTT, stamp duty, GST) incl. 2026 changes | Net trade P&L | Exchange circulars, Finance Acts; MI-09 C-rows | Conservative constant costs + sensitivity | P16 |
+| OQ-32 | Can Indian gold/silver ETFs be shorted beyond intraday (securities lending depth)? | Feasibility of T-RICH for non-holders | NSE SLB data; MI-14 | T-RICH for holders only | P20 |
+| OQ-33 | Cost and time of physical creation in India (creation unit size, sourcing, AMC charges) | Primary-market arbitrage bound | SIDs; MI-14 | Not modelled; empirical band as proxy | P20 |
+| OQ-34 | Which trades, horizons, signal frequency and wording would Mirae's desk and clients actually use? | Signal design, alert budgets | MI-14 | Defaults in System Specification §4.21 | P16 |
+| OQ-35 | Silver spot proxy for the US basis (SLV ounces per share)? | US silver basis | iShares holdings files; P13 | COMEX front vs SLV NAV return, flagged | P13 |
+| OQ-36 | Did MCX silver futures go into backwardation around Oct 2025? | Case study; mechanism check | Measure (India lockbox: descriptive only) | Report as found | P19 |
+| OQ-37 | Transaction taxes and capital-gains treatment for switching between gold/silver ETFs or to futures | Holder-view P&L caveats | Finance Act; MI-09 | Caveat with worked example | P20 |
+| OQ-38 | Verified dates for Akshaya Tritiya and the wedding season | Festival features (pitch P07) | Panchang tables; P15 | Diwali/Dhanteras only (D-022) | P15 |
 
 ---
 
@@ -721,6 +761,12 @@ Status is tracked live in [`records/OPEN_QUESTIONS.md`](../../records/OPEN_QUEST
 | AS-06 | Hand-labelled mechanisms in the catalogue are reliable enough to validate root-cause tags | Second-pass review; user sign-off (MI-08) | P03 |
 | AS-07 | An alert budget of about one High alert per ETF-quarter outside episodes is acceptable | Stakeholder feedback (MI-10) | P11 |
 | AS-08 | Free data sources remain accessible for the project's duration | Raw-file caching | All |
+| AS-09 | Elevated premiums in commodity ETFs revert often enough within 5 days to give useful base rates and probabilities | Target base rates in development | P14 |
+| AS-10 | Cost-adjusted contra trades have positive expected value out of sample | H-TRADE in the pre-registration | P20 |
+| AS-11 | The MCX near-month future is a usable hedge for Indian gold/silver ETF exposure (basis risk tolerable) | Hedge-error statistics | P13, P20 |
+| AS-12 | Daily closes capture a meaningful part of the opportunity (intraday iNAV gaps are not observable) | Stated limitation; compare with reported intraday figures where available | P20 |
+| AS-13 | Predictability differs by market structure as the Mirae panel expects | H-WHERE | P19 |
+| AS-14 | An interpretable scorecard achieves most of the skill of a gradient-boosted model | Scorecard vs challenger on development data | P17 |
 
 ---
 
@@ -741,7 +787,7 @@ Status is tracked live in [`records/OPEN_QUESTIONS.md`](../../records/OPEN_QUEST
 | **Operational event** | Creation suspension, subscription halt, trading halt or capacity exhaustion |
 | **Root-cause tag** | The mechanism family that contributed most to an alert |
 | **Analogue** | The past incident whose pre-onset signature is closest to the current one |
-| **Lockbox** | Data held back from all development until a single final evaluation |
+| **Lockbox** | Data held back from all development until a single final evaluation (US from 2020-01-01; India from 2024-01-01, D-028) |
 | **Pre-registration** | A frozen document of definitions, thresholds, metrics and pass criteria written before the lockbox is opened |
 | **Walk-forward** | Train on the past, test on the next block, roll forward |
 | **Purge / embargo** | Removing training rows whose labels overlap the test period / leaving a gap after it |
@@ -751,6 +797,15 @@ Status is tracked live in [`records/OPEN_QUESTIONS.md`](../../records/OPEN_QUEST
 | **SHAP** | Additive feature contributions to a prediction |
 | **EDGE** | Ardia–Guidotti–Kroencke bid–ask spread estimator from daily OHLC prices |
 | **FoF** | Fund of funds; an Indian MF scheme investing in an ETF, bought at NAV through the AMC |
+| **Basis** | Futures price minus spot price |
+| **Cost of carry / fair value** | The futures price implied by spot, financing, storage and convenience yield |
+| **Implied rate** | The annualised financing rate implied by the futures–spot basis |
+| **Contango / backwardation** | Futures above / below spot |
+| **Mispricing** | Futures minus fair value, as a percentage of spot |
+| **Gap waterfall** | Decomposition of the ETF price into the links of the price chain (§17) |
+| **Contra trade** | A position that profits if a gap closes (e.g. sell the rich ETF, buy futures) |
+| **Scorecard / WoE** | An interpretable model: features binned, each bin scored by weight of evidence, combined by logistic regression into points |
+| **Signal state** | The directional label on an output (e.g. PREMIUM_RICH), shown with its track record |
 
 ---
 
@@ -790,9 +845,168 @@ Status is tracked live in [`records/OPEN_QUESTIONS.md`](../../records/OPEN_QUEST
 
 ---
 
+# Part II — Revised direction (v2.0, 17 Dec 2026)
+
+Part II records the knowledge behind the revised direction. Its build rules are in the [System Specification v2.0](../technical/00_System_Specification.md) (§4.15–§4.23, §5, §8–§10). Evidence grades are as in the table at the top of this document. Several facts below are graded [K] or [R] and must be confirmed in P12 before any number depends on them.
+
+## 17. The commodity price chain and the gap waterfall
+
+### 17.1 The chain for an Indian gold or silver ETF
+
+```
+London / New York price (USD per troy ounce)  G
+   × USD/INR                                   FX
+   × (1 + import duty and levies)              duty            → import parity  (fair landed price)
+   + domestic premium/discount (Layer 1)       LP              → domestic spot  (MCX polled spot; IBJA "street" rates)
+   + spot–futures basis                        B               → MCX futures   (what market makers hedge with)
+   NAV basis: import parity + notional premium (to 31 Mar 2026) or domestic spot (from 1 Apr 2026)   → NAV
+   + ETF premium/discount (Layer 2)            prem            → ETF close on NSE  (what the investor pays)
+```
+
+Each link has a different cause and owner. FX and duty are macro and policy. The domestic premium reflects physical supply and demand: import curbs, duty changes, festival and wedding demand, bank and refiner inventory, global squeezes (§22). The basis reflects financing and convenience: interest rates, the cost of holding metal, scarcity (§18). The ETF premium reflects arbitrage friction: creation capacity, market-maker capital, liquidity, price bands (§2–§3).
+
+### 17.2 Why people get confused (and the opportunity)
+
+The Head of ETF Products' example: global gold falls by one percentage, Indian gold by a smaller one, and nobody can say why. Over any window the percentage change in the ETF price decomposes (in log terms) exactly into the changes of each link:
+
+```
+Δln(ETF) = Δln(G) + Δln(FX) + Δln(1+duty) + Δln(1+LP) + Δln(1+prem) + Δ(NAV-basis term)
+```
+
+A rupee depreciation, a duty cut (July 2024: 15% → 6% for gold [K]) or a collapse of a domestic premium can each explain several percentage points. The waterfall makes the disconnect visible every day, which is the first deliverable the Mirae team asked for (S7, S8). It is fully deterministic and needs no model.
+
+### 17.3 US equivalent
+
+For US commodity ETFs the chain is shorter: spot/benchmark (LBMA for GLD/SLV; futures settlement for USO/UNG) → NAV (with a clock mismatch, §2.3) → ETF price. The US "Layer 1" analogue is the COMEX–London gap (EFP), which blew out in March 2020 [K]. For futures funds the futures curve (contango/backwardation) drives roll returns, which is how USO's April 2020 position became a capacity problem (§5.1 U8).
+
+### 17.4 Street spot vs MCX spot vs MCX futures
+
+India has several "spot" prices: IBJA reference rates (published twice daily by the bullion association), MCX polled spot (the NAV basis since April 2026; currently from Ahmedabad polls in our data), and dealer street quotes that are not public. Differences between them measure local fragmentation; the project tracks IBJA vs MCX spot vs the MCX near-month future where data exist (OQ-29).
+
+## 18. Spot–futures basis and cost of carry
+
+### 18.1 Definitions
+
+For spot S, futures F expiring in d calendar days, funding rate r (annual, simple):
+
+- Basis: `B = F − S`; basis % = `100 × (F − S)/S`.
+- Fair value (cost of carry): `F* = S × (1 + (r + u − y) × d/365)`, where u is storage and insurance cost and y the convenience yield (for gold and silver, roughly the lease rate). For equity index futures the carry subtracts expected dividends instead.
+- **Mispricing** % = `100 × (F − F*)/S`: the part of the basis that carry does not explain.
+- **Implied rate** = `(F/S − 1) × 365/d`: the financing rate the futures market is paying. Compared with the T-bill or MIBOR rate it shows whether cash-and-carry arbitrage capital is plentiful (implied ≈ T-bill + costs) or scarce (implied far above: futures rich; or far below/negative: backwardation, people want metal now).
+
+### 18.2 What the basis signals
+
+| Pattern | Reading | Relevance |
+|---|---|---|
+| Steep contango (implied rate far above T-bill) | Abundant metal, expensive financing, or capital not doing cash-and-carry | Futures rich relative to spot: sell-futures/buy-spot carry trade; futures funds lose on rolls |
+| Backwardation in gold or silver (implied rate below zero) | Physical scarcity now (squeeze); lease rates high | Same conditions as Oct 2025 India silver and London silver [R]; ETF creation becomes hard; premiums open |
+| Extreme contango in crude (April 2020) | Storage full, front month collapsing | USO roll losses, inflows, capacity exhaustion (U8) |
+| MCX basis vs COMEX basis diverging | Indian-specific financing or supply effect | Separates a local squeeze from a global one |
+
+### 18.3 Market facts to confirm in P12
+
+- MCX gold and silver futures: contract sizes (e.g. GOLD 1 kg, GOLDM 100 g, GOLDGUINEA 8 g, GOLDPETAL 1 g; SILVER 30 kg, SILVERM 5 kg, SILVERMIC 1 kg) [K]; expiry months and days; compulsory delivery and staggered delivery periods; trading hours up to 23:30/23:55 IST depending on US daylight saving [K]. All go into `reference/contract_spec.csv` and `reference/expiry_calendar.csv` with sources (OQ-27).
+- NSE and BSE also list bullion derivatives (smaller liquidity) [K]; optional.
+- Historical daily MCX futures data: MCX publishes a date-wise bhavcopy; whether the archive goes back beyond about a year by automated download is uncertain [R: practitioner forum, 2023]. If not, a manual export or a historical data vendor is needed (OQ-27, MI-13).
+- COMEX contract-level history is not available free in bulk (vendors cap downloads) [R]. The US basis is therefore measured from the front-month continuous future vs a spot proxy (GLD NAV-implied LBMA price; silver from the SLV NAV and holdings if available) with days-to-expiry from the CME calendar; curve shape is missing-aware (OQ-28).
+- WTI and Henry Hub: EIA publishes daily spot (Cushing WTI, Henry Hub) and contracts 1–4 to 5 Apr 2024 (D-017) [V].
+- Indian equity-derivative settlement and cost rules changed in 2026 (expiry settlement method in Aug and Oct 2026; Budget 2026-27 transaction-tax increase on derivatives) [R]. Relevant only to equity-index futures (outside the commodity core) and to cost tables; verify before use (MI-09 C-rows).
+
+## 19. Who can arbitrage what: India and the US
+
+### 19.1 Participants
+
+| Market | Primary market (creation/redemption) | Secondary-market arbitrage | Constraints |
+|---|---|---|---|
+| US | Authorised participants (large dealers and market-making firms) create/redeem in kind or cash | Dealers, ETF-arbitrage desks at banks and hedge funds; anyone can short an ETF (borrow permitting) and trade futures | Registered-share limits (commodity pools), position limits, borrow cost |
+| India gold/silver | Market makers (at least two per ETF) and large investors (> ₹25 crore) create/redeem with the AMC; bullion traders often act as market makers [V via SIDs; S4] | Holders can sell; buyers can choose ETF, FoF or futures; MCX futures are liquid | Short-selling ETFs is limited (intraday; securities lending is thin) [K]; physical sourcing and import rules; price bands; FoF subscription halts |
+| India equity/international | Market makers with limited capital; overseas investment limits shut creation for international ETFs | Little arbitrage capital | Premiums can be structural (§5.2 I3) |
+
+### 19.2 Practical consequence
+
+In India a pure "short the rich ETF" arbitrage is mostly unavailable to outsiders, but **three trades are available to ordinary participants and to Mirae's clients** (§20.2): a holder can sell the rich ETF and replace the exposure with futures or a cheaper peer ETF; a buyer can buy the cheap ETF and hedge with futures; anyone with metal or ETF units can run a cash-and-carry against MCX futures when the basis is rich. Market makers and the AMC itself can act on the primary market (creation), which is where an early warning helps the product team (FoF subscription decisions, market-maker coordination).
+
+### 19.3 ETF-arbitrage desks
+
+Dedicated desks (bank and hedge-fund) trade ETF price vs basket/futures intraday and across days, earning the spread net of costs and capacity [K; N6]. The project's backtests use daily closes only, so they measure the slower, multi-day part of this opportunity that remains after professional arbitrage; intraday gaps (e.g. silver ETF prices 5–10% above iNAV intraday in Oct 2025) are not measured (no historical iNAV, §9.4).
+
+## 20. Targets, contra trades and costs: turning gaps into decisions
+
+### 20.1 New targets (definitions in System Specification §4.17–§4.19)
+
+| Target | Question | Base rate (expected) |
+|---|---|---|
+| Premium reversion `rev_h` (h = 1, 3, 5) | Given an elevated gap today (|z| ≥ 2 and beyond the normal band), does at least half of the excess close within h days? | High (tens of percent) among elevated days [A, measured in P14] |
+| Premium change quantiles `dprem_h` | Distribution of the change in premium over h days | Continuous |
+| Layer-1 change/reversion `lp_rev_h`, `dlp_h` | Will the domestic premium over import parity shrink? | Measured in P14 |
+| Basis mispricing reversion `bas_rev_h` | Will today's mispricing close by half within h days? | Measured in P14 |
+| Breakdown onset `y_h1/h3/h5` | Does a persistent dislocation start within h days? | ~0.1–0.3% (P09) |
+| Trade outcome `pnl_<trade>_h` | Net P&L of each defined trade opened today and closed after h days (or at reversion) | Continuous |
+
+### 20.2 Contra trades (definitions in §4.19)
+
+| ID | Who | Condition | Position | Earns |
+|---|---|---|---|---|
+| T-RICH | ETF holder (India); any trader (US) | ETF premium rich | Sell ETF (US: short ETF), buy matched futures | Premium convergence, minus basis change and costs |
+| T-CHEAP | Buyer | ETF discount cheap | Buy ETF, sell matched futures | Discount convergence |
+| T-PEER | Holder of a rich Indian gold/silver ETF | Premium well above the cheapest liquid peer of the same metal | Switch to the cheaper peer (no futures needed) | Premium spread between peers |
+| T-CARRY | Holder of metal or ETF units | Futures rich vs fair value (implied rate ≫ T-bill) | Hold spot, sell futures to expiry (or reverse when futures cheap) | Mispricing |
+| T-BUYER | Would-be buyer | Elevated premium | Buy via FoF/futures or wait h days instead of buying the ETF now | Premium avoided |
+
+### 20.3 Costs and frictions that must be charged
+
+- Indian exchange trades: brokerage, exchange transaction charges, SEBI fees, stamp duty, GST on fees, STT where it applies to ETF units, CTT on commodity futures (sell side), impact cost (half the estimated spread, EDGE), and futures margin funding [K; dated table `reference/cost_schedule.csv`, MI-09 C-rows].
+- US: commission (≈ 0), half-spread, borrow fee for shorts (assumed when not observable), futures fees, financing.
+- Capital-gains tax triggered by a holder's switch is investor-specific; reported as a caveat with a worked example, not charged in the headline.
+- Lot sizes (futures) and ETF liquidity cap capacity: capacity = a fraction (e.g. 10%) of median daily traded value.
+
+### 20.4 Business-value statements the project aims to support
+
+"When a signal fired, the average net earning per ₹1 crore was X (95% interval …), out of sample, after costs"; "a buyer who waited for the signal to clear avoided Y bps on average"; "the waterfall explains Z% of the India–global disconnect in period P". Each must come from a run folder (P20, P22).
+
+## 21. Model strategy: interpretable first, stronger only with evidence
+
+- **Why interpretable first.** The users are product, sales and risk teams and a quant reviewer who asked to see how outputs are reached (N1–N4). A scorecard (each feature binned, weight of evidence, logistic regression, points per bin) shows exactly why a probability is high, is stable with few events, and is easy to monitor.
+- **Why still a challenger.** Gradient-boosted trees capture interactions (a premium *with* backwardation *with* a volume surge) and missing-aware features. They are kept as a pre-registered challenger, adopted only if they beat the scorecard by a margin with intervals that exclude zero, and explained with SHAP when adopted.
+- **Beyond both (D-034).** Other model families (e.g. quantile models for premium change, survival/hazard models for time-to-reversion, mixed models across funds, Bayesian hierarchical scorecards pooling US and Indian funds) are candidates if development evidence shows they help; each needs a written proposal and approval.
+- **Feature evidence.** For every feature: univariate AUC (or rank correlation for continuous targets), information value, monotone bin plot, stability across development years, with month-block bootstrap intervals (N3).
+
+## 22. Macro and supply–demand drivers of gold, silver and energy
+
+| Driver | Mechanism | Public series (candidate) |
+|---|---|---|
+| Real interest rates | Gold's opportunity cost | US 10y TIPS yield (FRED DFII10) [K] |
+| Inflation expectations | Hedge demand | 10y breakeven (FRED T10YIE) |
+| US dollar | Price in other currencies | Broad dollar index (have) |
+| Policy rates and funding | Carry, basis | Fed funds, SOFR, 3m T-bill (FRED); RBI repo, 91-day T-bill, MIBOR (RBI/FBIL) |
+| Volatility | Risk-off demand, margin calls | GVZ, OVX, VIX (have) |
+| Positioning | Crowding, squeezes | CFTC Commitments of Traders (weekly, public Friday 15:30 ET) [K] |
+| ETF flows | Demand pressure | US shares outstanding (have); Indian AMFI monthly AUM (not acquired) |
+| Industrial demand (silver, copper) | Supply–demand | Copper price (have); gold/silver and copper/gold ratios |
+| Indian physical demand | Domestic premium | Festival and wedding calendar; duty changes; monthly import data (lagged) |
+| Physical scarcity | Backwardation, lease rates | Basis and implied rate (§18); London lease rates are not free [K] |
+
+## 23. Pitch, build and revised plan: reassessment
+
+| # | Pitched to Mirae (16 Dec 2026) | Built (P00–P11) | Revised plan |
+|---|---|---|---|
+| 1 | Probabilities at 1, 3, 5 days | 5 days only | Models per horizon |
+| 2 | WATCH 15% / HIGH 30% | Onset base rate 0.11%; development baselines reach ~2–4% at the alert budget | Thresholds from calibration and budget; reversion targets give meaningful probabilities |
+| 3 | Breakdown includes creation suspension | Secondary label only | Composite variant reported |
+| 4 | NAV rolled forward with futures/FX | US gold only | Fair-NAV roll-forward for all funds with a same-day proxy |
+| 5 | ~60 features, 9 families | 93 features, 10 families | Plus macro, basis and positioning families; feature-evidence report |
+| 6 | SIVR, PPLT, PALL, EGPT, ASHR, VOO | Excluded (no NAV) | Commodity funds re-attempted |
+| 7 | LightGBM | Not built | Scorecard primary, GBM challenger |
+| 8 | Early warning only | Same | Plus waterfall, basis, reversion, trades, signals |
+
+The full requirement trace is [`docs/stakeholder/Requirements_Traceability.md`](../stakeholder/Requirements_Traceability.md).
+
+---
+
 ## Change log
 
 | Version | Date | Change | Decision |
 |---|---|---|---|
 | 1.0 | 2026-11-17 | First full edition | D-000 |
 | 1.1 | 2026-11-17 | §4.1, §4.3: Indian NAV before Apr 2026 included a notional delivery premium (primary text). §9: pointer to P01 source results. | D-005, D-006 |
+| 2.0 | 2026-12-17 | Revised direction after the Mirae Asset review: §1 rewritten; Part II (§17–§23) added; notes in §11; OQ-27–OQ-38 and AS-09–AS-14 added; glossary extended | D-027–D-034 |
