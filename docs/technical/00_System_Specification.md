@@ -4,8 +4,8 @@
 | Field | Value |
 |---|---|
 | Document ID | TS-00 |
-| Version | 1.2 (P01: §4.4 notional premium; §7 AMFI upload timestamps. P02: §11 automation-first access, D-010) |
-| As-of | 17 November 2026 |
+| Version | 2.0 (17 Dec 2026: revised direction, D-027–D-034: §2, §4.14, §4.15–§4.23, §5, §6, §7, §8–§10, §12, §13). Earlier: 1.2 (D-010), 1.1 (D-005, D-008) |
+| As-of | 17 December 2026 |
 | Status | Active. **Canonical**: where a phase document and this document disagree on a definition, this document wins until a logged decision changes it. |
 | Read with | [Research Document](../research/ETF_Stress_Research_Document.md) (why), [phase documents](phases/) (what to build, in order), [process](../process/Documentation_Logging_and_Phase_Gates.md) (how progress is recorded and verified) |
 
@@ -18,7 +18,7 @@ This document fixes everything that more than one phase depends on: the system's
 **Precedence (highest first):**
 
 1. A logged decision in [`records/DECISIONS.md`](../../records/DECISIONS.md) that explicitly amends a section of this document.
-2. The frozen pre-registration (`config/pre_registration.md`, created in P11) for anything it covers, once frozen.
+2. The frozen pre-registration (`config/pre_registration.md`; Part A v1 written in P11 and superseded by D-031; Part A v2 written in P16) for anything it covers, once frozen.
 3. This document.
 4. The phase documents.
 5. The Research Document (for facts and rationale, not for build rules).
@@ -29,41 +29,29 @@ An executing agent that finds a contradiction must not silently pick one: it rec
 
 ## 2. System overview
 
-### 2.1 Pipeline
+### 2.1 Pipeline (v2.0)
 
 ```
- SOURCES                         STORAGE LAYERS                       ANALYTICS                          OUTPUTS
- ───────                         ──────────────                       ─────────                          ───────
- US prices (Tiingo/…)  ─┐
- US NAV+shares (issuers)┤        data/raw/      (immutable files,
- India bhavcopy (NSE)  ─┤  P04    checksummed, manifest-logged)
- India NAV (AMFI)      ─┼─ P05 ─►        │
- Metals/energy/FX/macro ┤  P06           ▼ P07
- Reference tables (hand)┘        data/curated/  (validated Parquet,
- Incident catalogue  ──── P02/P03   point-in-time: known_at)
-                                         │
-                                         ▼ P08
-                                 Pricing layer: premium, Layer 1,
-                                 total gap, no-arb band, lock class
-                                         │
-                       ┌─────────────────┴──────────────────┐
-                       ▼ P09                                 ▼ P10
-                 Labels (episodes, targets)          Features (stress signals,
-                 [isolated module; may look           point-in-time only)
-                  into the future]                          │
-                       └──────────────┬──────────────────────┘
-                                      ▼ P11
-                       Evaluation harness, baselines, pre-registration
-                                      ▼ P12
-                       LightGBM models (full + transferable core), calibration
-                                      ▼ P13
-                       Root-cause tags + analogue finder
-                                      ▼ P14 (US lockbox)   ▼ P15 (India transfer)
-                       Out-of-sample results, event replays, business-value metrics
-                                      ▼ P16
-                       predictions.parquet ─► Daily ETF Stress Brief (HTML/MD) + Streamlit dashboard
-                                      ▼ P17
-                       Final validation, reproducibility, report, readiness
+ SOURCES                              STORAGE                           ANALYTICS                                  OUTPUTS
+ US ETF prices, NAV, shares ─┐
+ India bhavcopy, AMFI NAV   ─┤                                    ┌─► Pricing (P08): premium, band, z, Layer 1, locks
+ MCX/IBJA spot              ─┤   raw → staged → curated (PIT)     ├─► Waterfall + fair NAV (P13, §4.15)            ─┐ deterministic
+ MCX/COMEX/NYMEX futures    ─┼─► (known_at on every row)  ────────┼─► Basis, fair value, implied rate (P13, §4.16) ─┤ monitors
+ Rates (T-bill, MIBOR, SOFR)─┤                                    │                                                 │
+ Macro, FX, vol, CFTC COT   ─┤                                    ├─► Labels/targets (P09, P14; isolated):          │
+ Events, capacity, duty,    ─┘                                    │     breakdown h1/h3/h5, reversion, Layer-1,     │
+ costs, contract specs (reference tables)                         │     basis, trade outcomes                       │
+                                                                  └─► Features (P10, P15; PIT only)                 │
+                                                                            │                                       │
+                                        Evaluation + trading backtest harness, baselines, pre-registration (P11, P16)
+                                                                            ▼
+                                        Models (P17): scorecard primary, GBM challenger, per target × horizon
+                                                                            ▼
+                                        Explanations (P18): reason codes, tags, analogues, waterfall narratives
+                                                                            ▼
+                                        Lockbox US 2020+ / India 2024+ (P19) → trading P&L and business value (P20)
+                                                                            ▼
+                                        Daily brief, signal sheet, dashboard, forward log (P21) → final report and deck (P22)
 ```
 
 ### 2.2 Components and their single responsibility
@@ -79,11 +67,15 @@ An executing agent that finds a contradiction must not silently pick one: it rec
 | Labels | `esw.labels` | Dislocation days, episodes, targets, secondary labels. **Must not be imported by `esw.features`.** | P09 |
 | Features | `esw.features` | Stress-signal features, point-in-time | P10 |
 | Evaluation | `esw.evaluation` | Splits, metrics, bootstrap, baselines, event-level scoring | P11 |
-| Models | `esw.models` | Training, tuning, calibration, prediction | P12 |
-| Explain | `esw.explain` | SHAP, family aggregation, root-cause tags, analogue finder | P13 |
-| Reporting | `esw.reporting` | Figures, tables, replays, business-value metrics, report assets | P14, P15, P17 |
-| Brief and app | `esw.brief`, `app/streamlit_app.py` | Daily Stress Brief, dashboard | P16 |
+| Models | `esw.models` | Training, tuning, calibration, prediction (scorecard and challenger) | P17 |
+| Explain | `esw.explain` | Reason codes, SHAP, family aggregation, root-cause tags, analogue finder | P18 |
+| Reporting | `esw.reporting` | Figures, tables, replays, business-value metrics, report assets | P19, P20, P22 |
+| Brief and app | `esw.brief`, `app/streamlit_app.py` | Daily brief, signal sheet, dashboard | P21 |
 | CLI | `esw.cli` | `python -m esw <command>` entry point for every stage | P00 onwards |
+| Waterfall (v2.0) | `esw.waterfall` | Gap waterfall levels, period attribution, fair-NAV roll-forward (§4.15) | P13 |
+| Basis (v2.0) | `esw.basis` | Near/next contract selection, fair value, mispricing, implied rate, term slope (§4.16) | P13 |
+| Trading (v2.0) | `esw.trading` | Trade definitions, cost model, trade-outcome labels, backtests, capacity (§4.19) | P14, P16, P20 |
+| Signals (v2.0) | `esw.signals` | Signal states and track records (§4.21) | P17, P21 |
 
 ---
 
@@ -100,7 +92,7 @@ Mirae/
 ├─ .gitignore
 ├─ config/
 │  ├─ settings.yaml                 # paths, parameters (defaults from §4.13), source settings
-│  ├─ pre_registration.md           # created P11, frozen before P14
+│  ├─ pre_registration.md           # Part A v2 in P16, frozen before P19 (MI-11)
 │  └─ model_configs/                # one YAML per model variant
 ├─ reference/                       # hand-built, versioned CSV tables (tracked in git)
 │  ├─ instruments_us.csv  instruments_in.csv  symbol_history.csv
@@ -125,7 +117,7 @@ Mirae/
 ├─ outputs/                         # predictions, briefs, forward log (gitignored except outputs/samples/)
 ├─ reports/                         # figures and final report (tracked)
 ├─ logs/                            # runtime logs (gitignored)
-├─ docs/                            # this documentation set (docs/operations/ is added in P16–P17)
+├─ docs/                            # this documentation set (docs/operations/ is added in P21–P22)
 ├─ records/                         # status, logs, walkthroughs, acceptance reports (tracked)
 └─ archive/                         # superseded documents
 ```
@@ -257,6 +249,8 @@ US rows are `unconstrained` (no daily bands). Headline metrics exclude `confirme
 
 ### 4.12 Risk levels (output mapping)
 
+> v2.0: probabilities and thresholds are per horizon (§4.20); signal states are in §4.21.
+
 | Level | Rule |
 |---|---|
 | `INSUFFICIENT_DATA` | Instrument not eligible for scoring (history too short, missing data) |
@@ -265,13 +259,13 @@ US rows are `unconstrained` (no daily bands). Headline metrics exclude `confirme
 | `WATCH` | `THR_WATCH ≤ p < THR_HIGH` |
 | `NORMAL` | otherwise |
 
-`p` is the calibrated probability from the production model. `THR_WATCH` and `THR_HIGH` are chosen in P12 on development-period out-of-fold predictions to satisfy the alert budget (§4.13), recorded in the pre-registration, and never changed after the lockbox is opened.
+`p` is the calibrated probability from the production model. `THR_WATCH` and `THR_HIGH` (per horizon from v2.0, §4.20) are chosen in P17 on development-period out-of-fold predictions to satisfy the alert budget (§4.13), recorded in the pre-registration, and never changed after the lockbox is opened.
 
 Independently of the level, every output also shows the **absolute premium** with a descriptive band: `|prem| < 100 bps` "close to NAV", `100–300` "noticeable", `300–1,000` "large", `> 1,000` "extreme" (descriptive only; not a model output).
 
 ### 4.13 Parameters and defaults
 
-These defaults go into `config/settings.yaml` in P00. Values marked **frozen at P11** cannot change after the pre-registration is signed (MI-11 requires sign-off).
+These defaults go into `config/settings.yaml` in P00. Values marked **frozen at P11** cannot change after the pre-registration is signed (MI-11 requires sign-off). From v2.0 they are re-frozen, together with §4.23, in Part A v2 (P16).
 
 | Parameter | Default | Meaning | Frozen at P11 |
 |---|---|---|---|
@@ -289,17 +283,17 @@ These defaults go into `config/settings.yaml` in P00. Values marked **frozen at 
 | `SEC_ABS_BPS`, `SEC_RUN` | 200, 8 | SEC-style secondary label | Yes |
 | `SEBI_ABS_BPS`, `SEBI_RUN` | 100, 7 | SEBI-style secondary label | Yes |
 | `LEAD_WINDOW` | 5 | Window for counting an alert as a warning of a trigger/onset | Yes |
-| `DEV_END` | 2019-12-31 | Last date of the development period (US) | Yes |
+| `DEV_END` | 2019-12-31 | Last date of the development period (US); India: `INDIA_DEV_END` (§4.23) | Yes |
 | `LOCKBOX_START` | 2020-01-01 | First date of the US lockbox | Yes |
 | `DATA_CUTOFF` | set in P07 (latest complete date) | Last date in the frozen evaluation dataset | Yes |
 | `ALERT_BUDGET_HIGH` | ≤ 1 HIGH alert per eligible ETF-quarter outside episodes (dev OOF) | Constraint for `THR_HIGH` | Yes |
 | `ALERT_BUDGET_WATCH` | ≤ 1 WATCH-or-higher alert per eligible ETF-month outside episodes | Constraint for `THR_WATCH` | Yes |
-| `THR_WATCH`, `THR_HIGH` | set in P12 | Probability thresholds | Yes (set before lockbox) |
+| `THR_WATCH`, `THR_HIGH` | set in P17 (per horizon) | Probability thresholds | Yes (set before lockbox) |
 | `SEED` | 20261117 | Global random seed | No |
 | `BOOT_BLOCK` | calendar month | Block for bootstrap resampling | Yes |
 | `BOOT_N` | 2,000 | Bootstrap replicates | Yes |
 
-**Sensitivity grid (P14):** `ABS_FLOOR_BPS ∈ {100, 200, 300}`, `K_MULT ∈ {2.5, 3, 4}`, `PERSIST_MIN ∈ {2, 3, 5}`, `HORIZON ∈ {1, 3, 5}`.
+**Sensitivity grid (P19):** `ABS_FLOOR_BPS ∈ {100, 200, 300}`, `K_MULT ∈ {2.5, 3, 4}`, `PERSIST_MIN ∈ {2, 3, 5}`, `HORIZON ∈ {1, 3, 5}`.
 
 ### 4.14 Mechanism families and root-cause tags
 
@@ -315,15 +309,164 @@ These defaults go into `config/settings.yaml` in P00. Values marked **frozen at 
 | `CAL` | (context only, never the headline tag) | F9 calendar |
 | `CTX` | (never a tag) | F10 static/context |
 
-The rule for choosing the tag from SHAP values is defined in P13.
+The rule for choosing the tag from SHAP values (or scorecard points) is defined in P18.
+
+
+**v2.0 families** (P15): `BAS` basis and carry (F11: mispricing z, carry spread, slope, backwardation run, MCX–COMEX gap, days to expiry) → tag `UNDERLYING_SQUEEZE` (backwardation) or `FUNDING_STRAIN` (carry spread); `MAC` macro (F12: real yields, breakevens, policy and funding rates, dollar, GVZ/OVX, gold/silver and copper/gold ratios) → tag `MACRO_DRIVEN`; `POS` positioning and flows (F13: CFTC managed-money net position and its change, ETF flow aggregates) → tag `DEMAND_SURGE`. Tags remain descriptive; the tag rule is defined in P18.
+
+### 4.15 Gap waterfall and fair NAV (v2.0)
+
+**4.15.1 Links (India gold/silver ETF i, day t).** All in local currency per quote unit unless stated; bps are relative to the previous link.
+
+| Link | Symbol | Definition / source |
+|---|---|---|
+| Global price | `G(t)` | Previous US close of the COMEX front future (as in §4.4); gold alternative: GLD NAV-implied LBMA price |
+| FX | `FX(t)` | Previous USD/INR (yfinance London close; FRED DEXINUS as cross-check) |
+| Duty | `duty(t)` | `reference/duty_india.csv`, verified rows only |
+| Import parity | `parity(t)` | §4.4 |
+| Domestic spot (MCX) | `D(t)` | MCX polled spot nearest 15:30 IST (§4.4) |
+| Street spot (IBJA) | `D_s(t)` | IBJA PM rate where available |
+| Near future (MCX) | `F1(t)` | Settlement of the near MCX contract (§4.16) |
+| NAV | `NAV(i,t)` | AMFI |
+| ETF close | `P(i,t)` | NSE |
+
+Waterfall terms (bps): `wf_parity_to_spot = LP(t)` (§4.4); `wf_street_vs_mcx = 1e4·(D_s/D − 1)`; `wf_spot_to_future = 1e4·(F1/D − 1)`; `wf_spot_to_nav(i,t) = 1e4·(NAV/(k(i,t)·D) − 1)` where `k(i,t)` is metal per unit (below); `wf_nav_to_price = prem(i,t)` (§4.3); total `wf_total(i,t) = 1e4·(P/(k·parity) − 1)`. The terms multiply (as gross returns) to the total; the residual must be < 1 bp when all links exist.
+
+`k(i,t)` (grams per unit) is estimated as the median of `NAV/D` over the 20 days before t within a period whose NAV basis is domestic spot (from 2026-04-01), carried backwards by the fund's expense accrual; before a scheme has such a period, `k` comes from the scheme document if available, else `wf_spot_to_nav` and `wf_total` are null with reason `k_unknown` (OQ-10 extended).
+
+**4.15.2 Period attribution.** For a window [t0, t1] the log change of the ETF price is attributed to `G`, `FX`, `duty`, `LP`, `NAV-basis term`, `prem` (and to `basis` for futures-referenced views); the residual is reported. This answers "global fell X%, India fell Y%: why" (R05).
+
+**4.15.3 Fair-NAV roll-forward (all funds with a same-day proxy).** `fnav(i,t) = NAV(i,t) × (1 + β·m(i,t))`, where `m` is the proxy's return from the NAV strike time to the ETF close, observable by `τ(t)`: gold and silver funds (US and India pre-2026): COMEX front future vs the NAV-implied benchmark; US futures funds: front-month close vs settlement; US international funds: none in free data (flagged). `β = 1` for direct proxies. Adjusted premium `prem_adj = 1e4·(P/fnav − 1)`. The labels keep `prem` (§4.6); `prem_adj` is a feature and a robustness label variant; the P13 report states how much it reduces timing-suspect episodes.
+
+### 4.16 Spot–futures basis (v2.0)
+
+For underlying u (MCX gold, MCX silver, COMEX gold, COMEX silver, NYMEX WTI, NYMEX natural gas), contract c with expiry `T_c`, on day t:
+
+```
+d          = calendar days from t to T_c
+basis_pct  = 100 × (F_c − S) / S
+F*         = S × (1 + (r − y) × d/365)                         # r: funding (India: 91-day T-bill; US: 3-month T-bill), y: carry adjustment (0 unless a lease/storage series exists)
+mispr_bps  = 1e4 × (F_c − F*) / S
+impl_rate  = (F_c / S − 1) × 365 / d
+carry_spr  = impl_rate − r                                      # > 0 futures rich; < 0 futures cheap (scarcity)
+slope      = (F_c2 / F_c1 − 1) × 365 / (T_c2 − T_c1)            # term slope, where two contracts exist
+backw      = 1 if F_c1 < S (or F_c2 < F_c1); backw_run = consecutive backwardation days
+gap_IN_US  = carry_spr(MCX gold) − carry_spr(COMEX gold) − (r_IN − r_US)   # Indian-specific basis component
+```
+
+- **Near contract:** the nearest contract with more than `ROLL_DAYS` trading days to expiry; days within `EXPIRY_EXCL_DAYS` of expiry and delivery periods are flagged and excluded from targets.
+- **Spot:** MCX polled spot (India); EIA daily spot (WTI Cushing, Henry Hub); US gold spot: GLD NAV-implied LBMA PM; US silver spot proxy: SLV NAV ÷ ounces per share if obtainable (OQ-35), else null.
+- **Clock:** MCX settles in the late evening, NSE closes at 15:30 IST; basis uses settlement prices and the 15:30 spot poll, and the mismatch is recorded (`clock_gap_h`).
+- Baseline and scale for basis z-scores use `esw.pricing.band.baseline_scale` on `mispr_bps`.
+
+### 4.17 Premium targets (v2.0)
+
+**4.17.1 Elevated state.** `E(i,t) = 1` if the row is scorable (§4.12), `|z(i,t)| ≥ ELEV_Z`, `excess(i,t) ≠ 0` (outside the empirical band, §4.9) and `|dev(i,t)| ≥ ELEV_MIN_BPS`.
+
+**4.17.2 Reversion `rev_h` (h ∈ HORIZONS).** For `E(i,t) = 1`, with `dev` measured against the baseline `b(i,t)` frozen at t:
+`rev_h = 1` if for some k in [1, h], `sign(dev_t) × (prem(t+k) − b(i,t)) ≤ (1 − REV_FRAC) × |dev_t|` on a valid row; `0` if all rows t+1…t+h are valid and none qualifies; null otherwise. Variant `rev_full_h`: back inside the band. These are the headline targets for "is today's premium sustainable?".
+
+**4.17.3 Premium change `dprem_h`.** `prem(t+h) − prem(t)` (bps) on scorable rows; modelled as quantiles (10/50/90) and conditionally on `E`.
+
+**4.17.4 Breakdown onset.** As §4.6–§4.7 with separate targets for H = 1, 3, 5 (`y_h1`, `y_h3`, `y` = `y_h5`), each modelled and calibrated (pitch P01). **Composite variant** `y_comp_h`: 1 if a price onset occurs in [t+1, t+h] **or** an operational event of a constraint type (§4.8 `op_event`) for the instrument becomes effective in that window (pitch P02); reported beside `y_h`, never replacing it.
+
+### 4.18 Layer-1 and basis targets (v2.0)
+
+- `lp_rev_h`, `dlp_h`: the §4.17 rules applied to `lp_bps_med5` with its own baseline and scale (India gold/silver; verified duty periods only).
+- `bas_rev_h`, `dmispr_h`: the §4.17 rules applied to `mispr_bps` of each underlying's near contract.
+- Layer-1 and basis **episodes** use `esw.labels.episodes.label_instrument` with the §4.13 label parameters (deterministic monitors; §4.20).
+
+All v2 targets look ahead at most `max(HORIZONS) = 5` trading days, so `EMBARGO = 10` remains sufficient.
+
+### 4.19 Contra trades, costs and trade-outcome labels (v2.0)
+
+**4.19.1 Trades.** Notional ₹1 crore (India) or $1 million (US), value-matched legs, fractional sizes in the headline and lot-rounded sizes in the capacity analysis. Decision at `τ(t)`; entry at the close of t+1 (`ENTRY_LAG = 1`; sensitivity: open of t+1); exit at the first close on which the target condition is met, or at `HOLD_MAX` days.
+
+| ID | Condition at t | Legs | P&L driver |
+|---|---|---|---|
+| T-RICH | `E = 1`, premium | −ETF, +near future (India: for holders, i.e. a switch) | premium convergence − Δbasis − costs |
+| T-CHEAP | `E = 1`, discount | +ETF, −near future | discount convergence − Δbasis − costs |
+| T-PEER | India: premium − (lowest premium among liquid same-metal peers) ≥ `PEER_GAP_BPS` | −rich ETF, +cheap peer ETF | peer-premium convergence − costs |
+| T-CARRY | `|mispr| z ≥ ELEV_Z` | futures rich: +spot proxy (ETF at near-NAV or metal), −future; cheap: reverse (holders only) | mispricing convergence − costs |
+| T-BUYER | `E = 1`, premium | buy later (after h days) or via FoF/futures instead of the ETF now | premium avoided; FoF: expense difference; respects FoF subscription halts (operational events) |
+
+**4.19.2 Cost model** (`reference/cost_schedule.csv`, dated, `verified` flag): India: brokerage (assumed bps), exchange transaction charges, SEBI fee, stamp duty, GST on charges, STT where applicable to ETF units, CTT on commodity futures (sell side), half-spread (`f4_edge_spread21 / 2`, floored at `MIN_HALF_SPREAD_BPS`), margin funding at the funding rate, roll cost if the position crosses expiry. US: commission 0, half-spread, borrow fee `US_BORROW_BPS` p.a. on short ETF legs, futures fees, financing. Headline results are net of costs; gross and a 2× cost stress are also reported.
+
+**4.19.3 Capacity.** Maximum notional per trade = `CAP_FRAC` × median 20-day traded value of the thinner leg; P&L is reported per ₹1 crore and at capacity.
+
+**4.19.4 Investor views.** Holder: T-RICH, T-PEER. Buyer: T-CHEAP, T-BUYER, and a daily **opportunity heat map** ranking same-metal Indian ETFs (and the FoF route) by expected cost to buy. Product/AMC: breakdown warning and FoF subscription context.
+
+**4.19.5 Trade-outcome labels** `pnl_<trade>_h` (bps, net) computed in the label module for every row where the trade condition holds, for HOLD_MAX ∈ {h}; used for evaluation and for "expected net edge" models.
+
+### 4.20 Multi-horizon outputs and levels (v2.0; supersedes the probability rule of §4.12)
+
+- Breakdown: `p_brk_h1`, `p_brk_h3`, `p_brk_h5` (calibrated). Levels NORMAL / WATCH / HIGH use per-horizon thresholds chosen on development out-of-fold predictions to meet the alert budgets (§4.13); `ACTIVE` and `INSUFFICIENT_DATA` as in §4.12. The pitch's 15%/30% figures were illustrative (Pitch summary §3).
+- Reversion: `p_rev_h1/h3/h5` and `exp_dprem_h` quantiles on elevated rows; basis and Layer-1 equivalents.
+- Monotonicity check: `p_brk_h1 ≤ p_brk_h3 ≤ p_brk_h5` is enforced at output (cumulative maximum) and violations are counted in evaluation.
+
+### 4.21 Signal states and language (v2.0; D-029)
+
+| State | Display text (internal) | Rule |
+|---|---|---|
+| `PREMIUM_RICH` | "Premium rich: sell/hedge candidate" | `E = 1` (premium) and `p_rev_h ≥ THR_SIG_h` and expected net edge ≥ `EDGE_MIN_BPS` |
+| `DISCOUNT_CHEAP` | "Discount cheap: buy candidate" | as above for discounts |
+| `SWITCH_TO_PEER` | "Switch candidate: cheaper same-metal ETF available" | T-PEER condition and positive expected net edge |
+| `BASIS_RICH` / `BASIS_CHEAP` | "Futures rich (cheap) vs fair value: carry candidate" | basis rules |
+| `BREAKDOWN_WATCH` / `BREAKDOWN_HIGH` | "Risk of a persistent dislocation within h days" | §4.20 |
+| `NO_SIGNAL` | — | otherwise |
+
+Every signal is shown with: horizon, expected net bps and interval, historical hit rate and number of past signals of the same state and market (from out-of-sample records), main reasons, and the risks (basis risk, liquidity, price bands, FoF halts). Wording rules: directional verbs (buy, sell, hedge, switch) are allowed with "candidate"; banned everywhere: "guaranteed", "risk-free", "assured", "sure profit", return promises. Every output carries: **"Model estimate for internal research. Not investment advice."** Client-facing use requires Mirae compliance review.
+
+### 4.22 Data splits (v2.0; D-028)
+
+| Split | Rows | Use |
+|---|---|---|
+| US development | US dates ≤ `DEV_END` (2019-12-31) | Modelling choices; walk-forward folds 2010–2019 (tuning 2010–2016, confirmation 2017–2019) |
+| India development | Indian dates ≤ `INDIA_DEV_END` (2023-12-31) | Modelling choices; walk-forward folds 2014–2023 (tuning 2014–2020, confirmation 2021–2023) |
+| US lockbox | US dates ≥ `LOCKBOX_START` (2020-01-01) | Opened once after MI-11 |
+| India lockbox | Indian dates ≥ `INDIA_LOCKBOX_START` (2024-01-01) | Opened once after MI-11 |
+
+Cross-market rule: before MI-11, any model (including pooled US+India models) may train only on US rows ≤ 2019-12-31 and Indian rows ≤ 2023-12-31. Indian development folds for 2020–2023 therefore use US data only up to 2019. Prior exposure to Indian 2024+ data is disclosed (D-033).
+
+### 4.23 v2.0 parameters (frozen at P16 with Part A v2 unless marked)
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `HORIZONS` | [1, 3, 5] | Forecast horizons (trading days) |
+| `ELEV_Z` | 2.0 | Elevated-state z threshold |
+| `ELEV_MIN_BPS` | 30 | Minimum |dev| for the elevated state |
+| `REV_FRAC` | 0.5 | Share of the excess that must close for `rev_h = 1` |
+| `ROLL_DAYS` | 5 | Trading days before expiry at which the near contract rolls |
+| `EXPIRY_EXCL_DAYS` | 2 | Days before expiry excluded from basis targets |
+| `ENTRY_LAG` | 1 | Trade entry at the close of t + 1 |
+| `HOLD_MAX` | [1, 3, 5] (sensitivity 10, 20) | Maximum holding period |
+| `PEER_GAP_BPS` | 50 | Minimum premium gap for T-PEER |
+| `EDGE_MIN_BPS` | 0 | Minimum expected net edge for a signal |
+| `CAP_FRAC` | 0.10 | Capacity as a share of median traded value |
+| `MIN_HALF_SPREAD_BPS` | 2 (US), 5 (India) | Floor on half-spread cost |
+| `US_BORROW_BPS` | 50 p.a. | Assumed borrow fee for short ETF legs |
+| `INDIA_DEV_END` / `INDIA_LOCKBOX_START` | 2023-12-31 / 2024-01-01 | D-028 (frozen now) |
+| `THR_SIG_h`, `THR_WATCH_h`, `THR_HIGH_h` | set in P17 | Signal and level thresholds per horizon |
+
 
 ---
 
-## 5. Universe
+## 5. Universe (v2.0: commodity-first, D-027)
 
-### 5.1 Asset groups
+### 5.1 Tiers and asset groups
 
-| Group code | Description | Market | Role |
+| Tier | Groups | Role in v2.0 |
+|---|---|---|
+| **C — core** | `US_COMM_PHYS`, `US_COMM_FUT`, `IN_GOLD`, `IN_SILVER` | All modules: waterfall (India), basis, reversion, breakdown, trades, signals |
+| **X — contrast** | `US_BOND`, `US_INTL` | Breakdown module (stale-NAV mechanisms) and the H-WHERE comparison |
+| **K — control** | `US_CTRL`, `IN_CTRL` | False-alarm control for the breakdown module; H-WHERE comparison |
+| **M — monitor** | `IN_INTL` (incl. Mirae FANG+, S&P 500 Top 50, Hang Seng TECH), `IN_DEBT` | Deterministic structural-premium monitor; H-WHERE comparison; not a model target |
+
+**Underlyings for the basis module:** MCX gold and silver (all listed sizes; near and next contracts), COMEX gold and silver (front continuous + expiry calendar), NYMEX WTI and natural gas (EIA spot and contracts 1–4 to Apr 2024; front continuous after). NSE/BSE bullion derivatives are optional.
+
+The original group definitions (v1.2) follow for reference.
+
+| Group code | Description | Market | Role (v1.2) |
 |---|---|---|---|
 | `US_COMM_PHYS` | Physically backed precious-metal trusts | US | Core |
 | `US_COMM_FUT` | Futures-based commodity funds | US | Core |
@@ -347,6 +490,9 @@ The rule for choosing the tag from SHAP values is defined in P13.
 
 **Inclusion rule:** an ETF is included if (a) daily NAV and unadjusted price can be obtained for at least 500 trading days, (b) identifiers reconcile, and (c) splits reconcile (P07). Shares outstanding is desirable, not required (missing-aware). Excluded candidates are listed with reasons in `reference/instruments_us.csv`.
 
+**v2.0 additions:** SIVR, PPLT, PALL (abrdn) and CORN, WEAT, SOYB (Teucrium) are re-attempted in P12 because they are now core-tier (pitch P04). Mirae Asset's US arm (Global X) has few physically backed commodity ETFs; the US commodity module is framed for Mirae's global business generally (R18).
+
+
 ### 5.3 Candidate Indian universe
 
 All listed gold ETFs and silver ETFs with ≥ 250 trading days of price and NAV; international ETFs (including Mirae `MAFANG`, S&P 500 Top 50, Hang Seng TECH; Motilal `MON100`; Nippon Hang Seng BeES; others found in the AMFI scheme master); controls (e.g., `NIFTYBEES`, `SETFNIF50`, `BANKBEES`, `JUNIORBEES`, a Sensex ETF); optional debt ETFs (Bharat Bond series, gilt ETFs). Overnight and liquid ETFs are excluded. Instruments are keyed by ISIN; Mirae products carry `issuer = Mirae Asset` and are highlighted in outputs.
@@ -366,7 +512,7 @@ All listed gold ETFs and silver ETFs with ≥ 250 trading days of price and NAV;
 | Derived | `data/derived/{pricing,labels,features}/` | Rebuildable | Parquet | P08–P10 |
 | Reference | `reference/*.csv` | Hand-edited, version-controlled, every row sourced | CSV (UTF-8) | P02, P03 |
 
-**Rebuild rule:** deleting `data/staged`, `data/curated` and `data/derived` and running `python -m esw rebuild --all` must recreate them byte-for-byte equivalent (same row counts and content hashes), given the same raw and reference files (P07 and P17 acceptance).
+**Rebuild rule:** deleting `data/staged`, `data/curated` and `data/derived` and running `python -m esw rebuild --all` must recreate them byte-for-byte equivalent (same row counts and content hashes), given the same raw and reference files (P07 and P22 acceptance).
 
 ### 6.2 Manifests and ingestion log
 
@@ -400,6 +546,12 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 | `band_regime` | `market, exchange, group, effective_from` | `effective_to, base_rule, band_init_pct, flex_step_pct, flex_max, verified, source_url` |
 | `nav_clock` | `instrument_id, effective_from` | `nav_basis ∈ {us_close_16et, lbma_pm, lbma_silver_noon, futures_settle, foreign_close, evaluated_bond, in_import_parity, in_domestic_spot, in_close}, effective_to, source` |
 | `quality_flag` | `table, key, check_id` | `severity ∈ {info, warn, error}, detail, detected_at` |
+| `futures_daily` (v2.0) | `contract_id, date` | `exchange, underlying, expiry, open, high, low, settle, close, volume, open_interest, known_at` |
+| `contract_spec` (v2.0, reference) | `exchange, symbol, effective_from` | `underlying, unit, lot_size, quote_unit, purity, expiry_rule, delivery_rule, source_url, verified` |
+| `expiry_calendar` (v2.0, reference) | `exchange, symbol, contract_month` | `expiry_date, delivery_start, delivery_end, source_url` |
+| `spot_street` (v2.0) | `metal, date, session` | `price_inr, unit, purity, known_at` (IBJA) |
+| `cost_schedule` (v2.0, reference) | `market, item, instrument_type, effective_from` | `effective_to, value, unit, side, verified, source_url` |
+| `settlement_method` (v2.0, reference) | `exchange, segment, effective_from` | `method, effective_to, source_url, verified` |
 
 ### 6.4 Series catalogue (initial)
 
@@ -415,6 +567,11 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 | `usdinr`, `usdrub`, `usdegp`, … | FX | FRED `DEXINUS` etc.; RBI/FBIL reference rate | 1 |
 | `india_vix` | India VIX | NSE | 0 |
 | `in_gold_spot`, `in_silver_spot` | Domestic spot | MCX/IBJA (P05) | 0 |
+| `ust3m`, `sofr`, `fedfunds` (v2.0) | US 3-month T-bill, SOFR, effective fed funds | FRED `DTB3`, `SOFR`, `DFF` | 1 |
+| `tips10y`, `breakeven10y` (v2.0) | 10y TIPS yield, 10y breakeven | FRED `DFII10`, `T10YIE` | 1 |
+| `in_tbill91`, `in_mibor_on`, `in_repo` (v2.0) | India 91-day T-bill, overnight MIBOR, repo rate | RBI DBIE, FBIL (P12) | 1 |
+| `wti_spot`, `hh_spot` (v2.0) | WTI Cushing and Henry Hub spot | EIA `RWTC`, `RNGWHHD` | 1 |
+| `cot_<market>_mm_net` (v2.0, weekly) | CFTC managed-money net position (gold, silver, crude, gas) | CFTC | Tuesday data, known Friday 15:30 ET |
 
 ### 6.5 Split and unit consistency
 
@@ -435,6 +592,12 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 | Scheduled calendars (holidays, foreign closures announced in advance) | Treated as known at all times **only** for scheduled holidays in the official calendar; unscheduled closures use their event `known_at` |
 | Operational events, capacity rows, corporate actions | Their `known_at` (announcement/publication time), never `effective_at` |
 | Reference metadata (inception dates, groups) | Known at all times |
+| MCX futures settlement and bhavcopy for date t (v2.0) | t+1 00:30 Asia/Kolkata (after the evening session closes), or the file's publication time if logged; always before τ(t) = 08:00 IST on t+1 |
+| COMEX/NYMEX settlement, EIA spot for date t (v2.0) | t 18:00 America/New_York (EIA spot: publication lag from the series catalogue) |
+| IBJA rates (v2.0) | AM session t 12:30 IST; PM session t 17:30 IST |
+| Indian rates (v2.0) | T-bill auction cut-offs: auction day 19:00 IST; MIBOR and DBIE series: publication date 18:00 IST |
+| CFTC Commitments of Traders (v2.0) | Release time (normally Friday 15:30 America/New_York) for the Tuesday report date |
+| Cost schedule, contract specs, settlement-method rows (v2.0) | Their announcement date (`known_at`), never `effective_from` |
 
 **Leakage controls (all mandatory):**
 
@@ -446,40 +609,85 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 
 ---
 
-## 8. Modelling architecture (summary; details in P11–P13)
+## 8. Modelling architecture (v2.0; D-030, D-034; details in P16–P18)
 
-| Item | Specification |
-|---|---|
-| Unit of prediction | `(instrument_id, t)` eligible rows |
-| Target | `y` (onset within 5 days) |
-| Baselines | B0 climatology by group; B1 calibrated `|z|` rule; B2 persistence lookup; B3 L2-logistic on ~10 core features |
-| Core model | LightGBM binary classifier; pooled across instruments; monotone constraints where economically justified (P12) |
-| Variants | `full_us` (all features) and `core_transfer` (features available in both markets, §9.6 of the Research Document) |
-| Calibration | Isotonic or Platt (sigmoid) fitted on a time-ordered calibration block inside each training fold; choice by development-period log loss |
-| Class imbalance | No resampling; `scale_pos_weight` tuned or 1; calibration corrects probabilities |
-| Tuning | Random search, ≤ 40 configurations, nested time-series CV inside the development period |
-| Explanations | TreeSHAP on the uncalibrated model's log-odds; aggregated by family (§4.14) |
-| Analogue finder | k-nearest neighbours over standardised family-SHAP signatures of pre-onset windows of catalogued incidents known before `t` |
+### 8.1 Primary model: interpretable scorecard
+
+For each target (§4.17–§4.19) and horizon: monotone binning of each candidate feature (at most 6 bins, at least 5% of rows per bin, missing as its own bin), weight of evidence per bin, L2-regularised logistic regression on the WoE-coded features (classification targets) or linear quantile regression on binned features (continuous targets), and a points scale (e.g. 20 points double the odds). Feature selection on development data only: information value ≥ 0.02, correlation pruning (|ρ| > 0.8 keeps the higher-IV feature), stability across development years. Pooled across instruments of a tier with market and asset-class indicators. Reason codes are the bins contributing most points.
+
+### 8.2 Challenger and alternatives
+
+LightGBM (binary or quantile objective; deterministic; tuning ranges as in the archived P12 plan) is the pre-registered challenger. Adoption rule: the challenger replaces the scorecard for a target only if, on development out-of-fold predictions, its paired improvement in the primary metric has a 95% month-block bootstrap lower bound above zero **and** its calibration is acceptable (slope in [0.7, 1.3]); otherwise both are reported and the scorecard is used. Other families (hazard models for time-to-reversion, hierarchical/Bayesian scorecards pooling US and India, quantile GBMs) may be proposed under D-034 with evidence and user approval before the pre-registration is frozen.
+
+### 8.3 Baselines (every comparison)
+
+| ID | Baseline | Targets |
+|---|---|---|
+| B0 | Climatology by asset class | Classification |
+| B1 | "Alert when today's gap is already big": isotonic regression on `|z|` (pitch P06) | Classification |
+| B2 | Persistence lookup (P11) | Classification |
+| B3 | L2-logistic on 10 core features (P11) | Classification |
+| B-RULE | Rule-based bucket score (Quant Analyst's suggestion, N2): four economic signals (gap size, gap persistence, basis/backwardation, volume surge), each bucketed with points fixed in P16 **before** outcomes are examined | Classification, signals |
+| B-PERS / B-AR | Zero change / AR(1) mean reversion of `dev` | Continuous targets |
+| B-ALWAYS | Trade every elevated day (no model) | Trades and signals |
+
+### 8.4 Feature-evidence report (N3)
+
+For every feature and target on development data: univariate AUC (or Spearman ρ), information value, monotone bin plot with event rates, stability by year, and month-block bootstrap intervals; plus family-level drop-one ablations. Written in P15, refreshed in P17.
+
+### 8.5 Calibration, explanation, analogues
+
+Calibration on the time-ordered calibration block (isotonic or sigmoid, chosen on development log loss). Explanations: scorecard points (primary), TreeSHAP (challenger), family aggregation and tags (§4.14), analogue finder over pre-onset signatures of catalogued incidents known before t (P18). Breakdown variants `full_us` and `core_transfer` are kept for the US→India zero-shot comparison and the value-of-data analysis (§9.6).
 
 ---
 
-## 9. Evaluation protocol (summary; details and numeric gates in P11)
+## 9. Evaluation protocol (v2.0; numeric gates in Part A v2, P16)
 
-| Item | Specification |
+### 9.1 Splits
+
+§4.22. Walk-forward annual folds within each development period; embargo and purge as §4.7/P11; calibration block = last 20% of training dates.
+
+### 9.2 Metrics
+
+| Target type | Primary | Secondary |
+|---|---|---|
+| Classification (breakdown, reversion, basis/Layer-1 reversion) | PR-AUC; Brier skill vs the best baseline | Log loss, ECE, calibration slope/intercept, ROC-AUC; event recall, lead time and false-alert chains (breakdown) |
+| Continuous (premium, Layer-1, basis change) | Pinball loss skill vs B-PERS | Interval coverage (10–90%), MAE, direction accuracy |
+| Trades and signals | **Mean net bps per signal** with CI; hit rate | Median, total P&L per ₹1 crore / $1 million, annualised Sharpe, max drawdown, turnover, exposure, capacity-limited P&L, gross vs net, 2× cost stress |
+
+### 9.3 Uncertainty
+
+Month-block bootstrap (`BOOT_N` 2,000, seed `SEED`), paired across models; counts beside every metric; headline results repeated excluding March 2020 (US) and excluding Oct 2025 and Feb 2026 (India).
+
+### 9.4 Hypotheses (final wording and numbers in Part A v2)
+
+| ID | Hypothesis |
 |---|---|
-| Development period (US) | Data start → `DEV_END` (2019-12-31). Walk-forward annual test folds 2010–2019; each trains on all eligible rows ending `EMBARGO` days before the fold start |
-| Lockbox (US) | `LOCKBOX_START` (2020-01-01) → `DATA_CUTOFF`. Annual refits with frozen hyper-parameters; opened once after pre-registration sign-off |
-| India | Never used for training `core_transfer`. Zero-shot evaluation on all eligible Indian rows; separate "India-recalibrated" variant using rolling-origin calibration on earlier Indian years only |
-| Primary metrics | PR-AUC; Brier skill score vs best baseline; event-level recall at `THR_HIGH` and `THR_WATCH`; median lead time; false alerts per ETF-month |
-| Secondary | Log loss; reliability diagram and expected calibration error; ROC-AUC (reported, not primary); results by group, mechanism and year; secondary-label lead times; business-value metrics (Research Document §7.3) |
-| Uncertainty | Block bootstrap by calendar month (`BOOT_N` replicates); report 95% CIs and onset counts next to every metric; also report results excluding March 2020 |
-| Rows excluded from headline metrics | `confirmed_locked`; `y = null` |
+| H-REV | The primary reversion model beats B1 and B-RULE on `rev_5` PR-AUC (US lockbox; India lockbox) |
+| H-DPREM | Premium-change quantiles beat persistence (pinball skill > 0) |
+| H-BASIS | Basis-mispricing reversion is forecastable beyond B1 (MCX; COMEX/NYMEX) |
+| H-L1 | Layer-1 reversion is forecastable beyond B1 (India) |
+| H-BRK | The breakdown model beats the best baseline (PR-AUC, Brier skill; event recall at the alert budget), per horizon |
+| H-TRADE | Signals earn a positive mean net return per signal after costs, 95% interval above zero, per market |
+| H-WHERE | Skill over B1 on `rev_5` is higher for core-tier commodity ETFs (US commodity; India gold/silver) than for India monitor-tier and control ETFs |
+| H-EXPL | Tags agree with the catalogue's primary mechanism above the majority-class rate |
+| H-CASE | Case studies (Oct 2025 India silver; Feb 2026 crash; Apr 2020 USO): descriptive, with the disclosure of D-033 |
+
+### 9.5 Trading backtest protocol
+
+Out-of-sample predictions only (walk-forward fold models). One open position per instrument and trade type; entries, exits and costs per §4.19; P&L per signal in bps of notional; no reinvestment in the headline; signal thresholds frozen in Part B.
+
+### 9.6 Value of data
+
+`full_us` vs `core_transfer` breakdown models on the US lockbox quantify what creation (units outstanding) data add; the result is presented as the value of Mirae's internal creation/redemption and market-maker data.
 
 ---
 
-## 10. Outputs
+## 10. Outputs (v2.0)
 
-### 10.1 `outputs/predictions/predictions_<asof>.parquet` (and the full history `predictions_all.parquet`)
+### 10.1 `outputs/predictions/predictions_<market>_<asof>.parquet` (and `predictions_all.parquet`)
+
+The v1.2 columns below, plus: `p_brk_h1`, `p_brk_h3`, `p_brk_h5`; `elevated`, `p_rev_h1/h3/h5`, `exp_dprem_h5_q10/q50/q90`; `prem_adj_bps`; waterfall columns (`wf_*`, §4.15); basis columns for the mapped underlying (`basis_pct`, `mispr_bps`, `impl_rate`, `carry_spr`, `backw_run`, `p_bas_rev_h5`); `signal_state`, `signal_text`, `exp_net_bps`, `signal_track_record` (JSON: n, hit rate, mean net bps and interval); `peer_rank` (India same-metal heat map).
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -489,23 +697,31 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 | `window_start`, `window_end` | date | `t+1`, `t+H` |
 | `prem_bps`, `dev_bps`, `z`, `band_lo_bps`, `band_hi_bps` | float | Current state |
 | `lp_bps`, `tg_bps` | float | Layer 1 and total gap (null where not applicable) |
-| `p_onset` | float | Calibrated probability (null if not eligible) |
-| `risk_level` | str | §4.12 |
+| `p_onset` | float | Calibrated probability (null if not eligible); v2.0: equals `p_brk_h5` |
+| `risk_level` | str | §4.20 |
 | `abs_level_text` | str | Descriptive absolute-premium band |
-| `root_cause_tag`, `root_cause_share`, `secondary_tag` | str/float/str | P13 |
+| `root_cause_tag`, `root_cause_share`, `secondary_tag` | str/float/str | P18 |
 | `top_reasons` | JSON str | Up to 3 templated reason strings with values |
-| `analogue_incident_id`, `analogue_name`, `analogue_distance` | str/str/float | P13 |
+| `analogue_incident_id`, `analogue_name`, `analogue_distance` | str/str/float | P18 |
 | `sec_counter`, `sebi_counter`, `noquote_counter`, `band_distance_pct` | int/int/int/float | Deterministic monitors |
 | `lock_class`, `flags` | str/JSON | Data-quality and regime flags |
 | `model_id`, `run_id`, `data_cutoff` | str | Provenance |
 
-### 10.2 Daily ETF Stress Brief
+### 10.2 Daily brief and signal sheet
 
-`outputs/briefs/brief_<market>_<asof>.html` and `.md`, rendered from `src/esw/brief/templates/`. Content and rules in P16.
+`outputs/briefs/brief_<market>_<asof>.{html,md}` and `outputs/signals/signals_<market>_<asof>.csv`, rendered from templates (P21): Mirae box, signals with track records, waterfall, basis panel, breakdown watchlist, regulatory monitors, data notes, disclaimer.
 
 ### 10.3 Dashboard
 
-`streamlit run app/streamlit_app.py`: Watchlist, ETF detail, Incident replay, Model evidence (P16).
+`streamlit run app/streamlit_app.py`: Watchlist; ETF risk screen (pitch slide 14 + waterfall + basis + signal); Waterfall explorer (period attribution; distributor-education view, B03); Basis monitor (term structure, carry spread); Signals and track record; Opportunity heat map (India same-metal); Incident replay; Model evidence; Mirae page; US commodity page.
+
+### 10.4 Audiences
+
+Mirae product, sales and risk teams (India gold/silver first); Mirae's global business (US commodity module); senior management (deck, P22). All internal.
+
+### 10.5 Forward log
+
+Deterministic monitors are logged daily from P13 (`outputs/forward_log/monitors.csv`), model signals from P21 (`forward_log.csv`), committed to git so timestamps prove predictions preceded outcomes.
 
 ---
 
@@ -537,35 +753,37 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 6. **Logging.** `logging` with format `%(asctime)s %(levelname)s %(name)s run=%(run_id)s | %(message)s`, to console and `logs/<date>_<command>.log`.
 7. **Errors.** Fail loudly on schema violations; never silently impute. Missing values are explicit nulls plus `*_missing` indicator features.
 8. **Notebooks** are allowed only for exploration in `notebooks/` and never as the source of a reported number. Every reported number comes from a script and a run folder.
+9. **Language of outputs (v2.0, D-029).** Directional signal wording follows §4.21; banned everywhere: "guaranteed", "risk-free", "assured", "sure profit", return promises. Every brief, view and signal sheet carries "Model estimate for internal research. Not investment advice." A banned-word test runs over templates and rendered outputs.
+10. **Better alternatives (D-034).** Each phase walkthrough has a "Better alternatives considered" section; a proposal to change the planned method needs evidence, a short plan, and user approval, and is logged.
 
 ---
 
-## 13. Phase map and dependencies
+## 13. Phase map and dependencies (v2.0)
 
-| Phase | Title | Depends on | Typical effort [A] |
-|---|---|---|---|
-| P00 | Environment, repository and governance setup | — | 0.5–1 day |
-| P01 | Source verification and access probes | P00 | 2–3 days |
-| P02 | Reference data: universe, identifiers, calendars, NAV clocks | P01 | 2–3 days |
-| P03 | Incident and operational-event catalogue | P02 | 3–4 days |
-| P04 | US ETF data acquisition | P02 | 3–4 days |
-| P05 | India ETF data acquisition | P02 | 3–4 days |
-| P06 | Underlying, market-wide and FX data acquisition | P02 | 2–3 days |
-| P07 | Curation, alignment, point-in-time store and data quality | P03–P06 | 3–5 days |
-| P08 | Pricing layer | P07 | 2–3 days |
-| P09 | Labels: dislocation episodes and targets | P08 | 2–3 days |
-| P10 | Feature engineering: stress signals | P08 (not P09) | 4–6 days |
-| P11 | Evaluation harness, baselines and pre-registration | P09, P10 | 3–4 days |
-| P12 | Model development (development period only) | P11 | 4–5 days |
-| P13 | Explainability: root-cause tags and analogue finder | P12, P03 | 3–4 days |
-| P14 | US lockbox evaluation, sensitivity and event replays | P13 + MI-11 | 3–4 days |
-| P15 | India transfer test | P14 | 3–4 days |
-| P16 | Daily ETF Stress Brief and dashboard | P13 (P14/P15 for evidence views) | 3–5 days |
-| P17 | Final validation, verification, report and readiness | P14–P16 | 3–5 days |
+P00–P11 are VERIFIED (v1.2 plan) and reused. The old P12–P17 documents are archived in `archive/v2_breakdown_only_phases/` (D-031).
 
-P03, P04, P05 and P06 may run in parallel once P02 is accepted. P10 may start once P08 is accepted (it must not depend on labels).
+| Phase | Title | Depends on |
+|---|---|---|
+| P00–P11 | Foundation (environment, sources, reference data, catalogue, acquisition, PIT store, pricing, labels, features, harness) | — (VERIFIED) |
+| P12 | Pivot data probes and acquisition (futures, IBJA, rates, macro, COT, cost and contract reference tables, abrdn/Teucrium retry) | P11 |
+| P13 | Commodity pricing layer v2: gap waterfall, basis, fair-NAV roll-forward, monitors and forward log | P12 |
+| P14 | Targets v2: reversion, premium change, Layer-1, basis, multi-horizon breakdown, composite, trade outcomes | P13; MI-08 |
+| P15 | Features v2: basis, macro, positioning, Layer-1 drivers; feature-evidence report | P13 |
+| P16 | Evaluation and trading-backtest harness v2; baselines v2; pre-registration Part A v2 | P14, P15 |
+| P17 | Models: scorecard primary, challenger, per target × horizon; thresholds; Part B | P16 |
+| P18 | Explainability, reason codes, tags, analogues, narratives; appendix; MI-11 request | P17 |
+| P19 | Lockbox evaluation (US 2020+, India 2024+), replays, "where it works" | P18 + MI-11 |
+| P20 | Trading-signal backtest and business value | P19 |
+| P21 | Daily brief, signal sheet, dashboard, forward log | P18 (evidence views: P19, P20) |
+| P22 | Final validation, report, summary, management deck | P19–P21 |
 
-**Gate rule.** A phase may start only when every phase it depends on has status `VERIFIED` in `records/STATUS.md`, its acceptance report exists in `records/acceptance/`, and its walkthrough exists in `records/walkthroughs/`. The procedure is in the [process document](../process/Documentation_Logging_and_Phase_Gates.md).
+```
+P11 → P12 → P13 ─┬→ P14 ─┐
+                 └→ P15 ─┴→ P16 → P17 → P18 ─[MI-11]→ P19 → P20 ─┐
+                                          └────────→ P21 ─────────┴→ P22
+```
+
+**Gate rule.** A phase may start only when every phase it depends on is `VERIFIED` in `records/STATUS.md` with its acceptance report and walkthrough. Proposals under D-034 may change a later phase's content through a logged decision.
 
 ---
 
@@ -590,3 +808,4 @@ A phase is `VERIFIED` only when **all** of these hold:
 | 1.0 | 2026-11-17 | First edition | D-000 |
 | 1.1 | 2026-11-17 | §4.4: `LP_NAV` before 2026-04-01 is a notional delivery premium, not 0. §7: AMFI NAV `known_at` uses the upload timestamp | D-005, D-008 |
 | 1.2 | 2026-11-17 | §11: automation-first access; browser-like clients allowed for public files | D-010 |
+| 2.0 | 2026-12-17 | Revised direction after the Mirae Asset review: commodity-first tiers (§5), gap waterfall and fair NAV (§4.15), basis (§4.16), reversion/Layer-1/basis/composite targets (§4.17–§4.18), trades and costs (§4.19), multi-horizon levels (§4.20), signal states and language (§4.21, §12), four-way splits (§4.22), v2 parameters (§4.23), new tables and PIT rules (§6–§7), scorecard-first modelling (§8), evaluation incl. trading metrics and H-WHERE (§9), outputs (§10), phase map P12–P22 (§13) | D-027–D-034 |
