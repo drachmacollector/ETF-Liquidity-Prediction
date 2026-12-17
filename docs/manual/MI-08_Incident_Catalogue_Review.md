@@ -37,3 +37,7 @@ Do this review once, together with the items below:
 3. **New commodity and basis incidents** the agent proposes in P14 (T14.7), for example: March 2020 COMEX–London gold dislocation (EFP), April 2020 negative WTI and extreme contango, 2013 Indian gold domestic premium, October 2025 Indian silver domestic premium and MCX basis, January–February 2026 metals crash. For each: primary mechanism family (now also `BAS`, `MAC`, `POS`), dates, near-miss or not.
 
 Reply as before ("Approved as is" or a list of changes).
+
+## Outcome (17 Dec 2026)
+
+Done at the user's delegation by AI reviewers (GPT-6 Luna, re-checked by Claude): `reports/catalogue/MI08_review.md`, D-035, D-036. The user chose not to judge the labels personally; the rows are marked `ai_reviewed_user_delegated`.

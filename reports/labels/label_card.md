@@ -1,6 +1,6 @@
 # Label card (P09)
 
-Run `20261203-101121_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
+Run `20261217-153611_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
 
 ## 1. Definitions (System Specification §4.5–4.8, §4.10)
 
@@ -63,76 +63,78 @@ Timing-suspect shares are high where the NAV strike precedes the ETF close (gold
 
 ## 5. Top 20 episodes by |peak deviation|
 
-| episode_id        | group       | onset      | end        |   n_dd_days | direction   |   peak_dev_bps |   peak_prem_bps | structural   | timing_suspect   | incident_id                       |
-|:------------------|:------------|:-----------|:-----------|------------:|:------------|---------------:|----------------:|:-------------|:-----------------|:----------------------------------|
-| IN:INF247L01AU3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |        21538.5 |         23545.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL |
-| IN:INF769K01HP3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         6338.2 |          8342.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL |
-| IN:INF769K01HF4#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         4284.4 |          6248.9 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL |
-| US:USO#0          | US_COMM_FUT | 2020-04-07 | 2020-04-29 |          14 | PREMIUM     |         3620.9 |          3640.8 | False        | False            | INC-US-2020-USO                   |
-| IN:INF247L01AU3#3 | IN_INTL     | 2024-12-12 | 2025-03-06 |          59 | PREMIUM     |         2707.5 |          2383.9 | True         | False            | INC-IN-2024-INTL                  |
-| IN:INF769K01HF4#3 | IN_INTL     | 2024-11-11 | 2025-02-04 |          52 | PREMIUM     |         2629.4 |          2663.0 | True         | False            | INC-IN-2024-INTL                  |
-| IN:INF769K01HF4#1 | IN_INTL     | 2024-03-28 | 2024-06-11 |          48 | PREMIUM     |         2556.6 |          2626.2 | False        | False            | INC-IN-2024-INTL                  |
-| IN:INF769K01HP3#2 | IN_INTL     | 2024-11-06 | 2025-01-31 |          55 | PREMIUM     |         2437.5 |          2361.0 | True         | False            | INC-IN-2024-INTL                  |
-| IN:INF247L01AP3#8 | IN_INTL     | 2026-04-16 | 2026-07-13 |          60 | PREMIUM     |         2407.7 |          2766.7 | True         | False            | INC-IN-2024-INTL;INC-IN-2026-INTL |
-| IN:INF247L01AP3#5 | IN_INTL     | 2018-11-13 | 2019-02-06 |          60 | DISCOUNT    |        -2218.4 |          -299.9 | True         | False            |                                   |
-| IN:INF247L01AP3#7 | IN_INTL     | 2024-12-09 | 2025-03-03 |          60 | PREMIUM     |         2207.3 |          2195.2 | True         | False            | INC-IN-2024-INTL                  |
-| IN:INF204KB19I1#4 | IN_INTL     | 2018-05-24 | 2018-06-15 |          17 | PREMIUM     |         2150.7 |          2216.4 | False        | False            |                                   |
-| IN:INF247L01AU3#2 | IN_INTL     | 2024-07-10 | 2024-07-22 |           8 | PREMIUM     |         2052.2 |          2498.3 | False        | False            | INC-IN-2024-INTL                  |
-| IN:INF109KC1Y56#2 | IN_SILVER   | 2026-01-23 | 2026-02-03 |           8 | DISCOUNT    |        -2042.1 |         -2037.2 | False        | False            | INC-IN-2026-CRASH                 |
-| IN:INF204KC1402#3 | IN_SILVER   | 2026-01-23 | 2026-02-02 |           7 | DISCOUNT    |        -2038.0 |         -2036.2 | False        | False            | INC-IN-2026-CRASH                 |
-| IN:INF579M01BC3#2 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2017.4 |         -2036.0 | False        | False            | INC-IN-2026-CRASH                 |
-| IN:INF200KB1217#0 | IN_SILVER   | 2026-01-27 | 2026-02-03 |           7 | DISCOUNT    |        -2017.2 |         -1999.7 | False        | False            | INC-IN-2026-CRASH                 |
-| IN:INF247L01AP3#4 | IN_INTL     | 2016-11-21 | 2017-02-13 |          60 | PREMIUM     |         2015.5 |          1657.8 | True         | False            |                                   |
-| IN:INF174KA1ZD3#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           5 | DISCOUNT    |        -2004.7 |         -2000.1 | False        | False            | INC-IN-2026-CRASH                 |
-| IN:INF666M01OF4#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2001.6 |         -2010.9 | False        | False            | INC-IN-2026-CRASH                 |
+| episode_id        | group       | onset      | end        |   n_dd_days | direction   |   peak_dev_bps |   peak_prem_bps | structural   | timing_suspect   | incident_id                              |
+|:------------------|:------------|:-----------|:-----------|------------:|:------------|---------------:|----------------:|:-------------|:-----------------|:-----------------------------------------|
+| IN:INF247L01AU3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |        21538.5 |         23545.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF769K01HP3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         6338.2 |          8342.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF769K01HF4#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         4284.4 |          6248.9 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| US:USO#0          | US_COMM_FUT | 2020-04-07 | 2020-04-29 |          14 | PREMIUM     |         3620.9 |          3640.8 | False        | False            | INC-US-2020-USO;INC-US-2020-WTI-NEGATIVE |
+| IN:INF247L01AU3#3 | IN_INTL     | 2024-12-12 | 2025-03-06 |          59 | PREMIUM     |         2707.5 |          2383.9 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HF4#3 | IN_INTL     | 2024-11-11 | 2025-02-04 |          52 | PREMIUM     |         2629.4 |          2663.0 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HF4#1 | IN_INTL     | 2024-03-28 | 2024-06-11 |          48 | PREMIUM     |         2556.6 |          2626.2 | False        | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HP3#2 | IN_INTL     | 2024-11-06 | 2025-01-31 |          55 | PREMIUM     |         2437.5 |          2361.0 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF247L01AP3#8 | IN_INTL     | 2026-04-16 | 2026-07-13 |          60 | PREMIUM     |         2407.7 |          2766.7 | True         | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF247L01AP3#5 | IN_INTL     | 2018-11-13 | 2019-02-06 |          60 | DISCOUNT    |        -2218.4 |          -299.9 | True         | False            |                                          |
+| IN:INF247L01AP3#7 | IN_INTL     | 2024-12-09 | 2025-03-03 |          60 | PREMIUM     |         2207.3 |          2195.2 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF204KB19I1#4 | IN_INTL     | 2018-05-24 | 2018-06-15 |          17 | PREMIUM     |         2150.7 |          2216.4 | False        | False            |                                          |
+| IN:INF247L01AU3#2 | IN_INTL     | 2024-07-10 | 2024-07-22 |           8 | PREMIUM     |         2052.2 |          2498.3 | False        | False            | INC-IN-2024-INTL                         |
+| IN:INF109KC1Y56#2 | IN_SILVER   | 2026-01-23 | 2026-02-03 |           8 | DISCOUNT    |        -2042.1 |         -2037.2 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF204KC1402#3 | IN_SILVER   | 2026-01-23 | 2026-02-02 |           7 | DISCOUNT    |        -2038.0 |         -2036.2 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF579M01BC3#2 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2017.4 |         -2036.0 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF200KB1217#0 | IN_SILVER   | 2026-01-27 | 2026-02-03 |           7 | DISCOUNT    |        -2017.2 |         -1999.7 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF247L01AP3#4 | IN_INTL     | 2016-11-21 | 2017-02-13 |          60 | PREMIUM     |         2015.5 |          1657.8 | True         | False            |                                          |
+| IN:INF174KA1ZD3#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           5 | DISCOUNT    |        -2004.7 |         -2000.1 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF666M01OF4#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2001.6 |         -2010.9 | False        | False            | INC-IN-2026-CRASH                        |
 
 ## 6. Linking to the incident catalogue (T09.5)
 
 An episode links to an incident when its instrument is listed and the onset lies within [approx_onset − 10, approx_end + 10] trading days; to operational events with `effective_at` within [onset − 20, end + 5].
 
-| incident_id          | near_miss   | include_in_validation   |   matched_episodes | first_onset   | reason_if_unmatched                                                                                                                          |
-|:---------------------|:------------|:------------------------|-------------------:|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
-| INC-IN-2013-GOLD     | n           | y                       |                 26 | 2013-08-22    |                                                                                                                                              |
-| INC-IN-2020-COVID    | n           | y                       |                 29 | 2020-02-28    |                                                                                                                                              |
-| INC-IN-2022-INTL     | n           | y                       |                  4 | 2022-03-14    |                                                                                                                                              |
-| INC-IN-2024-INTL     | n           | y                       |                 25 | 2024-03-28    |                                                                                                                                              |
-| INC-IN-2025-SILVER   | n           | y                       |                 15 | 2025-10-06    |                                                                                                                                              |
-| INC-IN-2026-CRASH    | n           | y                       |                 22 | 2026-01-19    |                                                                                                                                              |
-| INC-IN-2026-INTL     | n           | y                       |                  5 | 2026-04-16    |                                                                                                                                              |
-| INC-US-2007-UNG-NOV  | y           | n                       |                  0 | NaT           | no valid premium rows in the window for US:UNG                                                                                               |
-| INC-US-2008-BOND     | n           | y                       |                 24 | 2008-09-18    |                                                                                                                                              |
-| INC-US-2009-UNG      | n           | y                       |                  1 | 2009-08-07    |                                                                                                                                              |
-| INC-US-2009-UNG-MAY  | y           | y                       |                  0 | NaT           | scale undefined: valid premiums exist but fewer than SCALE_MIN prior valid days (NAV history of US:UNG starts 2009-01-02)                    |
-| INC-US-2011-EGPT     | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:EGPT: excluded or no NAV history)                                                                     |
-| INC-US-2012-TVIX     | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (EXT:TVIX: excluded or no NAV history)                                                                    |
-| INC-US-2013-TAPER    | n           | y                       |                  1 | 2013-06-20    |                                                                                                                                              |
-| INC-US-2015-CHINA    | n           | y                       |                  0 | NaT           | no instrument in the pricing panel (US:ASHR: excluded or no NAV history)                                                                     |
-| INC-US-2015-GREK     | n           | y                       |                  0 | NaT           | scale undefined: valid premiums exist but fewer than SCALE_MIN prior valid days (NAV history of US:GREK starts 2015-04-13)                   |
-| INC-US-2020-BOND     | n           | y                       |                  7 | 2020-03-09    |                                                                                                                                              |
-| INC-US-2020-GOLD-EFP | y           | y                       |                  0 | NaT           | near miss: max |dev| 261 bps vs threshold 200 (1.31x) on 2020-03-13 (US:IAU); 8 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
-| INC-US-2020-USO      | n           | y                       |                  1 | 2020-04-07    |                                                                                                                                              |
-| INC-US-2021-SLV      | y           | y                       |                  0 | NaT           | near miss: max |dev| 548 bps vs threshold 409 (1.34x) on 2021-01-28 (US:SLV); 1 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
-| INC-US-2022-RUSSIA   | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:RSX, US:ERUS: excluded or no NAV history)                                                             |
-| INC-US-2022-WEAT     | y           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:WEAT: excluded or no NAV history)                                                                     |
-| INC-US-2025-SILVER   | y           | y                       |                  0 | NaT           | near miss: max |dev| 459 bps vs threshold 329 (1.39x) on 2025-10-17 (US:SLV); 2 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
-| INC-US-2026-METALS   | n           | y                       |                  0 | NaT           | near miss: max |dev| 1994 bps vs threshold 396 (5.04x) on 2026-01-30 (US:SLV); 14 DD day(s) in the window, fewer than PERSIST_MIN in one run |
+| incident_id              | near_miss   | include_in_validation   |   matched_episodes | first_onset   | reason_if_unmatched                                                                                                                          |
+|:-------------------------|:------------|:------------------------|-------------------:|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
+| INC-IN-2013-GOLD         | n           | y                       |                 26 | 2013-08-22    |                                                                                                                                              |
+| INC-IN-2020-COVID        | n           | y                       |                 29 | 2020-02-28    |                                                                                                                                              |
+| INC-IN-2022-INTL         | n           | y                       |                  4 | 2022-03-14    |                                                                                                                                              |
+| INC-IN-2024-INTL         | n           | y                       |                 25 | 2024-03-28    |                                                                                                                                              |
+| INC-IN-2025-SILVER       | n           | y                       |                 15 | 2025-10-06    |                                                                                                                                              |
+| INC-IN-2026-CRASH        | n           | y                       |                 22 | 2026-01-19    |                                                                                                                                              |
+| INC-IN-2026-INTL         | n           | y                       |                  5 | 2026-04-16    |                                                                                                                                              |
+| INC-US-2007-UNG-NOV      | y           | n                       |                  0 | NaT           | no valid premium rows in the window for US:UNG                                                                                               |
+| INC-US-2008-BOND         | n           | y                       |                 24 | 2008-09-18    |                                                                                                                                              |
+| INC-US-2009-UNG          | n           | y                       |                  1 | 2009-08-07    |                                                                                                                                              |
+| INC-US-2009-UNG-MAY      | y           | y                       |                  0 | NaT           | scale undefined: valid premiums exist but fewer than SCALE_MIN prior valid days (NAV history of US:UNG starts 2009-01-02)                    |
+| INC-US-2011-EGPT         | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:EGPT: excluded or no NAV history)                                                                     |
+| INC-US-2012-TVIX         | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (EXT:TVIX: excluded or no NAV history)                                                                    |
+| INC-US-2013-TAPER        | n           | y                       |                  1 | 2013-06-20    |                                                                                                                                              |
+| INC-US-2015-CHINA        | n           | y                       |                  0 | NaT           | no instrument in the pricing panel (US:ASHR: excluded or no NAV history)                                                                     |
+| INC-US-2015-GREK         | n           | y                       |                  0 | NaT           | scale undefined: valid premiums exist but fewer than SCALE_MIN prior valid days (NAV history of US:GREK starts 2015-04-13)                   |
+| INC-US-2020-BOND         | n           | y                       |                  7 | 2020-03-09    |                                                                                                                                              |
+| INC-US-2020-GOLD-EFP     | y           | y                       |                  0 | NaT           | near miss: max |dev| 261 bps vs threshold 200 (1.31x) on 2020-03-13 (US:IAU); 8 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
+| INC-US-2020-USO          | n           | y                       |                  1 | 2020-04-07    |                                                                                                                                              |
+| INC-US-2020-WTI-NEGATIVE | n           | y                       |                  2 | 2020-04-07    |                                                                                                                                              |
+| INC-US-2021-SLV          | y           | y                       |                  0 | NaT           | near miss: max |dev| 548 bps vs threshold 409 (1.34x) on 2021-01-28 (US:SLV); 1 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
+| INC-US-2022-RUSSIA       | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:RSX, US:ERUS: excluded or no NAV history)                                                             |
+| INC-US-2022-WEAT         | y           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:WEAT: excluded or no NAV history)                                                                     |
+| INC-US-2025-SILVER       | y           | y                       |                  0 | NaT           | near miss: max |dev| 459 bps vs threshold 329 (1.39x) on 2025-10-17 (US:SLV); 2 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
+| INC-US-2026-METALS       | n           | y                       |                  0 | NaT           | near miss: max |dev| 1994 bps vs threshold 396 (5.04x) on 2026-01-30 (US:SLV); 14 DD day(s) in the window, fewer than PERSIST_MIN in one run |
 
 ### Analogue anchors refined (onset − 1 trading day of the earliest linked episode)
 
-| incident_id        | anchor_before_run   | anchor     | episode_onset   |   onset_minus_approx_onset_tdays | review_in_MI08   |
-|:-------------------|:--------------------|:-----------|:----------------|---------------------------------:|:-----------------|
-| INC-US-2008-BOND   | 2008-09-17          | 2008-09-17 | 2008-09-18      |                               -9 | False            |
-| INC-US-2009-UNG    | 2009-08-06          | 2009-08-06 | 2009-08-07      |                               23 | True             |
-| INC-US-2013-TAPER  | 2013-06-19          | 2013-06-19 | 2013-06-20      |                                1 | False            |
-| INC-US-2020-BOND   | 2020-03-06          | 2020-03-06 | 2020-03-09      |                                0 | False            |
-| INC-US-2020-USO    | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -9 | False            |
-| INC-IN-2013-GOLD   | 2013-08-21          | 2013-08-21 | 2013-08-22      |                               21 | True             |
-| INC-IN-2020-COVID  | 2020-02-27          | 2020-02-27 | 2020-02-28      |                               -6 | False            |
-| INC-IN-2022-INTL   | 2022-03-11          | 2022-03-11 | 2022-03-14      |                               27 | True             |
-| INC-IN-2024-INTL   | 2024-03-27          | 2024-03-27 | 2024-03-28      |                               -1 | False            |
-| INC-IN-2025-SILVER | 2025-10-03          | 2025-10-03 | 2025-10-06      |                               -3 | False            |
-| INC-IN-2026-CRASH  | 2026-01-16          | 2026-01-16 | 2026-01-19      |                               -9 | False            |
-| INC-IN-2026-INTL   | 2026-04-15          | 2026-04-15 | 2026-04-16      |                              110 | True             |
+| incident_id              | anchor_before_run   | anchor     | episode_onset   |   onset_minus_approx_onset_tdays | review_in_MI08   |
+|:-------------------------|:--------------------|:-----------|:----------------|---------------------------------:|:-----------------|
+| INC-US-2008-BOND         | 2008-09-17          | 2008-09-17 | 2008-09-18      |                               -9 | False            |
+| INC-US-2009-UNG          | 2009-08-06          | 2009-08-06 | 2009-08-07      |                               23 | True             |
+| INC-US-2013-TAPER        | 2013-06-19          | 2013-06-19 | 2013-06-20      |                                1 | False            |
+| INC-US-2020-BOND         | 2020-03-06          | 2020-03-06 | 2020-03-09      |                                0 | False            |
+| INC-US-2020-USO          | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -9 | False            |
+| INC-IN-2013-GOLD         | 2013-08-21          | 2013-08-21 | 2013-08-22      |                               21 | True             |
+| INC-IN-2020-COVID        | 2020-02-27          | 2020-02-27 | 2020-02-28      |                               -6 | False            |
+| INC-IN-2022-INTL         | 2022-03-11          | 2022-03-11 | 2022-03-14      |                               27 | True             |
+| INC-IN-2024-INTL         | 2024-03-27          | 2024-03-27 | 2024-03-28      |                               -1 | False            |
+| INC-IN-2025-SILVER       | 2025-10-03          | 2025-10-03 | 2025-10-06      |                               -3 | False            |
+| INC-IN-2026-CRASH        | 2026-01-16          | 2026-01-16 | 2026-01-19      |                               -9 | False            |
+| INC-IN-2026-INTL         | 2026-04-15          | 2026-04-15 | 2026-04-16      |                              110 | True             |
+| INC-US-2020-WTI-NEGATIVE |                     | 2020-04-06 | 2020-04-07      |                               -8 | False            |
 
 Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have a data-detected onset more than 20 trading days from the catalogue's approximate onset (open-ended incidents link to any later episode); they are listed for the user's catalogue review (MI-08).
 
@@ -149,7 +151,7 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 | US:TUR#1     | US_INTL      | 2008-11-05 |           4 | DISCOUNT    |         -782.2 |
 | US:INDA#2    | US_INTL      | 2020-03-11 |           3 | DISCOUNT    |         -781.4 |
 | US:SLV#0     | US_COMM_PHYS | 2008-03-17 |           5 | DISCOUNT    |         -775.4 |
-| US:USL#1     | US_COMM_FUT  | 2020-04-15 |           6 | PREMIUM     |          734.4 |
+| US:SLV#2     | US_COMM_PHYS | 2011-09-22 |           4 | DISCOUNT    |         -701.7 |
 
 ### Largest Indian episodes not linked to an incident
 

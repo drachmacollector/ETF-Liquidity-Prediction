@@ -540,7 +540,7 @@ All tables carry `source` (string), `ingested_at` (UTC timestamp) and, where rel
 | `series_daily` | `series_id, date` | `value, unit, known_at` (all market/underlying/macro/FX series; catalogue in `reference/series_catalogue.csv`) |
 | `corporate_action` | `instrument_id, ex_date, type` | `ratio, applies_to ∈ {price, nav, both}, verified, source_url` |
 | `operational_event` | `event_id` | `instrument_id(s), type, effective_at, known_at, ended_at, ended_known_at, source_url, grade, notes` |
-| `incident` | `incident_id` | `name, market, instruments, mechanisms, approx_onset, peak_date, approx_end, magnitude_text, near_miss, grade, sources` |
+| `incident` | `incident_id` | `name, market, instruments, mechanisms, primary_family, approx_onset, peak_date, approx_end, magnitude_text, near_miss` (y = no persistent ETF price–NAV dislocation followed), `incident_layer` (ETF, BASIS, LAYER1, UNDERLYING; D-036), `grade, sources, review_status` |
 | `capacity` | `instrument_id, as_of` | `metric, value, unit, known_at, source_url` |
 | `duty` | `metal, effective_from` | `effective_to, bcd_pct, aidc_pct, other_pct, total_pct, verified, source_url` |
 | `band_regime` | `market, exchange, group, effective_from` | `effective_to, base_rule, band_init_pct, flex_step_pct, flex_max, verified, source_url` |

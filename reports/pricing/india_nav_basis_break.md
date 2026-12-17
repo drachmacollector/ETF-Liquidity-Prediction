@@ -4,8 +4,8 @@ Indian gold and silver ETF NAVs moved from LBMA-based import parity (plus a noti
 
 | era                    | group     |   days |   median |prem| bps |   p95 |prem| bps |   corr(ret_nav, ret_spot) |   corr(ret_nav, ret_parity) |   median Layer 1 bps |
 |:-----------------------|:----------|-------:|--------------------:|-----------------:|--------------------------:|----------------------------:|---------------------:|
-| after (domestic spot)  | IN_GOLD   |   3566 |                16.9 |             62.1 |                     0.959 |                       0.498 |                -22.2 |
-| after (domestic spot)  | IN_SILVER |   2481 |                20.6 |             84.1 |                     0.951 |                       0.433 |                -61.3 |
+| after (domestic spot)  | IN_GOLD   |   3566 |                16.9 |             62.1 |                     0.959 |                       0.498 |                -93.6 |
+| after (domestic spot)  | IN_SILVER |   2481 |                20.6 |             84.1 |                     0.951 |                       0.433 |                170.6 |
 | before (import parity) | IN_GOLD   |   5307 |                31.8 |            125.2 |                     0.927 |                       0.414 |                -49   |
 | before (import parity) | IN_SILVER |   3796 |                34.7 |            278   |                     0.885 |                       0.419 |                 95.6 |
 

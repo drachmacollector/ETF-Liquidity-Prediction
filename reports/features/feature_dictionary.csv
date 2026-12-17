@@ -47,9 +47,9 @@ f5_lead_corr60,STL,True,"IN,US",61.0,corr,ret_px; ret_nav,rolling 60-day correla
 f5_nav_unchanged_run,STL,True,"IN,US",20.0,days,nav_daily.nav,consecutive days NAV unchanged (capped 20),0.0,0.027100249280613022
 f5_post_strike_move_abs,STL,False,US,1.0,bps,pricing_panel.post_strike_move_bps,|underlying move between NAV strike and ETF close| (gold funds),0.9311127814016074,
 f5_unsched_closure_active,STL,True,"IN,US",1.0,flag,operational_event,active unscheduled market closure known by τ(t),0.0,0.0
-f6_lp_chg20,UND,True,"IN,US",25.0,bps,lp,change in f6_lp_med5 over 20 days,0.9313440523933919,0.7669586963665947
-f6_lp_med5,UND,True,"IN,US",5.0,bps,pricing_panel.lp_bps_med5; post_strike_move_bps,"Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)",0.9310286828591402,0.7571798427367965
-f6_lp_z,UND,True,"IN,US",255.0,z,lp,f6_lp_med5 standardised vs own 250,0.9319590229851829,0.7860274609447014
+f6_lp_chg20,UND,True,"IN,US",25.0,bps,lp,change in f6_lp_med5 over 20 days,0.9313440523933919,0.5249641308442677
+f6_lp_med5,UND,True,"IN,US",5.0,bps,pricing_panel.lp_bps_med5; post_strike_move_bps,"Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)",0.9310286828591402,0.5187120768842328
+f6_lp_z,UND,True,"IN,US",255.0,z,lp,f6_lp_med5 standardised vs own 250,0.9319590229851829,0.5371556360663359
 f6_nav_absret_max5,UND,True,"IN,US",5.0,pct,ret_nav,max |ret_nav| over 5 days,0.07770705323963355,0.1440938128712157
 f6_nav_dd20,UND,True,"IN,US",20.0,pct,nav,NAV drawdown from its 20-day high,0.07792255575470558,0.15533949454548368
 f6_nav_rv20,UND,True,"IN,US",21.0,ann. vol,ret_nav,realised volatility of NAV returns over 20 days (annualised),0.07901058064787414,0.14642630992553643

@@ -596,4 +596,4 @@ px_daily,IN:INF769K01HS7|2026-11-13,IN:INF769K01HS7,2026-11-13,gap_gt_25pct,warn
 px_daily,IN:INF769K01HS7|2026-11-16,IN:INF769K01HS7,2026-11-16,gap_gt_25pct,warn,close/NAV-1 = 40.2%; annotated: INC-IN-2024-INTL; INC-IN-2026-INTL,2026-01-01 00:00:00+00:00
 px_daily,IN:INF769K01HS7|2026-11-17,IN:INF769K01HS7,2026-11-17,gap_gt_25pct,warn,close/NAV-1 = 39.8%; annotated: INC-IN-2024-INTL; INC-IN-2026-INTL,2026-01-01 00:00:00+00:00
 px_daily,US:EWH|1997-10-28,US:EWH,1997-10-28,gap_gt_25pct,warn,close/NAV-1 = 32.9%; annotated: Asian financial crisis: Hong Kong market crash Oct 1997 (stale home-market prices vs US trading),2026-01-01 00:00:00+00:00
-px_daily,US:USO|2020-04-21,US:USO,2020-04-21,gap_gt_25pct,warn,close/NAV-1 = 36.4%; annotated: INC-US-2020-USO,2026-01-01 00:00:00+00:00
+px_daily,US:USO|2020-04-21,US:USO,2020-04-21,gap_gt_25pct,warn,close/NAV-1 = 36.4%; annotated: INC-US-2020-USO; INC-US-2020-WTI-NEGATIVE,2026-01-01 00:00:00+00:00

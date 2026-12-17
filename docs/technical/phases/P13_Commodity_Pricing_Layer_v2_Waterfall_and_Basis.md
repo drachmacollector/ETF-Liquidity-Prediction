@@ -29,7 +29,7 @@ Build the deterministic, explainable core that the Mirae panel asked for first: 
 
 ### T13.1 Gap waterfall (§4.15.1–§4.15.2)
 
-- Reuse `esw.pricing.layer1.layer1` and `daily_spot` for parity and domestic spot.
+- Reuse `esw.pricing.layer1.layer1` and `daily_spot` for parity and domestic spot. Duty rows from 2012 onwards are verified (D-036, education cess included to Feb 2018); optionally add per-unit (specific) duty support so Layer 1 extends before 17 Jan 2012 once those rows are confirmed (MI-09 D1).
 - Estimate metal per unit `k(i,t)` per §4.15.1; report schemes where it is unknown.
 - Daily levels table `data/derived/waterfall/waterfall_daily.parquet` (one row per Indian gold/silver ETF-day): `G, FX, duty, parity, D, D_s, F1, NAV, P, k` and the `wf_*` terms; reconciliation residual.
 - `esw.waterfall.attribute(instrument, t0, t1)` → contribution of each link to the log price change, plus the global and Indian price changes and the "disconnect".

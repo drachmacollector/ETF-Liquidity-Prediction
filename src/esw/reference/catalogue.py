@@ -14,7 +14,7 @@ import pandas as pd
 from esw.config import Settings, get_settings
 
 MECHANISMS = {f"M{i}" for i in range(1, 9)}
-FAMILIES = {"CRE", "STL", "UND", "LIQ", "DEM", "MKT"}
+FAMILIES = {"CRE", "STL", "UND", "LIQ", "DEM", "MKT", "BAS", "MAC", "POS"}
 DIRECTIONS = {"PREMIUM", "DISCOUNT", "BOTH"}
 GRADES = {"V", "R", "K", "A"}
 GROUPS = {
@@ -52,7 +52,16 @@ CAPACITY_METRICS = {
     "shares_outstanding_reported",
     "registration_type",
 }
-REVIEW_STATUS = {"pending_second_pass", "second_pass_done", "user_approved", "user_edited"}
+REVIEW_STATUS = {
+    "pending_second_pass",
+    "second_pass_done",
+    "user_approved",
+    "user_edited",
+    "ai_reviewed_user_delegated",  # MI-08 done by AI reviewers at the user's delegation (D-035, D-036)
+}
+# Which layer of the price chain the incident sits in (D-036). `near_miss` keeps its original meaning:
+# y = no persistent ETF price-NAV dislocation followed (ETF layer).
+INCIDENT_LAYERS = {"ETF", "BASIS", "LAYER1", "UNDERLYING"}
 
 
 @dataclass
@@ -130,6 +139,9 @@ def validate_incidents(df: pd.DataFrame, known: set[str], rep: CatalogueReport) 
             rep.errors.append(f"{w}: bad grade")
         if not r["sources"].strip():
             rep.errors.append(f"{w}: no source")
+        layers = [x for x in r.get("incident_layer", "").split(";") if x]
+        if not layers or set(layers) - INCIDENT_LAYERS:
+            rep.errors.append(f"{w}: bad incident_layer {r.get('incident_layer')!r}")
         if r["review_status"] not in REVIEW_STATUS:
             rep.errors.append(f"{w}: bad review_status")
         _check_ids(r["instrument_ids"], known, w, rep)

@@ -1,6 +1,6 @@
 # Feature dictionary (P10)
 
-Generated from the registry by `esw build features` (run `20261203-112710_features`). Features are point-in-time at τ(t) = 08:00 local on the next trading day. Missing values stay null with a family-level `<FAMILY>_missing` flag; no imputation.
+Generated from the registry by `esw build features` (run `20261217-162822_features`). Features are point-in-time at τ(t) = 08:00 local on the next trading day. Missing values stay null with a family-level `<FAMILY>_missing` flag; no imputation.
 
 ## Counts by family
 
@@ -68,9 +68,9 @@ Generated from the registry by `esw build features` (run `20261203-112710_featur
 | f5_nav_unchanged_run      | STL      | True   | IN,US     |     20.000 | days     | consecutive days NAV unchanged (capped 20)                                                                                                      |              0.000 |              0.027 |
 | f5_post_strike_move_abs   | STL      | False  | US        |      1.000 | bps      | |underlying move between NAV strike and ETF close| (gold funds)                                                                                 |              0.931 |            nan     |
 | f5_unsched_closure_active | STL      | True   | IN,US     |      1.000 | flag     | active unscheduled market closure known by τ(t)                                                                                                 |              0.000 |              0.000 |
-| f6_lp_chg20               | UND      | True   | IN,US     |     25.000 | bps      | change in f6_lp_med5 over 20 days                                                                                                               |              0.931 |              0.767 |
-| f6_lp_med5                | UND      | True   | IN,US     |      5.000 | bps      | Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)                                                          |              0.931 |              0.757 |
-| f6_lp_z                   | UND      | True   | IN,US     |    255.000 | z        | f6_lp_med5 standardised vs own 250                                                                                                              |              0.932 |              0.786 |
+| f6_lp_chg20               | UND      | True   | IN,US     |     25.000 | bps      | change in f6_lp_med5 over 20 days                                                                                                               |              0.931 |              0.525 |
+| f6_lp_med5                | UND      | True   | IN,US     |      5.000 | bps      | Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)                                                          |              0.931 |              0.519 |
+| f6_lp_z                   | UND      | True   | IN,US     |    255.000 | z        | f6_lp_med5 standardised vs own 250                                                                                                              |              0.932 |              0.537 |
 | f6_nav_absret_max5        | UND      | True   | IN,US     |      5.000 | pct      | max |ret_nav| over 5 days                                                                                                                       |              0.078 |              0.144 |
 | f6_nav_dd20               | UND      | True   | IN,US     |     20.000 | pct      | NAV drawdown from its 20-day high                                                                                                               |              0.078 |              0.155 |
 | f6_nav_rv20               | UND      | True   | IN,US     |     21.000 | ann. vol | realised volatility of NAV returns over 20 days (annualised)                                                                                    |              0.079 |              0.146 |

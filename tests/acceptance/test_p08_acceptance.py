@@ -32,7 +32,11 @@ def test_ac_08_5_locks(panel):
     i = panel[panel["market"] == "IN"]
     assert {"unknown", "unconstrained"} <= set(i["lock_class"])
     feb = i[(i["date"] == "2026-02-01") & (i["group"] == "IN_SILVER")]
-    assert (feb["lock_class_inferred"] == "inferred_locked").sum() >= 10
+    # Since MI-09 B3 (D-035) the 1 Feb 2026 regime is verified (T-1 NAV base), so these rows are classified
+    # by the specified rule instead of the inference: silver ETFs closed at the lower band limit at the day's low.
+    at_low_limit = ((feb["close"] / feb["band_limit_down"] - 1).abs() < 0.0025) & (feb["close"] <= feb["low"])
+    assert (at_low_limit & feb["lock_class"].isin(["near_band", "confirmed_locked"])).sum() >= 10
+    assert not (feb["lock_class"] == "unknown").any()
 
 
 def test_ac_08_6_reports():

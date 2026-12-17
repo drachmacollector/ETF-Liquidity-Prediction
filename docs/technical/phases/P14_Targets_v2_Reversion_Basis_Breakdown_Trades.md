@@ -67,7 +67,7 @@ If a gate fails: options memo (wider elevated definition from the pre-specified 
 
 ### T14.7 Catalogue additions (with MI-08)
 
-Propose catalogue rows for commodity/basis incidents (e.g. Mar 2020 COMEX–London EFP; Apr 2020 negative WTI and contango; 2013 India gold Layer 1; Oct 2025 India silver Layer 1/backwardation; Jan–Feb 2026 metals crash), P03 protocol, reviewed by the user in MI-08 before this phase closes.
+The MI-08 review (D-035, D-036) already covers Mar 2020 EFP, Apr 2020 negative WTI (new row), 2013 India gold, Oct 2025 India silver and the Jan–Feb 2026 crash, and added `incident_layer`. Remaining candidates: the March 2020 oil-fund premiums (USL, UGA, DBO episodes unlinked in P09) and any large unlinked episodes found in development data. Add them with the P03 protocol and a logged decision (the user has delegated catalogue judgement, D-036).
 
 ## 5. Deliverables
 

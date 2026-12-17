@@ -30,7 +30,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## calendar
 
-- Primary key: `market, date`; source: exchange_calendars; India: NSE bhavcopy presence for past dates; `known_at`: scheduled: known at all times; rows: 80,563
+- Primary key: `market, date`; source: exchange_calendars; India: NSE bhavcopy presence for past dates; `known_at`: scheduled: known at all times; rows: 80,536
 
 | Column | Type | Description |
 |---|---|---|
@@ -170,7 +170,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## incident
 
-- Primary key: `incident_id`; source: reference (P03); `known_at`: first_public_known_at; rows: 24
+- Primary key: `incident_id`; source: reference (P03); `known_at`: first_public_known_at; rows: 25
 
 | Column | Type | Description |
 |---|---|---|
@@ -187,6 +187,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 | `approx_end` | str |  |
 | `peak_magnitude_text` | str |  |
 | `near_miss` | str |  |
+| `incident_layer` | str |  |
 | `include_in_validation` | str |  |
 | `in_dev_period` | str |  |
 | `in_lockbox` | str |  |
@@ -218,7 +219,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## duty
 
-- Primary key: `metal, effective_from`; source: reference (Budget documents); `known_at`: known at all times; unverified rows unused; rows: 19
+- Primary key: `metal, effective_from`; source: reference (Budget documents); `known_at`: known at all times; unverified rows unused; rows: 21
 
 | Column | Type | Description |
 |---|---|---|
@@ -237,7 +238,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## band_regime
 
-- Primary key: `market, exchange, group, effective_from`; source: reference (exchange circulars); `known_at`: known at all times; rows: 16
+- Primary key: `market, exchange, group, effective_from`; source: reference (exchange circulars); `known_at`: known at all times; rows: 21
 
 | Column | Type | Description |
 |---|---|---|

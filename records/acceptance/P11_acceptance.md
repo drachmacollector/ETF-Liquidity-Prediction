@@ -63,3 +63,7 @@
 
 - Executing agent: Claude Code, 2026-12-03
 - User: MI-10 (optional) pending; Part A sign-off is part of MI-11 after P13
+
+## Update 2026-12-17
+
+AC-11.5 is now **PASS**: MI-10 was done through the 16 Dec 2026 Mirae Asset review (D-032). P11 status → **VERIFIED**. Part A v1 itself is superseded (D-031); the P11 harness is reused by P16.

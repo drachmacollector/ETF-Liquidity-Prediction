@@ -39,3 +39,7 @@
 
 - 89 of 107 source pages saved under `data/raw/catalogue_sources/` (gitignored, logged); 16 failed (Business Wire, etf.com 403; MOEX unreachable; morningstar 202). URLs and grades stay in the tables.
 - Pass 2 was a later re-read by the same agent, not blind to pass 1: the agreement statistic overstates independence (stated in the report).
+
+## Update 2026-12-17
+
+AC-03.5 is now **PASS**: MI-08 was completed (D-035, D-036; review by AI assistants at the user's delegation, `reports/catalogue/MI08_review.md`). P03 status → **VERIFIED**.

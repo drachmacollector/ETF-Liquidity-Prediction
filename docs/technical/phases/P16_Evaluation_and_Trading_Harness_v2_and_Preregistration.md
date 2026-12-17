@@ -51,7 +51,7 @@ All baselines on all v2 targets and horizons on both development splits; trading
 ### T16.6 Pre-registration Part A v2 (`config/pre_registration.md`)
 
 1. Archive v1 to `config/archive/pre_registration_v1_partA.md` (D-031).
-2. Write Part A v2 from `docs/process/templates/PRE_REGISTRATION_TEMPLATE.md` (v2): data and universe tiers; all target definitions and parameters (§4.17–§4.19, §4.23); splits and procedures; metrics and bootstrap; best baseline per target and metric (from T16.5); hypotheses H-REV, H-DPREM, H-BASIS, H-L1, H-BRK, H-TRADE, **H-WHERE**, H-EXPL, H-CASE with numeric pass criteria; robustness list; **contamination statement** (D-033); MI-14 input (or "not received; defaults are assumptions"); commitment text.
+2. Write Part A v2 from `docs/process/templates/PRE_REGISTRATION_TEMPLATE.md` (v2): data and universe tiers; all target definitions and parameters (§4.17–§4.19, §4.23); splits and procedures; metrics and bootstrap; best baseline per target and metric (from T16.5); hypotheses H-REV, H-DPREM, H-BASIS, H-L1, H-BRK, H-TRADE, **H-WHERE**, H-EXPL, H-CASE with numeric pass criteria; robustness list; **contamination statement** (D-033) and the catalogue-review provenance (AI-reviewed at the user's delegation, D-036, which weakens H-EXPL); MI-14 input (or "not received; defaults are assumptions"); commitment text.
 3. Hash; record as `D-P16-PREREG-A` in `records/DECISIONS.md`.
 
 H-WHERE pass criterion (to be finalised in Part A v2): the paired difference in PR-AUC skill over B1 on `rev_5` between core-tier commodity ETFs and monitor/control-tier ETFs has a 95% interval above zero, in each market's lockbox.

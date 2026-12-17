@@ -18,6 +18,7 @@ INC-US-2015-GREK,n,y,0,,,scale undefined: valid premiums exist but fewer than SC
 INC-US-2020-BOND,n,y,7,2020-03-09,US:AGG;US:BKLN;US:EMB;US:HYG;US:LQD;US:MUB,
 INC-US-2020-GOLD-EFP,y,y,0,,,"near miss: max |dev| 261 bps vs threshold 200 (1.31x) on 2020-03-13 (US:IAU); 8 DD day(s) in the window, fewer than PERSIST_MIN in one run"
 INC-US-2020-USO,n,y,1,2020-04-07,US:USO,
+INC-US-2020-WTI-NEGATIVE,n,y,2,2020-04-07,US:USL;US:USO,
 INC-US-2021-SLV,y,y,0,,,"near miss: max |dev| 548 bps vs threshold 409 (1.34x) on 2021-01-28 (US:SLV); 1 DD day(s) in the window, fewer than PERSIST_MIN in one run"
 INC-US-2022-RUSSIA,n,n,0,,,"no instrument in the pricing panel (US:RSX, US:ERUS: excluded or no NAV history)"
 INC-US-2022-WEAT,y,n,0,,,no instrument in the pricing panel (US:WEAT: excluded or no NAV history)

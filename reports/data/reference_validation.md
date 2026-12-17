@@ -8,8 +8,8 @@
 
 ## Warnings
 
-- duty_india: 11 row(s) verified = n (listed in MI-09)
-- band_regimes_india: 11 row(s) verified = n (listed in MI-09)
+- duty_india: 2 row(s) verified = n (listed in MI-09)
+- band_regimes_india: 7 row(s) verified = n (listed in MI-09)
 
 ## Checks run
 
@@ -18,8 +18,8 @@
 - symbol_history: schema OK (293 rows)
 - nav_clock: schema OK (158 rows)
 - corporate_actions_manual: schema OK (60 rows)
-- duty_india: schema OK (19 rows)
-- band_regimes_india: schema OK (16 rows)
+- duty_india: schema OK (21 rows)
+- band_regimes_india: schema OK (21 rows)
 - series_catalogue: schema OK (54 rows)
 - calendar_overrides_in: schema OK (29 rows)
 - T02.11-1 nav_clock coverage of included instruments

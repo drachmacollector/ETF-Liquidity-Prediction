@@ -133,9 +133,9 @@ For interpretation in P12, not for selection. No label is used here.
 | f6_nav_absret_max5        | IN       |   0.00214  |          nan        |             0.0141   |     0.0124   |      0.0188   |
 | f6_und_rv20_z             | IN       |  -0.222    |          nan        |            -0.212    |    -0.264    |     -0.243    |
 | f6_und_ret5               | IN       |   0.00236  |          nan        |             0.00315  |     0.00331  |      0.00351  |
-| f6_lp_med5                | IN       | nan        |          nan        |             0.395    |   nan        |    nan        |
-| f6_lp_chg20               | IN       | nan        |          nan        |             1.26     |   nan        |    nan        |
-| f6_lp_z                   | IN       | nan        |          nan        |             0.23     |   nan        |    nan        |
+| f6_lp_med5                | IN       | nan        |          nan        |            10.9      |   nan        |    nan        |
+| f6_lp_chg20               | IN       | nan        |          nan        |            -0.143    |   nan        |    nan        |
+| f6_lp_z                   | IN       | nan        |          nan        |             0.0382   |   nan        |    nan        |
 | f7_turnover_surge5        | IN       |   1.48     |          nan        |             1.25     |     1.31     |      1.26     |
 | f7_volume_surge1          | IN       |   1.02     |          nan        |             1.03     |     1.02     |      1.01     |
 | f7_ret_px5                | IN       |   0.00116  |          nan        |             0.00248  |     0.00373  |      0.00267  |
@@ -334,15 +334,15 @@ For interpretation in P12, not for selection. No label is used here.
 | f6_und_ret5               | bond               |  nan        | nan       |    0.00236  |   0.024    |     nan        | False           |
 | f6_und_ret5               | intl_equity        |    0.0032   |   0.0334  |    0.00351  |   0.0347   |       0.00896  | False           |
 | f6_und_ret5               | dom_equity         |    0.00374  |   0.0243  |    0.00331  |   0.0275   |       0.0164   | False           |
-| f6_lp_med5                | commodity_physical |    9.53     |  42       |    0.395    | 145        |       0.0976   | False           |
+| f6_lp_med5                | commodity_physical |    9.53     |  42       |   10.9      | 137        |       0.0158   | False           |
 | f6_lp_med5                | bond               |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_med5                | intl_equity        |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_med5                | dom_equity         |  nan        | nan       |  nan        | nan        |     nan        | False           |
-| f6_lp_chg20               | commodity_physical |   -1.8      |  53.1     |    1.26     | 152        |       0.0299   | False           |
+| f6_lp_chg20               | commodity_physical |   -1.8      |  53.1     |   -0.143    | 146        |       0.0166   | False           |
 | f6_lp_chg20               | bond               |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_chg20               | intl_equity        |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_chg20               | dom_equity         |  nan        | nan       |  nan        | nan        |     nan        | False           |
-| f6_lp_z                   | commodity_physical |   -0.0271   |   1.25    |    0.23     |   1.1      |       0.219    | False           |
+| f6_lp_z                   | commodity_physical |   -0.0271   |   1.25    |    0.0382   |   1.36     |       0.0501   | False           |
 | f6_lp_z                   | bond               |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_z                   | intl_equity        |  nan        | nan       |  nan        | nan        |     nan        | False           |
 | f6_lp_z                   | dom_equity         |  nan        | nan       |  nan        | nan        |     nan        | False           |
