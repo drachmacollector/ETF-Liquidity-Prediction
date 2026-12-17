@@ -32,6 +32,10 @@ runs/*/models/
 # Logs
 logs/
 
+# Raw stakeholder material (names third parties; summarised in docs/stakeholder/)
+docs/ETF early warning presentation.pdf
+docs/Meeting transcript*.md
+
 # OS
 desktop.ini
 Thumbs.db
