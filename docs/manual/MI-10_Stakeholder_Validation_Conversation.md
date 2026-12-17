@@ -27,3 +27,7 @@ A short note (bullet points are fine) in the chat or in `records/MANUAL_ACTIONS.
 ## What the agent does next
 
 Translates answers into proposed alert budgets and horizon emphasis, shows you the proposal, and on your approval writes them into pre-registration Part A (A4) with "Source: MI-10 conversation, <date>". If you skip MI-10, the defaults stand and the report says they are assumptions.
+
+## Outcome (17 Dec 2026)
+
+**Done.** The 16 Dec 2026 project review with Mirae Asset's Head of ETF Products, Quant Analyst and Head of ETF Sales served as this conversation (D-032). Summary: [`docs/stakeholder/Meeting_2026-12-16_Summary.md`](../stakeholder/Meeting_2026-12-16_Summary.md). Lead time and alert budgets were not discussed, so the defaults stay documented assumptions. The remaining questions (feasible trades, costs, signal wording, alert budgets, internal data) moved to [MI-14](MI-14_Mirae_Input_on_Trades_Costs_and_Signals.md).

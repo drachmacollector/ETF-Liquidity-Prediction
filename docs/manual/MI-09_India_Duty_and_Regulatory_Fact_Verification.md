@@ -21,3 +21,7 @@ Some official sites (CBIC, SEBI, exchanges) block automated reading or publish o
 ## What the agent does next
 
 Updates the rows (`verified = y` with your source URL, or leaves `n`), logs a decision for each correction, re-runs `esw reference validate`, and marks MI-09 VERIFIED. Rows still unconfirmed remain excluded from Layer 1 / lock classification and are listed in the limitations.
+
+## v2.0 additions: trading-cost rows (C-items)
+
+From P12, `reference/cost_schedule.csv` holds dated trading costs used to compute net P&L (System Specification §4.19.2). Rows the agent could only source from secondary reports are listed in `records/MANUAL_ACTIONS.md` under MI-09 as C1, C2, …, e.g. CTT on commodity futures and its 2026 change, STT on ETF units (gold/silver ETFs vs equity ETFs), exchange transaction charges by year, stamp duty on ETF purchases and futures, and SEBI fees. Reply in the same form: `C2: confirmed` or `C2: corrected to 0.0125% from 1 Apr 2026`, with the URL. Unverified rows stay at conservative values and every P&L result is also shown under a 2× cost stress.

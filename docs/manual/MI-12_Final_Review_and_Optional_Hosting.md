@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Needed by phase | P16 (brief wording, routing text); P17 (final report and summary sign-off) |
+| Needed by phase | P21 (brief, signal sheet and routing wording); P22 (final report, summary and management deck sign-off) |
 | Required or optional | Review: required. Hosting: optional |
 | Estimated user time | 45–90 minutes (review); 20 minutes (hosting) |
 
 ## Part A — Brief wording review (P16)
 
 1. Open the sample briefs in `outputs/samples/` (HTML in a browser).
-2. Read them as a Mirae ETF product, sales or compliance reader would. Check: Is anything worded like advice ("buy", "sell", "avoid")? Is anything unclear? Is the Mirae products box correct?
+2. Read them as a Mirae ETF product, sales or compliance reader would. Since D-029, directional signal wording ("sell/hedge candidate", "buy candidate") is allowed for internal use; check that every signal shows its track record, horizon and risks, that nothing promises returns ("guaranteed", "risk-free"), and that the Mirae products box is correct. Anything meant for clients needs Mirae compliance review.
 3. Open `config/routing.yaml` and check the "who acts" texts.
 4. Decide whether to show Mirae branding (logo files are archived in `archive/v0_early_drafts/old docs/`). Default: plain text only. Using the logo in anything shared outside Mirae is not advisable without permission.
 5. Reply with "Wording approved" or a list of edits.
@@ -25,7 +25,7 @@ Hosting makes the dashboard viewable by link. It requires the repository on GitH
 
 ## Part C — Final report and summary sign-off (P17)
 
-1. Read `reports/final/ETF_Stress_EWS_Summary_2page.md` (the pitch artefact) and skim the technical report.
+1. Read `reports/final/Summary_2page.md` and the management deck, and skim `reports/final/Technical_Report.md`.
 2. Check that the summary's claims match the report, that negative results are stated plainly, and that the tone suits the Mirae Asset audience.
 3. Reply "Final report approved" or list edits.
 

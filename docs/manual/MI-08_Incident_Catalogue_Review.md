@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Needed by phase | P03 (before P03 is VERIFIED) |
+| Needed by phase | P03; **entry condition of P14** (v2.0 plan; formerly of P12, D-016) |
 | Required or optional | Required |
 | Estimated user time | 45–90 minutes |
 
@@ -27,3 +27,13 @@ The incident catalogue's mechanism labels are the ground truth for testing the r
 ## What the agent does next
 
 Applies your changes, records each as a decision ("Decided by: user"), recomputes agreement statistics (agent vs user) for the report, and marks MI-08 VERIFIED. After this, the labels are only changed through a logged decision, and never after P12 begins.
+
+## v2.0 additions (17 Dec 2026)
+
+Do this review once, together with the items below:
+
+1. The two pass-1/pass-2 disagreements: INC-US-2022-RUSSIA (CRE vs STL) and INC-IN-2020-COVID (LIQ vs MKT).
+2. The three analogue-anchor shifts larger than 20 trading days (INC-US-2009-UNG, INC-IN-2013-GOLD, INC-IN-2026-INTL; `reports/labels/label_card.md` §6).
+3. **New commodity and basis incidents** the agent proposes in P14 (T14.7), for example: March 2020 COMEX–London gold dislocation (EFP), April 2020 negative WTI and extreme contango, 2013 Indian gold domestic premium, October 2025 Indian silver domestic premium and MCX basis, January–February 2026 metals crash. For each: primary mechanism family (now also `BAS`, `MAC`, `POS`), dates, near-miss or not.
+
+Reply as before ("Approved as is" or a list of changes).
