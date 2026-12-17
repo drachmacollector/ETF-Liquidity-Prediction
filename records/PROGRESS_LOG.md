@@ -82,4 +82,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Not done: no code, config or data changes. `config/pre_registration.md` (Part A v1) is untouched until P16 archives it (D-031).
 - Commits: several small commits pushed during the session (user instruction).
 - Next step: P12 (probe and acquire MCX futures, IBJA, rates, macro, COT; cost and contract reference tables; retry abrdn/Teucrium). Waiting on user: MI-08 (before P14), MI-09, MI-14 (optional, before P16).
+- Verification: a script checked that every requirement row in the traceability matrix points to an existing acceptance criterion, phase task and specification section (37 ACs, 37 tasks, 24 spec references, 31 rows) and that all markdown links resolve: no problems. Stale wording fixed in the Research Document (§6.4 language, §11.7 lockbox).
+- Environment: `esw` was not importable because the venv's editable install still pointed to the repository's old location (`D:\Code\Mirae\src`). Reinstalled with `uv pip install --python .venv/Scripts/python.exe -e . --no-deps` (only `.venv/` changed); `pytest -q tests/unit` → 163 passed.
 

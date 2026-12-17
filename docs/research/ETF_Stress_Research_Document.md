@@ -423,7 +423,7 @@ This section is the factual basis for the incident catalogue (built in phase P03
 
 ### 6.4 Compliance guardrails for the system itself [REC]
 
-- Internal decision support for product, sales and risk teams. Every output carries "Model estimate. Not investment advice." No buy/sell/hold language and no return forecasts.
+- Internal decision support for product, sales and risk teams. **v2.0 (D-029):** explicit internal trading signals are allowed ("Premium rich: sell/hedge candidate"), always with their out-of-sample track record, horizon and risks; no promises of returns ("guaranteed", "risk-free"); every output carries "Model estimate for internal research. Not investment advice." (v1.1 text: descriptive only, no buy/sell/hold language.)
 - Data are used for research only; terms of use for every source are recorded (MI-07). No redistribution of raw vendor data.
 - Anything shown to distributors or clients would need Mirae compliance review under SEBI's MF advertising and communication norms. [A]
 
@@ -674,7 +674,7 @@ Raw SHAP values over 60 features are unreadable for a product or sales team. Gro
 
 ### 11.7 Why a strict validation protocol
 
-The research question is whether warning is possible *in advance*. Any leakage invalidates the answer. The protocol therefore uses: a point-in-time data store with `known_at` timestamps; features computed only from data known at decision time; purged and embargoed walk-forward splits; hyper-parameter tuning only inside the development period; a **pre-registration** that freezes labels, thresholds, metrics and success criteria; and a **lockbox** (US data from 1 Jan 2020, all Indian data) opened once, after sign-off (MI-11).
+The research question is whether warning is possible *in advance*. Any leakage invalidates the answer. The protocol therefore uses: a point-in-time data store with `known_at` timestamps; features computed only from data known at decision time; purged and embargoed walk-forward splits; hyper-parameter tuning only inside the development period; a **pre-registration** that freezes labels, thresholds, metrics and success criteria; and a **lockbox** (US data from 1 Jan 2020, all Indian data; **v2.0, D-028:** Indian data from 1 Jan 2024) opened once, after sign-off (MI-11).
 
 ### 11.8 Why a template-generated brief, not an LLM brief
 
