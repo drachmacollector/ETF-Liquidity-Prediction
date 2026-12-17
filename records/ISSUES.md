@@ -43,12 +43,23 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Symptom: 72 US development onsets pass the P09 gate, but most lie in 2006–2009 (2008 bond crisis), which are training-only years. The 2010–2019 test folds hold 91 positive rows (about 20 onsets with a scored pre-onset row).
 - Impact: development-period event metrics and model-vs-baseline comparisons have wide intervals; P12 tuning on PR-AUC is noisy. The lockbox (30 onsets) carries most of the evidence.
 - Options: accept and report (CIs and onset counts beside every metric; done in P11 and stated in pre-registration A2); widening the universe would need new data (P01/P04) and a logged decision before P11 freezes. Decision for the user at MI-11.
+- Update 2026-12-17 (v2.0): mitigated by the revised direction. The new headline targets (premium, basis and Layer-1 reversion; trade outcomes) have far higher base rates, India now has its own development period (D-028), and breakdown onset remains a secondary, rare-event module. Power is re-checked by the P14 gates.
 
 ### I-008 — Cross-sectional z features used peers' late NAV [RESOLVED 2026-12-03]
 
 - Found by the future-injection test (T10.5) on Indian dates: `f7_peer_z_median`, `f7_peer_z_dispersion`, `f7_peer_share_absz_gt2` and `f8_breadth_absz_gt2` counted the z of other instruments whose NAV for t is published after τ(t).
 - Fix: those instruments are excluded from the cross-section (`nav_late`). Features rebuilt (run `20261203-*_features`, latest). US feature panel unchanged cell for cell, so the P11 baseline run and the Part A hash are unaffected; only Indian values moved.
 - The test now draws dates with at least the median cross-section and 5 Indian dates (>= 105 pairs).
+
+### I-009 — Pitch to Mirae differs from the build in several places [OPEN]
+- Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
+- Symptom: the 16 Dec 2026 deck promised probabilities for 1, 3 and 5 days, WATCH 15% / HIGH 30% levels, "or creations suspended" in the breakdown label, NAV roll-forward for stale NAVs, and SIVR/PPLT/PALL/EGPT/ASHR/VOO in the universe. The build has H = 5 only, an onset base rate (0.11%) at which 15–30% probabilities essentially never occur, op events only as secondary labels, a gold-only post-strike adjustment, and those six ETFs excluded.
+- Resolution plan: every item is mapped in `docs/stakeholder/Pitch_Deck_Summary.md` §2 and `Requirements_Traceability.md` (P01–P08) to a phase and acceptance criterion; P22 audits them. Closed when P22 AC-22.4 passes.
+
+### I-010 — Indian 2024+ data were partly examined before the India lockbox was defined [OPEN]
+- Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
+- Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
+- Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Stays open until P19 reports it.
 
 ## Resolved
 

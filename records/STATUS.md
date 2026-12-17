@@ -2,10 +2,11 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-03 — P09, P10 VERIFIED; P11 VERIFIED_WITH_PENDING (MI-10). Next phase P12 is blocked on MI-08 (D-016).
-**Current phase:** P12 (model development), not started: entry condition MI-08 outstanding
-**Waiting on user:** MI-08 (incident label review + three anchor shifts; entry condition of P12, D-016), MI-09 (11 India duty/band facts), MI-10 (optional: alert budgets, or "skipped"). Automation first (D-010).
-**Commit policy:** commit and push after every verified phase, simple messages (D-003).
+**Last updated:** 2026-12-17 — Plan revised after the Mirae Asset review (documentation set v2.0; D-027–D-034). P00–P11 unchanged and reused. Next phase: P12 (new data).
+**Current phase:** P12 (pivot data probes and acquisition), not started; it does not wait on any manual item.
+**Waiting on user:** MI-08 (catalogue review incl. new commodity incidents; entry condition of **P14**), MI-09 (11 duty/band facts; cost rows C1… added in P12), MI-14 (optional, recommended before the P16 freeze: Mirae input on trades, costs, signal wording, alert budgets). MI-10 done via the 16 Dec meeting (D-032). Possibly MI-13 in P12 if MCX/IBJA history cannot be automated.
+**Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
+**Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
 ## Phases
 
@@ -14,7 +15,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P00 | Environment, repository and governance | VERIFIED | 2026-11-17 | 2026-11-17 | 2026-11-17 | [P00](walkthroughs/P00_walkthrough.md) | [P00](acceptance/P00_acceptance.md) | | 47 tests pass; uv env (D-001) |
 | P01 | Source verification and access probes | VERIFIED | 2026-11-17 | 2026-11-17 | 2026-11-17 | [P01](walkthroughs/P01_walkthrough.md) | [P01](acceptance/P01_acceptance.md) | | 65 tests pass; D-005–D-009; I-001–I-005 |
 | P02 | Reference data: universe, identifiers, calendars | VERIFIED | 2026-11-17 | 2026-11-18 | 2026-11-18 | [P02](walkthroughs/P02_walkthrough.md) | [P02](acceptance/P02_acceptance.md) | | 100 tests pass; D-010–D-014; MI-09 requested |
-| P03 | Incident and operational-event catalogue | VERIFIED_WITH_PENDING | 2026-11-18 | 2026-11-18 | 2026-11-18 | [P03](walkthroughs/P03_walkthrough.md) | [P03](acceptance/P03_acceptance.md) | MI-08 gates P12 (D-016) | 24 incidents, 48 events, 596 capacity rows |
+| P03 | Incident and operational-event catalogue | VERIFIED_WITH_PENDING | 2026-11-18 | 2026-11-18 | 2026-11-18 | [P03](walkthroughs/P03_walkthrough.md) | [P03](acceptance/P03_acceptance.md) | MI-08 gates P14 (D-016; v2.0 phase map) | 24 incidents, 48 events, 596 capacity rows |
 | P04 | US ETF data acquisition | VERIFIED | 2026-11-18 | 2026-11-18 | 2026-11-18 | [P04](walkthroughs/P04_walkthrough.md) | [P04](acceptance/P04_acceptance.md) | | 38 US included; D-015 |
 | P05 | India ETF data acquisition | VERIFIED | 2026-11-18 | 2026-11-18 | 2026-11-18 | [P05](walkthroughs/P05_walkthrough.md) | [P05](acceptance/P05_acceptance.md) | | 4,918 bhavcopies 2007-2026 |
 | P06 | Underlying, market-wide and FX data | VERIFIED | 2026-11-18 | 2026-11-18 | 2026-11-18 | [P06](walkthroughs/P06_walkthrough.md) | [P06](acceptance/P06_acceptance.md) | | 49 series; D-017 |
@@ -22,23 +23,32 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P08 | Pricing layer | VERIFIED | 2026-11-19 | 2026-11-19 | 2026-11-19 | [P08](walkthroughs/P08_walkthrough.md) | [P08](acceptance/P08_acceptance.md) |  | 315k rows; D-019, D-020 |
 | P09 | Labels: episodes and targets | VERIFIED | 2026-11-19 | 2026-12-03 | 2026-12-03 | [P09](walkthroughs/P09_walkthrough.md) | [P09](acceptance/P09_acceptance.md) | | Gate passed 72/30/277; D-021, D-024 |
 | P10 | Feature engineering | VERIFIED | 2026-11-19 | 2026-12-03 | 2026-12-03 | [P10](walkthroughs/P10_walkthrough.md) | [P10](acceptance/P10_acceptance.md) | | 93 features (69 core); D-022, D-023 |
-| P11 | Evaluation harness, baselines, pre-registration A | VERIFIED_WITH_PENDING | 2026-12-03 | 2026-12-03 | 2026-12-03 | [P11](walkthroughs/P11_walkthrough.md) | [P11](acceptance/P11_acceptance.md) | MI-10 (optional) | Part A hashed; D-026; I-007 |
-| P12 | Model development, pre-registration B | NOT_STARTED | | | | | | MI-08 (D-016) | |
-| P13 | Explainability: tags, reasons, analogues | NOT_STARTED | | | | | | | Requests MI-11 |
-| P14 | US lockbox evaluation and replays | NOT_STARTED | | | | | | | Hard gate: MI-11 |
-| P15 | India transfer test | NOT_STARTED | | | | | | | |
-| P16 | Daily Stress Brief and dashboard | NOT_STARTED | | | | | | | MI-12 (wording) |
-| P17 | Final validation and readiness | NOT_STARTED | | | | | | | MI-12 (sign-off) |
+| P11 | Evaluation harness, baselines, pre-registration A | VERIFIED_WITH_PENDING | 2026-12-03 | 2026-12-03 | 2026-12-03 | [P11](walkthroughs/P11_walkthrough.md) | [P11](acceptance/P11_acceptance.md) | MI-10 done (D-032) | Part A v1 hashed, superseded by D-031; D-026; I-007 |
+| P12 | Pivot data probes and acquisition (futures, street spot, rates, macro, costs) | NOT_STARTED | | | | | | | v2.0 plan; may request MI-13 |
+| P13 | Commodity pricing v2: waterfall, basis, fair NAV, monitors | NOT_STARTED | | | | | | | Starts the forward log |
+| P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | NOT_STARTED | | | | | | MI-08 (entry condition) | |
+| P15 | Features v2: basis, macro, positioning; feature evidence | NOT_STARTED | | | | | | | Parallel with P14 |
+| P16 | Evaluation and trading harness v2; pre-registration A v2 | NOT_STARTED | | | | | | | MI-14 recommended before freeze |
+| P17 | Models: scorecard primary, challenger; thresholds; Part B | NOT_STARTED | | | | | | | |
+| P18 | Explainability: reasons, tags, analogues, narratives | NOT_STARTED | | | | | | | Requests MI-11 |
+| P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | NOT_STARTED | | | | | | | Hard gate: MI-11 |
+| P20 | Trading-signal backtest and business value | NOT_STARTED | | | | | | | |
+| P21 | Daily brief, signal sheet, dashboard, forward log | NOT_STARTED | | | | | | | MI-12 (wording) |
+| P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
+
+Superseded plan rows (v1.2 P12–P17: model development, explainability, US lockbox, India transfer, brief/dashboard, final validation) were never started; their documents are archived (D-031).
 
 ## Key frozen artefacts (filled as they are created)
 
 | Artefact | Value | Recorded in |
 |---|---|---|
 | `DATA_CUTOFF` | 2026-11-16 | P07 |
-| Pre-registration Part A hash | `b9930d16fbd196a23cd53243ae608fe9b9032e57d9e2ba26c6433c979dd952a7` | D-P11-PREREG-A |
-| Pre-registration Part B hash | — | D-P12-PREREG-B |
-| Pre-registration final hash | — | D-P13-PREREG-EXPL |
+| Pre-registration Part A v1 hash (superseded, never signed; D-031) | `b9930d16fbd196a23cd53243ae608fe9b9032e57d9e2ba26c6433c979dd952a7` | D-P11-PREREG-A |
+| Pre-registration Part A v2 hash | — | D-P16-PREREG-A |
+| India split | dev ≤ 2023-12-31; lockbox ≥ 2024-01-01 | D-028 |
+| Pre-registration Part B hash | — | D-P17-PREREG-B |
+| Pre-registration final hash | — | D-P18-PREREG-EXPL |
 | MI-11 sign-off date | — | MANUAL_ACTIONS |
-| Lockbox run ID | — | P14 |
-| India transfer run ID | — | P15 |
-| Production model IDs | — | P16 |
+| Lockbox run IDs (US, India) | — | P19 |
+| Trading backtest run IDs | — | P20 |
+| Production model IDs | — | P21 |

@@ -64,4 +64,4 @@ Logged decision amending a section → frozen pre-registration → System Specif
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-17 | First full documentation set for the revised direction; v0/v1 material archived |
-| 2.0 | 2026-12-17 | Commodity-first revision after the Mirae Asset review: stakeholder documents, Research Document v2.0, System Specification v2.0, phases P12–P22 (old P12–P17 archived), MI-13, MI-14, process rules | D-027–D-034 |
+| 2.0 | 2026-12-17 | Commodity-first revision after the Mirae Asset review: stakeholder documents, Research Document v2.0, System Specification v2.0, phases P12–P22 (old P12–P17 archived), MI-13, MI-14, process rules (D-027–D-034) |
