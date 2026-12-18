@@ -94,3 +94,9 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Not committed in this session: the user commits manually.
 - Next: P12. Nothing blocks it; MI-14 optional before the P16 freeze.
 - Tests: full suite 233 passed, 1 failed before the fix: `test_ac_08_5_locks` expected inferred locks on 1 Feb 2026, which only exist when the band rule is unknown; the rule is now verified (MI-09 B3), so the test now checks the specified classification (14 silver ETFs closed at the verified lower limit at the day's low, `near_band`). Opened OQ-39 on whether such closes should count as locked. `ruff check .` clean.
+
+## 2026-12-18 — Repository review (cloud session, no data)
+- Reviewed records, code, tests and plans P12–P22 in a cloud copy without `data/` (data stay on the user's laptop). Report: `reports/review/2026-12-18_repo_review.md`.
+- Checks: `ruff check` and `ruff format --check` clean; unit tests 162 passed, 1 skipped (locked versions); data-dependent acceptance tests fail only for missing data; reference and catalogue validation 0 errors; no broken markdown links.
+- Findings: the evaluation guard does not yet encode the India dev/lockbox split (blocks all Indian rows); data-dependent tests fail instead of skipping without data; `lxml` undeclared; pandas `dayofweek` deprecation; stale notes; v2 parameters not in settings. Data gaps: GOLDBEES NAV from 2016-11 only, IDBIGOLD NAV from 2023-07 only; Mirae gold/silver ETFs have < 1 year in the India development period.
+- Nothing changed in code, data or definitions. Next: user decides which proposed groups (A–E) to do from the cloud session.
