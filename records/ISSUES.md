@@ -22,6 +22,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Impact: GOLDBEES, the largest gold ETF, lacks NAV before Nov 2016 unless predecessor codes are found. Nine other gold ETFs cover 2007–2011 onwards.
 - Plan: P02 searches AMFI snapshots for predecessor scheme codes by name.
 - Update 2026-11-17 (P02): NSE bhavcopies show the predecessor ISINs (GOLDBEES INF732E01102 until 2019-12-19; NIFTYBEES INF732E01011; BANKBEES INF732E01078; HNGSNGBEES INF732E01227); they are in `symbol_history.isin`. The same pattern affects LICMFGOLD (IDBI Gold ETF ISIN INF397L01554 until 2026-03-05) and other merged funds. The AMFI 2010 snapshot does not carry these ISINs, so the old AMFI codes are still unknown. P05: look up the predecessor ISINs in AMFI `all_for_date` snapshots (e.g., 2012, 2015, 2018) and stitch NAV histories; until then pre-2016 BeES NAV is missing. Prices are unaffected (bhavcopy by ISIN/symbol, from 2007).
+- Update 2026-12-18: predecessor AMFI codes found in AMFI's daily NAV history report (GOLDBEES 105085 → 115744 → 140088; IDBI Gold 115939 → LIC MF 151961; the other BeES likewise). `reference/amfi_code_history.csv` and `esw ingest-in-nav-history` join them (D-037). Closes when the laptop rebuild confirms the curated NAV coverage.
 
 ### I-004 — Unit splits in Indian gold ETFs [OPEN]
 - Found: 2026-11-17 · Phase: P01 · Severity: medium
