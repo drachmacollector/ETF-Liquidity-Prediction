@@ -254,6 +254,53 @@ def parse_mfapi(raw: bytes) -> pd.DataFrame:
     return df[["amfi_scheme_code", "isin_growth", "date", "nav"]].sort_values("date").reset_index(drop=True)
 
 
+_BAD_NAV = {"", "N.A.", "NA", "#N/A", "#DIV/0!", "B.C.", "B. C."}
+
+
+def parse_amfi_nav_report(raw: bytes) -> pd.DataFrame:
+    """AMFI `DownloadNAVHistoryReport_Po.aspx` text: semicolon rows under category/AMC header lines.
+
+    Two layouts (detected from the header line):
+    * to 22 Aug 2025: Scheme Code;Scheme Name;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;
+      Net Asset Value;Repurchase Price;Sale Price;Date
+    * from 25 Aug 2025: Scheme Code;NAV Name;Plan;Option;ISIN Div Payout/ISIN Growth;
+      ISIN Div Reinvestment;Net Asset Value;Date
+    Invalid NAV strings (`N.A.`, `#N/A`, `B.C.`, ...) become NaN; rows are otherwise unchanged.
+    """
+    text = raw.decode("utf-8", errors="replace")
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("Scheme Code"):
+        return pd.DataFrame(
+            columns=["amfi_scheme_code", "scheme_name", "isin_growth", "isin_reinv", "nav", "date"]
+        )
+    header = [h.strip() for h in lines[0].split(";")]
+    new_layout = "NAV Name" in header
+    i_name = 1
+    i_isin1, i_isin2 = (4, 5) if new_layout else (2, 3)
+    i_nav = header.index("Net Asset Value")
+    rows = []
+    for line in lines[1:]:
+        parts = line.strip().split(";")
+        if len(parts) < len(header) or not parts[0].strip().isdigit():
+            continue
+        nav_s = parts[i_nav].strip()
+        rows.append(
+            {
+                "amfi_scheme_code": int(parts[0]),
+                "scheme_name": parts[i_name].strip(),
+                "isin_growth": parts[i_isin1].strip() or None,
+                "isin_reinv": parts[i_isin2].strip() or None,
+                "nav": None if nav_s in _BAD_NAV else pd.to_numeric(nav_s, errors="coerce"),
+                "date": pd.to_datetime(parts[-1].strip(), format="%d-%b-%Y", errors="coerce"),
+            }
+        )
+    df = pd.DataFrame(
+        rows, columns=["amfi_scheme_code", "scheme_name", "isin_growth", "isin_reinv", "nav", "date"]
+    )
+    df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
+    return df
+
+
 # --------------------------------------------------------------------------- market series
 def parse_fred_csv(raw: bytes) -> pd.DataFrame:
     """FRED `fredgraph.csv`: observation_date, <SERIES>; '.' and blanks are missing."""

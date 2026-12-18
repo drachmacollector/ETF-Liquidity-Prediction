@@ -72,6 +72,7 @@ TYPES: dict[str, dict[str, str]] = {
     },
     "series_catalogue": {"publication_lag_days": "int", "start_expected": "date"},
     "calendar_overrides_in": {"date": "date"},
+    "amfi_code_history": {"amfi_scheme_code": "int", "valid_from": "date", "valid_to": "date"},
 }
 
 
@@ -297,6 +298,22 @@ SCHEMAS: dict[str, DataFrameSchema] = {
             "verified": Column(str, Check.isin(YN)),
             "source_url": Column(str),
         },
+        strict=False,
+    ),
+    "amfi_code_history": DataFrameSchema(
+        {
+            "instrument_id": Column(str, Check.str_matches(r"^IN:")),
+            "amfi_scheme_code": Column(int, Check.gt(0), unique=True),
+            "scheme_name_at_source": Column(str),
+            "isin_at_source": Column(str, nullable=True),
+            "valid_from": Column(DATE),
+            "valid_to": Column(DATE, nullable=True),
+            "link_evidence": Column(str),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str),
+            "notes": Column(str, nullable=True),
+        },
+        checks=[_unique(["instrument_id", "valid_from"]), _ordered("valid_from", "valid_to")],
         strict=False,
     ),
 }

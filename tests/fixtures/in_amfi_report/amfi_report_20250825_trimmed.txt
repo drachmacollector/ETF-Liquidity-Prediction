@@ -1,0 +1,7 @@
+Scheme Code;NAV Name;Plan;Option;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Net Asset Value;Date
+
+153780;Motilal Oswal Gold ETF;;;INF247L01FY4;;99.9960;25-Aug-2025
+
+Nippon India Mutual Fund
+140088;Nippon India ETF Gold BeES;Direct Plan;;INF204KB17I5;;82.5345;25-Aug-2025
+151416;Mirae Asset Gold ETF;;;INF769K01JP9;;97.9838;25-Aug-2025

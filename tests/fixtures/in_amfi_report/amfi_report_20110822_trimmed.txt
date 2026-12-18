@@ -1,0 +1,4 @@
+Scheme Code;Scheme Name;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Net Asset Value;Repurchase Price;Sale Price;Date
+
+115744;Goldman Sachs Gold Exchange Traded Scheme (GS Gold BeES);INF732E01102;;2701.8420;2701.8420;2701.8420;22-Aug-2011
+106193;KOTAK GOLD ETF;INF174KA1HJ8;;2712.1862;2712.1862;2712.1862;22-Aug-2011

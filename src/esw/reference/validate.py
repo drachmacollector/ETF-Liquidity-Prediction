@@ -181,6 +181,42 @@ def cross_checks(t: dict[str, pd.DataFrame], rep: Report) -> None:
         _periods_ok(t["band_regimes_india"], ["exchange", "group"], "band_regimes_india", rep)
     rep.info.append("T02.11-6 duty and band-regime periods contiguous and non-overlapping")
 
+    # 7. AMFI scheme-code history (predecessor codes of merged or transferred schemes; I-003)
+    if "amfi_code_history" in t:
+        ach = t["amfi_code_history"]
+        known = set(ind["instrument_id"])
+        current = ind.dropna(subset=["amfi_scheme_code"]).set_index("instrument_id")["amfi_scheme_code"]
+        for iid, g in ach.sort_values("valid_from").groupby("instrument_id"):
+            if iid not in known:
+                rep.errors.append(f"amfi_code_history: unknown instrument {iid}")
+                continue
+            g = g.reset_index(drop=True)
+            for i in range(1, len(g)):
+                prev_to = g.loc[i - 1, "valid_to"]
+                if pd.isna(prev_to) or g.loc[i, "valid_from"] <= prev_to:
+                    rep.errors.append(
+                        f"amfi_code_history {iid}: overlapping code periods at {g.loc[i, 'valid_from'].date()}"
+                    )
+            last = g.iloc[-1]
+            if pd.notna(last["valid_to"]) or int(last["amfi_scheme_code"]) != int(current.get(iid, -1)):
+                rep.errors.append(
+                    f"amfi_code_history {iid}: last period must be open and use the current AMFI code"
+                )
+            others = set(ind["amfi_scheme_code"].dropna().astype(int)) - {int(current.get(iid, -1))}
+            clash = set(g["amfi_scheme_code"].astype(int)) & others
+            if clash:
+                rep.errors.append(
+                    f"amfi_code_history {iid}: code(s) {sorted(clash)} belong to another instrument"
+                )
+        nv = int((ach["verified"] == "n").sum())
+        if nv:
+            rep.warnings.append(
+                f"amfi_code_history: {nv} link(s) verified = n (check on the laptop against NSE prices)"
+            )
+    rep.info.append(
+        "T02.11-7 AMFI code history: known instruments, non-overlapping, ends with the current code"
+    )
+
     # unverified rows (MI-09)
     for name in ("duty_india", "band_regimes_india"):
         if name in t:

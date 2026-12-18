@@ -1,6 +1,6 @@
 # Reference validation
 
-**Result:** reference validation: 0 error(s), 2 warning(s)
+**Result:** reference validation: 0 error(s), 3 warning(s)
 
 ## Errors
 
@@ -8,6 +8,7 @@
 
 ## Warnings
 
+- amfi_code_history: 4 link(s) verified = n (check on the laptop against NSE prices)
 - duty_india: 2 row(s) verified = n (listed in MI-09)
 - band_regimes_india: 7 row(s) verified = n (listed in MI-09)
 
@@ -22,6 +23,7 @@
 - band_regimes_india: schema OK (21 rows)
 - series_catalogue: schema OK (54 rows)
 - calendar_overrides_in: schema OK (29 rows)
+- amfi_code_history: schema OK (17 rows)
 - T02.11-1 nav_clock coverage of included instruments
 - T02.11-2 one AMFI code and at least one NSE symbol per included Indian instrument
 - T02.11-3 no shared NSE symbol on the same date
@@ -35,3 +37,4 @@
 - gate IN_INTL: 6 included (min 3) PASS
 - T02.11-5 feasibility gate
 - T02.11-6 duty and band-regime periods contiguous and non-overlapping
+- T02.11-7 AMFI code history: known instruments, non-overlapping, ends with the current code
