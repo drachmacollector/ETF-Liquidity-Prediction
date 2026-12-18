@@ -1,0 +1,4 @@
+Scheme Code;Scheme Name;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Net Asset Value;Repurchase Price;Sale Price;Date
+
+102340;GCF-Plan C-Growth;;;N.A.;N.A.;N.A.;07-Jan-2008
+105085;Gold Benchmark Exchange Traded Scheme (Gold BeES);;;1093.9257 ;1093.9257 ;1093.9257 ;07-Jan-2008

@@ -1,0 +1,7 @@
+Scheme Code;Scheme Name;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Net Asset Value;Repurchase Price;Sale Price;Date
+
+
+
+Benchmark Mutual Fund
+105085;Gold Benchmark Exchange Traded Scheme (Gold BeES);;;944.0906;944.0906;944.0906;20-Mar-2007
+104620;SBI DEBT FUND SERIES-90 DAYS- 7-DIVIDEND;;;10.1957;10.1957;N.A.;20-Mar-2007

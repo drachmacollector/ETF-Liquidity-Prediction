@@ -214,6 +214,46 @@ def catalogue_validate() -> None:
         raise typer.Exit(code=1)
 
 
+@app.command("ingest-in-nav-history")
+def ingest_in_nav_history_cmd(
+    mirror: bool = typer.Option(
+        False, "--mirror", help="Read pre-2010 daily reports from the public GitHub mirror instead of AMFI."
+    ),
+    skip_report: bool = typer.Option(False, "--skip-report", help="Do not fetch pre-2010 daily reports."),
+) -> None:
+    """I-003 / D-037: fetch NAVs of predecessor AMFI codes (reference/amfi_code_history.csv) and re-stage
+    Indian NAV. AMFI API (2010+, upload times) and mfapi for the old codes; AMFI daily reports before 2010.
+    Run `esw curate` and the `esw build` steps afterwards."""
+    from esw.ingest import india
+
+    settings = get_settings()
+    hist = india.load("amfi_code_history", settings)
+    current = set(india.amfi_codes(settings, predecessors=False))
+    old = {int(c): i for c, i in zip(hist["amfi_scheme_code"], hist["instrument_id"], strict=True)}
+    old = {c: i for c, i in old.items() if c not in current}
+    with RunContext(
+        phase="P05", purpose="predecessor AMFI codes", slug="ingest_in_nav_hist", settings=settings
+    ) as run:
+        api = india.fetch_amfi_nav(old, settings, run.run_id)
+        mf = india.fetch_mfapi(old, settings, run.run_id)
+        days = [] if skip_report else india.report_dates(settings)
+        rep = india.fetch_amfi_report(days, settings, run.run_id, mirror=mirror) if days else {}
+        a = india.stage_nav(india.amfi_codes(settings), settings)
+        r = india.stage_amfi_report(settings) if days else None
+        run.log_metrics(
+            {
+                "predecessor_codes": len(old),
+                "amfi_api_windows_failed": sum(s.count("failed") for s in api.values()),
+                "mfapi_failed": sum(1 for s in mf.values() if s == "failed"),
+                "report_days": len(days),
+                **{f"report_{k}": v for k, v in rep.items()},
+                "staged_amfi_rows": len(a),
+                "staged_report_rows": 0 if r is None else len(r),
+            }
+        )
+    typer.echo(f"predecessor codes {sorted(old)}; report days {len(days)} {rep}; now run `esw curate`")
+
+
 @app.command("curate")
 def curate_cmd() -> None:
     """P07: build the curated point-in-time store in data/curated/ and the quality reports."""

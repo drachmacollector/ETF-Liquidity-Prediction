@@ -204,7 +204,17 @@ def build_nav(
     mf = mf[mf["_merge"] == "left_only"].drop(columns="_merge")  # fallback rows only
     mf["nav_source"] = "in_mfapi"
     mf["known_at"] = pit.amfi_nav_known_at(mf["date"])
-    nav = pd.concat([us, amfi, mf], ignore_index=True)
+    parts_in = [amfi, mf]
+    rep_path = ins / "in_amfi_report.parquet"  # predecessor codes before 2010 (I-003, D-037); optional
+    if rep_path.exists():
+        rp = pd.read_parquet(rep_path)
+        have = pd.concat([amfi[["instrument_id", "date"]], mf[["instrument_id", "date"]]])
+        rp = rp.merge(have, on=["instrument_id", "date"], how="left", indicator=True)
+        rp = rp[rp["_merge"] == "left_only"].drop(columns="_merge")  # fallback rows only
+        rp["nav_source"] = "in_amfi_report"
+        rp["known_at"] = pit.amfi_nav_known_at(rp["date"])  # no upload time in the report: t 23:59 IST
+        parts_in.append(rp)
+    nav = pd.concat([us, *parts_in], ignore_index=True)
     nav = nav[nav["nav"] > 0]  # drops missing and zero NAVs (issuer placeholder rows)
     nav["ingested_at"] = _ingested(nav["raw_path"], times)
     nav["source"] = nav["nav_source"]

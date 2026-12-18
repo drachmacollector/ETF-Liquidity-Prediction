@@ -4,7 +4,9 @@
   ISIN-less) symbol maps to an instrument lineage in `symbol_history`, plus a per-day row count for
   the bhavcopy-derived calendar.
 * NAV: AMFI `nav-history` API in <= 5-year windows (gives the **upload timestamp** used as `known_at`,
-  D-008), mfapi.in full history as fallback and cross-check.
+  D-008), mfapi.in full history as fallback and cross-check. Schemes that changed AMFI code (AMC
+  transfers, mergers) are joined through `reference/amfi_code_history.csv` (I-003, D-037); NAVs before
+  2010 (outside the AMFI API) come from AMFI's daily NAV history report.
 * Domestic spot: MCX polled spot (MI-05 manual file).
 * India VIX: yfinance `^INDIAVIX`.
 """
@@ -24,6 +26,13 @@ from esw.reference import load
 
 AMFI_API = "https://www.amfiindia.com/api/nav-history"
 MFAPI = "https://api.mfapi.in/mf/{code}"
+AMFI_REPORT = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx"
+# Public mirror of the same daily report files, unmodified (github.com/captn3m0/historical-mf-data)
+AMFI_REPORT_MIRROR = (
+    "https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/{yyyy}/{mm}/{dd}.csv"
+)
+AMFI_API_START = dt.date(2010, 1, 1)
+IN_DATA_START = dt.date(2007, 1, 1)
 
 
 # ----------------------------------------------------------------------------- bhavcopy staging
@@ -141,9 +150,12 @@ def fetch_mfapi(codes: dict[int, str], settings: Settings | None = None, run_id:
 
 
 def stage_nav(codes: dict[int, str], settings: Settings | None = None) -> pd.DataFrame:
+    """Stage AMFI-API and mfapi NAVs. Each code keeps only the dates on which it was the instrument's
+    code (`amfi_code_periods`), so predecessor codes join the instrument without overlaps."""
     settings = settings or get_settings()
     raw, root = settings.path("raw"), settings.root
     now = pd.Timestamp.now(tz="UTC").floor("s")
+    periods = amfi_code_periods(settings)
     amfi, mf = [], []
     for code, iid in codes.items():
         for p in sorted((raw / "in_amfi_hist" / str(code)).glob("*.json")):
@@ -166,14 +178,14 @@ def stage_nav(codes: dict[int, str], settings: Settings | None = None) -> pd.Dat
                 )
                 mf.append(df)
                 break
-    a = pd.concat(amfi, ignore_index=True) if amfi else pd.DataFrame()
+    a = clip_to_periods(pd.concat(amfi, ignore_index=True), periods) if amfi else pd.DataFrame()
     if len(a):
         a = a.sort_values(["instrument_id", "date", "uploaded_at_ist"]).drop_duplicates(
             ["instrument_id", "date"], keep="last"
         )
         a["source_id"], a["ingested_at"] = "in_amfi_hist", now
         stage(a, "in_nav", "in_amfi_hist", settings)
-    m = pd.concat(mf, ignore_index=True) if mf else pd.DataFrame()
+    m = clip_to_periods(pd.concat(mf, ignore_index=True), periods) if mf else pd.DataFrame()
     if len(m):
         m = m.drop_duplicates(["instrument_id", "date"], keep="last")
         m["source_id"], m["ingested_at"] = "in_mfapi", now
@@ -275,12 +287,136 @@ def fetch_stage_vix(settings: Settings | None = None, run_id: str = "") -> pd.Da
     return out
 
 
-def amfi_codes(settings: Settings | None = None, include_only: bool = False) -> dict[int, str]:
+def amfi_codes(
+    settings: Settings | None = None, include_only: bool = False, predecessors: bool = True
+) -> dict[int, str]:
+    """AMFI code -> instrument_id: current codes, plus predecessor codes from `amfi_code_history`."""
     ind = load("instruments_in", settings)
     if include_only:
         ind = ind[ind["include"]]
     ind = ind.dropna(subset=["amfi_scheme_code"])
-    return {int(c): i for c, i in zip(ind["amfi_scheme_code"], ind["instrument_id"], strict=True)}
+    out = {int(c): i for c, i in zip(ind["amfi_scheme_code"], ind["instrument_id"], strict=True)}
+    if predecessors:
+        keep = set(ind["instrument_id"])
+        for r in load("amfi_code_history", settings).itertuples(index=False):
+            if r.instrument_id in keep:
+                out.setdefault(int(r.amfi_scheme_code), r.instrument_id)
+    return out
+
+
+def amfi_code_periods(settings: Settings | None = None) -> pd.DataFrame:
+    """One row per (code, instrument) with the dates the code applies: `amfi_code_history` rows, and the
+    current code of every other instrument for all dates. Dates before `IN_DATA_START` and before the
+    instrument's first `nav_clock` row are cut."""
+    settings = settings or get_settings()
+    ind = load("instruments_in", settings).dropna(subset=["amfi_scheme_code"])
+    hist = load("amfi_code_history", settings)
+    nc = load("nav_clock", settings)
+    first_clock = nc.groupby("instrument_id")["effective_from"].min()
+    h = pd.DataFrame(
+        {
+            "amfi_scheme_code": hist["amfi_scheme_code"].astype(int),
+            "instrument_id": hist["instrument_id"],
+            "valid_from": hist["valid_from"],
+            "valid_to": hist["valid_to"],
+            "from_history": True,
+        }
+    )
+    floor = h["instrument_id"].map(first_clock).fillna(pd.Timestamp(IN_DATA_START))
+    floor = floor.where(floor > pd.Timestamp(IN_DATA_START), pd.Timestamp(IN_DATA_START))
+    h["valid_from"] = h["valid_from"].where(h["valid_from"] > floor, floor)
+    h = h[h["valid_to"].isna() | (h["valid_to"] >= h["valid_from"])]
+    # instruments without a history row: their current code applies on every date (no clipping)
+    cur = ind[~ind["instrument_id"].isin(set(hist["instrument_id"]))]
+    c = pd.DataFrame(
+        {
+            "amfi_scheme_code": cur["amfi_scheme_code"].astype(int),
+            "instrument_id": cur["instrument_id"],
+            "valid_from": pd.NaT,
+            "valid_to": pd.NaT,
+            "from_history": False,
+        }
+    )
+    return pd.concat([h, c], ignore_index=True)
+
+
+def clip_to_periods(df: pd.DataFrame, periods: pd.DataFrame) -> pd.DataFrame:
+    """Keep rows whose (amfi_scheme_code, instrument_id) period contains the date."""
+    if df.empty:
+        return df
+    m = df.merge(periods, on=["amfi_scheme_code", "instrument_id"], how="inner")
+    ok = (m["valid_from"].isna() | (m["date"] >= m["valid_from"])) & (
+        m["valid_to"].isna() | (m["date"] <= m["valid_to"])
+    )
+    return m[ok].drop(columns=["valid_from", "valid_to", "from_history"]).reset_index(drop=True)
+
+
+def report_dates(settings: Settings | None = None) -> list[dt.date]:
+    """Weekdays on which a predecessor code was valid before the AMFI API starts (2010-01-01)."""
+    p = amfi_code_periods(settings)
+    p = p[p["from_history"] & (p["valid_from"] < pd.Timestamp(AMFI_API_START))]
+    days: set[dt.date] = set()
+    for r in p.itertuples(index=False):
+        end = (
+            min(r.valid_to, pd.Timestamp(AMFI_API_START) - pd.Timedelta(days=1))
+            if pd.notna(r.valid_to)
+            else (pd.Timestamp(AMFI_API_START) - pd.Timedelta(days=1))
+        )
+        days |= {d.date() for d in pd.bdate_range(r.valid_from, end)}
+    return sorted(days)
+
+
+def fetch_amfi_report(
+    dates: list[dt.date], settings: Settings | None = None, run_id: str = "", mirror: bool = False
+) -> dict:
+    """AMFI daily NAV history report (all schemes, one date per file) -> data/raw/in_amfi_report/<yyyy>/.
+
+    `mirror=True` reads the same unmodified files from the public GitHub mirror instead of AMFI."""
+    settings = settings or get_settings()
+    s = PoliteSession(settings, browser=True, min_seconds=0.5 if mirror else 1.0)
+    f = Fetcher(settings, run_id)
+    status: dict[str, int] = {}
+    for d in dates:
+        path = settings.path("raw") / "in_amfi_report" / f"{d:%Y}" / f"{d:%Y%m%d}.txt"
+        if mirror:
+            url, params = AMFI_REPORT_MIRROR.format(yyyy=f"{d:%Y}", mm=f"{d:%m}", dd=f"{d:%d}"), None
+        else:
+            url, params = AMFI_REPORT, {"frmdt": f"{d:%d-%b-%Y}"}
+        task = FetchTask(
+            "in_amfi_report_mirror" if mirror else "in_amfi_report", None, url, path, params=params
+        )
+        res = f.run(
+            task,
+            lambda u, params=None, headers=None: s.get(u, params=params, timeout=120),
+            validate=lambda c: c[:11] == b"Scheme Code",
+        )
+        status[res.status] = status.get(res.status, 0) + 1
+    return status
+
+
+def stage_amfi_report(settings: Settings | None = None) -> pd.DataFrame:
+    """Rows of predecessor codes from the daily reports, clipped to their periods -> in_nav/in_amfi_report."""
+    settings = settings or get_settings()
+    root = settings.root
+    periods = amfi_code_periods(settings)
+    wanted = set(periods.loc[periods["from_history"], "amfi_scheme_code"])
+    code_to_iid = dict(zip(periods["amfi_scheme_code"], periods["instrument_id"], strict=True))
+    frames = []
+    for p in sorted((settings.path("raw") / "in_amfi_report").rglob("*.txt")):
+        df = P.parse_amfi_nav_report(p.read_bytes())
+        df = df[df["amfi_scheme_code"].isin(wanted)].copy()
+        if df.empty:
+            continue
+        df["instrument_id"] = df["amfi_scheme_code"].map(code_to_iid)
+        df["raw_path"] = p.relative_to(root).as_posix()
+        frames.append(df)
+    out = clip_to_periods(pd.concat(frames, ignore_index=True), periods) if frames else pd.DataFrame()
+    if len(out):
+        out = out.dropna(subset=["nav"]).sort_values(["instrument_id", "date", "raw_path"])
+        out = out.drop_duplicates(["instrument_id", "date"], keep="last")
+        out["source_id"], out["ingested_at"] = "in_amfi_report", pd.Timestamp.now(tz="UTC").floor("s")
+        stage(out, "in_nav", "in_amfi_report", settings)
+    return out
 
 
 def save_json(obj, path) -> None:
