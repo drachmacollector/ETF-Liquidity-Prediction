@@ -5,10 +5,10 @@ gate,value,needed,passed,note
 "Distinct fund-months, India",717,100,True,
 "Elevated mispricing rows, mcx_gold",102,200,False,
 "Elevated mispricing rows, mcx_silver",131,200,False,
-"Elevated mispricing rows, comex_gold",182,200,False,
-"Elevated mispricing rows, comex_silver",148,200,False,
+"Elevated mispricing rows, comex_gold",181,200,False,
+"Elevated mispricing rows, comex_silver",149,200,False,
 "Elevated mispricing rows, nymex_natgas",130,200,False,
-"Elevated mispricing rows, nymex_wti",157,200,False,
+"Elevated mispricing rows, nymex_wti",158,200,False,
 "Breakdown rows with an onset within 5 days, US",288,40,True,P09 gate counts onsets
 "Separate trades, T-CARRY, IN",146,50,True,
 "Separate trades, T-CHEAP, IN",231,50,True,

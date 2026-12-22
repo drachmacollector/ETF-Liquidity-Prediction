@@ -7,6 +7,8 @@ and calendars, and external series joined as of τ(t) through `esw.features.pit`
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 import pandas as pd
 
@@ -128,7 +130,7 @@ def _asof_rows(df: pd.DataFrame, key: pd.Series, table: pd.DataFrame, by: str, m
     """For every row of `df`, the latest row of `table` (same `by`) known by its decision time."""
     left = pd.DataFrame({"tau": df["tau"], by: key.astype("object"), "_row": np.arange(len(df))})
     left = left[left[by].notna()].sort_values("tau")
-    t = table.assign(**{by: table[by].astype("object")}).sort_values("known_at")
+    t = table.assign(**{by: table[by].astype("object")}).sort_values(["known_at", "date"])
     m = pd.merge_asof(
         left, t, left_on="tau", right_on="known_at", by=by, tolerance=pd.Timedelta(max_age)
     ).set_index("_row")
@@ -194,7 +196,7 @@ def context(
     metal = df["group"].map({"IN_GOLD": "gold", "IN_SILVER": "silver"})
     return FeatureContext(
         market, df, sx, ev, cap, cals, inst, listing_mic=MIC[market],
-        basis=_asof_rows(df, f11_basis.underlying_of(df), basis, "underlying", "8D"),
+        basis=_asof_rows(df, f11_basis.underlying_of(df), basis, "underlying", "16D"),
         layer1=_asof_rows(df, metal, l1, "metal", "8D"), duty=_cur(settings, "duty"),
     )  # fmt: skip
 
@@ -227,14 +229,19 @@ def compute(ctx: FeatureContext) -> pd.DataFrame:
     return out
 
 
+def _build_market(m: str, settings: Settings) -> pd.DataFrame:
+    f = compute(context(m, settings))
+    p = settings.path("derived") / "features" / f"features_{m.lower()}.parquet"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    f.sort_values(["instrument_id", "date"]).reset_index(drop=True).to_parquet(p, index=False)
+    return f
+
+
 def build_features(settings: Settings | None = None, markets=("US", "IN")) -> dict[str, pd.DataFrame]:
+    """The markets share no rows, so they are built side by side."""
     settings = settings or get_settings()
-    panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
-    res = {}
-    for m in markets:
-        f = compute(context(m, settings, panel))
-        p = settings.path("derived") / "features" / f"features_{m.lower()}.parquet"
-        p.parent.mkdir(parents=True, exist_ok=True)
-        f.sort_values(["instrument_id", "date"]).reset_index(drop=True).to_parquet(p, index=False)
-        res[m] = f
-    return res
+    if len(markets) == 1:
+        return {markets[0]: _build_market(markets[0], settings)}
+    with ProcessPoolExecutor(max_workers=len(markets)) as pool:
+        jobs = {m: pool.submit(_build_market, m, settings) for m in markets}
+        return {m: j.result() for m, j in jobs.items()}

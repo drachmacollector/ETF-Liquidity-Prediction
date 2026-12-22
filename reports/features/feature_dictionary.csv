@@ -104,16 +104,16 @@ f10_log_aum,CTX,False,US,45.0,log USD,nav_daily,log AUM (NAV x shares) at the la
 f10_nav_basis,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical nav_basis,0.0,0.0
 f10_physical,CTX,True,"IN,US",0.0,flag,instrument.group,1 for physically backed funds,0.0,0.0
 f10_subgroup,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical subgroup,0.0,0.0
-f11_backw_run,BAS,True,"IN,US",20.0,days,basis_daily,days in a row with the future below spot or the next contract below the near one,0.7715219166893548,0.5730657035699402
-f11_basis_vol20,BAS,False,"IN,US",21.0,bps,basis_daily,standard deviation of daily changes of the mispricing over 20 days,0.7710467044526397,0.5562115108579896
+f11_backw_run,BAS,True,"IN,US",20.0,days,basis_daily,days in a row with the future below spot or the next contract below the near one,0.7714427146499022,0.5730657035699402
+f11_basis_vol20,BAS,False,"IN,US",21.0,bps,basis_daily,standard deviation of daily changes of the mispricing over 20 days,0.7710764052174344,0.5562115108579896
 f11_carry_spr,BAS,True,"IN,US",5.0,% a year,basis_daily,"yield implied by future and spot minus the T-bill yield, 5-day median",0.7707546469321584,0.5507940917720053
-f11_carry_spr_z,BAS,True,"IN,US",250.0,z,basis_daily,carry spread against its own history,0.7844268989926491,0.5831133953789879
-f11_curve_carry,BAS,False,"IN,US",1.0,% a year,basis_daily,term slope minus the T-bill yield: below 0 = futures cheap to hold,0.8594856817563052,0.5825654797734253
-f11_days_to_expiry,BAS,False,"IN,US",1.0,days,basis_daily,calendar days to the expiry of the near contract,0.7801004875875553,0.5457162260190459
+f11_carry_spr_z,BAS,True,"IN,US",250.0,z,basis_daily,carry spread against its own history,0.7841892928742915,0.5831133953789879
+f11_curve_carry,BAS,False,"IN,US",1.0,% a year,basis_daily,term slope minus the T-bill yield: below 0 = futures cheap to hold,0.858990669009727,0.5825654797734253
+f11_days_to_expiry,BAS,False,"IN,US",1.0,days,basis_daily,calendar days to the expiry of the near contract,0.7794718213994011,0.5457162260190459
 f11_gap_in_us,BAS,False,IN,5.0,bps,basis_daily,MCX mispricing minus COMEX mispricing: the Indian part,,0.5514114614684138
-f11_mispr_med5,BAS,False,"IN,US",5.0,bps,basis_daily,"future against fair value, 5-day median",0.7705714922159246,0.5514114614684138
-f11_mispr_z,BAS,True,"IN,US",250.0,z,basis_daily,"future against fair value (spot + interest), in units of its own noise",0.7844268989926491,0.5831133953789879
-f11_slope,BAS,True,"IN,US",1.0,% a year,basis_daily,next contract against near contract; no COMEX (front month only),0.8594856817563052,0.5825654797734253
+f11_mispr_med5,BAS,False,"IN,US",5.0,bps,basis_daily,"future against fair value, 5-day median",0.770220033165854,0.5514114614684138
+f11_mispr_z,BAS,True,"IN,US",250.0,z,basis_daily,"future against fair value (spot + interest), in units of its own noise",0.7841892928742915,0.5831133953789879
+f11_slope,BAS,True,"IN,US",1.0,% a year,basis_daily,next contract against near contract; no COMEX (front month only),0.858990669009727,0.5825654797734253
 f12_breakeven_chg20,MAC,True,"IN,US",21.0,pct points,series.breakeven10y,20-day change of US 10-year expected inflation,0.00405910452194144,0.01095831211125002
 f12_copper_gold_ratio_z,MAC,True,"IN,US",250.0,z,series.copper_usd_fut; series.gold_usd_fut,copper/gold price ratio against its last 250 days,0.011974358339727247,0.03232702072818756
 f12_gold_silver_ratio_z,MAC,True,"IN,US",250.0,z,series.gold_usd_fut; series.silver_usd_fut,gold/silver price ratio against its last 250 days,0.011974358339727247,0.03232702072818756

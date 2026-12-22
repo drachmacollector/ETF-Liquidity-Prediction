@@ -58,13 +58,20 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 
 ## 4. Status
 
-| REQ | State after P12 (2026-12-22) |
+| REQ | State after P15 (2026-12-22) |
 |---|---|
-| R04 | Data in place: MCX gold (2013 on), MCX silver (2014 on), WTI and gas. Basis table built early; forecasts in P14-P17 |
-| R05 | Street (IBJA) prices acquired; waterfall table built early, report in P13 |
-| R06, R15 | Rates, macro and CFTC positioning acquired; features in P15 |
-| R08, R16 | Cost schedule and trade engine built; early development-period studies logged, not yet a backtest (P20) |
+| R01 | Targets built for 1, 3 and 5 days; forecasts in P17 |
+| R04 | DELIVERED as monitor and tables (six markets); forecasts in P17. The useful signal is the futures curve against the T-bill yield |
+| R05 | DELIVERED: `reports/pricing/waterfall_report.md`, eight worked examples and every year since 2008; interactive version in P21 |
+| R06, R15 | DELIVERED: supply and demand, macro and positioning features (D-049) |
+| R08, R16 | Trade outcomes with measured costs and capacity for every trade type; out-of-sample backtest in P20 |
+| R09, B05 | Cheapest-fund list runs daily in the forward log; owner's view (ETF or futures) added |
+| R13 | First evidence report done; refreshed in P17 |
+| P01, P02 | Targets built (1, 3, 5 days; with creation stops) |
+| P03 | DELIVERED for US gold and silver; not possible for US futures funds, not needed in India |
 | P04 | CHANGED (D-041): CORN, WEAT, SOYB added; SIVR, PPLT and PALL stay out because no daily NAV history is published |
+| P07 | DELIVERED: Akshaya Tritiya, Dhanteras, wedding season, Budget, rebalancing |
+| B01 | Forward log started (`outputs/forward_log/monitors.csv`) |
 | all others | Planned |
 
 Updated at the end of each phase from P12 onwards.

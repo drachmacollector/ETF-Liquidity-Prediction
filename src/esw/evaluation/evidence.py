@@ -194,7 +194,7 @@ def evidence_report(settings: Settings | None = None) -> dict[str, pd.DataFrame]
         "",
     ]
     for k, x in res.items():
-        top = x.head(12).assign(meaning=lambda t: t["feature"].map(desc))
+        top = x.head(12).assign(meaning=lambda t: t["feature"].map(desc).str.replace("|", "\\|", regex=False))
         cols = [
             "feature",
             "meaning",

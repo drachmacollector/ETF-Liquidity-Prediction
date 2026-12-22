@@ -10,9 +10,9 @@
 
 | Command | Result |
 |---|---|
-| `pytest tests/unit` | @UNIT@ passed |
-| `pytest tests/acceptance` (P00 to P15) | @ACC@ |
-| `pytest tests/integration` | @INT@ |
+| `pytest tests/unit` | 393 passed |
+| `pytest tests/acceptance` (P00 to P15) | 109 passed |
+| `pytest tests/integration` | 15 passed (leak tests on 9 dates, price-chain leak tests, both rebuild tests) |
 | `ruff check .`, `ruff format --check .` | Clean |
 | `esw reference validate`, `esw catalogue validate` | 0 errors |
 

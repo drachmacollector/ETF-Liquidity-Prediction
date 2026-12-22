@@ -73,6 +73,12 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-012 — Label build and rebuild times [OPEN]
 - Found: 2026-12-22 · Severity: low
 - `esw build labels` took 52 minutes; the 27 variants now run in 6 processes. The primary labels and the feature build still run in one process.
+- Update 2026-12-22 (P15): the feature build takes about a minute for both markets (peer features rewritten, same results). The 27 label variants remain the slow part (27 minutes on a busy machine); from now on a variant is only recomputed when its rows, parameters or code change.
+
+### I-013 — MCX spot in the live store is inferred after 17 Nov 2026 [OPEN]
+- Found: 2026-12-22 · Phase: P13 · Severity: low
+- MCX's spot page cannot be downloaded by a script. After the last export the live store takes the Indian spot from the NAVs of the ETFs, which are built on it since April 2026 (funds agree within 9 bps for gold, 23 for silver).
+- Fix: a fresh manual export of the MCX spot prices (guide MI-05) replaces the inferred days automatically.
 
 ## Resolved
 

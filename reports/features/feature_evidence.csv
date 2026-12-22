@@ -98,13 +98,13 @@ f9_india_days_since_budget,CAL,2856,0.0047,-0.1355,0.1449,0.4,10,False,0.5013,0.
 f4_edge_spread21_z,LIQ,2661,0.0021,-0.097,0.1012,0.5833,12,False,0.5012,0.0087,closes: India gold and silver
 f6_nav_rv20,UND,2853,0.0009,-0.1575,0.1594,0.6429,14,False,0.5005,0.1907,closes: India gold and silver
 f6_roll_yield,UND,654,0.2984,0.0356,0.5611,1.0,1,False,0.9886,2.9146,closes: US commodity
-f11_slope,BAS,911,-0.2526,,,1.0,1,False,0.0142,2.8414,closes: US commodity
-f11_curve_carry,BAS,911,-0.2526,,,1.0,1,False,0.0142,2.8414,closes: US commodity
-f3_constraint_active,CRE,2232,-0.233,,,0.0,1,False,0.4214,0.2497,closes: US commodity
-f11_carry_spr,BAS,1569,-0.1797,-0.3406,-0.0188,1.0,1,False,0.0486,2.7622,closes: US commodity
-f11_mispr_med5,BAS,1573,-0.178,-0.3312,-0.0248,1.0,1,False,0.0523,2.7774,closes: US commodity
-f11_basis_vol20,BAS,1592,-0.1717,,,1.0,1,False,0.0657,2.7752,closes: US commodity
+f11_curve_carry,BAS,911,-0.2529,-0.4788,-0.0271,1.0,1,False,0.0134,2.8414,closes: US commodity
+f11_slope,BAS,911,-0.2529,-0.4788,-0.0269,1.0,1,False,0.0135,2.8315,closes: US commodity
+f3_constraint_active,CRE,2232,-0.233,-0.457,-0.0091,0.0,1,False,0.4214,0.2497,closes: US commodity
+f11_basis_vol20,BAS,1575,-0.1895,-0.3587,-0.0204,1.0,1,False,0.0229,2.7794,closes: US commodity
 f1_sign_consistency5,GAP,2232,-0.169,-0.2752,-0.0629,1.0,3,False,0.0963,1.7267,closes: US commodity
+f11_mispr_med5,BAS,1577,-0.1679,-0.3701,0.0342,1.0,1,False,0.0772,2.4239,closes: US commodity
+f11_carry_spr,BAS,1565,-0.1668,-0.3789,0.0453,1.0,1,False,0.0815,2.4274,closes: US commodity
 f1_z_mean20,GAP,2221,-0.1645,-0.2988,-0.0303,1.0,3,False,0.0885,2.292,closes: US commodity
 f1_z_mean5,GAP,2231,-0.1636,-0.2898,-0.0375,1.0,3,False,0.0964,1.88,closes: US commodity
 f1_rt_dd_count20,GAP,2232,-0.159,-0.3606,0.0427,0.6667,3,False,0.1924,0.9761,closes: US commodity
@@ -129,7 +129,6 @@ f7_peer_turnover_surge,DEM,2093,0.1102,-0.0196,0.2401,0.5,2,False,0.7723,1.0759,
 f12_copper_gold_ratio_z,MAC,2232,-0.1101,-0.2178,-0.0023,0.6667,3,False,0.2285,1.5402,closes: US commodity
 f2_so_flat_days20,CRE,967,-0.1093,-0.1989,-0.0196,1.0,2,False,0.192,1.3712,closes: US commodity
 f10_age_log,CTX,2232,0.1063,0.0025,0.2101,0.6667,3,False,0.7622,1.7726,closes: US commodity
-f11_backw_run,BAS,1557,0.1029,0.0098,0.1959,1.0,1,False,0.7409,1.1595,closes: US commodity
 f6_nav_rv20,UND,2232,-0.1028,-0.2706,0.065,0.6667,3,False,0.2465,0.7974,closes: US commodity
 f4_amihud20_z,LIQ,2225,0.1009,-0.0096,0.2113,0.6667,3,False,0.7484,1.5604,closes: US commodity
 f12_gvz_z,MAC,2031,0.1004,-0.0432,0.2439,0.6667,3,False,0.7363,1.2388,closes: US commodity
@@ -140,11 +139,13 @@ f1_prem_std20_rel,GAP,2232,-0.0939,-0.2592,0.0713,0.6667,3,False,0.2683,0.6158,c
 f1_excess_bps_rel,GAP,2232,-0.0884,-0.2325,0.0557,0.6667,3,False,0.2819,0.9669,closes: US commodity
 f2_so_chg20_z,CRE,967,-0.0867,-0.2374,0.064,1.0,2,False,0.2526,0.838,closes: US commodity
 f1_absz_max20,GAP,2221,-0.0846,-0.2652,0.0961,0.6667,3,False,0.2885,0.648,closes: US commodity
+f11_backw_run,BAS,1547,0.0837,0.0167,0.1506,1.0,1,False,0.6951,0.8063,closes: US commodity
 f1_absz_max5,GAP,2231,-0.0826,-0.2522,0.087,0.6667,3,False,0.2963,1.1084,closes: US commodity
 f10_physical,CTX,2232,0.0801,0.0294,0.1307,1.0,3,False,0.6586,1.1904,closes: US commodity
 f4_amihud20_log,LIQ,2225,0.0797,-0.0139,0.1734,0.6667,3,False,0.6964,0.791,closes: US commodity
 f12_gold_silver_ratio_z,MAC,2232,0.0786,-0.0782,0.2353,0.3333,3,False,0.6938,1.3933,closes: US commodity
 f4_edge_spread21,LIQ,2227,-0.0781,-0.2023,0.0461,0.3333,3,False,0.3076,0.4619,closes: US commodity
+f11_mispr_z,BAS,1467,0.0781,0.0234,0.1327,1.0,1,False,0.6943,0.5177,closes: US commodity
 f6_und_ret5,UND,2232,0.078,-0.0188,0.1749,0.3333,3,False,0.6925,0.5458,closes: US commodity
 f2_so_chg5,CRE,967,-0.0768,-0.1652,0.0115,1.0,2,False,0.2812,0.5893,closes: US commodity
 f1_z,GAP,2232,-0.0766,-0.2559,0.1027,0.6667,3,False,0.3111,0.9178,closes: US commodity
@@ -154,6 +155,7 @@ f1_band_width_rel,GAP,2232,-0.0685,-0.2416,0.1046,0.6667,3,False,0.331,0.6039,cl
 f12_usd_ret20,MAC,2196,0.0677,-0.0288,0.1641,1.0,3,False,0.6656,0.2486,closes: US commodity
 f7_turnover_surge5,DEM,2232,0.0663,-0.0434,0.1759,0.3333,3,False,0.6635,0.4703,closes: US commodity
 f6_nav_absret_max5,UND,2232,-0.0662,-0.2056,0.0733,0.6667,3,False,0.3368,0.6666,closes: US commodity
+f11_carry_spr_z,BAS,1467,0.0619,0.0095,0.1143,1.0,1,False,0.6541,0.4182,closes: US commodity
 f7_volume_surge1,DEM,2232,0.0562,-0.0294,0.1418,0.6667,3,False,0.6387,0.3228,closes: US commodity
 f8_home_fx_rv20_z,MKT,2186,0.0561,-0.0665,0.1787,0.3333,3,False,0.637,0.7796,closes: US commodity
 f8_local_equity_dd20,MKT,2232,-0.0561,-0.1374,0.0252,1.0,3,False,0.362,0.3133,closes: US commodity
@@ -162,13 +164,11 @@ f12_us_bill,MAC,2232,0.0527,-0.0025,0.1079,0.6667,3,False,0.6299,1.5064,closes: 
 f2_disc_no_redemption5,CRE,967,0.0472,-0.0506,0.1449,1.0,2,False,0.6172,0.6963,closes: US commodity
 f5_div_bps,STL,2232,0.0471,-0.0254,0.1197,1.0,3,False,0.6162,0.2447,closes: US commodity
 f4_edge_spread21_z,LIQ,2227,0.0453,0.0152,0.0755,0.3333,3,False,0.6117,0.6907,closes: US commodity
-f11_mispr_z,BAS,1478,0.0436,-0.0667,0.154,1.0,1,False,0.6064,0.3759,closes: US commodity
 f5_corr_px_nav20,STL,2232,-0.0407,-0.0973,0.0159,1.0,3,False,0.3996,0.7632,closes: US commodity
 f2_so_chg20_pctile,CRE,967,-0.0386,-0.1239,0.0467,1.0,2,False,0.3899,0.3616,closes: US commodity
 f2_so_chg20,CRE,967,-0.0378,-0.1104,0.0348,1.0,2,False,0.3922,0.3201,closes: US commodity
 f9_index_rebalance_window,CAL,2232,0.0359,-0.0097,0.0814,1.0,3,False,0.5525,0.2497,closes: US commodity
 f13_cot_mm_net_z,POS,1528,-0.0325,-0.0859,0.0208,0.0,1,False,0.4193,1.7044,closes: US commodity
-f11_carry_spr_z,BAS,1478,0.03,-0.0265,0.0866,0.0,1,False,0.5732,0.3966,closes: US commodity
 f7_peer_z_dispersion,DEM,2091,0.0258,-0.0101,0.0618,1.0,2,False,0.5638,0.2682,closes: US commodity
 f7_flow_lastmonth_pct,DEM,967,0.0257,-0.041,0.0924,0.0,2,False,0.5732,1.4043,closes: US commodity
 f9_dow,CAL,2232,-0.0245,-0.0508,0.0017,1.0,3,False,0.4407,0.1096,closes: US commodity
@@ -188,9 +188,9 @@ f13_cot_mm_net_chg,POS,1532,0.0092,-0.0365,0.0549,1.0,1,False,0.5229,0.1795,clos
 f1_days_since_absz_gt3,GAP,2232,0.0081,-0.1138,0.13,0.6667,3,False,0.5173,0.2371,closes: US commodity
 f12_real_yield_chg20,MAC,2232,0.0068,-0.0406,0.0542,0.6667,3,False,0.5167,0.0631,closes: US commodity
 f9_month_end_window,CAL,2232,0.0067,-0.0113,0.0247,0.3333,3,False,0.5091,0.2497,closes: US commodity
-f11_days_to_expiry,BAS,1533,0.0054,-0.0664,0.0771,1.0,1,False,0.5133,0.0438,closes: US commodity
 f6_und_rv20_z,UND,2232,-0.004,-0.0787,0.0706,1.0,3,False,0.4901,0.5773,closes: US commodity
 f12_breakeven_chg20,MAC,2232,-0.004,-0.0868,0.0789,0.3333,3,False,0.4902,0.1882,closes: US commodity
+f11_days_to_expiry,BAS,1532,-0.0031,-0.065,0.0589,0.0,1,False,0.4922,0.0417,closes: US commodity
 f1_prem_adj_z,GAP,578,,,,,0,False,,0.0,closes: US commodity
 f5_post_strike_move_abs,STL,503,,,,,0,False,,0.0001,closes: US commodity
 f6_lp_med5,UND,506,,,,,0,False,,0.0002,closes: US commodity

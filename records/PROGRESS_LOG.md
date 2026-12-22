@@ -136,3 +136,14 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - MCX silver found: Samco's open archive of MCX daily files (D-046), all contracts 2015-05 to 2026-12; the user's official export confirms it exactly. Basis and waterfall rebuilt with silver.
 - First silver studies (dev 2022-2023): rich side positive after costs on 10 to 11 trades, cheap side negative; too few to conclude. Silver futures term slope 7 to 9% a year against T-bills at 3 to 8%.
 - **P12 VERIFIED.** Tests: 340 unit, 78 acceptance, 5 integration. Next: P13 in a new chat (`records/HANDOFF.md`).
+
+## 2026-12-22 — P13, P14, P15 — session 2
+- P13: waterfall and basis reports, COMEX basis, fair NAV, rule-based monitors with a separate live store and a forward log. Spot price now taken at the ETF's closing time, street price used on days when MCX was frozen, import duty confirmed back to 2007 (D-047).
+- Found: ETF discounts to NAV in 2015-2016 came from the NAV, not the ETF. Gold futures rise about 3 points a year less than T-bills. US metal premiums are mostly a clock effect; Indian ones are not.
+- P14: targets for closing gaps, Indian premium, futures mispricing and breakdowns; outcomes of every trade type after measured costs; two catalogue incidents added (D-048). Six futures gates miss their count: D-050 asks the user.
+- New owner's study: gold through the MCX future with T-bills beat four gold ETFs by 1.9 to 2.2% a year from 2015, after costs, before tax.
+- Negative results: ETF pairs and one-day futures mispricing lose after costs; "ETF against Indian gold" is no better as a simple trade signal.
+- P15: 38 new features and verified festival and Budget dates (D-049). First evidence: closing is predictable in India, earning is not, except for gap size and distance from Indian gold.
+- Speed: trade outcomes and feature builds now take about a minute each. The label build stays slow (I-012).
+- Held-out data: only counts of usable rows were shown. Tables for all dates were rebuilt; forward-log days after 16 Nov 2026 were looked at as planned.
+- Next: the user's answer on D-050, then P16 (approval of D-039 and D-040).

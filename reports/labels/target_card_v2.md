@@ -27,10 +27,10 @@
 | Distinct fund-months, India                    |     717 |      100 | yes      |                        |
 | Elevated mispricing rows, mcx_gold             |     102 |      200 | **no**   |                        |
 | Elevated mispricing rows, mcx_silver           |     131 |      200 | **no**   |                        |
-| Elevated mispricing rows, comex_gold           |     182 |      200 | **no**   |                        |
-| Elevated mispricing rows, comex_silver         |     148 |      200 | **no**   |                        |
+| Elevated mispricing rows, comex_gold           |     181 |      200 | **no**   |                        |
+| Elevated mispricing rows, comex_silver         |     149 |      200 | **no**   |                        |
 | Elevated mispricing rows, nymex_natgas         |     130 |      200 | **no**   |                        |
-| Elevated mispricing rows, nymex_wti            |     157 |      200 | **no**   |                        |
+| Elevated mispricing rows, nymex_wti            |     158 |      200 | **no**   |                        |
 | Breakdown rows with an onset within 5 days, US |     288 |       40 | yes      | P09 gate counts onsets |
 | Separate trades, T-CARRY, IN                   |     146 |       50 | yes      |                        |
 | Separate trades, T-CHEAP, IN                   |     231 |       50 | yes      |                        |
@@ -103,11 +103,11 @@ The two measures of 'unusual' (distance from normal, and the range of the last y
 | IN_dev     | mcx_silver   |                    131 | 82.8%          | 96.1%           | 99.2%           |
 | IN_lockbox | mcx_gold     |                     43 | held out       | held out        | held out        |
 | IN_lockbox | mcx_silver   |                     55 | held out       | held out        | held out        |
-| US_dev     | comex_gold   |                    182 | 86.9%          | 99.5%           | 100.0%          |
-| US_dev     | comex_silver |                    148 | 87.4%          | 99.3%           | 100.0%          |
+| US_dev     | comex_gold   |                    181 | 86.8%          | 99.4%           | 100.0%          |
+| US_dev     | comex_silver |                    149 | 87.5%          | 99.3%           | 100.0%          |
 | US_dev     | nymex_natgas |                    130 | 40.0%          | 77.3%           | 90.0%           |
-| US_dev     | nymex_wti    |                    157 | 30.2%          | 72.8%           | 81.5%           |
-| US_lockbox | comex_gold   |                     85 | held out       | held out        | held out        |
+| US_dev     | nymex_wti    |                    158 | 30.1%          | 72.3%           | 81.0%           |
+| US_lockbox | comex_gold   |                     86 | held out       | held out        | held out        |
 | US_lockbox | comex_silver |                     94 | held out       | held out        | held out        |
 | US_lockbox | nymex_natgas |                     68 | held out       | held out        | held out        |
 | US_lockbox | nymex_wti    |                     84 | held out       | held out        | held out        |

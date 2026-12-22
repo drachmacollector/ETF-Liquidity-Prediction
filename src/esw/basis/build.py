@@ -77,13 +77,17 @@ def _drop_untraded(c: pd.DataFrame, fut: pd.DataFrame) -> pd.DataFrame:
 
 
 def _known_at(date: pd.Series, underlying: str) -> pd.Series:
-    """When the last input of the row is public (Spec §7): MCX settlement 00:30 IST next day; COMEX with the fund NAVs
-    at 20:00 New York; EIA spot and futures the next day at 18:00."""
-    tz, h = {"mcx": ("Asia/Kolkata", 24.5), "com": ("America/New_York", 20), "nym": ("America/New_York", 42)}[
-        underlying[:3]
-    ]
+    """When the last input of the row is public (Spec §7): MCX settlement 00:30 IST the next day, COMEX with the fund
+    NAVs at 20:00 New York. EIA rows carry the publication time of their own inputs (`_eia_known_at`)."""
+    tz, h = {"mcx": ("Asia/Kolkata", 24.5), "com": ("America/New_York", 20)}[underlying[:3]]
     local = date + pd.Timedelta(days=int(h // 24), hours=h % 24)
     return local.dt.tz_localize(tz).dt.tz_convert("UTC").astype("datetime64[ns, UTC]")
+
+
+def _eia_known_at(allser: pd.DataFrame, ids: list[str], dates: pd.Series) -> pd.Series:
+    """The EIA publishes spot prices once a week, so a row can be known up to ten days after its date."""
+    x = allser[allser["series_id"].isin(ids)].groupby("date")["known_at"].max()
+    return x.reindex(pd.DatetimeIndex(dates)).astype("datetime64[ns, UTC]").set_axis(dates.index)
 
 
 def build_basis(settings: Settings | None = None) -> pd.DataFrame:
@@ -112,7 +116,9 @@ def build_basis(settings: Settings | None = None) -> pd.DataFrame:
         c = _eia_curve(ser, exp, prefix, root)
         c["S"] = ser(s).reindex(c["date"]).values
         c["r"] = _asof(ser("ust3m"), pd.DatetimeIndex(c["date"]) - pd.Timedelta(days=1)).values
-        out.append(basis_table(c, v2.EXPIRY_EXCL_DAYS).assign(underlying=name, clock_gap_h=0.0))
+        b = basis_table(c, v2.EXPIRY_EXCL_DAYS)
+        b["known_at"] = _eia_known_at(allser, [s, f"{prefix}1", f"{prefix}2"], b["date"])
+        out.append(b.assign(underlying=name, clock_gap_h=0.0))
     for name, (s, front, root, gap_h) in COMEX.items():
         c = _comex_front(ser, exp, s, front, root)
         c["r"] = _asof(ser("ust3m"), pd.DatetimeIndex(c["date"]) - pd.Timedelta(days=1)).values
@@ -136,7 +142,8 @@ def build_basis(settings: Settings | None = None) -> pd.DataFrame:
         b["gap_in_us_bps"] = (
             b["mispr_med5"] - _asof(us, pd.DatetimeIndex(b["date"])).values if m else float("nan")
         )
-        b["known_at"] = _known_at(b["date"], b["underlying"].iloc[0])
+        if "known_at" not in b:
+            b["known_at"] = _known_at(b["date"], b["underlying"].iloc[0])
     df = pd.concat(tabs, ignore_index=True).drop(columns=["rank"], errors="ignore")
     path = settings.path("derived") / "basis" / "basis_daily.parquet"
     path.parent.mkdir(parents=True, exist_ok=True)

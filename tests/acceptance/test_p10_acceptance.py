@@ -196,8 +196,9 @@ def test_ac_10_4_core_coverage_reported():
     cov = pd.read_csv(ROOT / "reports" / "features" / "core_coverage.csv")
     assert set(cov["feature"]) == {f for f, s in REGISTRY.items() if s.core}
     exceptions = cov[~cov["meets_80pct"]]["feature"].tolist()
-    text = (ROOT / "records" / "acceptance" / "P10_acceptance.md").read_text(encoding="utf-8")
-    for f in exceptions:  # every exception is listed in the acceptance report
+    reports = [ROOT / "records" / "acceptance" / f"{p}_acceptance.md" for p in ("P10", "P15")]
+    text = "".join(p.read_text(encoding="utf-8") for p in reports)
+    for f in exceptions:  # every exception is listed in the acceptance report of its phase
         assert f in text, f
 
 

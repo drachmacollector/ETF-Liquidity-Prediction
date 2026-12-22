@@ -6,9 +6,11 @@ group) and the curated catalogue tables. Never imports `esw.features` or `esw.pr
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -226,13 +228,31 @@ def variant_grid(settings: Settings) -> list[tuple[str, LabelParams]]:
     return out
 
 
+def _fingerprint(panel: pd.DataFrame, p: LabelParams) -> str:
+    """Hash of everything a variant depends on: its input rows, its parameters and the label code."""
+    h = hashlib.sha256(pd.util.hash_pandas_object(panel, index=False).to_numpy().tobytes())
+    here = Path(__file__).parent
+    for f in ("build.py", "episodes.py", "targets.py"):
+        h.update((here / f).read_bytes())
+    h.update(repr(p).encode())
+    return h.hexdigest()
+
+
 def _build_variant(vid: str, p: LabelParams, settings: Settings) -> pd.DataFrame:
-    """One sensitivity variant (a pure function of the panel, so variants can run side by side)."""
-    d, e, _ = label_panel(_panel(settings), p, with_secondary=False)
+    """One sensitivity variant (a pure function of the panel, so variants can run side by side). An unchanged
+    variant (same fingerprint) is read back instead of computed again."""
+    panel = _panel(settings)
     vd = settings.path("derived") / "labels" / "variants" / vid
-    vd.mkdir(parents=True, exist_ok=True)
-    d.to_parquet(vd / "daily_labels.parquet", index=False)
-    e.to_parquet(vd / "episodes.parquet", index=False)
+    mark, key = vd / "fingerprint.txt", _fingerprint(panel, p)
+    if mark.exists() and mark.read_text() == key:
+        d, e = (pd.read_parquet(vd / f"{n}.parquet") for n in ("daily_labels", "episodes"))
+    else:
+        d, e, _ = label_panel(panel, p, with_secondary=False)
+        vd.mkdir(parents=True, exist_ok=True)
+        mark.unlink(missing_ok=True)
+        d.to_parquet(vd / "daily_labels.parquet", index=False)
+        e.to_parquet(vd / "episodes.parquet", index=False)
+        mark.write_text(key)
     c = event_counts(e, d, settings) if len(e) else pd.DataFrame()
     return c.assign(variant=vid)
 

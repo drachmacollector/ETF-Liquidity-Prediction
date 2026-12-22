@@ -1,6 +1,6 @@
 # Label card (P09)
 
-Run `20261222-123254_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
+Run `20261222-140833_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
 
 ## 1. Definitions (System Specification §4.5–4.8, §4.10)
 
@@ -95,7 +95,8 @@ An episode links to an incident when its instrument is listed and the onset lies
 
 | incident_id              | near_miss   | include_in_validation   |   matched_episodes | first_onset   | reason_if_unmatched                                                                                                                          |
 |:-------------------------|:------------|:------------------------|-------------------:|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
-| INC-IN-2013-GOLD         | n           | y                       |                 30 | 2013-08-22    |                                                                                                                                              |
+| INC-IN-2013-GOLD         | n           | y                       |                 42 | 2013-08-22    |                                                                                                                                              |
+| INC-IN-2016-NAVGAP       | n           | y                       |                 40 | 2015-07-20    |                                                                                                                                              |
 | INC-IN-2020-COVID        | n           | y                       |                 30 | 2020-02-28    |                                                                                                                                              |
 | INC-IN-2022-INTL         | n           | y                       |                  4 | 2022-03-14    |                                                                                                                                              |
 | INC-IN-2024-INTL         | n           | y                       |                 25 | 2024-03-28    |                                                                                                                                              |
@@ -107,6 +108,7 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-US-2009-UNG          | n           | y                       |                  1 | 2009-08-07    |                                                                                                                                              |
 | INC-US-2009-UNG-MAY      | y           | y                       |                  0 | NaT           | scale undefined: valid premiums exist but fewer than SCALE_MIN prior valid days (NAV history of US:UNG starts 2009-01-02)                    |
 | INC-US-2011-EGPT         | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:EGPT: excluded or no NAV history)                                                                     |
+| INC-US-2011-SLV          | n           | y                       |                  1 | 2011-05-02    |                                                                                                                                              |
 | INC-US-2012-TVIX         | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (EXT:TVIX: excluded or no NAV history)                                                                    |
 | INC-US-2013-TAPER        | n           | y                       |                  1 | 2013-06-20    |                                                                                                                                              |
 | INC-US-2015-CHINA        | n           | y                       |                  0 | NaT           | no instrument in the pricing panel (US:ASHR: excluded or no NAV history)                                                                     |
@@ -139,6 +141,8 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-IN-2026-CRASH        | 2026-01-16          | 2026-01-16 | 2026-01-19      |                               -9 | False            |
 | INC-IN-2026-INTL         | 2026-04-15          | 2026-04-15 | 2026-04-16      |                              110 | True             |
 | INC-US-2020-WTI-NEGATIVE | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -8 | False            |
+| INC-US-2011-SLV          | 2011-05-02          | 2011-04-29 | 2011-05-02      |                                0 | False            |
+| INC-IN-2016-NAVGAP       | 2015-06-01          | 2015-07-17 | 2015-07-20      |                               35 | True             |
 
 Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have a data-detected onset more than 20 trading days from the catalogue's approximate onset (open-ended incidents link to any later episode); they are listed for the user's catalogue review (MI-08).
 
@@ -147,7 +151,6 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 | episode_id   | group        | onset      |   n_dd_days | direction   |   peak_dev_bps |
 |:-------------|:-------------|:-----------|------------:|:------------|---------------:|
 | US:USL#0     | US_COMM_FUT  | 2020-03-10 |          14 | PREMIUM     |         1843.5 |
-| US:SLV#1     | US_COMM_PHYS | 2011-05-02 |           3 | DISCOUNT    |        -1029.9 |
 | US:TUR#0     | US_INTL      | 2008-10-02 |           4 | DISCOUNT    |        -1009.4 |
 | US:HYG#0     | US_BOND      | 2008-09-15 |           3 | DISCOUNT    |         -959.2 |
 | US:UGA#0     | US_COMM_FUT  | 2020-03-13 |           7 | PREMIUM     |          934.9 |
@@ -156,6 +159,7 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 | US:INDA#2    | US_INTL      | 2020-03-11 |           3 | DISCOUNT    |         -781.4 |
 | US:SLV#0     | US_COMM_PHYS | 2008-03-17 |           5 | DISCOUNT    |         -775.4 |
 | US:SLV#2     | US_COMM_PHYS | 2011-09-22 |           4 | DISCOUNT    |         -701.7 |
+| US:FXI#2     | US_INTL      | 2011-10-04 |           5 | PREMIUM     |          656.2 |
 
 ### Largest Indian episodes not linked to an incident
 
@@ -170,7 +174,7 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 | IN:INF247L01AP3#4  | IN_INTL | 2016-11-21 |          60 | PREMIUM     |         2015.5 |
 | IN:INF200KA1JT1#1  | IN_DEBT | 2019-08-05 |          13 | PREMIUM     |         1952.0 |
 | IN:INF204KB19I1#28 | IN_INTL | 2018-03-21 |          16 | PREMIUM     |         1830.8 |
-| IN:INF205KA1BP1#6  | IN_GOLD | 2015-11-13 |          58 | DISCOUNT    |        -1714.3 |
+| IN:INF247L01AP3#3  | IN_INTL | 2016-01-28 |          15 | PREMIUM     |         1684.5 |
 
 ## 7. Secondary triggers
 

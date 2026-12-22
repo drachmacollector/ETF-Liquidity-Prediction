@@ -45,7 +45,7 @@
 |---|---|---:|---:|
 | Futures mispricing | MCX gold / silver | 8 / 5 | 0.3% / 0.2% |
 | | COMEX gold / silver | 13 / 3 | 0.4% / 0.1% |
-| | WTI / natural gas | 304 / 81 | 9.2% / 2.7% |
+| | WTI / natural gas | 305 / 81 | 9.2% / 2.7% |
 | Backwardation | MCX gold | 54 | 2.2% |
 | Indian premium over import cost | Gold | 253 | 6.2% |
 | Unusual premium | Indian gold / silver | 2,830 / 113 | 6.9% / 6.1% |

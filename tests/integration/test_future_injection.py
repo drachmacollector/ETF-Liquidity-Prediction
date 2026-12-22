@@ -74,8 +74,12 @@ def _perturbed(settings, panel, market, t, tau, rng):
     return p, over
 
 
-@pytest.mark.parametrize("market", ["US", "IN"])
-def test_future_injection(market):
+CASES = [(m, k) for m, n in N_DATES.items() for k in range(n)]
+MIN_FUNDS = {"US": 30, "IN": 20}  # 4 x 30 + 5 x 20 = more than 200 pairs (T10.5)
+
+
+@pytest.mark.parametrize("market,k", CASES, ids=[f"{m}-{k}" for m, k in CASES])
+def test_future_injection(market, k):
     st = get_settings()
     fp = st.path("derived") / "features" / f"features_{market.lower()}.parquet"
     pp = st.path("derived") / "pricing" / "pricing_panel.parquet"
@@ -91,16 +95,13 @@ def test_future_injection(market):
     dates = dates[
         (dates > dates.quantile(0.2)) & (dates < dates.quantile(0.95)) & (n_inst >= n_inst.median())
     ].sort_values()
-    picks = sorted(rng.choice(dates.to_numpy(), N_DATES[market], replace=False))
-    pairs = 0
-    for t in pd.to_datetime(picks):
-        base = context(market, st, panel)
-        tau = base.df.loc[base.df["date"] == t, "tau"].iloc[0]
-        p2, ov = _perturbed(st, panel, market, t, tau, rng)
-        got = compute(context(market, st, p2, overrides=ov))
-        a = got[got["date"] == t].set_index("instrument_id").sort_index()
-        b = stored[stored["date"] == t].set_index("instrument_id").sort_index()
-        cols = [c for c in b.columns if c not in ("date", "market")]
-        pd.testing.assert_frame_equal(a[cols], b[cols], check_dtype=False, check_exact=False, rtol=1e-12)
-        pairs += len(b)
-    assert pairs >= (120 if market == "US" else 100)  # together > 200 (T10.5: 200 random pairs)
+    t = pd.Timestamp(sorted(rng.choice(dates.to_numpy(), N_DATES[market], replace=False))[k])
+    base = context(market, st, panel)
+    tau = base.df.loc[base.df["date"] == t, "tau"].iloc[0]
+    p2, ov = _perturbed(st, panel, market, t, tau, np.random.default_rng(st.params.SEED + k))
+    got = compute(context(market, st, p2, overrides=ov))
+    a = got[got["date"] == t].set_index("instrument_id").sort_index()
+    b = stored[stored["date"] == t].set_index("instrument_id").sort_index()
+    cols = [c for c in b.columns if c not in ("date", "market")]
+    pd.testing.assert_frame_equal(a[cols], b[cols], check_dtype=False, check_exact=False, rtol=1e-12)
+    assert len(b) >= MIN_FUNDS[market]

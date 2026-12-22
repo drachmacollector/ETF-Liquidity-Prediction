@@ -92,15 +92,15 @@ For interpretation in P12, not for selection. No label is used here.
 | f10_physical               | US       |   0        |            0        |             1        |     0        |      0        |
 | f10_age_log                | US       |   7.84     |            7.73     |             7.76     |     7.96     |      7.86     |
 | f10_log_aum                | US       |  23.1      |           20.7      |            23.1      |    24.6      |     22.2      |
-| f11_mispr_z                | US       | nan        |           -0.00159  |            -0.0113   |   nan        |    nan        |
-| f11_mispr_med5             | US       | nan        |           -0.515    |             2.19     |   nan        |    nan        |
-| f11_carry_spr              | US       | nan        |           -0.13     |             0.597    |   nan        |    nan        |
-| f11_carry_spr_z            | US       | nan        |           -0.0147   |             0.00237  |   nan        |    nan        |
+| f11_mispr_z                | US       | nan        |           -0.0104   |            -0.0113   |   nan        |    nan        |
+| f11_mispr_med5             | US       | nan        |           -0.513    |             2.19     |   nan        |    nan        |
+| f11_carry_spr              | US       | nan        |           -0.16     |             0.597    |   nan        |    nan        |
+| f11_carry_spr_z            | US       | nan        |           -0.0284   |             0.00237  |   nan        |    nan        |
 | f11_slope                  | US       | nan        |            5.45     |           nan        |   nan        |    nan        |
-| f11_curve_carry            | US       | nan        |            4.98     |           nan        |   nan        |    nan        |
+| f11_curve_carry            | US       | nan        |            4.97     |           nan        |   nan        |    nan        |
 | f11_backw_run              | US       | nan        |            1        |             0        |   nan        |    nan        |
 | f11_days_to_expiry         | US       | nan        |           15        |            15        |   nan        |    nan        |
-| f11_basis_vol20            | US       | nan        |           28.7      |            84.4      |   nan        |    nan        |
+| f11_basis_vol20            | US       | nan        |           29        |            84.4      |   nan        |    nan        |
 | f12_real_yield_chg20       | US       |  -0.01     |           -0.01     |            -0.01     |    -0.01     |     -0.01     |
 | f12_breakeven_chg20        | US       |   0.01     |            0.01     |             0        |     0        |      0        |
 | f12_usd_ret20              | US       |  -4.46e-06 |            0.000146 |            -0.000257 |    -0.000308 |     -3.49e-05 |
@@ -569,8 +569,8 @@ Flagged (transfer risks): 33 of 332 feature × asset-class cells.
 | US       | f4_volume_z          | f7_volume_surge1   |      0.972 |
 | US       | f6_nav_rv5           | f6_nav_absret_max5 |      0.958 |
 | US       | f8_global_vix_z      | f8_local_vol_z     |      1.000 |
-| US       | f11_mispr_z          | f11_carry_spr_z    |      0.907 |
-| US       | f11_mispr_med5       | f11_carry_spr      |      0.903 |
+| US       | f11_mispr_z          | f11_carry_spr_z    |      0.910 |
+| US       | f11_mispr_med5       | f11_carry_spr      |      0.942 |
 | IN       | f1_z                 | f1_prem_adj_z      |      0.982 |
 | IN       | f4_volume_z          | f7_volume_surge1   |      0.963 |
 | IN       | f6_nav_rv5           | f6_nav_absret_max5 |      0.954 |
