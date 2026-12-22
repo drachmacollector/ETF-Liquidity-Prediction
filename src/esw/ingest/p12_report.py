@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 
 from esw.config import Settings, get_settings
+from esw.ingest.coverage import in_coverage, us_coverage
 from esw.ingest.market import series_coverage
 
 # source, purpose, route, status, first, last, terms or limits, note. Dates of loaded data are filled from the data.
@@ -105,10 +108,21 @@ def write_reports(settings: Settings | None = None) -> None:
     cat = pd.read_csv(settings.path("reference") / "series_catalogue.csv")
     t = cov.merge(cat[["series_id", "publication_lag_days", "tz"]], on="series_id", how="left")
     t = t.rename(columns={"publication_lag_days": "lag"})
-    path = rep / "coverage_series.md"  # only the first table is generated; the notes below it are kept
+    _replace_table(rep / "coverage_series.md", "| series_id", t)
+
+    us, ind = us_coverage(settings), in_coverage(settings)
+    us.to_csv(settings.path("manifests") / "coverage_us.csv", index=False)
+    ind.to_csv(settings.path("manifests") / "coverage_in.csv", index=False)
+    _replace_table(rep / "coverage_us.md", "| ticker", us)
+    _replace_table(rep / "coverage_in.md", "| instrument_id   | isin", ind)
+
+
+def _replace_table(path: Path, header: str, df: pd.DataFrame) -> None:
+    """Refresh one generated table of a report (same columns as before) and keep the text around it."""
     old = path.read_text(encoding="utf-8").split("\n")
-    start = next(i for i, x in enumerate(old) if x.startswith("| series_id"))
-    end = next(i for i in range(start, len(old)) if not old[i].startswith("|"))
-    path.write_text(
-        "\n".join(old[:start] + [t.to_markdown(index=False)] + old[end:]), encoding="utf-8", newline="\n"
-    )
+    squeeze = lambda x: " ".join(x.split())  # noqa: E731  (column padding changes with the data)
+    start = next(i for i, x in enumerate(old) if squeeze(x).startswith(squeeze(header)))
+    end = next((i for i in range(start, len(old)) if not old[i].startswith("|")), len(old))
+    cols = [c.strip() for c in old[start].strip("|").split("|")]
+    table = df[[c for c in cols if c in df]].to_markdown(index=False)
+    path.write_text("\n".join(old[:start] + [table] + old[end:]), encoding="utf-8", newline="\n")

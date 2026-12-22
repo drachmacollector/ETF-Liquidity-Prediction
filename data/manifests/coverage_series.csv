@@ -1,9 +1,11 @@
 series_id,first,last,obs,gaps_gt5bd,unit,source_id,roll_flags
 aaa10y,1983-01-03,2026-11-16,10965,0,percent,mkt_fred,
 baa10y,1986-01-02,2026-11-16,10218,0,percent,mkt_fred,
+breakeven10y,2003-01-02,2026-12-21,5996,0,percent,mkt_fred,
 brent_fut,2007-07-30,2026-11-17,4806,1,USD/bbl,mkt_yf,14.0
 copper_usd_fut,2000-08-30,2026-11-17,6584,0,USD/lb,mkt_yf,9.0
 eurusd,1999-01-04,2026-11-13,6988,0,USD/EUR,mkt_fred,
+fedfunds,1954-07-01,2026-12-18,26469,0,percent,mkt_fred,
 gold_usd_fut,2000-08-30,2026-11-17,6580,0,USD/oz,mkt_yf,14.0
 gold_usd_navimpl,2004-11-18,2026-11-16,5532,0,USD/oz,derived,
 gvz,2008-06-03,2026-11-16,4646,0,index,mkt_fred,
@@ -12,6 +14,7 @@ hh_c2,1994-01-12,2024-04-05,7500,0,USD/MMBtu,mkt_eia,
 hh_c3,1994-01-19,2024-04-05,7452,0,USD/MMBtu,mkt_eia,
 hh_c4,1993-12-20,2024-04-05,7453,0,USD/MMBtu,mkt_eia,
 hh_fut,2000-08-30,2026-11-17,6585,0,USD/MMBtu,mkt_yf,13.0
+hh_spot,1997-01-07,2026-12-15,5751,94,USD/MMBtu,mkt_eia,
 idx_athex,1997-07-01,2026-11-16,7289,1,index,mkt_yf,
 idx_bvsp,1993-04-27,2026-11-17,8313,0,index,mkt_yf,
 idx_hsi,1986-12-31,2026-11-16,9841,0,index,mkt_yf,
@@ -27,7 +30,10 @@ palladium_usd_fut,1998-09-28,2026-11-17,6618,18,USD/oz,mkt_yf,23.0
 platinum_usd_fut,1997-10-29,2026-11-17,6607,22,USD/oz,mkt_yf,19.0
 rbob_fut,2000-11-01,2026-11-17,6543,0,USD/gal,mkt_yf,25.0
 silver_usd_fut,2000-08-30,2026-11-17,6581,0,USD/oz,mkt_yf,22.0
+silver_usd_navimpl,2006-04-21,2026-11-16,5179,0,USD/oz,derived,
+sofr,2018-04-03,2026-12-18,2176,0,percent,mkt_fred,
 tedrate,1986-01-02,2022-01-21,8853,0,percent,mkt_fred,
+tips10y,2003-01-02,2026-12-18,5995,0,percent,mkt_fred,
 usd_broad,2006-01-02,2026-11-13,5231,0,index,mkt_fred,
 usd_major_old,1973-01-02,2019-12-31,11834,0,index,mkt_fred,
 usdbrl,1995-01-02,2026-11-13,7992,0,BRL/USD,mkt_fred,
@@ -42,9 +48,11 @@ usdrub,2003-12-01,2026-11-17,5849,2,RUB/USD,mkt_yf,
 usdtry,2005-01-03,2026-11-17,5687,0,TRY/USD,mkt_yf,
 ust10y,1962-01-02,2026-11-16,16203,0,percent,mkt_fred,
 ust2y,1976-06-01,2026-11-16,12611,0,percent,mkt_fred,
+ust3m,1954-01-04,2026-12-18,18232,0,percent,mkt_fred,
 vix,1990-01-02,2026-11-16,9318,0,index,mkt_fred,
 wti_c1,1983-04-04,2024-04-05,10183,0,USD/bbl,mkt_eia,
 wti_c2,1985-01-02,2024-04-05,9594,0,USD/bbl,mkt_eia,
 wti_c3,1983-03-30,2024-04-05,10219,0,USD/bbl,mkt_eia,
 wti_c4,1985-01-02,2024-04-05,9551,0,USD/bbl,mkt_eia,
 wti_fut,2000-08-23,2026-11-17,6588,0,USD/bbl,mkt_yf,17.0
+wti_spot,1986-01-02,2026-12-15,9566,3,USD/bbl,mkt_eia,

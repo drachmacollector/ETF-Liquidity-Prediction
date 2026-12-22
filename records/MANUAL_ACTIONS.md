@@ -19,7 +19,7 @@ Statuses: `NOT_NEEDED_YET` · `REQUESTED` · `IN_PROGRESS_USER` · `DONE` · `VE
 | MI-11 | Pre-registration sign-off; lockbox authorisation (US 2020+, India 2024+) | P18→P19 | Required (hard gate) | NOT_NEEDED_YET | | | | |
 | MI-12 | Brief and signal wording review; final sign-off; optional hosting | P21/P22 | Review required | NOT_NEEDED_YET | | | | |
 | MI-13 | Manual MCX silver futures downloads | P12 | Required for silver basis and hedge | IN_PROGRESS_USER | 2026-12-22 | | | Gold done (D-042). Silver: Bhavcopy, Commodity Wise page; list below. First file is a test |
-| MI-14 | Mirae input on trades, costs, signal wording, alert budgets | Before the P16 freeze | Optional, recommended | REQUESTED | 2026-12-17 | | | Guide MI-14: eight questions for the Head of ETF Products / Quant Analyst; answers go into Part A v2 |
+| MI-14 | Mirae input on trades, costs, signal wording, alert budgets | Before the P16 freeze | Optional, recommended | DECLINED (for now) | 2026-12-17 | | | Guide MI-14: eight questions for the Head of ETF Products / Quant Analyst; answers go into Part A v2 | User, 2026-12-22: Mirae can only be asked after the second presentation, once the project is built. Until then public data and stated assumptions are used (D-043) |
 
 ## Item lists
 
@@ -97,5 +97,5 @@ Rows with `verified = n` in `reference/cost_schedule.csv` (C1-C22, C25), `contra
 
 | Item | What is needed | Who |
 |---|---|---|
-| C1, C2 | Real brokerage per side: gold/silver ETFs (assumed 5 bps) and MCX futures (assumed 2 bps) | Mirae desk (MI-14) |
+| C1, C2 | Real brokerage per side: gold/silver ETFs (assumed 5 bps) and MCX futures (assumed 2 bps) | Public tariffs now; Mirae after the second presentation |
 | C3-C25 | Older exchange, SEBI and tax rates, stamp duty before July 2020, MCX margins, US fee assumptions. Each is worth well under 1 bp per trade except margins | Agent, as sources turn up |

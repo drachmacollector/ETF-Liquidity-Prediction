@@ -21,6 +21,13 @@ In the 16 Dec 2026 review, Mirae's Head of ETF Products asked for a practical co
 7. **Internal data.** Could Mirae share (internally, for a later phase) creation/redemption activity, market-maker quotes or iNAV history for its own ETFs?
 8. **Priorities.** Which products matter most: Mirae Gold ETF, Mirae Silver ETF, international ETFs (as a monitor), US commodity ETFs for the global business?
 
+### Most urgent, for after the second presentation (D-043)
+
+Early development-period results turn from loss to profit depending on the bid-ask spread (I-011). Please ask first:
+- the usual quoted spread, in paise or %, for GOLDBEES, HDFC, SBI, ICICI and Mirae gold ETFs, and for the main silver ETFs, on a normal day and on a stressed day;
+- the brokerage per side a desk or large client pays on ETFs and on MCX futures;
+- whether a trade can be done near the closing average price.
+
 ## What to give the agent
 
 Short notes in the chat or under MI-14 in `records/MANUAL_ACTIONS.md`: answers, numbers mentioned, and anything that should not be written in the repository (the agent records only what you choose to share, by role, not by name).

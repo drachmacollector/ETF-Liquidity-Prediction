@@ -16,13 +16,14 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Symptom: HTTP 429 for DIA, IVV, IWM, QQQ and VOO metadata during probing.
 - Plan: P04 paces Tiingo at ≤ 45 requests/hour (`sources.us_prices.tiingo_requests_per_hour`); yfinance fallback exists for all five.
 
-### I-003 — Nippon "BeES" ETFs have NAV history only from 2016-11-07 under current AMFI codes [OPEN]
+### I-003 — Nippon "BeES" ETFs have NAV history only from 2016-11-07 under current AMFI codes [RESOLVED 2026-12-22]
 - Found: 2026-11-17 · Phase: P01 · Severity: low
 - Symptom: GOLDBEES, NIFTYBEES, BANKBEES and JUNIORBEES start 2016-11-07 in mfapi and are absent from AMFI's 2010 snapshot (predecessor AMCs: Benchmark → Goldman Sachs → Reliance → Nippon).
 - Impact: GOLDBEES, the largest gold ETF, lacks NAV before Nov 2016 unless predecessor codes are found. Nine other gold ETFs cover 2007–2011 onwards.
 - Plan: P02 searches AMFI snapshots for predecessor scheme codes by name.
 - Update 2026-11-17 (P02): NSE bhavcopies show the predecessor ISINs (GOLDBEES INF732E01102 until 2019-12-19; NIFTYBEES INF732E01011; BANKBEES INF732E01078; HNGSNGBEES INF732E01227); they are in `symbol_history.isin`. The same pattern affects LICMFGOLD (IDBI Gold ETF ISIN INF397L01554 until 2026-03-05) and other merged funds. The AMFI 2010 snapshot does not carry these ISINs, so the old AMFI codes are still unknown. P05: look up the predecessor ISINs in AMFI `all_for_date` snapshots (e.g., 2012, 2015, 2018) and stitch NAV histories; until then pre-2016 BeES NAV is missing. Prices are unaffected (bhavcopy by ISIN/symbol, from 2007).
 - Update 2026-12-18: predecessor AMFI codes found in AMFI's daily NAV history report (GOLDBEES 105085 → 115744 → 140088; IDBI Gold 115939 → LIC MF 151961; the other BeES likewise). `reference/amfi_code_history.csv` and `esw ingest-in-nav-history` join them (D-037). Closes when the laptop rebuild confirms the curated NAV coverage.
+- Resolved 2026-12-22: curated and priced on the laptop. GOLDBEES premium from 2007-03-19, LIC/IDBI gold from 2011-11-17. Premium around each hand-over checked: gold funds and BANKBEES are continuous. NIFTYBEES (-49 bps), JUNIORBEES (-91 bps) and HNGSNGBEES (+200 bps) change level in Aug 2011, so those three old links stay `verified = n` (control and monitor funds only).
 
 ### I-004 — Unit splits in Indian gold ETFs [OPEN]
 - Found: 2026-11-17 · Phase: P01 · Severity: medium
@@ -62,6 +63,16 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
 - Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Stays open until P19 reports it.
 
+### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN]
+- Found: 2026-12-22 · Phase: P12 · Severity: high
+- Symptom: the only spread estimate comes from daily open/high/low/close (EDGE). It gives about 50 bps for SLV and 294 bps for GOLDBEES in 2021, which is far too high for busy funds.
+- Impact: early after-cost studies change sign between the 5 bps floor and this estimate, so whether the trades earn money cannot be settled from the data in hand.
+- Plan (D-043: public data only): published evidence (NSE impact cost, market-maker rules, studies) and a better estimator tested on US funds with known spreads. Until then every result shows both cases.
+
+### I-012 — Label build and rebuild times [OPEN]
+- Found: 2026-12-22 · Severity: low
+- `esw build labels` took 52 minutes; the 27 variants now run in 6 processes. The primary labels and the feature build still run in one process.
+
 ## Resolved
 
-_None yet._
+I-003 and I-008 are resolved and kept above in order.

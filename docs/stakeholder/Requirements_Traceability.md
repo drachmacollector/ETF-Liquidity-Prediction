@@ -58,8 +58,13 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 
 ## 4. Status
 
-| Status | Count |
+| REQ | State after P12 (2026-12-22) |
 |---|---|
-| Planned (not started) | all rows |
+| R04 | Data in place for MCX gold (2013 on), WTI and gas; silver futures wait for MI-13. Basis table built early; forecasts in P14-P17 |
+| R05 | Street (IBJA) prices acquired; waterfall table built early, report in P13 |
+| R06, R15 | Rates, macro and CFTC positioning acquired; features in P15 |
+| R08, R16 | Cost schedule and trade engine built; early development-period studies logged, not yet a backtest (P20) |
+| P04 | CHANGED (D-041): CORN, WEAT, SOYB added; SIVR, PPLT and PALL stay out because no daily NAV history is published |
+| all others | Planned |
 
 Updated at the end of each phase from P12 onwards.

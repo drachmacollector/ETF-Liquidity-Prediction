@@ -1,6 +1,6 @@
 # Label card (P09)
 
-Run `20261217-153611_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
+Run `20261222-114626_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
 
 ## 1. Definitions (System Specification §4.5–4.8, §4.10)
 
@@ -16,9 +16,9 @@ Run `20261217-153611_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2
 
 | period     |   onsets |   groups |   years |   clusters |   structural |   timing_suspect |   y_rows |   y_positive_rate |
 |:-----------|---------:|---------:|--------:|-----------:|-------------:|-----------------:|---------:|------------------:|
-| India      |      277 |        5 |      18 |         88 |           18 |               40 |    81069 |            0.0128 |
-| US dev     |       72 |        4 |      12 |         33 |            0 |               23 |   104465 |            0.0028 |
-| US lockbox |       30 |        4 |       4 |         10 |            0 |                8 |    64965 |            0.0020 |
+| India      |      336 |        5 |      18 |        103 |           20 |               47 |    92573 |            0.0131 |
+| US dev     |       72 |        4 |      12 |         33 |            0 |               23 |   110683 |            0.0026 |
+| US lockbox |       31 |        4 |       4 |         10 |            0 |                8 |    70112 |            0.0019 |
 
 Gate: US development ≥ 40 onsets from ≥ 3 groups and ≥ 6 years — **PASS**; US lockbox ≥ 20 onsets — **PASS**. India: reported. `clusters` = distinct calendar months with an onset. Positive rate of `y` on rows where it is defined.
 
@@ -26,13 +26,13 @@ Gate: US development ≥ 40 onsets from ≥ 3 groups and ≥ 6 years — **PASS*
 
 | market   | group        |   episodes |   premium |   discount |   len_median |   len_p90 |   peak_median_bps |   peak_max_bps |   structural |   timing_suspect |   timing_suspect_share |
 |:---------|:-------------|-----------:|----------:|-----------:|-------------:|----------:|------------------:|---------------:|-------------:|-----------------:|-----------------------:|
-| IN       | IN_CTRL      |          4 |         4 |          0 |         6.50 |     12.50 |           1044.94 |        1220.64 |            0 |                0 |                   0.00 |
+| IN       | IN_CTRL      |          8 |         8 |          0 |         3.50 |     10.50 |            915.38 |        1582.33 |            0 |                0 |                   0.00 |
 | IN       | IN_DEBT      |         29 |        14 |         15 |         6.00 |     14.00 |            399.87 |        1952.01 |            0 |                0 |                   0.00 |
-| IN       | IN_GOLD      |        161 |        71 |         90 |         6.00 |     25.00 |            440.12 |        1766.18 |            9 |               28 |                   0.17 |
-| IN       | IN_INTL      |         44 |        39 |          5 |        17.00 |     60.00 |           1626.65 |       21538.53 |            9 |                3 |                   0.07 |
+| IN       | IN_GOLD      |        189 |        82 |        107 |         6.00 |     29.20 |            440.12 |        2104.17 |           11 |               34 |                   0.18 |
+| IN       | IN_INTL      |         71 |        59 |         12 |        11.00 |     60.00 |           1155.80 |       21538.53 |            9 |                4 |                   0.06 |
 | IN       | IN_SILVER    |         39 |        12 |         27 |         6.00 |      9.00 |            510.49 |        2042.05 |            0 |                9 |                   0.23 |
 | US       | US_BOND      |         46 |        23 |         23 |         5.00 |     10.50 |            440.61 |        1227.41 |            0 |                7 |                   0.15 |
-| US       | US_COMM_FUT  |         14 |        11 |          3 |         7.50 |     23.30 |            519.18 |        3620.85 |            0 |                1 |                   0.07 |
+| US       | US_COMM_FUT  |         15 |        12 |          3 |         7.00 |     22.40 |            521.82 |        3620.85 |            0 |                1 |                   0.07 |
 | US       | US_COMM_PHYS |          7 |         2 |          5 |         4.00 |      5.00 |            551.39 |        1029.88 |            0 |                6 |                   0.86 |
 | US       | US_INTL      |         35 |        13 |         22 |         4.00 |      6.00 |            448.46 |        1009.38 |            0 |               17 |                   0.49 |
 
@@ -40,51 +40,53 @@ Timing-suspect shares are high where the NAV strike precedes the ETF close (gold
 
 ## 4. Structural episodes
 
-| episode_id        | group   | onset      | end        |   n_days | direction   |   peak_dev_bps |
-|:------------------|:--------|:-----------|:-----------|---------:|:------------|---------------:|
-| IN:INF082J01408#3 | IN_GOLD | 2013-10-04 | 2013-12-31 |       60 | PREMIUM     |         1237.8 |
-| IN:INF082J01408#5 | IN_GOLD | 2019-10-14 | 2020-01-08 |       60 | PREMIUM     |          343.9 |
-| IN:INF109KC1NT3#4 | IN_GOLD | 2013-11-06 | 2014-01-30 |       60 | PREMIUM     |         1194.3 |
-| IN:INF174KA1HJ8#6 | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1270.9 |
-| IN:INF179KC1981#2 | IN_GOLD | 2013-10-07 | 2014-01-01 |       60 | PREMIUM     |         1297.8 |
-| IN:INF200KA16D8#3 | IN_GOLD | 2013-10-07 | 2014-01-01 |       60 | PREMIUM     |         1142.8 |
-| IN:INF204KB19I1#8 | IN_INTL | 2024-05-08 | 2024-08-01 |       60 | PREMIUM     |         1378.8 |
-| IN:INF205KA1BP1#3 | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1042.3 |
-| IN:INF205KA1BP1#6 | IN_GOLD | 2015-11-13 | 2016-02-09 |       60 | DISCOUNT    |        -1714.3 |
-| IN:INF247L01AP3#4 | IN_INTL | 2016-11-21 | 2017-02-13 |       60 | PREMIUM     |         2015.5 |
-| IN:INF247L01AP3#5 | IN_INTL | 2018-11-13 | 2019-02-06 |       60 | DISCOUNT    |        -2218.4 |
-| IN:INF247L01AP3#7 | IN_INTL | 2024-12-09 | 2025-03-03 |       60 | PREMIUM     |         2207.3 |
-| IN:INF247L01AP3#8 | IN_INTL | 2026-04-16 | 2026-07-13 |       60 | PREMIUM     |         2407.7 |
-| IN:INF247L01AU3#3 | IN_INTL | 2024-12-12 | 2025-03-06 |       60 | PREMIUM     |         2707.5 |
-| IN:INF769K01HF4#3 | IN_INTL | 2024-11-11 | 2025-02-04 |       60 | PREMIUM     |         2629.4 |
-| IN:INF769K01HP3#2 | IN_INTL | 2024-11-06 | 2025-01-31 |       60 | PREMIUM     |         2437.5 |
-| IN:INF769K01HS7#7 | IN_INTL | 2024-10-03 | 2024-12-30 |       60 | PREMIUM     |         1836.1 |
-| IN:INF846K01W80#2 | IN_GOLD | 2013-10-04 | 2013-12-31 |       60 | PREMIUM     |         1242.3 |
+| episode_id         | group   | onset      | end        |   n_days | direction   |   peak_dev_bps |
+|:-------------------|:--------|:-----------|:-----------|---------:|:------------|---------------:|
+| IN:INF082J01408#3  | IN_GOLD | 2013-10-04 | 2013-12-31 |       60 | PREMIUM     |         1237.8 |
+| IN:INF082J01408#5  | IN_GOLD | 2019-10-14 | 2020-01-08 |       60 | PREMIUM     |          343.9 |
+| IN:INF109KC1NT3#4  | IN_GOLD | 2013-11-06 | 2014-01-30 |       60 | PREMIUM     |         1194.3 |
+| IN:INF174KA1HJ8#6  | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1270.9 |
+| IN:INF179KC1981#2  | IN_GOLD | 2013-10-07 | 2014-01-01 |       60 | PREMIUM     |         1297.8 |
+| IN:INF200KA16D8#3  | IN_GOLD | 2013-10-07 | 2014-01-01 |       60 | PREMIUM     |         1142.8 |
+| IN:INF204KB17I5#5  | IN_GOLD | 2013-10-04 | 2013-12-31 |       60 | PREMIUM     |         1225.5 |
+| IN:INF204KB19I1#35 | IN_INTL | 2024-05-08 | 2024-08-01 |       60 | PREMIUM     |         1378.8 |
+| IN:INF205KA1BP1#3  | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1042.3 |
+| IN:INF205KA1BP1#6  | IN_GOLD | 2015-11-13 | 2016-02-09 |       60 | DISCOUNT    |        -1714.3 |
+| IN:INF247L01AP3#4  | IN_INTL | 2016-11-21 | 2017-02-13 |       60 | PREMIUM     |         2015.5 |
+| IN:INF247L01AP3#5  | IN_INTL | 2018-11-13 | 2019-02-06 |       60 | DISCOUNT    |        -2218.4 |
+| IN:INF247L01AP3#7  | IN_INTL | 2024-12-09 | 2025-03-03 |       60 | PREMIUM     |         2207.3 |
+| IN:INF247L01AP3#8  | IN_INTL | 2026-04-16 | 2026-07-13 |       60 | PREMIUM     |         2407.7 |
+| IN:INF247L01AU3#3  | IN_INTL | 2024-12-12 | 2025-03-06 |       60 | PREMIUM     |         2707.5 |
+| IN:INF767K01SM1#2  | IN_GOLD | 2013-10-07 | 2014-01-01 |       60 | PREMIUM     |         1179.2 |
+| IN:INF769K01HF4#3  | IN_INTL | 2024-11-11 | 2025-02-04 |       60 | PREMIUM     |         2629.4 |
+| IN:INF769K01HP3#2  | IN_INTL | 2024-11-06 | 2025-01-31 |       60 | PREMIUM     |         2437.5 |
+| IN:INF769K01HS7#7  | IN_INTL | 2024-10-03 | 2024-12-30 |       60 | PREMIUM     |         1836.1 |
+| IN:INF846K01W80#2  | IN_GOLD | 2013-10-04 | 2013-12-31 |       60 | PREMIUM     |         1242.3 |
 
 ## 5. Top 20 episodes by |peak deviation|
 
-| episode_id        | group       | onset      | end        |   n_dd_days | direction   |   peak_dev_bps |   peak_prem_bps | structural   | timing_suspect   | incident_id                              |
-|:------------------|:------------|:-----------|:-----------|------------:|:------------|---------------:|----------------:|:-------------|:-----------------|:-----------------------------------------|
-| IN:INF247L01AU3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |        21538.5 |         23545.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
-| IN:INF769K01HP3#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         6338.2 |          8342.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
-| IN:INF769K01HF4#4 | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         4284.4 |          6248.9 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
-| US:USO#0          | US_COMM_FUT | 2020-04-07 | 2020-04-29 |          14 | PREMIUM     |         3620.9 |          3640.8 | False        | False            | INC-US-2020-USO;INC-US-2020-WTI-NEGATIVE |
-| IN:INF247L01AU3#3 | IN_INTL     | 2024-12-12 | 2025-03-06 |          59 | PREMIUM     |         2707.5 |          2383.9 | True         | False            | INC-IN-2024-INTL                         |
-| IN:INF769K01HF4#3 | IN_INTL     | 2024-11-11 | 2025-02-04 |          52 | PREMIUM     |         2629.4 |          2663.0 | True         | False            | INC-IN-2024-INTL                         |
-| IN:INF769K01HF4#1 | IN_INTL     | 2024-03-28 | 2024-06-11 |          48 | PREMIUM     |         2556.6 |          2626.2 | False        | False            | INC-IN-2024-INTL                         |
-| IN:INF769K01HP3#2 | IN_INTL     | 2024-11-06 | 2025-01-31 |          55 | PREMIUM     |         2437.5 |          2361.0 | True         | False            | INC-IN-2024-INTL                         |
-| IN:INF247L01AP3#8 | IN_INTL     | 2026-04-16 | 2026-07-13 |          60 | PREMIUM     |         2407.7 |          2766.7 | True         | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
-| IN:INF247L01AP3#5 | IN_INTL     | 2018-11-13 | 2019-02-06 |          60 | DISCOUNT    |        -2218.4 |          -299.9 | True         | False            |                                          |
-| IN:INF247L01AP3#7 | IN_INTL     | 2024-12-09 | 2025-03-03 |          60 | PREMIUM     |         2207.3 |          2195.2 | True         | False            | INC-IN-2024-INTL                         |
-| IN:INF204KB19I1#4 | IN_INTL     | 2018-05-24 | 2018-06-15 |          17 | PREMIUM     |         2150.7 |          2216.4 | False        | False            |                                          |
-| IN:INF247L01AU3#2 | IN_INTL     | 2024-07-10 | 2024-07-22 |           8 | PREMIUM     |         2052.2 |          2498.3 | False        | False            | INC-IN-2024-INTL                         |
-| IN:INF109KC1Y56#2 | IN_SILVER   | 2026-01-23 | 2026-02-03 |           8 | DISCOUNT    |        -2042.1 |         -2037.2 | False        | False            | INC-IN-2026-CRASH                        |
-| IN:INF204KC1402#3 | IN_SILVER   | 2026-01-23 | 2026-02-02 |           7 | DISCOUNT    |        -2038.0 |         -2036.2 | False        | False            | INC-IN-2026-CRASH                        |
-| IN:INF579M01BC3#2 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2017.4 |         -2036.0 | False        | False            | INC-IN-2026-CRASH                        |
-| IN:INF200KB1217#0 | IN_SILVER   | 2026-01-27 | 2026-02-03 |           7 | DISCOUNT    |        -2017.2 |         -1999.7 | False        | False            | INC-IN-2026-CRASH                        |
-| IN:INF247L01AP3#4 | IN_INTL     | 2016-11-21 | 2017-02-13 |          60 | PREMIUM     |         2015.5 |          1657.8 | True         | False            |                                          |
-| IN:INF174KA1ZD3#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           5 | DISCOUNT    |        -2004.7 |         -2000.1 | False        | False            | INC-IN-2026-CRASH                        |
-| IN:INF666M01OF4#1 | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2001.6 |         -2010.9 | False        | False            | INC-IN-2026-CRASH                        |
+| episode_id         | group       | onset      | end        |   n_dd_days | direction   |   peak_dev_bps |   peak_prem_bps | structural   | timing_suspect   | incident_id                              |
+|:-------------------|:------------|:-----------|:-----------|------------:|:------------|---------------:|----------------:|:-------------|:-----------------|:-----------------------------------------|
+| IN:INF247L01AU3#4  | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |        21538.5 |         23545.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF769K01HP3#4  | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         6338.2 |          8342.5 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF769K01HF4#4  | IN_INTL     | 2026-09-08 | 2026-11-16 |          46 | PREMIUM     |         4284.4 |          6248.9 | False        | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| US:USO#0           | US_COMM_FUT | 2020-04-07 | 2020-04-29 |          14 | PREMIUM     |         3620.9 |          3640.8 | False        | False            | INC-US-2020-USO;INC-US-2020-WTI-NEGATIVE |
+| IN:INF247L01AU3#3  | IN_INTL     | 2024-12-12 | 2025-03-06 |          59 | PREMIUM     |         2707.5 |          2383.9 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HF4#3  | IN_INTL     | 2024-11-11 | 2025-02-04 |          52 | PREMIUM     |         2629.4 |          2663.0 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HF4#1  | IN_INTL     | 2024-03-28 | 2024-06-11 |          48 | PREMIUM     |         2556.6 |          2626.2 | False        | False            | INC-IN-2024-INTL                         |
+| IN:INF769K01HP3#2  | IN_INTL     | 2024-11-06 | 2025-01-31 |          55 | PREMIUM     |         2437.5 |          2361.0 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF204KB19I1#24 | IN_INTL     | 2014-01-03 | 2014-03-21 |          50 | PREMIUM     |         2434.2 |          2381.8 | False        | False            |                                          |
+| IN:INF247L01AP3#8  | IN_INTL     | 2026-04-16 | 2026-07-13 |          60 | PREMIUM     |         2407.7 |          2766.7 | True         | False            | INC-IN-2024-INTL;INC-IN-2026-INTL        |
+| IN:INF247L01AP3#5  | IN_INTL     | 2018-11-13 | 2019-02-06 |          60 | DISCOUNT    |        -2218.4 |          -299.9 | True         | False            |                                          |
+| IN:INF247L01AP3#7  | IN_INTL     | 2024-12-09 | 2025-03-03 |          60 | PREMIUM     |         2207.3 |          2195.2 | True         | False            | INC-IN-2024-INTL                         |
+| IN:INF204KB19I1#31 | IN_INTL     | 2018-05-24 | 2018-06-15 |          17 | PREMIUM     |         2150.7 |          2216.4 | False        | False            |                                          |
+| IN:INF204KB19I1#21 | IN_INTL     | 2013-07-23 | 2013-10-08 |          52 | DISCOUNT    |        -2144.2 |         -2289.9 | False        | False            |                                          |
+| IN:INF767K01SM1#12 | IN_GOLD     | 2020-05-21 | 2020-06-22 |          22 | PREMIUM     |         2104.2 |          1879.0 | False        | False            |                                          |
+| IN:INF204KB19I1#17 | IN_INTL     | 2013-03-07 | 2013-05-10 |          40 | PREMIUM     |         2060.6 |          1828.0 | False        | False            |                                          |
+| IN:INF247L01AU3#2  | IN_INTL     | 2024-07-10 | 2024-07-22 |           8 | PREMIUM     |         2052.2 |          2498.3 | False        | False            | INC-IN-2024-INTL                         |
+| IN:INF109KC1Y56#2  | IN_SILVER   | 2026-01-23 | 2026-02-03 |           8 | DISCOUNT    |        -2042.1 |         -2037.2 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF204KC1402#3  | IN_SILVER   | 2026-01-23 | 2026-02-02 |           7 | DISCOUNT    |        -2038.0 |         -2036.2 | False        | False            | INC-IN-2026-CRASH                        |
+| IN:INF579M01BC3#2  | IN_SILVER   | 2026-01-27 | 2026-02-02 |           6 | DISCOUNT    |        -2017.4 |         -2036.0 | False        | False            | INC-IN-2026-CRASH                        |
 
 ## 6. Linking to the incident catalogue (T09.5)
 
@@ -92,8 +94,8 @@ An episode links to an incident when its instrument is listed and the onset lies
 
 | incident_id              | near_miss   | include_in_validation   |   matched_episodes | first_onset   | reason_if_unmatched                                                                                                                          |
 |:-------------------------|:------------|:------------------------|-------------------:|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
-| INC-IN-2013-GOLD         | n           | y                       |                 26 | 2013-08-22    |                                                                                                                                              |
-| INC-IN-2020-COVID        | n           | y                       |                 29 | 2020-02-28    |                                                                                                                                              |
+| INC-IN-2013-GOLD         | n           | y                       |                 30 | 2013-08-22    |                                                                                                                                              |
+| INC-IN-2020-COVID        | n           | y                       |                 30 | 2020-02-28    |                                                                                                                                              |
 | INC-IN-2022-INTL         | n           | y                       |                  4 | 2022-03-14    |                                                                                                                                              |
 | INC-IN-2024-INTL         | n           | y                       |                 25 | 2024-03-28    |                                                                                                                                              |
 | INC-IN-2025-SILVER       | n           | y                       |                 15 | 2025-10-06    |                                                                                                                                              |
@@ -114,7 +116,7 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-US-2020-WTI-NEGATIVE | n           | y                       |                  2 | 2020-04-07    |                                                                                                                                              |
 | INC-US-2021-SLV          | y           | y                       |                  0 | NaT           | near miss: max |dev| 548 bps vs threshold 409 (1.34x) on 2021-01-28 (US:SLV); 1 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
 | INC-US-2022-RUSSIA       | n           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:RSX, US:ERUS: excluded or no NAV history)                                                             |
-| INC-US-2022-WEAT         | y           | n                       |                  0 | NaT           | no instrument in the pricing panel (US:WEAT: excluded or no NAV history)                                                                     |
+| INC-US-2022-WEAT         | y           | n                       |                  1 | 2022-03-01    |                                                                                                                                              |
 | INC-US-2025-SILVER       | y           | y                       |                  0 | NaT           | near miss: max |dev| 459 bps vs threshold 329 (1.39x) on 2025-10-17 (US:SLV); 2 DD day(s) in the window, fewer than PERSIST_MIN in one run   |
 | INC-US-2026-METALS       | n           | y                       |                  0 | NaT           | near miss: max |dev| 1994 bps vs threshold 396 (5.04x) on 2026-01-30 (US:SLV); 14 DD day(s) in the window, fewer than PERSIST_MIN in one run |
 
@@ -127,6 +129,7 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-US-2013-TAPER        | 2013-06-19          | 2013-06-19 | 2013-06-20      |                                1 | False            |
 | INC-US-2020-BOND         | 2020-03-06          | 2020-03-06 | 2020-03-09      |                                0 | False            |
 | INC-US-2020-USO          | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -9 | False            |
+| INC-US-2022-WEAT         | 2022-03-06          | 2022-02-28 | 2022-03-01      |                               -4 | False            |
 | INC-IN-2013-GOLD         | 2013-08-21          | 2013-08-21 | 2013-08-22      |                               21 | True             |
 | INC-IN-2020-COVID        | 2020-02-27          | 2020-02-27 | 2020-02-28      |                               -6 | False            |
 | INC-IN-2022-INTL         | 2022-03-11          | 2022-03-11 | 2022-03-14      |                               27 | True             |
@@ -134,7 +137,7 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-IN-2025-SILVER       | 2025-10-03          | 2025-10-03 | 2025-10-06      |                               -3 | False            |
 | INC-IN-2026-CRASH        | 2026-01-16          | 2026-01-16 | 2026-01-19      |                               -9 | False            |
 | INC-IN-2026-INTL         | 2026-04-15          | 2026-04-15 | 2026-04-16      |                              110 | True             |
-| INC-US-2020-WTI-NEGATIVE |                     | 2020-04-06 | 2020-04-07      |                               -8 | False            |
+| INC-US-2020-WTI-NEGATIVE | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -8 | False            |
 
 Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have a data-detected onset more than 20 trading days from the catalogue's approximate onset (open-ended incidents link to any later episode); they are listed for the user's catalogue review (MI-08).
 
@@ -157,57 +160,57 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 
 | episode_id         | group   | onset      |   n_dd_days | direction   |   peak_dev_bps |
 |:-------------------|:--------|:-----------|------------:|:------------|---------------:|
+| IN:INF204KB19I1#24 | IN_INTL | 2014-01-03 |          50 | PREMIUM     |         2434.2 |
 | IN:INF247L01AP3#5  | IN_INTL | 2018-11-13 |          60 | DISCOUNT    |        -2218.4 |
-| IN:INF204KB19I1#4  | IN_INTL | 2018-05-24 |          17 | PREMIUM     |         2150.7 |
+| IN:INF204KB19I1#31 | IN_INTL | 2018-05-24 |          17 | PREMIUM     |         2150.7 |
+| IN:INF204KB19I1#21 | IN_INTL | 2013-07-23 |          52 | DISCOUNT    |        -2144.2 |
+| IN:INF767K01SM1#12 | IN_GOLD | 2020-05-21 |          22 | PREMIUM     |         2104.2 |
+| IN:INF204KB19I1#17 | IN_INTL | 2013-03-07 |          40 | PREMIUM     |         2060.6 |
 | IN:INF247L01AP3#4  | IN_INTL | 2016-11-21 |          60 | PREMIUM     |         2015.5 |
 | IN:INF200KA1JT1#1  | IN_DEBT | 2019-08-05 |          13 | PREMIUM     |         1952.0 |
-| IN:INF204KB19I1#1  | IN_INTL | 2018-03-21 |          16 | PREMIUM     |         1830.8 |
+| IN:INF204KB19I1#28 | IN_INTL | 2018-03-21 |          16 | PREMIUM     |         1830.8 |
 | IN:INF205KA1BP1#6  | IN_GOLD | 2015-11-13 |          58 | DISCOUNT    |        -1714.3 |
-| IN:INF247L01AP3#3  | IN_INTL | 2016-01-28 |          15 | PREMIUM     |         1684.5 |
-| IN:INF769K01HS7#0  | IN_INTL | 2024-01-15 |          18 | PREMIUM     |         1675.0 |
-| IN:INF204KB19I1#2  | IN_INTL | 2018-04-20 |          12 | PREMIUM     |         1656.9 |
-| IN:INF767K01MV5#12 | IN_DEBT | 2019-06-12 |           4 | PREMIUM     |         1594.5 |
 
 ## 7. Secondary triggers
 
 | trigger_type   |   count |
 |:---------------|--------:|
 | noquote        |     164 |
-| op_event       |      24 |
-| sebi           |     418 |
-| sec            |     417 |
+| op_event       |      25 |
+| sebi           |     541 |
+| sec            |     487 |
 
 ## 8. Sensitivity variants (System Specification §4.13 grid; HORIZON variants are `y_h1`, `y_h3`)
 
 | variant           |   India |   US dev |   US lockbox |
 |:------------------|--------:|---------:|-------------:|
-| floor100_k2.5_pm2 |     835 |      558 |          247 |
-| floor100_k2.5_pm3 |     525 |      208 |           78 |
-| floor100_k2.5_pm5 |     287 |       56 |           26 |
-| floor100_k3_pm2   |     627 |      404 |          174 |
-| floor100_k3_pm3   |     386 |      133 |           62 |
-| floor100_k3_pm5   |     222 |       45 |           25 |
-| floor100_k4_pm2   |     432 |      201 |          104 |
-| floor100_k4_pm3   |     271 |       64 |           46 |
-| floor100_k4_pm5   |     144 |       24 |           20 |
-| floor200_k2.5_pm2 |     549 |      270 |           81 |
-| floor200_k2.5_pm3 |     342 |       89 |           31 |
-| floor200_k2.5_pm5 |     198 |       31 |           10 |
-| floor200_k3_pm2   |     436 |      209 |           66 |
-| floor200_k3_pm3   |     277 |       72 |           30 |
-| floor200_k3_pm5   |     162 |       27 |           10 |
-| floor200_k4_pm2   |     329 |      123 |           49 |
-| floor200_k4_pm3   |     217 |       42 |           25 |
-| floor200_k4_pm5   |     119 |       17 |            9 |
-| floor300_k2.5_pm2 |     334 |      111 |           50 |
-| floor300_k2.5_pm3 |     224 |       36 |           10 |
-| floor300_k2.5_pm5 |     129 |       10 |            3 |
-| floor300_k3_pm2   |     281 |       87 |           40 |
-| floor300_k3_pm3   |     193 |       32 |            9 |
-| floor300_k3_pm5   |     112 |        8 |            3 |
-| floor300_k4_pm2   |     231 |       59 |           34 |
-| floor300_k4_pm3   |     159 |       23 |            9 |
-| floor300_k4_pm5   |      82 |        6 |            3 |
+| floor100_k2.5_pm2 |     978 |      566 |          248 |
+| floor100_k2.5_pm3 |     616 |      213 |           79 |
+| floor100_k2.5_pm5 |     338 |       57 |           27 |
+| floor100_k3_pm2   |     725 |      410 |          175 |
+| floor100_k3_pm3   |     450 |      136 |           63 |
+| floor100_k3_pm5   |     256 |       45 |           26 |
+| floor100_k4_pm2   |     490 |      202 |          105 |
+| floor100_k4_pm3   |     305 |       64 |           47 |
+| floor100_k4_pm5   |     160 |       24 |           21 |
+| floor200_k2.5_pm2 |     654 |      270 |           82 |
+| floor200_k2.5_pm3 |     415 |       89 |           32 |
+| floor200_k2.5_pm5 |     234 |       31 |           10 |
+| floor200_k3_pm2   |     518 |      209 |           67 |
+| floor200_k3_pm3   |     336 |       72 |           31 |
+| floor200_k3_pm5   |     194 |       27 |           10 |
+| floor200_k4_pm2   |     382 |      123 |           50 |
+| floor200_k4_pm3   |     251 |       42 |           26 |
+| floor200_k4_pm5   |     135 |       17 |            9 |
+| floor300_k2.5_pm2 |     398 |      111 |           51 |
+| floor300_k2.5_pm3 |     264 |       36 |           10 |
+| floor300_k2.5_pm5 |     158 |       10 |            3 |
+| floor300_k3_pm2   |     342 |       87 |           41 |
+| floor300_k3_pm3   |     232 |       32 |            9 |
+| floor300_k3_pm5   |     135 |        8 |            3 |
+| floor300_k4_pm2   |     276 |       59 |           35 |
+| floor300_k4_pm3   |     185 |       23 |            9 |
+| floor300_k4_pm5   |      96 |        6 |            3 |
 
 Counts only; the variants are not used for any modelling choice before P14.
 

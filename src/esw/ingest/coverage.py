@@ -34,7 +34,8 @@ def us_coverage(settings: Settings | None = None) -> pd.DataFrame:
     for p in settings.path("manual_drop").rglob("*"):
         if p.is_file():
             manual.add(p.name.split("-")[0].split("_")[0].upper())
-    today = pd.Timestamp.today().normalize()
+    cut = settings.params.DATA_CUTOFF  # measured to the frozen data date, so reruns give the same table
+    today = pd.Timestamp(cut) if cut else pd.Timestamp.today().normalize()
     rows = []
     for r in inst.itertuples(index=False):
         t = r.ticker
@@ -87,6 +88,10 @@ def in_coverage(
     px = pd.read_parquet(st / "in_bhav" / "in_bhav_nse.parquet")
     amfi = pd.read_parquet(st / "in_nav" / "in_amfi_hist.parquet")
     mf = pd.read_parquet(st / "in_nav" / "in_mfapi.parquet")
+    old = st / "in_nav" / "in_amfi_report.parquet"  # predecessor codes before 2010 (D-037)
+    if old.exists():
+        mf = pd.concat([mf, pd.read_parquet(old)], ignore_index=True)
+        mf = mf.drop_duplicates(["instrument_id", "date"], keep="first")
     if trading_days is None:
         summ = pd.read_parquet(st / "in_bhav" / "bhav_day_summary.parquet")
         trading_days = pd.DatetimeIndex(sorted(summ.loc[summ["rows"] >= 500, "date"]))
