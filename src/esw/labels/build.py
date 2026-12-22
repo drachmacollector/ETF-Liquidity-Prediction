@@ -7,6 +7,7 @@ group) and the curated catalogue tables. Never imports `esw.features` or `esw.pr
 from __future__ import annotations
 
 import itertools
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 
 import numpy as np
@@ -17,6 +18,8 @@ from esw.labels.episodes import LabelParams, label_instrument
 from esw.labels.targets import fprem_timing, targets
 
 PANEL_COLS = ["instrument_id", "date", "valid", "prem_bps", "close", "nav", "volume", "market", "group"]
+
+VARIANT_WORKERS = 6
 
 
 def _panel(settings: Settings) -> pd.DataFrame:
@@ -223,6 +226,17 @@ def variant_grid(settings: Settings) -> list[tuple[str, LabelParams]]:
     return out
 
 
+def _build_variant(vid: str, p: LabelParams, settings: Settings) -> pd.DataFrame:
+    """One sensitivity variant (a pure function of the panel, so variants can run side by side)."""
+    d, e, _ = label_panel(_panel(settings), p, with_secondary=False)
+    vd = settings.path("derived") / "labels" / "variants" / vid
+    vd.mkdir(parents=True, exist_ok=True)
+    d.to_parquet(vd / "daily_labels.parquet", index=False)
+    e.to_parquet(vd / "episodes.parquet", index=False)
+    c = event_counts(e, d, settings) if len(e) else pd.DataFrame()
+    return c.assign(variant=vid)
+
+
 def build_labels(settings: Settings | None = None, variants: bool = True) -> dict:
     """Default labels + secondary triggers + links + counts; optionally the sensitivity grid."""
     settings = settings or get_settings()
@@ -255,15 +269,7 @@ def build_labels(settings: Settings | None = None, variants: bool = True) -> dic
     counts = event_counts(eps, daily, settings)
     res = {"daily": daily, "episodes": eps, "triggers": trig, "incidents": inc_rep, "counts": counts}
     if variants:
-        vc = []
-        for vid, p in variant_grid(settings):
-            d, e, _ = label_panel(panel, p, with_secondary=False)
-            vd = out / "variants" / vid
-            vd.mkdir(parents=True, exist_ok=True)
-            d.to_parquet(vd / "daily_labels.parquet", index=False)
-            e.to_parquet(vd / "episodes.parquet", index=False)
-            c = event_counts(e, d, settings) if len(e) else pd.DataFrame()
-            c["variant"] = vid
-            vc.append(c)
-        res["variant_counts"] = pd.concat(vc, ignore_index=True)
+        with ProcessPoolExecutor(max_workers=VARIANT_WORKERS) as pool:
+            jobs = [pool.submit(_build_variant, vid, p, settings) for vid, p in variant_grid(settings)]
+            res["variant_counts"] = pd.concat([j.result() for j in jobs], ignore_index=True)  # grid order
     return res

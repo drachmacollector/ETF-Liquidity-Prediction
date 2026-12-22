@@ -254,6 +254,59 @@ def ingest_in_nav_history_cmd(
     typer.echo(f"predecessor codes {sorted(old)}; report days {len(days)} {rep}; now run `esw curate`")
 
 
+P12_PARTS = ("macro", "tbill", "cot", "mcx", "ibja", "teucrium")
+
+
+@app.command("ingest-p12")
+def ingest_p12_cmd(
+    part: str = typer.Option("all", "--part", help="all, or one of: " + ", ".join(P12_PARTS) + ", report"),
+    refresh: bool = typer.Option(
+        False, "--refresh", help="Download again (raw files are never overwritten)."
+    ),
+) -> None:
+    """P12: rates, macro, positioning, MCX futures, street prices, Teucrium NAV; then run `esw curate`.
+    Files already downloaded are kept. MCX exports are read from data/manual_drop/in_mcx_fut/."""
+    from esw.ingest import cftc, ibja, market, mcx, p12_report, rates_in, us_issuers
+    from esw.ingest.base import Fetcher
+
+    if part not in (*P12_PARTS, "all", "report"):
+        raise typer.BadParameter(f"unknown part {part}")
+    settings = get_settings()
+    if part == "report":
+        p12_report.write_reports(settings)
+        return
+    new_series = ["ust3m", "sofr", "fedfunds", "tips10y", "breakeven10y", "wti_spot", "hh_spot"]
+    with RunContext(phase="P12", purpose=f"ingest {part}", slug="ingest_p12", settings=settings) as run:
+
+        def macro():
+            market.fetch_series(new_series, settings, run.run_id, refresh)
+            return sum(market.stage_series(settings, [*new_series, "silver_usd_navimpl"]).values())
+
+        def mcx_part():
+            mcx.fetch_mirror(settings, run.run_id, refresh)
+            return len(mcx.stage_mcx(settings))
+
+        def teucrium():
+            us_issuers.fetch_teucrium(settings, Fetcher(settings, run.run_id), refresh)
+            return us_issuers.stage_nav(settings, ["us_iss_teucrium"])["us_iss_teucrium"]
+
+        def street():
+            ibja.fetch(settings, run.run_id)
+            return len(ibja.stage_ibja(settings)["rows"])
+
+        jobs = {
+            "macro": macro,
+            "tbill": lambda: rates_in.fetch_and_stage(settings, run.run_id, refresh),
+            "cot": lambda: cftc.fetch_and_stage(settings, run.run_id, refresh),
+            "mcx": mcx_part,
+            "ibja": street,
+            "teucrium": teucrium,
+        }
+        rows = {k: f() for k, f in jobs.items() if part in ("all", k)}
+        run.log_metrics({f"rows_{k}": v for k, v in rows.items()})
+    typer.echo(f"staged rows: {rows}; now run `esw curate`")
+
+
 @app.command("study")
 def study_cmd(
     name: str = typer.Argument(..., help="switching (ETF against ETF) or hedged (ETF against MCX future)."),
@@ -318,6 +371,19 @@ def build_pricing() -> None:
         rep = build_reports(settings)
         run.log_metrics({"rows": len(panel), "instruments": int(panel["instrument_id"].nunique())})
     typer.echo(rep["facts"].to_string(index=False))
+
+
+@build_app.command("chain")
+def build_chain_cmd() -> None:
+    """P13: spot-futures basis, then the gap waterfall (needs `esw curate` and `esw build pricing`)."""
+    from esw.basis.build import build_basis
+    from esw.waterfall.build import build_waterfall
+
+    settings = get_settings()
+    with RunContext(phase="P13", purpose="build basis and waterfall", slug="chain", settings=settings) as run:
+        b, w = build_basis(settings), build_waterfall(settings)
+        run.log_metrics({"basis_rows": len(b), "waterfall_rows": len(w)})
+    typer.echo(f"basis {len(b)} rows, waterfall {len(w)} rows")
 
 
 @build_app.command("labels")

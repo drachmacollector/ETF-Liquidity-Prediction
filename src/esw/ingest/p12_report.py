@@ -1,0 +1,114 @@
+"""P12 reports: probe matrix v2 (T12.1) and coverage of the new tables (T12.8)."""
+
+from __future__ import annotations
+
+import pandas as pd
+
+from esw.config import Settings, get_settings
+from esw.ingest.market import series_coverage
+
+# source, purpose, route, status, first, last, terms or limits, note. Dates of loaded data are filled from the data.
+PROBES = [
+    ("in_mcx_site", "MCX futures bhavcopy", "script", "BLOCKED", "HTTP 403 to scripts, also with browser headers", "Browser exports only (MI-13); not worked around (D-038)"),
+    ("in_mcx_fut_mirror", "MCX GOLD 1 kg contracts", "GitHub raw files", "OK", "No licence stated; internal research; origin recorded", "Checked against MCX's official 2023 volumes (D-042)"),
+    ("in_mcx_fut", "MCX SILVER contracts", "manual export", "WAITING", "", "MI-13: Bhavcopy, Commodity Wise"),
+    ("in_nse_com_bhav", "NSE bullion futures bhavcopy", "script", "NOT_FOUND", "HTTP 404 at five address patterns", "Secondary source; not pursued"),
+    ("in_ibja_archive", "IBJA AM/PM street rates", "Internet Archive", "OK", "Archive asks for slow access (503); 3 s between requests", "ibjarates.com itself shows only the last 30 days"),
+    ("in_tbill_moi", "91-day T-bill auction yields", "CSV", "OK", "Site is open to machine readers", "Republication of RBI DBIE report 307"),
+    ("in_fbil", "MIBOR / FBIL benchmarks", "script", "NOT_USED", "JavaScript application with reCAPTCHA", "T-bill yield is the funding rate; MIBOR not needed"),
+    ("mkt_fred", "T-bill, SOFR, fed funds, TIPS, breakeven", "CSV", "OK", "No key needed", "5 new series"),
+    ("mkt_eia", "WTI Cushing and Henry Hub spot", "XLS", "OK", "Weekly release: 7 business-day lag used", "Henry Hub is thin before 2007"),
+    ("mkt_cftc", "Commitments of Traders, disaggregated", "ZIP", "OK", "Public domain", "Released Friday 15:30 ET; shutdown delays handled"),
+    ("mkt_lbma", "LBMA gold and silver benchmark", "script", "BLOCKED", "HTTP 403 to scripts", "Replaced by GLD and SLV NAV / ounces per share"),
+    ("us_iss_teucrium", "CORN, WEAT, SOYB daily NAV", "CSV", "OK", "File used by the issuer's own site", "Included (D-041)"),
+    ("us_iss_abrdn", "SIVR, PPLT, PALL daily NAV", "page JSON", "PARTIAL", "Index only; no daily NAV file", "Excluded: SIVR is a rebuilt model, PPLT/PALL too short (D-041)"),
+]  # fmt: skip
+
+
+def _span(df: pd.DataFrame, col: str = "date") -> tuple[str, str, int]:
+    return str(df[col].min().date()), str(df[col].max().date()), len(df)
+
+
+def spans(settings: Settings) -> dict[str, tuple[str, str, int]]:
+    st = settings.path("staged")
+    rd = lambda *p: pd.read_parquet(st.joinpath(*p))  # noqa: E731
+    out = {}
+    fut = st / "in_fut" / "mcx.parquet"
+    if fut.exists():
+        for sid, g in pd.read_parquet(fut).groupby("source_id"):
+            out[sid] = _span(g)
+    if (st / "in_spot_street" / "ibja.parquet").exists():
+        out["in_ibja_archive"] = _span(rd("in_spot_street", "ibja.parquet"))
+    out["in_tbill_moi"] = _span(rd("in_rates", "in_tbill91.parquet"))
+    out["mkt_cftc"] = _span(rd("cot", "cot.parquet"))
+    out["us_iss_teucrium"] = _span(rd("us_nav", "us_iss_teucrium.parquet"))
+    out["us_iss_abrdn"] = _span(rd("us_nav", "us_iss_abrdn.parquet"))
+    out["mkt_fred"] = _span(rd("series", "tips10y.parquet"))
+    out["mkt_eia"] = _span(rd("series", "wti_spot.parquet"))
+    return out
+
+
+def futures_coverage(settings: Settings) -> tuple[pd.DataFrame, pd.DataFrame]:
+    f = pd.read_parquet(settings.path("curated") / "futures_daily.parquet")
+    c = f.groupby(["symbol", "contract_id"]).agg(
+        first=("date", "min"), last=("date", "max"), expiry=("expiry", "max"), days=("date", "size")
+    )
+    c["days_from_last_price_to_expiry"] = (c["expiry"] - c["last"]).dt.days
+    traded = f[f["volume"].gt(0)].groupby(["symbol", f["date"].dt.year])
+    by_year = traded.agg(contracts=("contract_id", "nunique"), days=("date", "nunique")).reset_index()
+    return c.reset_index(), by_year.rename(columns={"date": "year"})
+
+
+def write_reports(settings: Settings | None = None) -> None:
+    settings = settings or get_settings()
+    rep = settings.path("reports") / "data"
+    sp = spans(settings)
+    cols = ["source_id", "purpose", "route", "status", "limits", "notes"]
+    m = pd.DataFrame(PROBES, columns=cols)
+    m["history_start"] = m["source_id"].map(lambda s: sp.get(s, ("", "", 0))[0])
+    m["history_end"] = m["source_id"].map(lambda s: sp.get(s, ("", "", 0))[1])
+    m["rows"] = m["source_id"].map(lambda s: sp.get(s, ("", "", 0))[2])
+    m.to_csv(rep / "source_probe_matrix_v2.csv", index=False, lineterminator="\n")
+
+    c, y = futures_coverage(settings)
+    late = c[(c["days_from_last_price_to_expiry"] > 5) & (c["expiry"] <= c["last"].max())]
+    lines = [
+        "# Futures and street-price coverage (P12)",
+        "",
+        f"MCX contracts: {len(c)}, {c['first'].min():%Y-%m-%d} to {c['last'].max():%Y-%m-%d}. "
+        "Source and checks: D-042. Silver waits for MI-13.",
+        "",
+        "## Contracts and trading days per year (days with volume)",
+        "",
+        y.to_markdown(index=False),
+        "",
+        "Before 2024 most contracts start about three months before expiry: the near contract is complete, the "
+        "next one only partly, so the term slope is often missing.",
+        "",
+        f"Expired contracts whose last price is more than 5 days before expiry: {len(late)}.",
+        "",
+    ]
+    street = settings.path("curated") / "spot_street.parquet"
+    if street.exists():
+        s = pd.read_parquet(street)
+        s = s.groupby(["metal", "purity", "session", s["date"].dt.year]).size().unstack(-1).fillna(0)
+        lines += [
+            "## IBJA street rates: days per year",
+            "",
+            s.astype(int).reset_index().to_markdown(index=False),
+            "",
+        ]
+    (rep / "coverage_futures.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+    cov = series_coverage(settings)
+    cov.to_csv(settings.path("manifests") / "coverage_series.csv", index=False)
+    cat = pd.read_csv(settings.path("reference") / "series_catalogue.csv")
+    t = cov.merge(cat[["series_id", "publication_lag_days", "tz"]], on="series_id", how="left")
+    t = t.rename(columns={"publication_lag_days": "lag"})
+    path = rep / "coverage_series.md"  # only the first table is generated; the notes below it are kept
+    old = path.read_text(encoding="utf-8").split("\n")
+    start = next(i for i, x in enumerate(old) if x.startswith("| series_id"))
+    end = next(i for i in range(start, len(old)) if not old[i].startswith("|"))
+    path.write_text(
+        "\n".join(old[:start] + [t.to_markdown(index=False)] + old[end:]), encoding="utf-8", newline="\n"
+    )
