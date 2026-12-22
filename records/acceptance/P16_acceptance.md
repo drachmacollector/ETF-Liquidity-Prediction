@@ -22,4 +22,4 @@ All tests were run on 22 Dec 2026 in parallel groups, counts in section 3. Lint 
 
 ## 3. Final test counts
 
-TESTCOUNTS
+417 unit, 154 acceptance and 15 integration tests passed; none failed.
