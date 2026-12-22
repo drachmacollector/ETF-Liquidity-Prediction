@@ -351,8 +351,12 @@ def clip_to_periods(df: pd.DataFrame, periods: pd.DataFrame) -> pd.DataFrame:
     return m[ok].drop(columns=["valid_from", "valid_to", "from_history"]).reset_index(drop=True)
 
 
+# later stretches that neither the AMFI API nor mfapi has (IDBI/LIC gold ETF, found in P12)
+REPORT_GAPS = [("2018-03-01", "2018-07-06")]
+
+
 def report_dates(settings: Settings | None = None) -> list[dt.date]:
-    """Weekdays on which a predecessor code was valid before the AMFI API starts (2010-01-01)."""
+    """Weekdays on which a predecessor code was valid before the AMFI API starts (2010-01-01), plus REPORT_GAPS."""
     p = amfi_code_periods(settings)
     p = p[p["from_history"] & (p["valid_from"] < pd.Timestamp(AMFI_API_START))]
     days: set[dt.date] = set()
@@ -363,6 +367,8 @@ def report_dates(settings: Settings | None = None) -> list[dt.date]:
             else (pd.Timestamp(AMFI_API_START) - pd.Timedelta(days=1))
         )
         days |= {d.date() for d in pd.bdate_range(r.valid_from, end)}
+    for a, b in REPORT_GAPS:
+        days |= {d.date() for d in pd.bdate_range(a, b)}
     return sorted(days)
 
 

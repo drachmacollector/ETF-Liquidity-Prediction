@@ -304,3 +304,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 ### D-043 — P12 stays open until silver futures are in; public data only
 - Date: 2026-12-22 · Phase: P12 · Decided by: user: "don't close P12 without the silver data and any more that you may need ... there's no time constraint ... I can't ask mirae for data right now ... Until then you gotta use the publicly available data"
 - P12 closes only with MCX silver futures loaded (public copy or browser export). MI-14 is deferred until after the second Mirae presentation; Part A v2 (P16) states trade, cost and alert assumptions as assumptions from public sources. ETF spreads are estimated from public evidence (I-011).
+
+### D-044 — Three closed Indian gold ETFs added
+- Date: 2026-12-22 · Phase: P12 · Decided by: agent, under the user's instruction to get any further data the project needs (D-043); proposed on 2026-12-18 in `reports/data/goldbees_nav_history.md`
+- R*Shares Gold (RELGOLD, 2007-2016), MOSt Shares Gold (MGOLD, 2012-2015) and Canara Robeco Gold (CRMFGETF, 2012-2019) join the India gold group with NAV from AMFI codes 107015, 117141 and 117076 and prices from NSE bhavcopies. Each ends on its last trading day.
+- Why: leaving out closed funds biases results toward survivors, and it adds development data. Only rows up to 2019 are added, so no held-out data are touched. No result was used to choose the funds.
+- The missing NAV days of the IDBI gold ETF (Mar to Jun 2018, about 80) are filled from AMFI daily reports.
+- Reversible: yes (`include = false`)

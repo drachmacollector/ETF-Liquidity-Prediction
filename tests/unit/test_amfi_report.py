@@ -83,8 +83,11 @@ def test_code_periods_clip_rows():
     }
 
 
-def test_report_dates_only_before_the_amfi_api():
+def test_report_dates_before_the_amfi_api_and_listed_gaps():
     days = india.report_dates()
+    gap = [d for d in days if d.year > 2009]
+    assert gap[0] >= pd.Timestamp("2018-03-01").date() and gap[-1] <= pd.Timestamp("2018-07-06").date()
+    days = [d for d in days if d.year <= 2009]
     assert days[0] >= pd.Timestamp("2007-01-01").date()
     assert days[-1] <= pd.Timestamp("2009-12-31").date()
     assert all(d.weekday() < 5 for d in days)

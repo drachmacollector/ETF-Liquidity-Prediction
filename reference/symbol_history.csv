@@ -290,5 +290,6 @@ IN:INF0R8F01091,NSE,SILVERCASE,INF0R8F01091,2025-03-26,,"NSE CM bhavcopy (nsearc
 IN:INF0R8F01091,BSE,544384,INF0R8F01091,,,BSE CM bhavcopy 2026-11-16 (scrip code; history not built)
 IN:INF966L01EI5,NSE,SILVER001,INF966L01EI5,2026-08-25,,"NSE CM bhavcopy (nsearchives.nseindia.com): monthly samples, change dates by bisection"
 IN:INF966L01EI5,BSE,545022,INF966L01EI5,,,BSE CM bhavcopy 2026-11-16 (scrip code; history not built)
-IN:INF247L01072,NSE,MGOLD,INF247L01072,,2015-03-02,NSE CM bhavcopy monthly samples (approximate: last month seen)
-IN:INF733I01010,NSE,RELGOLD,INF733I01010,,2016-11-01,NSE CM bhavcopy monthly samples (approximate: last month seen)
+IN:INF733I01010,NSE,RELGOLD,INF733I01010,2007-11-26,2016-11-02,NSE CM bhavcopy: first and last trading day
+IN:INF247L01072,NSE,MGOLD,INF247L01072,2012-03-27,2015-03-25,NSE CM bhavcopy: first and last trading day
+IN:INF760K01BR1,NSE,CRMFGETF,INF760K01BR1,2012-03-27,2019-11-08,NSE CM bhavcopy: first and last trading day
