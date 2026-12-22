@@ -312,7 +312,8 @@ def ingest_p12_cmd(
 def study_cmd(
     name: str = typer.Argument(
         ...,
-        help="switching (ETF against ETF), hedged (ETF against MCX future) or carry (own gold by future).",
+        help="switching (ETF against ETF), hedged (ETF against MCX future), carry (own gold by future), "
+        "gold-switch (metal or futures, daily rule) or money-rules (dear ETFs, buyers).",
     ),
     floor_lakh: float = typer.Option(10, help="Minimum median traded value per day, INR lakh."),
     metal: str = typer.Option("gold", help="gold or silver."),
@@ -328,6 +329,16 @@ def study_cmd(
             res = carry_study(st, r.dir, st.path("reports") / "trading")
             r.log_metrics(res)
         typer.echo(res)
+        return
+    if name in ("gold-switch", "money-rules"):
+        from esw.trading import gold_switch_study, money_rules
+
+        mod = {"gold-switch": gold_switch_study, "money-rules": money_rules}[name]
+        st = get_settings()
+        slug = "study_" + name.replace("-", "_")
+        with RunContext(phase="P17", purpose=f"{name} study, dev only", slug=slug, settings=st) as r:
+            mod.run(st, r.dir)
+        typer.echo(f"{r.dir.name}: report in reports/trading/")
         return
     from esw.trading import hedged, switching
 

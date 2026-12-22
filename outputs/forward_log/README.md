@@ -14,6 +14,7 @@
 | `etf_elevated` | An ETF's premium or discount is unusually far from its own normal (System Specification §4.17.1) |
 | `peer_gap` | An Indian fund costs at least 50 bps more, against its NAV, than the cheapest liquid fund of the same metal |
 | `cheapest_fund` | Logged every day: the cheapest liquid gold and silver ETF to buy |
+| `metal_or_future` | Logged every day from the run of 23 December 2026 on, once the futures file of the day is out: should a gold fund hold metal or the MCX future? (`src/esw/trading/gold_switch.py`) |
 | `run_summary` | Logged every day: how many monitors fired. 0 means a quiet day, not a missing one |
 
 Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "Liquid" means at least Rs 10 lakh traded a day (20-day median). One bp is 0.01%. A scale unit is the robust day-to-day spread of the past year. Thresholds are in `MonitorParams` (`src/esw/monitors/rules.py`).

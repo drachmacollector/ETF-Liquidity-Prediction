@@ -114,7 +114,7 @@ def signal(m: Market, n_days: int) -> np.ndarray:
     return m.signals[n_days]
 
 
-def _first_live(m: Market, more_than: int) -> np.ndarray:
+def first_live(m: Market, more_than: int) -> np.ndarray:
     ok = (m.days_left > more_than) & np.isfinite(m.log_future)
     return np.where(ok.any(axis=1), ok.argmax(axis=1), -1)
 
@@ -125,7 +125,7 @@ def simulate(m: Market, rule: Rule | None = None, costs: Costs | None = None) ->
     rule, costs = rule or Rule(), costs or Costs()
     n, rows = len(m.dates), np.arange(len(m.dates))
     sig = signal(m, rule.n_days)
-    near, fresh = _first_live(m, rule.roll_days), _first_live(m, max(rule.fresh_days, rule.roll_days))
+    near, fresh = first_live(m, rule.roll_days), first_live(m, max(rule.fresh_days, rule.roll_days))
     fresh = np.where(fresh < 0, near, fresh)
     s_near, s_fresh = (np.where(k >= 0, sig[rows, k], np.nan).tolist() for k in (near, fresh))
     step = np.diff(m.log_future, axis=0, prepend=np.nan) - np.diff(m.log_metal, prepend=np.nan)[:, None]
@@ -158,6 +158,11 @@ def simulate(m: Market, rule: Rule | None = None, costs: Costs | None = None) ->
     out["contract"] = [m.contracts[k] if k >= 0 else None for k in pos]
     out["signal"], out["cost"], out["action"] = shown, cost, action
     return out
+
+
+def cost_rule(m: Market, costs: Costs, n_days: int = 10) -> Rule:
+    """Enter when the future is cheaper by more than one change in and one change out cost; leave when it is not cheaper."""
+    return Rule(n_days, 2 * (float(np.mean(m.one_way)) + costs.half_bps + costs.metal_bps), 0.0)
 
 
 def lagged(m: Market, days: int) -> Market:

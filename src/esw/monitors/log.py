@@ -21,6 +21,7 @@ from esw.config import Settings, get_settings
 from esw.evaluation.dataset import dev_end
 from esw.monitors.live import live_settings
 from esw.monitors.rules import ELEVATED_GROUPS, MonitorParams, triggers
+from esw.monitors.switch import live_market, metal_or_future
 from esw.runlog import git_commit
 
 DISCLAIMER = "Model estimate for internal research. Not investment advice."
@@ -30,6 +31,7 @@ LOG_COLUMNS = [
     "data_through", "decision_time_utc", "logged_at_utc", "backfilled", "revision", "git_commit", "disclaimer",
 ]  # fmt: skip
 MARKETS = {"US": ("XNYS", "America/New_York"), "IN": ("XNSE", "Asia/Kolkata")}
+EVERY_DAY = ("cheapest_fund", "metal_or_future")  # logged daily by design, not a firing
 MIN_FUND_SHARE = 0.5  # a day is logged only when at least half of the market's usual funds have price and NAV
 
 
@@ -102,6 +104,7 @@ def _load(live: Settings) -> dict:
         "basis": pd.read_parquet(der / "basis" / "basis_daily.parquet"),
         "ticker": inst.set_index("instrument_id")["ticker"].to_dict(),
         "calendar": pd.read_parquet(cur / "calendar.parquet", columns=["market", "date", "is_trading"]),
+        "switch": metal_or_future(live_market(live)),
     }
 
 
@@ -131,6 +134,8 @@ def rows_for(
     tab = tab or _load(live_settings(settings))
     panel = tab["panel"][tab["panel"]["group"].isin(ELEVATED_GROUPS)]
     trig = triggers(panel, tab["basis"], MonitorParams.from_settings(settings), tab["ticker"])
+    if tab.get("switch") is not None:
+        trig = pd.concat([trig, tab["switch"]], ignore_index=True)
     now, commit, out = pd.Timestamp.now(tz="UTC").floor("s"), git_commit(settings.root), []
     for market, dates in days.items():
         code, tz = MARKETS[market]
@@ -138,7 +143,7 @@ def rows_for(
         open_days = pd.DatetimeIndex(cal[cal["market"].eq(code) & cal["is_trading"]]["date"]).sort_values()
         for day in dates:
             t = trig[trig["market"].eq(market) & trig["asof_date"].eq(day)]
-            fired = t[t["monitor"].ne("cheapest_fund")]
+            fired = t[~t["monitor"].isin(EVERY_DAY)]
             here = panel[panel["market"].eq(market) & panel["date"].eq(day)]
             n = int(here["valid"].sum())
             gone = here[~here["valid"].astype(bool) & here["prem_bps"].notna()]["instrument_id"]

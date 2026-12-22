@@ -25,7 +25,7 @@ outputs/*
 !outputs/forward_log/
 
 # Models and heavy run artefacts
-models/
+/models/
 runs/*/predictions.parquet
 runs/*/oof_*.parquet
 runs/*/*.pkl

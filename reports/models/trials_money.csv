@@ -1,0 +1,14 @@
+date,topic,what_was_tried,settings,best,middle,verdict,file
+2026-12-23,gold: metal or futures,"daily rule, all on one day, slow first version",243,2.91% a year,1.82%; from 2021 0.89%,kept: idea works across settings,notebooks/p17_exploration/gold_switch_first.csv
+2026-12-23,gold: metal or futures,"days of averaging, entry, exit, contract-change day, freshness; three cost levels",1800,3.15%,1.79%; from 2021 0.89%,"kept: rule without fitted numbers chosen, not the best cell",notebooks/p17_exploration/gold_switch_grid.csv
+2026-12-23,gold: metal or futures,change spread over 1 or 5 days; two price clocks,360,-,1.8 to 2.0%; from 2021 0.9 to 1.1%,kept: five days,notebooks/p17_exploration/gold_switch_spread.csv
+2026-12-23,gold: metal or futures,stress cases of the rule,23,-,-,"holds, except when both costs are high",notebooks/p17_exploration/gold_switch_break.csv
+2026-12-23,holder of a gold ETF,"same rule, with and without the ETF's own dearness added",126,4.29%,2.63%; from 2021 1.41%,"kept without the added signal, which did not help",notebooks/p17_exploration/holder_switch.csv
+2026-12-23,trades,"model on every fund day, average level learned, five signal sets",100,-,loses in nearly every setting,dropped: learned the 2013 shortage as normal,notebooks/p17_exploration/trade_model_first.csv
+2026-12-23,trades,"same, no gap means no gain",80,"+166 bps (Rs 1 lakh), +87 (Rs 10 lakh)",about zero,dropped: collapsed when refitted slightly,notebooks/p17_exploration/trade_model_second.csv
+2026-12-23,trades,same model with the contract that fits the order,64,+161 bps,-2 bps,dropped: not stable,notebooks/p17_exploration/trade_small_contracts.csv
+2026-12-23,trades,"no model: four signals, five sizes of gap, both sides",115,+203 bps,+48 bps,"kept: dear side, own gap",notebooks/p17_exploration/trade_thresholds.csv
+2026-12-23,trades,"dear side: gap, cost limit, holding time, early exit, four contracts",360,+250 bps,+48 bps,"kept: 2% and 20 days as in P16, cost limit of 30 bps chosen here",notebooks/p17_exploration/trade_dear_side.csv
+2026-12-23,trades,"final code, sizes with fitting contracts",108,-,-,reports/trading/money_rules_dev.md,src/esw/trading/money_rules.py
+2026-12-23,buyers,"cheapest fund: two scores, two liquidity floors, three holding times, four gaps",48,+109 bps,+24 bps,kept: premium plus trading cost,notebooks/p17_exploration/buyer_cheapest.csv
+2026-12-23,buyers,"waiting: five gaps, three waits",15,+127 bps,+63 bps,kept as advice; gold's own move is far larger,notebooks/p17_exploration/buyer_wait.csv
