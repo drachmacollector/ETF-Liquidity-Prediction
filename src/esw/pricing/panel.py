@@ -11,7 +11,7 @@ import pandas as pd
 
 from esw.config import Settings, get_settings
 from esw.pricing.band import baseline_scale, empirical_band
-from esw.pricing.layer1 import daily_spot, layer1, total_gap
+from esw.pricing.layer1 import daily_spot, fill_from_street, layer1, total_gap
 from esw.pricing.locks import classify
 
 
@@ -72,7 +72,9 @@ def build_panel(settings: Settings | None = None, instruments: list[str] | None 
     silver_g = series[series["series_id"] == "silver_usd_fut"].set_index("date")["value"]
     fx = series[series["series_id"] == "usdinr_yf"].set_index("date")["value"]
     spot_p = settings.path("curated") / "in_spot_polls.parquet"
-    spot = daily_spot(pd.read_parquet(spot_p)) if spot_p.exists() else None
+    street_p = settings.path("curated") / "spot_street.parquet"
+    street = pd.read_parquet(street_p) if street_p.exists() else None
+    spot = fill_from_street(daily_spot(pd.read_parquet(spot_p)), street) if spot_p.exists() else None
     navimpl = series[series["series_id"] == "gold_usd_navimpl"].set_index("date")["value"]
     cut = cutoff(settings)
     frames = []

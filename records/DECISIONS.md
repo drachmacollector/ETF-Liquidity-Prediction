@@ -328,3 +328,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Known limits: closes on days without trades can differ from MCX's current values by tens of bps, mostly from late 2023; the expiry-day close can differ too. Basis work should use traded contracts and skip expiry day.
 - `reference/mcx_printed_expiries.csv` holds the 148 expiry dates the exchange printed; the expiry calendar uses them (the rule was right for all but 3 of 140).
 - MI-13 is closed: no manual download is needed.
+
+### D-047 — P13 measurement fixes: spot at the ETF close, street price for gaps, per-unit duty, COMEX basis, IAU clock
+- Date: 2026-12-22 · Phase: P13 (amends System Specification §4.4 and §4.16) · Decided by: agent. Measurement only: no target, parameter or trade rule changes. All checks on development data.
+- (1) **Indian spot price.** MCX polls about 13:00 and 17:00; the rule "last poll before 15:30" gave the 13:00 price. The day's price is now interpolated between the polls around 15:15, the middle of the half hour that makes the ETF close. Noise of ETF against spot falls 22% (gold) and 40% (silver), future against spot 8 to 11%; spot against import cost changes by 4% or less. The late poll is known the same evening. A poll that repeats the previous one is not used (refines D-045).
+- (2) **Street price for gaps.** On days when MCX is frozen or missing, the IBJA afternoon rate stands in, moved to MCX's level by the median ratio of the last 60 common days. Error on days with both: typically 11 bps (gold) and 24 bps (silver). Column `spot_source` marks these days.
+- (3) **Import duty 2007 to Jan 2012.** The per-unit duties are confirmed in the Finance Ministry's explanatory notes of 2009 and 2010 (gold Rs 100, 200, 300 per 10 g; silver Rs 500, 1,000, 1,500 per kg; changes on 7 Jul 2009 and 27 Feb 2010). New column `specific_inr` (3% cess included). Layer 1 and the waterfall now start in 2007 instead of 2012. MI-09 D1 is resolved.
+- (4) **COMEX basis.** Front month only, so no term slope; `backw` uses a 5-day median because London and New York prices are hours apart. The India-only part of the basis (`gap_in_us_bps`) is the difference of the 5-day mispricings in bps of price; the yearly rate of §4.16 explodes when the COMEX contract is days from expiry.
+- (5) Futures prices of days without trades are not used in the basis.
+- (6) **IAU NAV clock:** COMEX settlement until Nov 2010, London afternoon price from Dec 2010, measured from prices.
+- (7) `lp_null_reason` `duty_not_ad_valorem` is now `duty_unknown`; a missing spot no longer hides the import cost in the waterfall.
+- Reversible: yes

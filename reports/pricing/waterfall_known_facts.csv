@@ -1,0 +1,4 @@
+check,actual,low,high,ok
+"Indian gold above import cost, Sep to Dec 2013 (import curbs), bps, median",878.6520553974419,300,,True
+"The same, highest 5-day median",1272.5788087460387,800,,True
+"Indian gold against import cost, 2017 to 2019 (open imports), bps, median",31.68678441295647,-100,100.0,True

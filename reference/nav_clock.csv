@@ -1,7 +1,8 @@
 instrument_id,effective_from,effective_to,nav_basis,valuation_time_local,valuation_tz,source_url,notes
 US:GLD,2004-11-18,,lbma_pm,15:00,Europe/London,https://www.spdrgoldshares.com/usa/gld/,LBMA Gold Price PM (London PM fix before 20 Mar 2015); issuer archive labels NAV at 10:30am New York and also gives a 4:15pm indicative value (P01 notes §5)
 US:GLDM,2018-06-26,,lbma_pm,15:00,Europe/London,https://www.spdrgoldshares.com/usa/gldm/,LBMA Gold Price PM; NAV labelled 10:30am New York
-US:IAU,2005-01-28,,lbma_pm,15:00,Europe/London,https://www.ishares.com/us/products/239561/ishares-gold-trust,LBMA Gold Price PM per prospectus [K]; exact wording to confirm in P08 (OQ-06)
+US:IAU,2005-01-28,2010-11-30,futures_settle,13:30,America/New_York,https://www.ishares.com/us/products/239561/ishares-gold-trust,"COMEX settlement: until Nov 2010 the premium ignores the London-to-COMEX move and from Dec 2010 it follows it one for one (measured on development data, P13 T13.3, D-047)"
+US:IAU,2010-12-01,,lbma_pm,15:00,Europe/London,https://www.ishares.com/us/products/239561/ishares-gold-trust,LBMA Gold Price PM per prospectus [K]; start date measured from prices (D-047; OQ-06)
 US:SLV,2006-04-28,,lbma_silver_noon,12:00,Europe/London,https://www.ishares.com/us/products/239855/ishares-silver-trust,LBMA Silver Price (London Silver Fix before Aug 2014) per iShares page note (P01 notes §5)
 US:SIVR,2009-07-24,,lbma_silver_noon,12:00,Europe/London,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1450922,LBMA Silver Price [K]
 US:PPLT,2010-01-08,,lbma_pm,14:00,Europe/London,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1460235,LBMA Platinum Price PM (LPPM PM fix before Dec 2014) [K]; basis code lbma_pm used for the PM platinum price

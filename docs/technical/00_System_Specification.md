@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document ID | TS-00 |
-| Version | 2.0 (17 Dec 2026: revised direction, D-027–D-034: §2, §4.14, §4.15–§4.23, §5, §6, §7, §8–§10, §12, §13). Earlier: 1.2 (D-010), 1.1 (D-005, D-008) |
+| Version | 2.1 (22 Dec 2026, D-047); 2.0 (17 Dec 2026: revised direction, D-027–D-034: §2, §4.14, §4.15–§4.23, §5, §6, §7, §8–§10, §12, §13). Earlier: 1.2 (D-010), 1.1 (D-005, D-008) |
 | As-of | 17 December 2026 |
 | Status | Active. **Canonical**: where a phase document and this document disagree on a definition, this document wins until a logged decision changes it. |
 | Read with | [Research Document](../research/ETF_Stress_Research_Document.md) (why), [phase documents](phases/) (what to build, in order), [process](../process/Documentation_Logging_and_Phase_Gates.md) (how progress is recorded and verified) |
@@ -162,7 +162,7 @@ LP_NAV(i,t) = NP(i,t)                   if NAV basis(i,t) = import_parity     (I
 TG(i,t)     = 10,000 × ( (1 + prem/1e4) × (1 + LP_NAV/1e4) − 1 )   # total investor gap vs global parity, bps
 ```
 
-`G`: global metal price (USD per unit; source per §6.4); `FX`: USD/INR; `duty`: total effective import duty from `reference/duty_india.csv`; `D`: domestic spot. `LP` is computed only for dates where all inputs exist and the duty row is `verified = true`; otherwise it is null with a reason code. The NAV basis per instrument and date comes from `reference/nav_clock.csv`.
+`G`: global metal price (USD per unit; source per §6.4); `FX`: USD/INR; `duty`: total effective import duty from `reference/duty_india.csv` (per-unit duties before 17 Jan 2012 are added in rupees, D-047); `D`: domestic spot at the ETF close (D-047). `LP` is computed only for dates where all inputs exist and the duty row is `verified = true`; otherwise it is null with a reason code. The NAV basis per instrument and date comes from `reference/nav_clock.csv`.
 
 ### 4.5 Robust baseline and scale
 
@@ -324,7 +324,7 @@ The rule for choosing the tag from SHAP values (or scorecard points) is defined 
 | FX | `FX(t)` | Previous USD/INR (yfinance London close; FRED DEXINUS as cross-check) |
 | Duty | `duty(t)` | `reference/duty_india.csv`, verified rows only |
 | Import parity | `parity(t)` | §4.4 |
-| Domestic spot (MCX) | `D(t)` | MCX polled spot nearest 15:30 IST (§4.4) |
+| Domestic spot (MCX) | `D(t)` | MCX polled spot interpolated to 15:15 IST; IBJA at MCX's level where MCX is frozen or missing (D-047) |
 | Street spot (IBJA) | `D_s(t)` | IBJA PM rate where available |
 | Near future (MCX) | `F1(t)` | Settlement of the near MCX contract (§4.16) |
 | NAV | `NAV(i,t)` | AMFI |
@@ -351,7 +351,7 @@ impl_rate  = (F_c / S − 1) × 365 / d
 carry_spr  = impl_rate − r                                      # > 0 futures rich; < 0 futures cheap (scarcity)
 slope      = (F_c2 / F_c1 − 1) × 365 / (T_c2 − T_c1)            # term slope, where two contracts exist
 backw      = 1 if F_c1 < S (or F_c2 < F_c1); backw_run = consecutive backwardation days
-gap_IN_US  = carry_spr(MCX gold) − carry_spr(COMEX gold) − (r_IN − r_US)   # Indian-specific basis component
+gap_IN_US  = mispr_med5(MCX) − mispr_med5(COMEX)                 # Indian-specific basis component, bps of price (D-047)
 ```
 
 - **Near contract:** the nearest contract with more than `ROLL_DAYS` trading days to expiry; days within `EXPIRY_EXCL_DAYS` of expiry and delivery periods are flagged and excluded from targets.
@@ -808,4 +808,5 @@ A phase is `VERIFIED` only when **all** of these hold:
 | 1.0 | 2026-11-17 | First edition | D-000 |
 | 1.1 | 2026-11-17 | §4.4: `LP_NAV` before 2026-04-01 is a notional delivery premium, not 0. §7: AMFI NAV `known_at` uses the upload timestamp | D-005, D-008 |
 | 1.2 | 2026-11-17 | §11: automation-first access; browser-like clients allowed for public files | D-010 |
+| 2.1 | 2026-12-22 | §4.4, §4.15, §4.16: spot at the ETF close with street fallback, per-unit duty, COMEX basis in bps | D-047 |
 | 2.0 | 2026-12-17 | Revised direction after the Mirae Asset review: commodity-first tiers (§5), gap waterfall and fair NAV (§4.15), basis (§4.16), reversion/Layer-1/basis/composite targets (§4.17–§4.18), trades and costs (§4.19), multi-horizon levels (§4.20), signal states and language (§4.21, §12), four-way splits (§4.22), v2 parameters (§4.23), new tables and PIT rules (§6–§7), scorecard-first modelling (§8), evaluation incl. trading metrics and H-WHERE (§9), outputs (§10), phase map P12–P22 (§13) | D-027–D-034 |

@@ -86,7 +86,7 @@ Primary key: (`instrument_id`, `exchange`, `valid_from`).
 
 ## duty_india.csv — import duty on gold and silver (Layer 1)
 
-`metal, effective_from, effective_to, bcd_pct, aidc_pct, sws_pct, other_pct, total_pct, verified, source_url, notes`. Periods are contiguous from 2007-01-01. `total_pct` is blank where the duty was a specific (per-gram) duty. **Layer 1 is computed only for `verified = y` periods** (System Specification §4.4). Unverified rows carry an MI-09 item id (`MI-09 D<n>`) in `notes`. Customs changes announced in a Budget are taken as in force on the day after the Budget speech.
+`metal, effective_from, effective_to, bcd_pct, aidc_pct, sws_pct, other_pct, total_pct, specific_inr, verified, source_url, notes`. Periods are contiguous from 2007-01-01. Before 17 Jan 2012 the duty was a rupee amount: `specific_inr` per 10 g (gold) or per kg (silver), cess included, and `total_pct` is blank. **Layer 1 is computed only for `verified = y` periods** (System Specification §4.4). Unverified rows carry an MI-09 item id (`MI-09 D<n>`) in `notes`. Customs changes announced in a Budget are taken as in force on the day after the Budget speech.
 
 ## band_regimes_india.csv — Indian ETF price-band rules (lock classification)
 

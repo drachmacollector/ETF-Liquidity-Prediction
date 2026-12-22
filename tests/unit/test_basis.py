@@ -50,3 +50,29 @@ def test_backwardation_run_counts_consecutive_days():
         {"date": d, "S": 100.0, "F1": [101, 99, 98, 101, 99.0], "T1": pd.Timestamp("2023-06-01"), "r": 6.0}
     )
     assert basis_table(c)["backw_run"].tolist() == [0, 1, 2, 0, 1]
+
+
+def test_prices_of_days_without_trades_are_dropped():
+    from esw.basis.build import _drop_untraded
+
+    d = pd.Timestamp("2023-01-02")
+    c = pd.DataFrame(
+        {"date": [d], "contract_id_1": ["A"], "contract_id_2": ["B"], "F1": [100.0], "F2": [101.0]}
+    )
+    fut = pd.DataFrame({"contract_id": ["A", "B"], "date": [d, d], "volume": [float("nan"), 0.0]})
+    out = _drop_untraded(c, fut).iloc[0]
+    assert out["F1"] == 100.0  # unknown volume is kept
+    assert pd.isna(out["F2"])
+
+
+def test_comex_front_month_is_the_nearest_unexpired():
+    from esw.basis.build import _comex_front
+
+    exp = pd.DataFrame(
+        {"exchange": "COMEX", "symbol": "GC", "expiry_date": pd.to_datetime(["2015-01-28", "2015-02-25"])}
+    )
+    i = pd.to_datetime(["2015-01-28", "2015-01-29"])
+    s = {"spot": pd.Series(1200.0, index=i), "front": pd.Series(1201.0, index=i)}
+    out = _comex_front(s.get, exp, "spot", "front", "GC")
+    assert out["T1"].tolist() == list(pd.to_datetime(["2015-01-28", "2015-02-25"]))
+    assert out["tdays_left_1"].tolist() == [0, 19]

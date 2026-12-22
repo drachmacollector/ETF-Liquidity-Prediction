@@ -10,13 +10,13 @@ import numpy as np
 import pandas as pd
 
 from esw.config import Settings, get_settings
-from esw.pricing.layer1 import daily_spot, layer1
+from esw.pricing.layer1 import daily_spot, fill_from_street, layer1, street_price
 from esw.waterfall.core import levels
 
 METAL = {"IN_GOLD": "gold", "IN_SILVER": "silver"}
 KEEP = [
     "instrument_id", "date", "group", "nav_basis", "g_usd", "fx", "duty_total_pct", "parity_inr",
-    "domestic_spot_inr", "street_inr", "F1", "nav", "close", "k", "wf_parity_to_spot", "wf_spot_to_nav",
+    "domestic_spot_inr", "spot_source", "street_inr", "F1", "nav", "close", "k", "wf_parity_to_spot", "wf_spot_to_nav",
     "wf_nav_to_price", "wf_total", "wf_spot_to_future", "wf_street_vs_mcx", "wf_residual_bps",
     "wf_null_reason", "traded_value", "valid",
 ]  # fmt: skip
@@ -27,16 +27,6 @@ def _cur(settings: Settings, name: str) -> pd.DataFrame | None:
     return pd.read_parquet(p) if p.exists() else None
 
 
-def _street(street: pd.DataFrame | None, metal: str) -> pd.Series:
-    """IBJA PM rate on the purity of the MCX spot, by date. Gold 995 is sparse before 2020, so missing days use
-    the 999 rate times 0.996 (IBJA's own ratio; about 0.994 before 2018, an error of at most 20 bps)."""
-    if street is None:
-        return pd.Series(dtype=float)
-    s = street[street["metal"].eq(metal) & street["session"].eq("PM")]
-    w = s.assign(purity=s["purity"].astype(int)).pivot(index="date", columns="purity", values="price_inr")
-    return w[995].fillna(w[999] * 0.996) if metal == "gold" else w[999]
-
-
 def build_waterfall(settings: Settings | None = None) -> pd.DataFrame:
     settings = settings or get_settings()
     panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
@@ -44,8 +34,8 @@ def build_waterfall(settings: Settings | None = None) -> pd.DataFrame:
     series = _cur(settings, "series_daily")
     ser = lambda sid: series[series["series_id"].eq(sid)].set_index("date")["value"]  # noqa: E731
     fx, g = ser("usdinr_yf"), {"gold": ser("gold_usd_fut"), "silver": ser("silver_usd_fut")}
-    spot, duty = daily_spot(_cur(settings, "in_spot_polls")), _cur(settings, "duty")
-    street = _cur(settings, "spot_street")
+    street, duty = _cur(settings, "spot_street"), _cur(settings, "duty")
+    spot = fill_from_street(daily_spot(_cur(settings, "in_spot_polls")), street)
     basis_p = settings.path("derived") / "basis" / "basis_daily.parquet"
     basis = pd.read_parquet(basis_p) if basis_p.exists() else None
     out = []
@@ -53,11 +43,13 @@ def build_waterfall(settings: Settings | None = None) -> pd.DataFrame:
         p = p.sort_values("date").reset_index(drop=True)
         metal = METAL[p["group"].iloc[0]]
         l1 = layer1(metal, p["date"], spot, g[metal], fx, duty)
-        bad = l1["lp_null_reason"].ne("")
+        bad = l1["lp_null_reason"].isin(["duty_unverified", "duty_unknown"])
         for c in ("g_usd", "fx", "duty_total_pct", "parity_inr", "domestic_spot_inr"):
             p[c] = l1[c].values
         p.loc[bad.values, "parity_inr"] = np.nan  # unverified duty: no parity, no chain
-        p["street_inr"] = _street(street, metal).reindex(p["date"]).values
+        src = spot[spot["metal"].eq(metal)].set_index("date")["spot_source"]
+        p["spot_source"] = src.reindex(p["date"]).values
+        p["street_inr"] = street_price(street, metal).reindex(p["date"]).values
         if basis is not None:
             b = basis[basis["underlying"].eq(f"mcx_{metal}")].set_index("date")["F1"]
             p["F1"] = b.reindex(p["date"]).values

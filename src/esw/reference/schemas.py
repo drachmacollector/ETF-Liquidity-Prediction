@@ -91,6 +91,7 @@ TYPES: dict[str, dict[str, str]] = {
     "duty_india": {
         "effective_from": "date",
         "effective_to": "date",
+        "specific_inr": "float",
         "bcd_pct": "float",
         "aidc_pct": "float",
         "sws_pct": "float",
@@ -283,6 +284,7 @@ SCHEMAS: dict[str, DataFrameSchema] = {
             "sws_pct": Column(float, Check.in_range(0, 100), nullable=True),
             "other_pct": Column(float, Check.in_range(0, 100), nullable=True),
             "total_pct": Column(float, Check.in_range(0, 100), nullable=True),
+            "specific_inr": Column(float, Check.in_range(0, 5000), nullable=True),
             "verified": Column(str, Check.isin(YN)),
             "source_url": Column(str, nullable=True),
             "notes": Column(str, nullable=True),
@@ -292,9 +294,9 @@ SCHEMAS: dict[str, DataFrameSchema] = {
             _ordered("effective_from", "effective_to"),
             _source_when("verified", "y"),
             Check(
-                lambda df: (df["verified"] == "n") | df["total_pct"].notna(),
+                lambda df: (df["verified"] == "n") | (df["total_pct"].notna() ^ df["specific_inr"].notna()),
                 element_wise=False,
-                error="verified rows need total_pct",
+                error="verified rows need either total_pct or specific_inr",
             ),
         ],
         strict=False,

@@ -1,0 +1,6 @@
+check,actual,low,high,ok
+"WTI term slope, Dec 2008 to Feb 2009 (super-contango), % a year, median",98.33001517535175,50.0,,True
+"WTI term slope, Jan to Mar 2016 (oil glut), % a year, median",58.468435537971956,20.0,,True
+"MCX gold future against local spot, Sep to Dec 2013 (import curbs), %, median",-3.394426880397181,,-1.0,True
+"COMEX gold front month against London, largest yearly median 2005 to 2019, bps",13.630691130372819,,20.0,True
+"MCX gold term slope minus T-bill, 2015 to 2019, % a year, median (textbook: about 0)",-2.9773685520839863,-1.5,1.5,False
