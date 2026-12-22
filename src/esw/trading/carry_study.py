@@ -31,6 +31,7 @@ from esw.trading.carry import (
     _etf_against_future,
     _inputs,
     compare,
+    fund_switch,
     holding_cost_advantage,
     study_end,
     summarise,
@@ -320,6 +321,22 @@ def capacity(settings: Settings, sizes_crore=(10, 100, 1000)) -> pd.DataFrame:
     return out
 
 
+def fund_table(settings: Settings) -> pd.DataFrame:
+    """H-FUND: a gold fund that holds metal or futures, for several costs and starting years."""
+    rows = []
+    for half, metal in ((5, 10), (5, 25), (2, 10), (15, 10)):
+        x = fund_switch("gold", settings, metal, case=Case(future_half_bps=half))
+        for col, version in (("excess", "always futures"), ("rule_excess", "only when quoted cheaper")):
+            for y in (2015, 2018, 2021):
+                r = describe(monthly_steps(x[col], f"{y}-01-01"), settings.params.SEED)
+                used = x["use_future"].loc[f"{y}" :].astype(float).mean() if col == "rule_excess" else 1.0
+                rows.append(
+                    {"future_half_spread_bps": half, "metal_cost_bps": metal, "from": y, "version": version,
+                     "time_in_futures": f"{used:.0%}"} | r
+                )  # fmt: skip
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- report
 def _md(t: pd.DataFrame, digits: int = 1) -> str:
     return t.round(digits).to_markdown(index=False)
@@ -544,6 +561,16 @@ def carry_study(settings: Settings | None = None, run_dir=None, reports_dir=None
         "",
         "Under two years of data. The silver curve charges more than the T-bill yield, so the future is the dear way to "
         "own silver.",
+        "",
+        "## 11. A gold fund: metal or futures? (H-FUND)",
+        "",
+        "The fund holds metal and swaps it for the future with T-bills only when the future was quoted cheaper the day "
+        "before. Percent a year on the money that may switch, against metal at the Indian spot price; every change is "
+        "paid at that day's prices. The fund's own expense is not counted.",
+        "",
+        _md(fund_table(settings), 2),
+        "",
+        "Clear over the whole period, weak in recent years: from 2021 the gain cannot be told apart from zero.",
         "",
     ]  # fmt: skip
     (out / "carry_dev.md").write_text("\n".join(text), encoding="utf-8", newline="\n")

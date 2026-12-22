@@ -5,6 +5,8 @@ At each contract change the T-bill yield and both futures prices are known, so t
 too. Switching between metal and future is assumed to cost 10 or 25 bps, at MCX prices in line with the metal. A positive
 result is partly built in, because dear periods are skipped: what needs testing is whether the switch can be made at
 those prices. Not a backtest.
+
+REPLACED the same day by `esw.trading.carry.fund_switch`, which trades the switch in real prices and finds less.
 """
 
 import numpy as np

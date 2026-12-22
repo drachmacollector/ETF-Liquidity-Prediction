@@ -192,6 +192,7 @@ The 200 bps limit and the {v.HOLD_MAIN} days were chosen on these same years, so
 | ID | Claim | Measured on the held-out years | Pass |
 |---|---|---|---|
 | H-SIMPLE | Trading every Indian gap of 200 bps or more earns money after costs, without a model (B-BIG) | As H-TRADE | Lower end above 0 |
+| H-FUND | A gold fund saves money by holding the future with T-bills instead of metal, only when the future is quoted cheaper (`esw.trading.carry.fund_switch`) | % a year on the money that may switch, against metal at the Indian spot price (month averages, base Dec 2023); 5 bps half-spread, 10 bps for each metal purchase or sale; range from blocks of three months | Lower end above 0 |
 | H-SELECT | The model picks better trades than the size of the gap alone | Total profit after costs of the Part B signals minus that of B-EDGE, same days and funds | Lower end of the paired difference above 0 |
 | H-DPREM | The model forecasts the change of an unusual premium | Pinball skill for `dprem_5`, Indian gold and silver, unusual days, against B-AR (harder than "no change") | Lower end above 0 |
 | H-BRK | The model warns of lasting breakdowns better than the best simple method | PR-AUC for `y_5` minus that of {brk["IN"]} (India) and {brk["US"]} (US); share warned at the HIGH limit shown beside it | Lower end above 0, per market |
@@ -203,6 +204,7 @@ The 200 bps limit and the {v.HOLD_MAIN} days were chosen on these same years, so
 
 **What we expect, stated in advance.**
 - H-CARRY: development figure 1.8% a year (0.9 to 2.7), only 0.8% from 2021. If the true gain is 2% a year, the 34 held-out months confirm it in about 57 of 100 cases; at 1%, in about 31. A positive figure with a range that includes 0 means "not confirmed", not "wrong".
+- H-FUND: development figure 1.75% a year from 2015 (0.6 to 2.9), but only 0.9% from 2018 and 0.2% from 2021, both with 0 inside the range. We expect a small positive figure that may well not pass.
 - H-TRADE and H-SIMPLE: with about 35 to 55 trades the range will be about 55 bps wide on each side. A true gain of 40 bps would pass in about 1 of 3 cases.
 - H-REV for US funds is not tested: 99.7% of unusual gaps close within 5 days, so there is nothing to tell apart. US results are reported as description.
 - H-WHERE: on development data the simple methods rank other Indian funds *better* (0.79) than gold and silver (0.65). We expect this claim to fail.
@@ -212,7 +214,7 @@ The 200 bps limit and the {v.HOLD_MAIN} days were chosen on these same years, so
 - Without March 2020 (US); without Oct 2025 and Feb 2026 (India); before and after the NAV change of 1 Apr 2026 and the price-band change of 7 Sep 2026.
 - Premium without the clock effect; incidents with suspect timing removed; the 27 label variants; horizons 1 and 3; results by fund group, side, year and size of the fund.
 - Trades: Rs 10 lakh; costs doubled; the high cost case; exit as first planned (D-040); only funds costing 10 bps or less; a holder who switches once and pays one sale and one purchase.
-- H-CARRY: gain against GOLDBEES with its own range; average of GOLDBEES, HDFC, SBI and Kotak; against the NAV; the rule that picks the cheaper route at each contract change; contract costs doubled; 15 bps half-spread; 15% margin; without the ETF's yearly cost, which is the gain for a gold ETF that holds futures itself (allowed up to 50% of its assets, `reports/trading/futures_route_rules_tax_margin.md`); after tax for a person, a company and a fund; silver.
+- H-CARRY: gain against GOLDBEES with its own range; average of GOLDBEES, HDFC, SBI and Kotak; against the NAV; the rule that picks the cheaper route at each contract change; contract costs doubled; 15 bps half-spread; 15% margin; without the ETF's yearly cost; for H-FUND, always using futures, 25 bps metal cost and 2 and 15 bps half-spread (a gold ETF may hold futures up to 50% of its assets, `reports/trading/futures_route_rules_tax_margin.md`); after tax for a person, a company and a fund; silver.
 
 ### A8. What was already seen (D-033)
 - Indian values from 2024 on that were looked at before this freeze, never for a modelling choice: silver ETF premiums of 9 to 16 Oct 2025; the MAFANG premium of Apr 2026; the NAV-basis report (Apr 2025 to Nov 2026); locked days of 1 Feb 2026; counts and the 20 largest episodes of the P09 label build; single NAV, SIVR and MCX rows while checking file formats; ETF spreads of Dec 2026; the live monitors from 17 Nov 2026 on (after `DATA_CUTOFF`); margin rules and temporary margins of 2025 and 2026. Results for Oct 2025 silver and Feb 2026 metals are therefore description, not evidence.

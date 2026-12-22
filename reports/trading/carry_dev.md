@@ -238,3 +238,36 @@ In 2023, MCX's 1 kg contract had about Rs 10,151 crore outstanding and Rs 3,669 
 | silver, SILVERBEES | cheaper route at each roll |       22 |            0 |  0   |  0   | 0/2           |         0   |
 
 Under two years of data. The silver curve charges more than the T-bill yield, so the future is the dear way to own silver.
+
+## 11. A gold fund: metal or futures? (H-FUND)
+
+The fund holds metal and swaps it for the future with T-bills only when the future was quoted cheaper the day before. Percent a year on the money that may switch, against metal at the Indian spot price; every change is paid at that day's prices. The fund's own expense is not counted.
+
+|   future_half_spread_bps |   metal_cost_bps |   from | version                  | time_in_futures   |   months |   pct_a_year |    lo |   hi | years_ahead   |   worst_12m |
+|-------------------------:|-----------------:|-------:|:-------------------------|:------------------|---------:|-------------:|------:|-----:|:--------------|------------:|
+|                        5 |               10 |   2015 | always futures           | 100%              |      108 |         1.26 | -0.01 | 2.54 | 7/9           |       -1.72 |
+|                        5 |               10 |   2018 | always futures           | 100%              |       72 |         0.81 | -0.76 | 2.18 | 4/6           |       -1.72 |
+|                        5 |               10 |   2021 | always futures           | 100%              |       36 |         0.08 | -1.62 | 1.71 | 2/3           |       -1.7  |
+|                        5 |               10 |   2015 | only when quoted cheaper | 73%               |      108 |         1.75 |  0.56 | 2.94 | 8/9           |       -1.37 |
+|                        5 |               10 |   2018 | only when quoted cheaper | 67%               |       72 |         0.91 | -0.39 | 2.16 | 5/6           |       -1.37 |
+|                        5 |               10 |   2021 | only when quoted cheaper | 56%               |       36 |         0.23 | -1.33 | 1.81 | 2/3           |       -1.37 |
+|                        5 |               25 |   2015 | always futures           | 100%              |      108 |         1.26 | -0.01 | 2.54 | 7/9           |       -1.72 |
+|                        5 |               25 |   2018 | always futures           | 100%              |       72 |         0.81 | -0.76 | 2.18 | 4/6           |       -1.72 |
+|                        5 |               25 |   2021 | always futures           | 100%              |       36 |         0.08 | -1.62 | 1.71 | 2/3           |       -1.7  |
+|                        5 |               25 |   2015 | only when quoted cheaper | 73%               |      108 |         1.43 |  0.2  | 2.67 | 7/9           |       -1.99 |
+|                        5 |               25 |   2018 | only when quoted cheaper | 67%               |       72 |         0.56 | -0.83 | 1.89 | 4/6           |       -1.99 |
+|                        5 |               25 |   2021 | only when quoted cheaper | 56%               |       36 |        -0.17 | -1.87 | 1.47 | 1/3           |       -1.99 |
+|                        2 |               10 |   2015 | always futures           | 100%              |      108 |         1.62 |  0.35 | 2.9  | 7/9           |       -1.36 |
+|                        2 |               10 |   2018 | always futures           | 100%              |       72 |         1.17 | -0.4  | 2.54 | 4/6           |       -1.36 |
+|                        2 |               10 |   2021 | always futures           | 100%              |       36 |         0.44 | -1.26 | 2.08 | 2/3           |       -1.33 |
+|                        2 |               10 |   2015 | only when quoted cheaper | 75%               |      108 |         1.96 |  0.75 | 3.18 | 8/9           |       -1.22 |
+|                        2 |               10 |   2018 | only when quoted cheaper | 69%               |       72 |         1.07 | -0.32 | 2.39 | 5/6           |       -1.22 |
+|                        2 |               10 |   2021 | only when quoted cheaper | 61%               |       36 |         0.26 | -1.42 | 1.93 | 2/3           |       -1.22 |
+|                       15 |               10 |   2015 | always futures           | 100%              |      108 |         0.06 | -1.22 | 1.36 | 6/9           |       -2.92 |
+|                       15 |               10 |   2018 | always futures           | 100%              |       72 |        -0.39 | -1.97 | 0.99 | 3/6           |       -2.92 |
+|                       15 |               10 |   2021 | always futures           | 100%              |       36 |        -1.12 | -2.85 | 0.54 | 1/3           |       -2.9  |
+|                       15 |               10 |   2015 | only when quoted cheaper | 46%               |      108 |         1.31 |  0.14 | 2.47 | 7/9           |       -1.5  |
+|                       15 |               10 |   2018 | only when quoted cheaper | 39%               |       72 |         0.58 | -0.52 | 1.74 | 4/6           |       -1.5  |
+|                       15 |               10 |   2021 | only when quoted cheaper | 33%               |       36 |        -0.15 | -1.93 | 1.61 | 1/3           |       -1.5  |
+
+Clear over the whole period, weak in recent years: from 2021 the gain cannot be told apart from zero.

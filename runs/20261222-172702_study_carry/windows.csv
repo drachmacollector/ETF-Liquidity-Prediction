@@ -1,0 +1,5 @@
+measure,stretches,worst_pct,positive,pass
+"GOLDBEES price, always future",75,-0.30253563889507135,0.9733333333333334,0.30666666666666664
+"GOLDBEES price, cheaper route",75,0.1368864914910571,1.0,0.6533333333333333
+"average of four funds, always future",75,-0.39296796542848705,0.96,0.32
+"GOLDBEES NAV, always future",75,0.15559860593571265,1.0,0.30666666666666664

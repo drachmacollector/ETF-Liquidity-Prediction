@@ -97,6 +97,7 @@ def test_ac_16_5_part_a_complete_and_hashed():
     assert "DRAFT" not in text and "⟨" not in part_a and "pending" not in part_a
     for h in (
         "CARRY",
+        "FUND",
         "TRADE",
         "REV",
         "SIMPLE",

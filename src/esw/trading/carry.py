@@ -199,6 +199,30 @@ def rule_excess(x: pd.DataFrame) -> pd.Series:
     return out.where(held.notna() & x["excess"].notna())
 
 
+def fund_switch(
+    metal: str = "gold", settings: Settings | None = None, metal_cost_bps: float = 10.0, *, case: Case | None = None,
+    frozen: bool = False, start=None, end=None,
+) -> pd.DataFrame:  # fmt: skip
+    """For a fund that holds the metal itself (H-FUND, D-053): daily excess over holding metal at the Indian spot price of
+    always using the future (`excess`) and of using it only when it is quoted cheaper (`rule_excess`). Decided on roll
+    days with the day before's curve and T-bill yield, traded at the roll day's prices. `metal_cost_bps`: cost of buying
+    or selling the metal at each change. No fund expense is counted, because the fund charges it either way."""
+    settings = settings or get_settings()
+    case = case or Case()
+    x = _inputs(metal, settings, study_end(settings, frozen, end), case)
+    f, d = x["f"], x["f"].index
+    out = futures_route(f["index"], f["roll"], x["bill"], x["margin"], x["turn"], x["half"])
+    rel = (np.log(x["spot"]) - np.log(f["index"].ffill())).ffill().diff()
+    out["metal"] = np.exp(np.log1p(out["future"]) + rel) - 1
+    out["excess"] = out["ret"] - out["metal"]
+    roll_pa = ROLLS_PER_YEAR[metal] * float(np.mean(x["turn"] + 2 * x["half"])) / 1e4
+    out["use_future"] = choose(x["slope"], x["bill"], f["roll"], 0.0, roll_pa, x["margin"], case.decision_lag)
+    out["switch_cost"] = (x["turn"] / 2 + x["half"] + metal_cost_bps) / 1e4
+    out["rule_excess"] = rule_excess(out)
+    out.index = pd.DatetimeIndex(d)
+    return out if start is None else out[out.index >= pd.Timestamp(start)]
+
+
 def roll_premiums(symbol: str, settings: Settings, end: pd.Timestamp, near: pd.Series) -> pd.Series:
     """log(new contract / old contract) at the settlement of each roll day: what the next holding period is charged.
     Both prices are of the same moment, so there is no clock noise."""

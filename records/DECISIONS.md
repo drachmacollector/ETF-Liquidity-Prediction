@@ -388,17 +388,26 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Two simple trade rules added as marks to beat: B-BIG (gaps of 200 bps or more) and B-EDGE (expected gain from the size of the gap against the cost known on the signal day).
 - H-CARRY is measured by the holding cost at each contract change, because it is the quietest honest measure: it confirms a true 2% a year in about 57 of 100 cases, against 32 for the ETF price. The gain against the traded price of GOLDBEES must be positive too.
 - **Later the same day the user wrote:** "I know i did approve off on these questions but to be quite frank i've understood quite little about the questions that you posed to me." The approval is therefore treated as provisional: the points were explained again in plain words, and P16 is not marked VERIFIED until the user confirms. No held-out year is open, so nothing is lost by changing them.
+- **Confirmed by the user on 2026-12-22** after the plain explanation: "yes okay im fine with the points and the questions now."
 - Reversible: until MI-11, with a logged reason and a new hash
 
 ### D-P16-PREREG-A — Pre-registration Part A v2 frozen
 - Date: 2026-12-22 · Phase: P16 · Decided by: user approval (D-052); sign-off of the whole file at MI-11
 - File: `config/pre_registration.md`, written by `esw prereg --baseline-run 20261222-165043_baselines_dev_v2`; exact bytes kept (`.gitattributes`). Part A v1: `config/archive/pre_registration_v1_partA.md` (D-031).
-- SHA-256: 46b005a393b4b402e83446afa0089d1cc2d4d4aea02e86c2ca6b45dca4e5193c
+- SHA-256: a46049431e7b49510b2249dfb7ceaa70a4f29f8f3146a95dbe591744dbd35c6f
+- This replaces the first version of the same day (`46b005a393b4…`), which did not contain H-FUND. No held-out year was opened in between.
 - MI-14: not received; Mirae cannot be asked before the second presentation (D-043). Costs and alert limits without a source are stated as assumptions.
 - Reversible: until MI-11
 
-### D-053 — Proposal: make "metal or futures?" for a gold fund a main product (needs user approval)
-- Date: 2026-12-22 · Phase: P16 · Proposed by: agent (D-034)
+### D-053 — Proposal: make "metal or futures?" for a gold fund a main product (APPROVED)
+- Date: 2026-12-22 · Phase: P16 · Proposed by: agent (D-034) · **Decided by: user** ("yes okay")
 - Evidence: F28. Always using futures gave a fund nothing from 2021 to 2023; using them only when the quoted cost is lower stayed positive in every period tested (first look, switching cost assumed).
 - What changes: P17 first tests the switch in real prices and builds a per-contract signal; Part A gets this rule as a named test (new hash). Held-out years stay closed.
-- Status: PROPOSED
+- **Correction after the approval.** The user approved on the first look (+1.1% a year from 2018, +0.7% from 2021). Tested in real traded prices the figures are +0.9% and +0.2%, with zero inside the range; the whole period from 2015 is +1.75% (0.6 to 2.9). The user was told. It stays the lead idea; in Part A it is H-FUND among the other tests, not a fourth main test.
+- Status: APPROVED
+
+### D-054 — Keep improving until something useful works, and how that fits with the held-out years
+- Date: 2026-12-22 · **Decided by: user:** "even if they dont work out, you're still allowed to change the rules/dates/years/points/architecture etc anything and again test on that, keep testing and evaluating until we get an actually impactful project outcome."
+- **On development years (US to 2019, India to 2023):** anything may be changed and tested again. Part A may be changed too until MI-11, with a logged reason and a new hash. The limit of three design revisions per target family (P17 §9) is lifted; every trial is logged, because the best of many trials looks better than it is.
+- **After the held-out years are opened:** work goes on as well, but a rule that was changed after seeing those years cannot be proved on the same years. Such results are shown as "improved after the first test" and are checked on data that came later: the live record kept since 17 Nov 2026.
+- To offer the user before MI-11: open the held-out Indian years in two parts (for example 2024 to mid-2025 first), so that a second, still unseen part is left for an improved version. The price is a weaker first test.

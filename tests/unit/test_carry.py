@@ -7,6 +7,7 @@ import pytest
 from esw.config import load_settings
 from esw.evaluation.dataset import LockboxError
 from esw.trading import carry
+from esw.trading import carry as carry_module
 from esw.trading.carry import advantage_per_roll, choose, futures_route, rule_excess, study_end
 
 
@@ -89,3 +90,23 @@ def test_advantage_per_roll_by_hand():
     x = advantage_per_roll(prem, interest, pd.Series(0.0015, index=d), 0.0073)
     assert len(x) == 1 and x["days"].iloc[0] == 20  # the last period is not finished
     assert x["advantage"].iloc[0] == pytest.approx(0.004 + 0.0073 * 20 / 365 - 0.001 - 0.0015)
+
+
+def test_fund_switches_only_when_the_quote_was_cheaper(monkeypatch):
+    """Metal flat; the future costs nothing in the first half and 20% a year in the second."""
+    d = pd.bdate_range("2023-01-02", periods=9)
+    index = pd.Series([1, 1, 1, 1, 1, 1, 0.99, 0.98, 0.97], index=d, dtype=float)
+    roll = np.array([False] * 5 + [True] + [False] * 3)
+    slope = pd.Series([0.0] * 4 + [20.0] * 5, index=d)
+    n = np.zeros(9)
+    fake = {"f": pd.DataFrame({"index": index, "roll": roll}), "bill": pd.Series(0.073, index=d), "turn": n, "half": n,
+            "slope": slope, "spot": pd.Series(1.0, index=d), "margin": n}  # fmt: skip
+    monkeypatch.setattr(carry_module, "_inputs", lambda *a, **k: fake)
+    x = carry_module.fund_switch(metal_cost_bps=10)
+    assert x["use_future"].iloc[1:].astype(bool).tolist() == [True] * 4 + [False] * 4
+    r = x["rule_excess"]
+    assert r.iloc[2:5].tolist() == pytest.approx([0.073 * k / 365 for k in (1, 1, 1)])
+    assert r.iloc[5] == pytest.approx(0.073 * 3 / 365 - 0.0010)  # left at this close: one metal purchase
+    assert (r.iloc[6:] == 0).all() and x["excess"].iloc[6:].lt(
+        0
+    ).all()  # the later loss of the future is avoided
