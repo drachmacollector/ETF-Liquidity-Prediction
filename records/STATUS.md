@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-22 — P12 in progress: gold futures, rates, macro, positioning, Teucrium funds, cost and contract tables done; IBJA street prices running; silver futures wait for MI-13. P13 waterfall and basis code and early after-cost studies exist (exploratory). Earlier code for P14/P16 (targets, trading engine, data guard) is in place but those phases have not started formally.
+**Last updated:** 2026-12-22 — **P12 VERIFIED.** All data for the revised plan are in place, including every MCX gold and silver contract from May 2015 and NSE's measured trading costs. Next: P13 (waterfall, basis, fair NAV, monitors). Code for parts of P13, P14 and P16 already exists (see P12 walkthrough §2) but those phases have not been run.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P12 (pivot data probes and acquisition), in progress.
-**Waiting on user:** MI-13 (MCX silver futures; one test file first). MI-14, now more important: real bid-ask spreads and brokerage for gold/silver ETFs decide whether the trades earn money. Later: approval of D-040 with Part A v2 (P16), MI-11 (end of P18), MI-12 (P21/P22).
+**Current phase:** P13, not started.
+**Waiting on user:** nothing for P13 to P15. Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -25,7 +25,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P09 | Labels: episodes and targets | VERIFIED | 2026-11-19 | 2026-12-03 | 2026-12-03 | [P09](walkthroughs/P09_walkthrough.md) | [P09](acceptance/P09_acceptance.md) | | Gate passed 72/30/277; D-021, D-024 |
 | P10 | Feature engineering | VERIFIED | 2026-11-19 | 2026-12-03 | 2026-12-03 | [P10](walkthroughs/P10_walkthrough.md) | [P10](acceptance/P10_acceptance.md) | | 93 features (69 core); D-022, D-023 |
 | P11 | Evaluation harness, baselines, pre-registration A | VERIFIED | 2026-12-03 | 2026-12-03 | 2026-12-03 | [P11](walkthroughs/P11_walkthrough.md) | [P11](acceptance/P11_acceptance.md) | | Harness and baselines reused by P16; Part A v1 superseded (D-031); MI-10 done (D-032) |
-| P12 | Pivot data probes and acquisition (futures, street spot, rates, macro, costs) | IN_PROGRESS | 2026-12-22 | | | | | | v2.0 plan; may request MI-13 |
+| P12 | Pivot data probes and acquisition (futures, street spot, rates, macro, costs) | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P12](walkthroughs/P12_walkthrough.md) | [P12](acceptance/P12_acceptance.md) | | D-037 to D-046; MI-13 closed |
 | P13 | Commodity pricing v2: waterfall, basis, fair NAV, monitors | NOT_STARTED | | | | | | | Starts the forward log |
 | P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | NOT_STARTED | | | | | | | MI-08 done (entry condition met) |
 | P15 | Features v2: basis, macro, positioning; feature evidence | NOT_STARTED | | | | | | | Parallel with P14 |

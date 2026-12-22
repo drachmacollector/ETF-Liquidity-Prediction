@@ -25,11 +25,13 @@ from esw.trading.trades import Leg, TradeData, held_contract_index, trade_outcom
 
 def _future(symbol: str, settings: Settings, end: pd.Timestamp) -> pd.DataFrame:
     fut = _cur(settings, "futures_daily")
-    fut = fut[fut["symbol"].eq(symbol) & (fut["date"] <= end)]
+    # the near-only silver series cannot be rolled at real prices, so it is not traded (D-046)
+    fut = fut[fut["symbol"].eq(symbol) & (fut["date"] <= end) & fut["source"].ne("in_mcx_fut_near")]
     b = pd.read_parquet(settings.path("derived") / "basis" / "basis_daily.parquet")
     name = {"GOLD": "mcx_gold", "SILVER": "mcx_silver"}[symbol]
     near = b[b["underlying"].eq(name) & (b["date"] <= end)].set_index("date")["contract_id_1"]
-    return held_contract_index(near, fut.pivot(index="date", columns="contract_id", values="settle"))
+    settle = fut.pivot(index="date", columns="contract_id", values="settle")
+    return held_contract_index(near[near.index.isin(settle.index)], settle)
 
 
 def outcomes(

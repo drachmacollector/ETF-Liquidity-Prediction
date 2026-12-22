@@ -133,3 +133,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
   - Holder switching once at Rs 1 lakh: +34 bps (-2 to 67); loses at Rs 10 lakh. Desk pair trade loses in every case.
   - Reading: gaps do close in traded prices, but a fixed "gap is big" rule does not clearly beat realistic costs. A model has to pick the trades (P16-P17), and costs must enter the signal.
 - Final P12 rebuild with closed funds, street prices, frozen-spot rule and the 2018 NAV gap: labels (India 361 episodes, US dev 72, US lockbox 31) and features rebuilt. Trade studies rerun on the complete fund list: little change (rich +32, cheap +53 bps at Rs 1 lakh; -26 and -12 at Rs 10 lakh). Current figures are kept in `records/FINDINGS.md`. The reference checks now understand closed funds.
+- MCX silver found: Samco's open archive of MCX daily files (D-046), all contracts 2015-05 to 2026-12; the user's official export confirms it exactly. Basis and waterfall rebuilt with silver.
+- First silver studies (dev 2022-2023): rich side positive after costs on 10 to 11 trades, cheap side negative; too few to conclude. Silver futures term slope 7 to 9% a year against T-bills at 3 to 8%.
+- **P12 VERIFIED.** Tests: 340 unit, 78 acceptance, 5 integration. Next: P13 in a new chat (`records/HANDOFF.md`).

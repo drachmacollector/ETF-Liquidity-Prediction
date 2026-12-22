@@ -23,6 +23,8 @@ The project's story in plain language, for new sessions and for the final presen
 | F5 | Switching from a dear to a cheap gold ETF | Holder, one switch, gap 2% or more, Rs 1 lakh: +26 bps (-5 to 55). Loses at Rs 10 lakh. A desk doing both legs and back loses | `esw study switching` | Stands |
 | F6 | A buyer who picks the cheapest liquid fund instead of GOLDBEES when it is 1% or more dearer | +47 bps over 20 days (26 to 67), 1,472 fund-days; only about +11 bps in 2023 | `buyer_picks_cheapest_fund.py` | Stands; a wider spread when selling later is not deducted |
 | F7 | MCX gold futures stood about 2% below local gold in late 2013 | Import curbs made metal scarce. From 2015 to 2023 futures are 0 to 70 bps below fair value | `esw build chain` | Known fact reproduced |
+| F9 | Silver ETF against MCX silver future, 2022-2023 only | Rich side +124 to +183 bps after costs at Rs 1 lakh, but only 10 to 11 trades in 4 months. Cheap side lost money | `esw study hedged --metal silver` | Too few trades to conclude |
+| F10 | Silver futures are priced well above the interest rate | Second contract 7 to 9% a year above the first (2015-2023), T-bill 3 to 8%; gold 2 to 5% | `esw build chain` | Lead for a carry trade, untested |
 | F8 | Trading size is small in most funds | Up to 2019, funds other than GOLDBEES typically traded about Rs 0.01 to 1.2 crore a day (middle value about Rs 9 lakh) | `nav_timing_and_yearly_premium.py` | Stands; volumes have grown since |
 
 **Replaced figures, do not quote:** switching +45 and +68 bps (ignored costs and overlapping trades); futures trade +59 and +82 bps (assumed a 5 bps spread for every fund).
@@ -33,8 +35,7 @@ Figures use the complete fund list including closed funds (runs of 22 Dec 2026, 
 
 | Data | What happened | What we use | Check |
 |---|---|---|---|
-| **MCX gold futures** | MCX's site blocks scripts | A public GitHub copy of MCX's own files: 81 contracts, Jul 2013 to Nov 2026 (user approved, D-042) | The user's official 2023 export: volumes never exceed MCX's totals; average price inside the day's range on 99.6% of days |
-| **MCX silver futures** | GitHub copies cover only late 2026 | Open: public search, else browser export (MI-13) | |
+| **MCX gold and silver futures** | MCX's site blocks scripts; a first public copy had only gold | The broker Samco openly republishes MCX's daily files: every contract from May 2015. Two public copies cover the nearest contract back to Jul 2013 (gold) and Jan 2014 (silver) (D-042, D-046) | Volumes equal the user's own official 2023 export on all 254 shared days, for four gold contracts |
 | **Cost of trading Indian ETFs** | The usual estimate from daily prices was absurd (294 bps for GOLDBEES in 2021) | NSE's monthly impact-cost files, 41 months from 2010 to 2023: GOLDBEES 3 to 4 bps, other big gold funds 4 to 15, thin funds 40 to 250 (Rs 1 lakh, one way) | Predicts unseen months within about 18%; method tested on 17 US funds. Larger orders are extrapolated |
 | **Taxes and fees** | The press disagreed about the 2026 tax rise | 183 dated rows. No securities tax on gold ETFs; the 2026 rise covers securities futures, not commodities. Taxes and fees are only about 2 bps a round trip | Budget texts and NSE circulars. Brokerage is our assumption (5 bps ETF, 2 bps futures, per side) |
 | **Street gold and silver price (IBJA)** | IBJA sells its history | 12,433 prices from 2014 out of archived web pages; patchy 2020 to early 2025 | 99.9% of gold prices within 2% of MCX. Silver sits about 2% above MCX before mid-2017 |
@@ -68,11 +69,11 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 
 Good stories to show: the frozen spot price, the GOLDBEES history, and how measured costs overturned our own early profit figures.
 
-Caution before any use outside internal research: IBJA asks users of its prices to subscribe, and the GitHub gold data carry no licence. Mirae would need its own data licences.
+Caution before any use outside internal research: IBJA asks users of its prices to subscribe, and the republished MCX data carry no licence for commercial use that we know of. Mirae would need its own data licences.
 
 ## 6. Open questions
 
-- Silver futures (MI-13). Costs on days with a large premium and for orders above Rs 1 lakh (I-011).
+- Can the extra yield in silver futures (F10) be earned after costs? Costs on days with a large premium and for orders above Rs 1 lakh (I-011).
 - Why did gold ETFs trade 2 to 3% below NAV in 2015-2016?
 - Does a model that weighs expected gain against known cost turn F4 positive at a useful size?
 - Everything here must still be confirmed on the held-out years (US from 2020, India from 2024).
