@@ -18,7 +18,7 @@ Statuses: `NOT_NEEDED_YET` · `REQUESTED` · `IN_PROGRESS_USER` · `DONE` · `VE
 | MI-10 | Stakeholder validation conversation | P11 | Optional | VERIFIED | 2026-12-03 | 2026-12-16 | 2026-12-17 | Done through the 16 Dec 2026 Mirae Asset review (D-032; `docs/stakeholder/Meeting_2026-12-16_Summary.md`). Alert budgets not discussed: defaults stay assumptions; open questions moved to MI-14. Earlier note: Part A was frozen with the default alert budgets (≤ 1 HIGH chain per ETF-quarter, ≤ 1 WATCH+ per ETF-month), stated as assumptions. Reply "MI-10 skipped" to keep them, or give the conversation notes (guide MI-10); input changes A4 and re-hashes Part A before MI-11 |
 | MI-11 | Pre-registration sign-off; lockbox authorisation (US 2020+, India 2024+) | P18→P19 | Required (hard gate) | NOT_NEEDED_YET | | | | |
 | MI-12 | Brief and signal wording review; final sign-off; optional hosting | P21/P22 | Review required | NOT_NEEDED_YET | | | | |
-| MI-13 | Manual MCX silver futures downloads | P12 | Required for silver basis and hedge | IN_PROGRESS_USER | 2026-12-22 | | | Gold done (D-042). Silver: Bhavcopy, Commodity Wise page; list below. First file is a test |
+| MI-13 | MCX futures by hand | P12 | Fallback, not needed any more | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | The user's 2023 export confirmed the public sources exactly (254 of 254 days). Gold and silver are complete from public sources (D-042, D-046) |
 | MI-14 | Mirae input on trades, costs, signal wording, alert budgets | Before the P16 freeze | Optional, recommended | DECLINED (for now) | 2026-12-17 | | | Guide MI-14: eight questions for the Head of ETF Products / Quant Analyst; answers go into Part A v2 | User, 2026-12-22: Mirae can only be asked after the second presentation, once the project is built. Until then every other source and stated assumptions are used (D-043) |
 
 ## Item lists
@@ -78,18 +78,9 @@ Guide: [`docs/manual/MI-09_India_Duty_and_Regulatory_Fact_Verification.md`](../d
 | B3 | BSE `gold_silver` 2026-02-01 and 2026-02-02 → 2026-09-06 | BSE moved gold/silver ETF bands to T-1 NAV on Sunday 1 Feb 2026 "for today only"; reverted on 2 Feb? Did NSE do the same? | BSE notices of 1 Feb 2026; NSE circulars |
 | B4 | BSE `gold_silver` from 2026-09-07 | BSE circular implementing the same SEBI rules (date, bands) | BSE notices |
 
-### MI-13 — MCX silver futures (updated 2026-12-22)
+### MI-13 — closed 2026-12-22
 
-Gold is done: a public GitHub copy covers every GOLD contract from Jul 2013 (D-042), and the user's "Historical Data, Detail report" for 2023 confirmed it. That report has volumes only (no prices or expiries), so silver needs a **different page**.
-
-**mcxindia.com → Market Data → Bhavcopy → Commodity Wise.** Instrument FUTCOM, symbol **SILVER** (not SILVERM), pick an expiry, longest date range offered, download. Save as downloaded into `data/manual_drop/in_mcx_fut/`; any file name works.
-
-| # | Expiries | Why | Done |
-|---|---|---|---|
-| 1 | One file first: **Mar 2023** | Check that it has prices and dates | [ ] |
-| 2 | Mar, May, Jul, Sep, Dec 2022; May, Jul, Sep, Dec 2023; Mar 2024 (10 files) | All the silver ETF history in the development period | [ ] |
-| 3 | May 2024 to Mar 2027 (15 files) | Needed later for the held-out test | [ ] |
-| 4 | Optional: 2014 to 2021 (40 files) | Longer silver basis history | [ ] |
+Nothing to download. Gold from Jul 2013 and silver from Jan 2014 come from public sources (D-046). The user's "Detail report" for 2023 proved them right.
 
 ### MI-09 — Trading-cost items (C-items, added 2026-12-22; not blocking)
 

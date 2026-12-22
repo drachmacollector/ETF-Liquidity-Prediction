@@ -13,7 +13,8 @@ quoted in CFTC and Federal Register documents (`SOURCES`), so these rows are `ve
 MCX GOLD and SILVER (`in_expiry`) follow the contract specification: the 5th of the contract month, or the
 preceding working day if the 5th is a holiday. The working-day calendar is the project's preliminary India
 calendar (NSE/BSE holidays), which is only a proxy for the MCX calendar, so generated rows are `verified = n`.
-Dates printed in an MCX circular that was read (`MCX_SOURCED`) replace the rule and are `verified = y`.
+Dates printed in an MCX circular that was read (`MCX_SOURCED`) or in the exchange's daily files
+(`reference/mcx_printed_expiries.csv`) replace the rule and are `verified = y`.
 MCX held Saturday sessions in metals until September 2013, so earlier Saturdays count as working days.
 
 Regenerate with `python -m esw.reference.expiry` (add `--check` to compare with the file without writing).
@@ -50,6 +51,7 @@ COLUMNS = [
 ]
 US_SYMBOLS = {"CL": "NYMEX", "NG": "NYMEX", "GC": "COMEX", "SI": "COMEX"}
 MAIN_MONTHS = {"GC": (2, 4, 6, 8, 10, 12), "SI": (3, 5, 7, 9, 12)}  # the liquid months; the rest are serial
+BHAVCOPY_URL = "https://www.samco.in/bhavcopy-nse-bse-mcx"
 MCX_MONTHS = {"GOLD": (2, 4, 6, 8, 10, 12), "SILVER": (3, 5, 7, 9, 12)}
 # First contract month whose staggered tender period is 3 trading days instead of 5 (MCX/TRD/383/2025)
 MCX_TENDER_3D_FROM = {"GOLD": "2026-08", "SILVER": "2026-09"}
@@ -147,6 +149,8 @@ def in_expiry(contract_month: str, days: pd.DatetimeIndex) -> pd.Timestamp:
 
 def in_rows(reference_dir: Path, first: str = IN_FIRST, last: str = IN_LAST) -> list[dict]:
     days, out = mcx_working_days(reference_dir), []
+    p = pd.read_csv(reference_dir / "mcx_printed_expiries.csv", dtype=str)
+    printed = {(r.symbol, r.contract_month): r.expiry_date for r in p.itertuples(index=False)}
     for symbol, months in MCX_MONTHS.items():
         for m in pd.period_range(first, last, freq="M"):
             if m.month not in months:
@@ -159,6 +163,9 @@ def in_rows(reference_dir: Path, first: str = IN_FIRST, last: str = IN_LAST) -> 
                 date, url, circular = MCX_SOURCED[key]
                 expiry, verified = pd.Timestamp(date), "y"
                 notes.append(f"expiry printed in {circular}; delivery window by rule")
+            elif key in printed:
+                expiry, verified, url = pd.Timestamp(printed[key]), "y", BHAVCOPY_URL
+                notes.append("expiry printed in the exchange's daily file (D-046); delivery window by rule")
             elif m.start_time > IN_CALENDAR_END:
                 notes.append("by rule; 2027 holidays not loaded")
             elif fifth.weekday() == 5 and fifth in days:
@@ -168,7 +175,7 @@ def in_rows(reference_dir: Path, first: str = IN_FIRST, last: str = IN_LAST) -> 
             else:
                 notes.append("by rule")
             tender = 3 if str(m) >= MCX_TENDER_3D_FROM[symbol] else 5
-            i = days.get_loc(expiry)
+            i = days.searchsorted(expiry)  # an evening-session expiry may not be an NSE working day
             out.append(
                 {
                     "exchange": "MCX",

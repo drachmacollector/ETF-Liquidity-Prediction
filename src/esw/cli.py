@@ -283,6 +283,7 @@ def ingest_p12_cmd(
             return sum(market.stage_series(settings, [*new_series, "silver_usd_navimpl"]).values())
 
         def mcx_part():
+            mcx.fetch_samco(settings, run.run_id)
             mcx.fetch_mirror(settings, run.run_id, refresh)
             return len(mcx.stage_mcx(settings))
 
@@ -311,16 +312,21 @@ def ingest_p12_cmd(
 def study_cmd(
     name: str = typer.Argument(..., help="switching (ETF against ETF) or hedged (ETF against MCX future)."),
     floor_lakh: float = typer.Option(10, help="Minimum median traded value per day, INR lakh."),
+    metal: str = typer.Option("gold", help="gold or silver."),
 ) -> None:
-    """After-cost trade studies on development data only (Indian gold ETFs). Exploratory, not the P20 backtest."""
+    """After-cost trade studies on development data only (Indian metal ETFs). Exploratory, not the P20 backtest."""
     from esw.trading import hedged, switching
 
     mod = {"switching": switching, "hedged": hedged}[name]
     settings = get_settings()
     with RunContext(
-        phase="P13", purpose=f"exploratory {name} study, dev only", slug=f"study_{name}", settings=settings
+        phase="P13",
+        purpose=f"exploratory {name} study, {metal}, dev only",
+        slug=f"study_{name}_{metal}",
+        settings=settings,
     ) as run:
-        o, s = mod.study(floor_inr=floor_lakh * 1e5, settings=settings)
+        extra = {"symbol": metal.upper()} if name == "hedged" else {}
+        o, s = mod.study(f"IN_{metal.upper()}", floor_inr=floor_lakh * 1e5, settings=settings, **extra)
         s.round(2).to_csv(run.dir / "summary.csv", index=False)
         o.to_parquet(run.dir / "predictions.parquet", index=False)
         run.log_metrics({"rows": len(o), "floor_lakh": floor_lakh, "last_date": str(o["date"].max().date())})

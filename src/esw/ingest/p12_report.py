@@ -12,9 +12,10 @@ from esw.ingest.market import series_coverage
 
 # source, purpose, route, status, first, last, terms or limits, note. Dates of loaded data are filled from the data.
 PROBES = [
-    ("in_mcx_site", "MCX futures bhavcopy", "script", "BLOCKED", "HTTP 403 to scripts, also with browser headers", "Browser exports only (MI-13); not worked around (D-038)"),
-    ("in_mcx_fut_mirror", "MCX GOLD 1 kg contracts", "GitHub raw files", "OK", "No licence stated; internal research; origin recorded", "Checked against MCX's official 2023 volumes (D-042)"),
-    ("in_mcx_fut", "MCX SILVER contracts", "manual export", "WAITING", "", "MI-13: Bhavcopy, Commodity Wise"),
+    ("in_mcx_site", "MCX futures bhavcopy", "script", "BLOCKED", "HTTP 403 to scripts, also with browser headers", "Not worked around (D-038); browser export used as a check (MI-13)"),
+    ("in_mcx_fut_samco", "MCX futures, all metals and expiries", "open download form", "OK", "One request per month, 5 s apart", "Main source; equals MCX's official 2023 volumes on all shared days (D-046)"),
+    ("in_mcx_fut_mirror", "MCX GOLD 1 kg contracts", "GitHub raw files", "OK", "No licence stated; internal research; origin recorded", "Fills 2013-07 to 2015-04 (D-042)"),
+    ("in_mcx_fut_near", "MCX silver near contract", "Kaggle file", "OK", "Copy of Investing.com; no expiry or open interest", "Fills 2014-01 to 2015-04 and missing days"),
     ("in_nse_com_bhav", "NSE bullion futures bhavcopy", "script", "NOT_FOUND", "HTTP 404 at five address patterns", "Secondary source; not pursued"),
     ("in_ibja_archive", "IBJA AM/PM street rates", "Internet Archive", "OK", "Archive asks for slow access (503); 3 s between requests", "ibjarates.com itself shows only the last 30 days"),
     ("in_tbill_moi", "91-day T-bill auction yields", "CSV", "OK", "Site is open to machine readers", "Republication of RBI DBIE report 307"),
@@ -83,14 +84,14 @@ def write_reports(settings: Settings | None = None) -> None:
         "# Futures and street-price coverage (P12)",
         "",
         f"MCX contracts: {len(c)}, {c['first'].min():%Y-%m-%d} to {c['last'].max():%Y-%m-%d}. "
-        "Source and checks: D-042. Silver waits for MI-13.",
+        "Sources and checks: D-042, D-046.",
         "",
         "## Contracts and trading days per year (days with volume)",
         "",
         y.to_markdown(index=False),
         "",
-        "Before 2024 most contracts start about three months before expiry: the near contract is complete, the "
-        "next one only partly, so the term slope is often missing.",
+        "From May 2015 every listed contract is present. Before that only the near contract (gold from Jul 2013, "
+        "silver from Jan 2014) and part of the next gold contract, so the term slope is often missing.",
         "",
         f"Expired contracts whose last price is more than 5 days before expiry: {len(late)}.",
         "",

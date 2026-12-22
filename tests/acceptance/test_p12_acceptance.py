@@ -43,18 +43,45 @@ def test_ac_12_2_mcx_gold_futures():
     assert (days.loc[2014:2023] >= 235).all()
 
 
+def test_ac_12_2_mcx_silver_futures():
+    f = _cur("futures_daily")
+    s = f[f["symbol"].eq("SILVER") & f["date"].lt("2024-01-01")]
+    days = s.groupby(s["date"].dt.year)["date"].nunique()
+    assert (days.loc[2014:2023] >= 235).all()
+    full = s[s["source"].eq("in_mcx_fut_samco")]
+    assert full["date"].min() <= pd.Timestamp("2015-05-04") and full["contract_id"].nunique() >= 40
+    per_day = full[full["volume"].gt(0) & full["date"].ge("2022-01-01")].groupby("date").size()
+    assert (per_day >= 2).mean() > 0.95  # the next contract trades too, so the term slope exists
+
+
+def test_ac_12_2_official_export_confirms_the_public_sources():
+    from esw.ingest import mcx
+
+    files = [p for p in (ST.path("manual_drop") / "in_mcx_fut").glob("*.xls")]
+    files = [p for p in files if mcx.is_activity(p.read_bytes()[:5000])]
+    if not files:
+        pytest.skip("no official MCX activity report present")
+    f = _cur("futures_daily")
+    f = f[f["source"].eq("in_mcx_fut_samco")]
+    for sym in ("GOLD", "GOLDM"):
+        c = mcx.check_activity(f, mcx.parse_activity(files[0].read_bytes()), sym)
+        c = c[c["lots_ours"].notna()]
+        assert len(c) > 240 and (c["lots_ratio"] == 1).all()
+
+
 def test_ac_12_2_expiry_calendar_matches_last_prices():
     f = _cur("futures_daily")
     e = pd.read_csv(ROOT / "reference" / "expiry_calendar.csv", parse_dates=["expiry_date"])
-    e = set(e[e["exchange"].eq("MCX") & e["symbol"].eq("GOLD")]["expiry_date"])
-    ours = f[f["symbol"].eq("GOLD")]["expiry"].drop_duplicates()
-    assert ours.isin(e).mean() >= 0.9
+    for sym in ("GOLD", "SILVER"):
+        cal = set(e[e["exchange"].eq("MCX") & e["symbol"].eq(sym)]["expiry_date"])
+        assert f[f["symbol"].eq(sym)]["expiry"].drop_duplicates().isin(cal).all()
 
 
 def test_ac_12_2_basis_converges_at_expiry():
     b = pd.read_parquet(ST.path("derived") / "basis" / "basis_daily.parquet")
-    b = b[b["underlying"].eq("mcx_gold") & b["date"].between("2015-01-01", "2023-12-31")]
-    assert b["basis_pct"].abs().median() < 1.0
+    for u, lim in (("mcx_gold", 1.0), ("mcx_silver", 1.5)):
+        x = b[b["underlying"].eq(u) & b["date"].between("2015-06-01", "2023-12-31")]
+        assert len(x) > 1800 and x["basis_pct"].abs().median() < lim
 
 
 def test_ac_12_3_rates_macro_and_cot_with_known_at():

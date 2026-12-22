@@ -6,10 +6,10 @@ import pandas as pd
 import pandera.errors as pe
 import pytest
 
-from esw.config import load_settings
+from esw.config import get_settings, load_settings
 from esw.reference import load
 from esw.reference import schemas as sc
-from esw.reference.expiry import build_expiry_calendar, us_expiry
+from esw.reference.expiry import MCX_SOURCED, build_expiry_calendar, us_expiry
 from esw.reference.loaders import read_raw, table_path, validate_frame
 from esw.trading import costs as tc
 
@@ -127,10 +127,12 @@ def test_mcx_expiry_rule():
     assert rule.all() and (df["expiry_date"].dt.day <= 5).all()
     assert (df["delivery_start"] < df["expiry_date"]).all()
     assert (df["delivery_end"] > df["expiry_date"]).all()
-    # dates printed in circulars agree with the rule, and nothing else is marked verified
+    # only dates printed in a circular or in the exchange's daily files are marked verified
     raw = df.set_index(["symbol", "contract_month"])
     assert raw.loc[("SILVER", "2019-05"), "expiry_date"] == pd.Timestamp("2019-05-03")
-    assert (df["verified"] == "y").sum() == 7
+    p = pd.read_csv(get_settings().path("reference") / "mcx_printed_expiries.csv", dtype=str)
+    printed = set(zip(p["symbol"], p["contract_month"], strict=True)) | set(MCX_SOURCED)
+    assert set(raw.index[raw["verified"] == "y"]) == printed
 
 
 def test_mcx_contracts_have_specs():

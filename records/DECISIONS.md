@@ -235,6 +235,7 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Context: before D-028 all Indian data were locked, yet some Indian 2024+ values were examined as measurement checks, never for modelling choices: P08 known facts (SILVERAG 9–16 Oct 2025 maximum +200 bps; MAFANG April 2026 median +1,815 bps), the NAV-basis break report (Apr 2025–Nov 2026), P08 lock-class findings (1 Feb 2026), and P09 label counts and the top-20 episode table (incl. Indian international ETFs 2024–2026 and silver ETFs Jan–Feb 2026).
 - Decision: Part A v2 includes a contamination statement listing these exposures. Any India-lockbox result that could plausibly have been shaped by them (e.g. the Oct 2025 silver replay) is reported as descriptive, not as confirmatory evidence. Recorded as I-010.
 - Addendum 2026-12-18: while checking AMFI file formats and code continuity (D-037), a few 2024+ NAV values were printed (latest NAV per current code; Gold BeES on 2025-08-25 and 2026-11-16). Used only to check parsing; no modelling choice.
+- Addendum 2026-12-22 (P12): SIVR premium values of 2025-26 (D-041); for spreads only, Dec 2026 one-minute bars and the Dec 2026 NSE cost file (spread levels, no prices or premiums analysed; the low-cost case uses them); a few 2024-26 MCX rows and match rates between sources while checking file formats (D-046). No modelling choice.
 
 ### D-034 — Standing directive: results over the plan
 - Date: 2026-12-17 · Decided by: user
@@ -319,3 +320,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Rule: a domestic spot equal to the previous day's is missing (`lp_null_reason = stale_domestic_spot`). It uses earlier days only, so it is point in time. Layer 1, basis and waterfall change on those days; premiums, labels and the P12 trade studies do not use the spot.
 - To consider in P13: use the IBJA street price on such days where it exists. IBJA silver sits 1.6 to 2.2% above MCX in 2014-2016 and 0.1 to 0.3% from 2018, so it needs a level adjustment.
 - IBJA data: 2014 to 2019 nearly complete, 2020 to early 2025 patchy. Six source typos are corrected or removed in `reference/street_corrections.csv`. IBJA asks users of its rates for valuation or products to subscribe: internal research only; Mirae would need its own licence.
+
+### D-046 — MCX futures from Samco's open bhavcopy archive; silver complete
+- Date: 2026-12-22 · Phase: P12 (T12.2, OQ-27) · Decided by: agent (sources allowed by the user, D-042, D-043)
+- The broker Samco republishes the exchange's daily MCX bhavcopy through an open download form (no login, no block): every commodity and expiry, 2015-05-01 to 2026-12-21, 2,921 distinct trading days. It is now the main MCX source. The GitHub gold copy fills 2013-07 to 2015-04 and missing days; a Kaggle copy of Investing.com's near-contract silver series fills silver from 2014-01 to 2015-04 and missing days (near contract only, no open interest, no expiry days).
+- Checks (development period): the user's official 2023 MCX export equals Samco's volumes on all 254 shared days for GOLD, GOLDM, GOLDGUINEA and GOLDPETAL; against the GitHub copy (3,407 rows) volume and open interest are identical and 99.0% of closes are equal; near silver is within 3% of MCX spot on 93% of days (the rest mostly while the spot was frozen, D-045).
+- Known limits: closes on days without trades can differ from MCX's current values by tens of bps, mostly from late 2023; the expiry-day close can differ too. Basis work should use traded contracts and skip expiry day.
+- `reference/mcx_printed_expiries.csv` holds the 148 expiry dates the exchange printed; the expiry calendar uses them (the rule was right for all but 3 of 140).
+- MI-13 is closed: no manual download is needed.
