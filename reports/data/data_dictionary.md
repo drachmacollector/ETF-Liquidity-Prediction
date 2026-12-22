@@ -64,7 +64,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## nav_daily
 
-- Primary key: `instrument_id, date`; source: issuer files/APIs (US), AMFI then mfapi (India); `known_at`: US t 20:00 New York; India AMFI upload time (else t 23:59 IST); rows: 328,730
+- Primary key: `instrument_id, date`; source: issuer files/APIs (US), AMFI then mfapi (India); `known_at`: US t 20:00 New York; India AMFI upload time (else t 23:59 IST); rows: 357,686
 
 | Column | Type | Description |
 |---|---|---|
@@ -81,7 +81,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## issuer_premium
 
-- Primary key: `instrument_id, date`; source: SPDR Gold, Invesco, Global X files; `known_at`: t 20:00 New York; rows: 15,785
+- Primary key: `instrument_id, date`; source: SPDR Gold, Invesco, Global X files; `known_at`: t 20:00 New York; rows: 27,625
 
 | Column | Type | Description |
 |---|---|---|
@@ -96,7 +96,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## series_daily
 
-- Primary key: `series_id, date`; source: FRED, EIA, yfinance, derived; `known_at`: t + catalogue lag (business days), 18:00 source local time; rows: 429,160
+- Primary key: `series_id, date`; source: FRED, EIA, yfinance, derived; `known_at`: t + catalogue lag (business days), 18:00 source local time; rows: 523,135
 
 | Column | Type | Description |
 |---|---|---|
@@ -275,7 +275,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## quality_flag
 
-- Primary key: `table, key, check_id`; source: P07 checks; `known_at`: -; rows: 598
+- Primary key: `table, key, check_id`; source: P07 checks; `known_at`: -; rows: 601
 
 | Column | Type | Description |
 |---|---|---|

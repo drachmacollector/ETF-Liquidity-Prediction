@@ -89,3 +89,12 @@ MCX blocks scripts, but the pages work in a normal browser. Save files as downlo
 | 3 | If the test has no expiry column | Market Data → Bhavcopy → commodity-wise: symbol, expiry, date range. The agent will send the exact short list of expiries | [ ] |
 
 A broker or vendor export with date, symbol, expiry, close, volume and open interest works too.
+
+### MI-09 — Trading-cost items (C-items, added 2026-12-22; not blocking)
+
+Rows with `verified = n` in `reference/cost_schedule.csv` (C1-C22, C25), `contract_spec.csv` (C23) and `settlement_method.csv` (C24). Only the first two move results:
+
+| Item | What is needed | Who |
+|---|---|---|
+| C1, C2 | Real brokerage per side: gold/silver ETFs (assumed 5 bps) and MCX futures (assumed 2 bps) | Mirae desk (MI-14) |
+| C3-C25 | Older exchange, SEBI and tax rates, stamp duty before July 2020, MCX margins, US fee assumptions. Each is worth well under 1 bp per trade except margins | Agent, as sources turn up |

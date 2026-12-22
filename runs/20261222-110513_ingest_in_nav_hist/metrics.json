@@ -1,0 +1,10 @@
+{
+  "amfi_api_windows_failed": 0,
+  "mfapi_failed": 0,
+  "predecessor_codes": 11,
+  "report_days": 783,
+  "report_ok": 363,
+  "report_skipped_cached": 420,
+  "staged_amfi_rows": 134291,
+  "staged_report_rows": 2886
+}

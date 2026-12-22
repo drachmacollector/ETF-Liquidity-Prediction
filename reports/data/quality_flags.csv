@@ -383,6 +383,9 @@ nav_daily,US:QQQ|2026-05-25,US:QQQ,2026-05-25,nav_stale_run,info,NAV unchanged 3
 nav_daily,US:QQQ|2026-06-21,US:QQQ,2026-06-21,nav_stale_run,info,NAV unchanged 3+ days,2026-01-01 00:00:00+00:00
 nav_daily,US:QQQ|2026-07-05,US:QQQ,2026-07-05,nav_stale_run,info,NAV unchanged 3+ days,2026-01-01 00:00:00+00:00
 nav_daily,US:QQQ|2026-09-07,US:QQQ,2026-09-07,nav_stale_run,info,NAV unchanged 3+ days,2026-01-01 00:00:00+00:00
+nav_daily,US:SIVR|2011-05-12,US:SIVR,2011-05-12,nav_spike,warn,"NAV jump-and-reverse > 5 robust sd, not mirrored by the price",2026-01-01 00:00:00+00:00
+nav_daily,US:SIVR|2011-09-26,US:SIVR,2011-09-26,nav_spike,warn,"NAV jump-and-reverse > 5 robust sd, not mirrored by the price",2026-01-01 00:00:00+00:00
+nav_daily,US:SIVR|2011-12-29,US:SIVR,2011-12-29,nav_spike,warn,"NAV jump-and-reverse > 5 robust sd, not mirrored by the price",2026-01-01 00:00:00+00:00
 nav_daily,US:SLV|2011-05-12,US:SLV,2011-05-12,nav_spike,warn,"NAV jump-and-reverse > 5 robust sd, not mirrored by the price",2026-01-01 00:00:00+00:00
 nav_daily,US:SLV|2011-09-26,US:SLV,2011-09-26,nav_spike,warn,"NAV jump-and-reverse > 5 robust sd, not mirrored by the price",2026-01-01 00:00:00+00:00
 px_daily,IN:INF204KB19I1|2020-03-13,IN:INF204KB19I1,2020-03-13,gap_gt_25pct,warn,close/NAV-1 = 25.3%; annotated: March 2020 COVID crash: Hang Seng BeES premium vs stale HK-close NAV (INC-IN-2020-COVID window),2026-01-01 00:00:00+00:00

@@ -92,6 +92,36 @@ Primary key: (`instrument_id`, `exchange`, `valid_from`).
 
 `market, exchange, group, effective_from, effective_to, base_rule (t2_nav|t1_nav|t1_vwap30), band_init_pct, flex_step_pct, flex_max (number of flexes allowed; blank = no cap), cooling_off_note, verified, source_url, notes`. Groups: `gold_silver`, `equity_debt`, `overnight`, `liquid`, `international`. Unverified rows carry `MI-09 B<n>`; lock class is `unknown` for them.
 
+## cost_schedule.csv — dated trading costs (System Specification §4.19.2, P12 T12.7)
+
+Read by `esw.trading.costs.CostModel`, whose docstring is the contract for `item`, `instrument_type`, `unit` and `side`. Key: (`market`, `item`, `instrument_type`, `side`, `effective_from`); an exact `instrument_type` takes precedence over `all`.
+
+| Column | Meaning |
+|---|---|
+| `market` | `IN` or `US` |
+| `item` | `brokerage`, `exchange_txn`, `sebi_fee`, `ipft` (NSE investor protection fund), `stamp_duty`, `stt`, `ctt`, `gst` (service tax before 1 Jul 2017), `margin_rate`, `commission`, `sec_fee`, `futures_fee`, `borrow_fee` (kept for reference; the model uses `US_BORROW_BPS`) |
+| `instrument_type` | `etf_commodity` (gold, silver), `etf_equity`, `etf_debt`, `commodity_future`, `all` |
+| `effective_from`, `effective_to` | First and last day in force, both inclusive; empty = still in force |
+| `value`, `unit` | `bps`, `pct` (1 = 1%), `frac`, `per_lakh` and `per_crore` (rupees per ₹1 lakh / ₹1 crore), `per_contract` (currency per contract) |
+| `side` | `buy`, `sell` or `both` (charged on each side); empty for `gst` and `margin_rate` |
+| `known_at` | Announcement date; empty when not known. Never filled with `effective_from` as a guess |
+| `verified` | `y` only when the primary source was opened and states the rate and its period. A broker-hosted copy of an exchange circular counts; press, broker pages and assumptions do not |
+| `source_url`, `notes` | Evidence. Unverified rows carry their MI-09 item (`MI-09 C<n>`); assumptions are labelled `ASSUMPTION` or `APPROXIMATION` |
+
+Conventions and known limits: exchange charges are the first-slab (highest) rate. `margin_rate` is the gold contract minimum plus the 1% extreme loss margin; silver margins are higher. Not included because the cost model has no unit for them: depository charges (NSDL ₹4 and CDSL ₹3.50 per debit since Oct 2024, below 0.01 bps on ₹1 crore) and the FINRA trading activity fee (per share, $0.000195 in 2026 and zero from Oct to Dec 2026).
+
+## contract_spec.csv — futures contract terms (P12 T12.4)
+
+`exchange, symbol, effective_from, effective_to, underlying (gold|silver|wti|natgas), unit, lot_size (in unit), quote_unit (currency / quantity the price refers to), purity (fineness), expiry_rule, delivery_rule, known_at, verified, source_url, notes`. Key: (`exchange`, `symbol`, `effective_from`). Contract value = price × lot size ÷ quoted quantity, both in the same unit. MCX terms change by contract month; `effective_from` is then the first day of the first affected month.
+
+## expiry_calendar.csv — last trading day of each contract (P12 T12.4)
+
+`exchange, symbol, contract_month (YYYY-MM), expiry_date, delivery_start, delivery_end, verified, source_url, notes`. **Generated**: do not edit by hand, run `python -m esw.reference.expiry` (rules and sources in its docstring; `--check` compares without writing). Covers NYMEX CL and NG, COMEX GC and SI for 2005–2027 and MCX GOLD and SILVER for 2007–2027. `delivery_start` to `delivery_end` is the delivery month for US contracts and the tender period plus the pay-in day for MCX. MCX rows are `verified = n` unless the date is printed in a circular that was read: the rule uses NSE/BSE holidays as a proxy for the MCX calendar, and `notes` marks the doubtful dates (5th on a holiday or a Saturday session). For GC and SI, `notes` separates the liquid (`main`) months from the serial ones.
+
+## settlement_method.csv — how trades and contracts settle (P12 T12.4)
+
+`exchange, segment, effective_from, effective_to, method, known_at, verified, source_url, notes`. Key: (`exchange`, `segment`, `effective_from`). `segment` is `cash_etf`, `cash_equity_t0_optional`, an MCX/COMEX/NYMEX symbol, or `all_deliverable`. Methods: `cash_t2`, `cash_t1`, `cash_t0_optional`; `both_option` (delivery only if both sides agree, otherwise cash at the due date rate); `compulsory_delivery`, with `_staggered_5d` or `_staggered_3d` when the length of the tender period is known; `due_date_rate_3day_average` (final settlement price rule); `physical_delivery` (US).
+
 ## series_catalogue.csv — market, underlying and FX series (§6.4)
 
 `series_id, description, source_id, source_code, unit, frequency, publication_lag_days, tz, start_expected, notes`.

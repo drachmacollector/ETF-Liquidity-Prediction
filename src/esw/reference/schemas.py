@@ -33,6 +33,40 @@ APPLIES_TO = ["price", "nav", "both"]
 BAND_GROUPS = ["gold_silver", "equity_debt", "overnight", "liquid", "international"]
 BASE_RULES = ["t2_nav", "t1_nav", "t1_vwap30"]
 SESSION_TYPES = ["regular", "special", "half"]
+FUTURES_EXCHANGES = ["MCX", "COMEX", "NYMEX"]
+UNDERLYINGS = ["gold", "silver", "wti", "natgas"]
+# Cost vocabulary: the contract of `esw.trading.costs` (a unit test keeps the two in step)
+COST_ITEMS = [
+    "brokerage",
+    "exchange_txn",
+    "sebi_fee",
+    "clearing_fee",
+    "ipft",
+    "stamp_duty",
+    "stt",
+    "ctt",
+    "commission",
+    "sec_fee",
+    "futures_fee",
+    "gst",
+    "margin_rate",
+    "borrow_fee",
+    "funding_rate",
+]
+COST_ITEMS_WITHOUT_SIDE = ["gst", "margin_rate"]
+COST_UNITS = ["bps", "pct", "frac", "per_lakh", "per_crore", "per_contract"]
+COST_INSTRUMENT_TYPES = ["etf_commodity", "etf_equity", "etf_debt", "commodity_future", "all"]
+SETTLEMENT_METHODS = [
+    "cash_t2",
+    "cash_t1",
+    "cash_t0_optional",
+    "due_date_rate_3day_average",
+    "both_option",
+    "compulsory_delivery",
+    "compulsory_delivery_staggered_5d",
+    "compulsory_delivery_staggered_3d",
+    "physical_delivery",
+]
 
 # column -> kind, used by loaders to convert the string CSV
 TYPES: dict[str, dict[str, str]] = {
@@ -73,6 +107,20 @@ TYPES: dict[str, dict[str, str]] = {
     "series_catalogue": {"publication_lag_days": "int", "start_expected": "date"},
     "calendar_overrides_in": {"date": "date"},
     "amfi_code_history": {"amfi_scheme_code": "int", "valid_from": "date", "valid_to": "date"},
+    "cost_schedule": {
+        "effective_from": "date",
+        "effective_to": "date",
+        "value": "float",
+        "known_at": "date",
+    },
+    "contract_spec": {
+        "effective_from": "date",
+        "effective_to": "date",
+        "lot_size": "float",
+        "known_at": "date",
+    },
+    "expiry_calendar": {"expiry_date": "date", "delivery_start": "date", "delivery_end": "date"},
+    "settlement_method": {"effective_from": "date", "effective_to": "date", "known_at": "date"},
 }
 
 
@@ -314,6 +362,101 @@ SCHEMAS: dict[str, DataFrameSchema] = {
             "notes": Column(str, nullable=True),
         },
         checks=[_unique(["instrument_id", "valid_from"]), _ordered("valid_from", "valid_to")],
+        strict=False,
+    ),
+    "cost_schedule": DataFrameSchema(
+        {
+            "market": Column(str, Check.isin(["IN", "US"])),
+            "item": Column(str, Check.isin(COST_ITEMS)),
+            "instrument_type": Column(str, Check.isin(COST_INSTRUMENT_TYPES)),
+            "effective_from": Column(DATE),
+            "effective_to": Column(DATE, nullable=True),
+            "value": Column(float, Check.ge(0)),
+            "unit": Column(str, Check.isin(COST_UNITS)),
+            "side": Column(str, Check.isin(["buy", "sell", "both"]), nullable=True),
+            "known_at": Column(DATE, nullable=True),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str, nullable=True),
+            "notes": Column(str),
+        },
+        checks=[
+            _unique(["market", "item", "instrument_type", "side", "effective_from"]),
+            _ordered("effective_from", "effective_to"),
+            _source_when("verified", "y"),
+            Check(
+                lambda df: df["side"].notna() | df["item"].isin(COST_ITEMS_WITHOUT_SIDE),
+                element_wise=False,
+                error="turnover items need a side",
+            ),
+            Check(
+                lambda df: (df["verified"] == "n") | df["known_at"].notna(),
+                element_wise=False,
+                error="verified rows need known_at",
+            ),
+        ],
+        strict=False,
+    ),
+    "contract_spec": DataFrameSchema(
+        {
+            "exchange": Column(str, Check.isin(FUTURES_EXCHANGES)),
+            "symbol": Column(str),
+            "effective_from": Column(DATE),
+            "effective_to": Column(DATE, nullable=True),
+            "underlying": Column(str, Check.isin(UNDERLYINGS)),
+            "unit": Column(str, Check.isin(["gram", "kg", "troy_oz", "barrel", "mmbtu"])),
+            "lot_size": Column(float, Check.gt(0)),
+            "quote_unit": Column(str, Check.str_matches(r"^(INR|USD)/\d+(g|kg|oz|bbl|mmbtu)$")),
+            "purity": Column(str, Check.isin(["995", "999"]), nullable=True),
+            "expiry_rule": Column(str),
+            "delivery_rule": Column(str),
+            "known_at": Column(DATE, nullable=True),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str, nullable=True),
+            "notes": Column(str, nullable=True),
+        },
+        checks=[
+            _unique(["exchange", "symbol", "effective_from"]),
+            _ordered("effective_from", "effective_to"),
+            _source_when("verified", "y"),
+        ],
+        strict=False,
+    ),
+    "expiry_calendar": DataFrameSchema(
+        {
+            "exchange": Column(str, Check.isin(FUTURES_EXCHANGES)),
+            "symbol": Column(str),
+            "contract_month": Column(str, Check.str_matches(r"^\d{4}-(0[1-9]|1[0-2])$")),
+            "expiry_date": Column(DATE),
+            "delivery_start": Column(DATE),
+            "delivery_end": Column(DATE),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str),
+            "notes": Column(str, nullable=True),
+        },
+        checks=[
+            _unique(["exchange", "symbol", "contract_month"]),
+            _unique(["exchange", "symbol", "expiry_date"]),
+            _ordered("delivery_start", "delivery_end"),
+        ],
+        strict=False,
+    ),
+    "settlement_method": DataFrameSchema(
+        {
+            "exchange": Column(str, Check.isin([*FUTURES_EXCHANGES, "NSE", "BSE"])),
+            "segment": Column(str),
+            "effective_from": Column(DATE),
+            "effective_to": Column(DATE, nullable=True),
+            "method": Column(str, Check.isin(SETTLEMENT_METHODS)),
+            "known_at": Column(DATE, nullable=True),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str, nullable=True),
+            "notes": Column(str, nullable=True),
+        },
+        checks=[
+            _unique(["exchange", "segment", "effective_from"]),
+            _ordered("effective_from", "effective_to"),
+            _source_when("verified", "y"),
+        ],
         strict=False,
     ),
 }

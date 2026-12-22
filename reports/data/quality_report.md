@@ -6,14 +6,14 @@
 
 - US prices: Tiingo raw (all instruments; yfinance fallback not needed). US NAV: the issuer source in `instruments_us.nav_source_id`.
 - India prices: NSE bhavcopy (BSE fallback not needed). India NAV: AMFI history, mfapi for dates AMFI lacks.
-- Rows: px_daily 398,121; nav_daily 328,730 (3,278 from mfapi); India price rows mapped by symbol 10,925.
+- Rows: px_daily 398,121; nav_daily 357,686 (17,282 from mfapi); India price rows mapped by symbol 10,925.
 
 ## Flags by check and severity
 
 | check_id      | severity   |   n |
 |:--------------|:-----------|----:|
 | gap_gt_25pct  | warn       | 212 |
-| nav_spike     | warn       |  14 |
+| nav_spike     | warn       |  17 |
 | nav_stale_run | info       | 372 |
 
 ## Errors and resolution
@@ -57,6 +57,9 @@ Rule: NAV return beyond 5 robust SD on t and t+1 with opposite signs, NAV back n
 | US:EWJ          | 2016-02-12 00:00:00 |
 | US:FXI          | 2008-01-22 00:00:00 |
 | US:MUB          | 2020-04-02 00:00:00 |
+| US:SIVR         | 2011-05-12 00:00:00 |
+| US:SIVR         | 2011-09-26 00:00:00 |
+| US:SIVR         | 2011-12-29 00:00:00 |
 | US:SLV          | 2011-05-12 00:00:00 |
 | US:SLV          | 2011-09-26 00:00:00 |
 
@@ -66,4 +69,4 @@ Rule: NAV return beyond 5 robust SD on t and t+1 with opposite signs, NAV back n
 
 ## Final coverage
 
-Included instruments: 106 (38 US, 68 India). Per-instrument coverage: `reports/data/coverage_us.md`, `coverage_in.md`.
+Included instruments: 109 (41 US, 68 India). Per-instrument coverage: `reports/data/coverage_us.md`, `coverage_in.md`.

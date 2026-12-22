@@ -8,6 +8,6 @@ Half the EDGE bid-ask spread estimate (21-day rolling, Ardia-Guidotti-Kroencke, 
 | US:SLV       |                     50.3 |              25.1 |                   539.8 |                        269.9 |
 | US:USO       |                     65.5 |              32.8 |                   152.8 |                         76.4 |
 | US:LQD       |                     13.2 |               6.6 |                    57.7 |                         28.9 |
-| GOLDBEES     |                     76.6 |              38.3 |                   162.8 |                         81.4 |
+| GOLDBEES     |                     67.2 |              33.6 |                   176.4 |                         88.2 |
 
 Reading: the empirical band is wider than half the spread for every fund — it also contains NAV-clock timing noise (GLD/SLV), stale bond prices (LQD) and roll/futures effects (USO), which a spread-only cost misses.

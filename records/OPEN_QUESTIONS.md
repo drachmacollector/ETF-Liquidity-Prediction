@@ -32,15 +32,15 @@ Status: `OPEN` · `RESOLVED` (answered with evidence) · `DEFAULTED` (default ad
 | OQ-24 | Exact purity and polling convention of the MCX spot file (995 vs 999 gold; which poll is "the" daily price) | P05/P08 | OPEN | File gives commodity, unit, location (Ahmedabad) and 2–5 polls a day, no purity | |
 | OQ-25 | Was Invesco QQQ converted from a UIT to an open-end fund, and when? | P17 (Rule 6c-11 coverage claim) | OPEN | SEC ticker file lists QQQ as a fund series (S000101292); `legal_form` kept `uit`, `rule_6c11 = unknown` | |
 | OQ-26 | Premium cost avoided (P11 T11.3): the written formula is sign × (prem on the alert day − prem on the episode end day, or alert + 10 days if sooner). For a premium episode the end day is still a dislocation day, so the value is usually negative. Is the intended reference the first day after the gap closes, or the episode peak? | P11 → MI-11 | CARRIED (D-031) | Implemented literally in `esw.evaluation.business` and pre-registered as written (H8); the user can change it at MI-11 before the lockbox opens (a change re-hashes Part A) v2.0: superseded by the trade-outcome definitions (System Specification §4.19), which fix the reference point explicitly. | |
-| OQ-27 | MCX gold/silver futures daily history: downloadable since when? | P12 | OPEN | Research Document §18.3; MI-13 fallback | |
+| OQ-27 | MCX gold/silver futures daily history: downloadable since when? | P12 | OPEN (narrowed) | MCX refuses scripts (D-038); waiting for browser exports (MI-13) | 2026-12-22 |
 | OQ-28 | Free COMEX/NYMEX contract-level history (and energy curve after Apr 2024)? | P12 | OPEN | Default: front continuous + expiry calendar | |
 | OQ-29 | IBJA daily rate history downloadable? | P12 | OPEN | | |
-| OQ-30 | Indian rates (91-day T-bill, MIBOR, repo): sources and publication times | P12 | OPEN | | |
-| OQ-31 | Dated Indian trading-cost schedule incl. 2026 changes | P16 | OPEN | MI-09 C-rows | |
+| OQ-30 | Indian rates (91-day T-bill, MIBOR, repo): sources and publication times | P12 | RESOLVED | 91-day T-bill auction yields 1993-2026 from an open RBI republication; known 19:00 IST on auction day. MIBOR and repo not needed for the basis | 2026-12-22 |
+| OQ-31 | Dated Indian trading-cost schedule incl. 2026 changes | P16 | RESOLVED (minor rows open) | `reference/cost_schedule.csv`; no STT on gold/silver ETFs; the 2026 STT rise covers securities futures only, CTT stays 0.01%. Brokerage is an assumption (C1, C2) | 2026-12-22 |
 | OQ-32 | Can Indian gold/silver ETFs be shorted beyond intraday? | P20 | OPEN | MI-14 Q4 | |
 | OQ-33 | Physical creation cost and time in India | P20 | OPEN | MI-14 | |
 | OQ-34 | Trades, horizons, signal frequency and wording Mirae would use | P16 | OPEN | MI-14 | |
-| OQ-35 | Silver spot proxy for the US basis (SLV ounces per share) | P13 | OPEN | | |
+| OQ-35 | Silver spot proxy for the US basis (SLV ounces per share) | P13 | RESOLVED | SLV NAV / ounces per share fitted to 10-Ks, error <= 3.4 bps (D-041) | 2026-12-22 |
 | OQ-36 | Did MCX silver futures go into backwardation around Oct 2025? | P19 | OPEN | India lockbox: descriptive only | |
 | OQ-37 | Taxes on switching between gold/silver ETFs or to futures | P20 | OPEN | | |
 | OQ-38 | Verified Akshaya Tritiya and wedding-season dates | P15 | OPEN | | |
