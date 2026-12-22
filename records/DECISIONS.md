@@ -301,9 +301,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Check: the user's official MCX report for 2023 (lots and value per day). On all 256 days the copy's GOLD lots never exceed the official total and equal it exactly on 99 days (median ratio 0.999; the rest is far-dated contracts the copy leaves out). The official average traded price lies inside the copy's daily range on 99.6% of days.
 - Coverage: 81 GOLD (1 kg) contracts, 2013-07-11 to 2026-11-24. Before 2024 most contracts start about three months before expiry, so the near contract is complete and the next one is partial. Silver is still missing (MI-13).
 
-### D-043 — P12 stays open until silver futures are in; public data only
+### D-043 — P12 stays open until silver futures are in; no data requests to Mirae yet
 - Date: 2026-12-22 · Phase: P12 · Decided by: user: "don't close P12 without the silver data and any more that you may need ... there's no time constraint ... I can't ask mirae for data right now ... Until then you gotta use the publicly available data"
-- P12 closes only with MCX silver futures loaded (public copy or browser export). MI-14 is deferred until after the second Mirae presentation; Part A v2 (P16) states trade, cost and alert assumptions as assumptions from public sources. ETF spreads are estimated from public evidence (I-011).
+- Clarified by the user the same day: "public data only ... was not a hard constraint. Any data that you're able to retrieve by yourself and via certain downloading by me is allowed. I just meant I can't ask mirae for it right now." Sources that need a login or a browser are written up as manual actions for the user; the agent does not get around a site's block.
+- P12 closes only with MCX silver futures loaded (public copy or browser export). MI-14 is deferred until after the second Mirae presentation; Part A v2 (P16) states trade, cost and alert assumptions as assumptions. ETF spreads are estimated from the best evidence obtainable without Mirae (I-011).
 
 ### D-044 — Three closed Indian gold ETFs added
 - Date: 2026-12-22 · Phase: P12 · Decided by: agent, under the user's instruction to get any further data the project needs (D-043); proposed on 2026-12-18 in `reports/data/goldbees_nav_history.md`

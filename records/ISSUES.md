@@ -67,7 +67,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Found: 2026-12-22 · Phase: P12 · Severity: high
 - Symptom: the only spread estimate comes from daily open/high/low/close (EDGE). It gives about 50 bps for SLV and 294 bps for GOLDBEES in 2021, which is far too high for busy funds.
 - Impact: early after-cost studies change sign between the 5 bps floor and this estimate, so whether the trades earn money cannot be settled from the data in hand.
-- Plan (D-043: public data only): published evidence (NSE impact cost, market-maker rules, studies) and a better estimator tested on US funds with known spreads. Until then every result shows both cases.
+- Plan (D-043: without Mirae for now): published evidence (NSE impact cost, market-maker rules, studies) and a better estimator tested on US funds with known spreads. Until then every result shows both cases.
 
 ### I-012 — Label build and rebuild times [OPEN]
 - Found: 2026-12-22 · Severity: low
