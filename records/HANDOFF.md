@@ -18,7 +18,7 @@ What to know:
 - Always show results after costs with esw.trading.spread. One trade at a time, enter a day later, profit in traded prices.
 - Development data only: US to 2019, India to 2023. Never look at later results.
 - Run `esw monitors` at the start of the chat and commit outputs/forward_log, so that the live record grows.
-- I can download files by hand if a site blocks you (a fresh MCX spot export would help the live log). Mirae cannot be asked for data until after my second presentation.
+- I can download files by hand if a site blocks you (the last MCX spot export runs to 22 Dec 2026; ask me for a new one about once a month, I-013). Mirae cannot be asked for data until after my second presentation.
 
 How to work: small clear updates in simple language, regular commits, keep records/FINDINGS.md current, use subagents to save time, split slow jobs into parallel parts, and ask me only when a decision really needs me. If you see a better method, explain why and ask before switching. There is no time limit; quality matters most.
 ```

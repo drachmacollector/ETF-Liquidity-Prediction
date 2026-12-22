@@ -148,3 +148,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Held-out data: only counts of usable rows were shown. Tables for all dates were rebuilt; forward-log days after 16 Nov 2026 were looked at as planned.
 - Next: the user's answer on D-050, then P16 (approval of D-039 and D-040).
 - Same day: the user approved D-050 (futures data pooled by exchange). All 16 gates pass. **P14 VERIFIED.** Next: P16.
+- MCX spot export for 17 Nov to 22 Dec received, checked and loaded into the live store; frozen data unchanged (I-013).

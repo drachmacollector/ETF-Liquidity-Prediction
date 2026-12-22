@@ -5,7 +5,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Last updated:** 2026-12-22 — **P13, P14 and P15 VERIFIED.** The price chain, live monitors, targets, trade outcomes and 131 features are in place. Strongest lead: gold through futures and T-bills beat the gold ETF by about 2% a year after costs (development data).
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
 **Current phase:** P16, not started.
-**Waiting on user:** an optional MCX spot export for the live log (I-013). Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Waiting on user:** nothing now. Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 

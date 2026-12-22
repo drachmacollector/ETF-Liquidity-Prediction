@@ -79,6 +79,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Found: 2026-12-22 · Phase: P13 · Severity: low
 - MCX's spot page cannot be downloaded by a script. After the last export the live store takes the Indian spot from the NAVs of the ETFs, which are built on it since April 2026 (funds agree within 9 bps for gold, 23 for silver).
 - Fix: a fresh manual export of the MCX spot prices (guide MI-05) replaces the inferred days automatically.
+- Update 2026-12-22: the user exported 17 Nov to 22 Dec. All inferred days are replaced; the forward log did not change, because no monitor had fired on them. Against the real prices the estimate was typically 21 bps off in gold and 38 in silver, at worst 149 and 196, more than the spread between funds had suggested. Days after 22 Dec are inferred again until the next export: fine for the log, too rough for a basis signal.
 
 ## Resolved
 
