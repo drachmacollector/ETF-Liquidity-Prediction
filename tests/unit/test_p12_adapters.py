@@ -80,3 +80,24 @@ def test_px_corrections_touch_only_the_listed_bar():
     out = correct_px(px, get_settings())
     assert out["close"].tolist() == [29.94, 31.16]
     assert out["open"].notna().tolist() == [True, False]
+
+
+def test_mcx_activity_report_checks_the_contract_files():
+    head = "".join(
+        f"<th>{c}</th>"
+        for c in (
+            "Instrument",
+            "Date",
+            "Segment",
+            "Commodity",
+            "Traded Contract (Lots)",
+            "Total Value (Lakhs)",
+        )
+    )
+    row = "<td>FUTCOM</td><td>05 Jan 2023</td><td>BULLION</td><td>GOLD</td><td>1250</td><td>68812.5</td>"
+    raw = f"<table><thead><tr>{head}</tr></thead><tbody><tr>{row}</tr></tbody></table>".encode()
+    assert mcx.is_activity(raw)
+    a = mcx.parse_activity(raw)
+    c = mcx.check_activity(mcx.parse_bhavcopy(WEB), a).iloc[0]
+    assert c["lots_ratio"] == pytest.approx(1200 / 1250)
+    assert c["vwap"] == pytest.approx(55050.0) and c["vwap_in_range"]

@@ -254,6 +254,26 @@ def ingest_in_nav_history_cmd(
     typer.echo(f"predecessor codes {sorted(old)}; report days {len(days)} {rep}; now run `esw curate`")
 
 
+@app.command("study")
+def study_cmd(
+    name: str = typer.Argument(..., help="switching (ETF against ETF) or hedged (ETF against MCX future)."),
+    floor_lakh: float = typer.Option(10, help="Minimum median traded value per day, INR lakh."),
+) -> None:
+    """After-cost trade studies on development data only (Indian gold ETFs). Exploratory, not the P20 backtest."""
+    from esw.trading import hedged, switching
+
+    mod = {"switching": switching, "hedged": hedged}[name]
+    settings = get_settings()
+    with RunContext(
+        phase="P13", purpose=f"exploratory {name} study, dev only", slug=f"study_{name}", settings=settings
+    ) as run:
+        o, s = mod.study(floor_inr=floor_lakh * 1e5, settings=settings)
+        s.round(2).to_csv(run.dir / "summary.csv", index=False)
+        o.to_parquet(run.dir / "predictions.parquet", index=False)
+        run.log_metrics({"rows": len(o), "floor_lakh": floor_lakh, "last_date": str(o["date"].max().date())})
+    typer.echo(s.round(1).to_string())
+
+
 @app.command("curate")
 def curate_cmd() -> None:
     """P07: build the curated point-in-time store in data/curated/ and the quality reports."""

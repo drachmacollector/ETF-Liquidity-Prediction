@@ -294,3 +294,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - US silver spot = SLV NAV / ounces per share, with ounces fitted to 10-K figures up to 2019 (error at most 3.4 bps, also after 2019). It is set at London noon, so a single day's gap to COMEX is mostly clock noise (median absolute 80 bps).
 - Held-out data: while probing, the agent saw some 2025-26 SIVR premium values and compared the SIVR index with filings after 2019 to find where it breaks. Only the SIVR cut-off date rests on that; SIVR is not modelled. Added to the D-033 disclosure.
 - Reversible: yes
+
+### D-042 — GitHub copy of MCX gold futures approved (amends D-038)
+- Date: 2026-12-22 · Phase: P12 · Decided by: user: "there was no need to delete the github mcx gold prices that you found. That is a completely acceptable way to collect data and is actively encouraged. Manual downloading can also be done to verify and cross check."
+- Data collected and published by others may be used, with its origin recorded, and is checked against official exports where possible. The agent still does not work around MCX's own block.
+- Check: the user's official MCX report for 2023 (lots and value per day). On all 256 days the copy's GOLD lots never exceed the official total and equal it exactly on 99 days (median ratio 0.999; the rest is far-dated contracts the copy leaves out). The official average traded price lies inside the copy's daily range on 99.6% of days.
+- Coverage: 81 GOLD (1 kg) contracts, 2013-07-11 to 2026-11-24. Before 2024 most contracts start about three months before expiry, so the near contract is complete and the next one is partial. Silver is still missing (MI-13).
