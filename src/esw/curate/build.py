@@ -255,7 +255,58 @@ def build_series(settings: Settings, times: dict) -> pd.DataFrame:
                 + (["ret", "roll_flag"] if "ret" in d else [])
             ]
         )
+    frames += _own_clock_series(settings, times)
     return pd.concat(frames, ignore_index=True)
+
+
+def _own_clock_series(settings: Settings, times: dict) -> list[pd.DataFrame]:
+    """P12 series whose `known_at` follows their own release clock (T-bill auctions, CFTC positioning)."""
+    st, cols = settings.path("staged"), ["series_id", "date", "value", "unit", "known_at", "source"]
+    out = []
+    p = st / "in_rates" / "in_tbill91.parquet"
+    if p.exists():
+        d = pd.read_parquet(p)
+        d["known_at"], d["source"] = pit.tbill_known_at(d["date"]), d["source_id"]
+        out.append(d[cols].assign(ingested_at=_ingested(d["raw_path"], times)))
+    p = st / "cot" / "cot.parquet"
+    if p.exists():
+        c = pd.read_parquet(p)
+        c["known_at"], c["source"] = pit.cot_known_at(c["release_date"]), c["source_id"]
+        c["ingested_at"] = _ingested(c["raw_path"], times)
+        for market, g in c.groupby("market", sort=True):
+            net = g["mm_long"] - g["mm_short"]
+            for sid, value, unit in (
+                (f"cot_{market}_mm_net", net, "contracts"),
+                (f"cot_{market}_mm_net_pct_oi", g["mm_net_pct_oi"], "percent"),
+                (f"cot_{market}_oi", g["open_interest"], "contracts"),
+            ):
+                d = g.assign(series_id=sid, value=value.astype(float), unit=unit)
+                out.append(d.dropna(subset=["value"])[[*cols, "ingested_at"]])
+    return out
+
+
+# ----------------------------------------------------------------------------- P12 tables
+def build_futures(settings: Settings, times: dict) -> pd.DataFrame | None:
+    """`futures_daily`: MCX contracts from the user's exports (MI-13); absent until they arrive."""
+    p = settings.path("staged") / "in_fut" / "mcx.parquet"
+    if not p.exists():
+        return None
+    d = pd.read_parquet(p)
+    d["known_at"], d["source"] = pit.mcx_known_at(d["date"]), d["source_id"]
+    d["ingested_at"] = _ingested(d["raw_path"], times)
+    return d.drop(columns=["raw_path", "source_id"])
+
+
+def build_spot_street(settings: Settings, times: dict) -> pd.DataFrame | None:
+    """`spot_street`: IBJA AM/PM rates."""
+    p = settings.path("staged") / "in_spot_street" / "ibja.parquet"
+    if not p.exists():
+        return None
+    d = pd.read_parquet(p)
+    d["known_at"], d["source"] = pit.ibja_known_at(d["date"], d["session"]), d["source_id"]
+    d["ingested_at"] = _ingested(d["raw_path"], times)
+    keep = ["metal", "purity", "date", "session", "price_inr", "unit", "known_at", "source", "ingested_at"]
+    return d[keep]
 
 
 # ----------------------------------------------------------------------------- checks
@@ -481,6 +532,12 @@ def build_all(settings: Settings | None = None, clean: bool = True) -> dict:
             ["metal", "polled_at_ist"],
             settings,
         )
+    for name, frame, keys in (
+        ("futures_daily", build_futures(settings, times), ["contract_id", "date"]),
+        ("spot_street", build_spot_street(settings, times), ["metal", "purity", "date", "session"]),
+    ):
+        if frame is not None:
+            out[name] = _write(frame, name, keys, settings)
     if len(flags):
         out["quality_flag"] = _write(flags, "quality_flag", ["table", "key", "check_id"], settings)
     (cur / "DATA_CUTOFF.txt").write_text(f"{cutoff.date()}\n", encoding="utf-8")

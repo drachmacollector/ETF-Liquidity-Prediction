@@ -44,6 +44,25 @@ CURATED: dict[str, DataFrameSchema] = {
         checks=[_unique(["series_id", "date"])],
         strict=False,
     ),
+    "futures_daily": DataFrameSchema(
+        {
+            "contract_id": Column(str),
+            "date": Column(pa.DateTime),
+            "expiry": Column(pa.DateTime),
+            "settle": Column(float, Check.gt(0)),
+            "known_at": KNOWN_AT,
+        },
+        checks=[
+            _unique(["contract_id", "date"]),
+            Check(lambda d: d["date"] <= d["expiry"], error="price after expiry"),
+        ],
+        strict=False,
+    ),
+    "spot_street": DataFrameSchema(
+        {"metal": Column(str), "date": Column(pa.DateTime), "price_inr": Column(float), "known_at": KNOWN_AT},
+        checks=[_unique(["metal", "purity", "date", "session"])],
+        strict=False,
+    ),
     "calendar": DataFrameSchema(
         {"market": Column(str), "date": Column(pa.DateTime), "is_trading": Column(bool)},
         checks=[_unique(["market", "date"])],
@@ -57,10 +76,16 @@ CURATED: dict[str, DataFrameSchema] = {
 }
 
 
+OPTIONAL = {"futures_daily", "spot_street"}  # P12 tables; futures wait for the MI-13 export
+
+
 def validate_curated(cur_dir) -> dict[str, int]:
     out = {}
     for name, schema in CURATED.items():
-        df = pd.read_parquet(cur_dir / f"{name}.parquet")
+        path = cur_dir / f"{name}.parquet"
+        if name in OPTIONAL and not path.exists():
+            continue
+        df = pd.read_parquet(path)
         schema.validate(df, lazy=True)
         out[name] = len(df)
     return out

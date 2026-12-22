@@ -9,6 +9,10 @@
 | AMFI monthly AUM | publication date, else the 10th of the next month 18:00 IST |
 | FRED and other series | t + publication lag (business days), 18:00 local of the source |
 | Events, capacity, corporate actions | their own `known_at` (never `effective_at`) |
+| MCX futures bhavcopy for t (v2.0) | t+1 00:30 Asia/Kolkata |
+| IBJA street rates (v2.0) | AM session t 12:30 IST, PM session t 17:30 IST |
+| Indian T-bill auction cut-off (v2.0) | auction day 19:00 IST |
+| CFTC Commitments of Traders (v2.0) | release day 15:30 America/New_York |
 """
 
 from __future__ import annotations
@@ -64,6 +68,23 @@ def series_known_at(dates: pd.Series, lag_days: int, tz: str) -> pd.Series:
     """t + lag business days, 18:00 local time of the source."""
     d = pd.to_datetime(dates) + pd.offsets.BDay(int(lag_days)) if lag_days else pd.to_datetime(dates)
     return _at(pd.Series(d), "18:00", tz)
+
+
+def mcx_known_at(dates: pd.Series) -> pd.Series:
+    return _at(pd.to_datetime(dates) + pd.Timedelta(days=1), "00:30", "Asia/Kolkata")
+
+
+def ibja_known_at(dates: pd.Series, session: pd.Series) -> pd.Series:
+    am = _at(dates, "12:30", "Asia/Kolkata")
+    return am.where(session.eq("AM"), _at(dates, "17:30", "Asia/Kolkata"))
+
+
+def tbill_known_at(dates: pd.Series) -> pd.Series:
+    return _at(dates, "19:00", "Asia/Kolkata")
+
+
+def cot_known_at(release: pd.Series) -> pd.Series:
+    return _at(release, "15:30", "America/New_York")
 
 
 def event_known_at(values: pd.Series) -> pd.Series:

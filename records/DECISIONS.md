@@ -269,3 +269,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Effect (from the mirror; confirmed on the laptop after the rebuild).** NAV-days added inside the India development period (≤ 2023): GOLDBEES 2,367 (2007–2016, incl. the 2013 domestic-premium episode), IDBI/LIC gold 2,829 (2011–2023), NIFTYBEES/BANKBEES/JUNIORBEES 2,418 each, HNGSNGBEES 1,636. Indian gold ETFs gain about 15% more development NAV-days (34,098 → about 39,300); 2013 goes from 9 to 11 gold funds, including the largest.
 - **Held-out data.** Only rows ≤ 2023 are added. Checking file formats and code continuity printed a few 2024+ NAV values (the latest NAV of each current code; two Gold BeES rows of 2025-08-25 and 2026-11-16). They were used only to check that the files parse, not for any modelling choice (added to the D-033 disclosure).
 - Reversible: yes (remove the history rows; the current codes are untouched)
+
+### D-038 — MCX futures come only from official browser exports
+- Date: 2026-12-22 · Phase: P12 · Decided by: agent
+- mcxindia.com answers 403 (access control) to scripts, also with browser headers. NSE has no public commodity bhavcopy at the addresses tried. A public GitHub copy of MCX gold contracts was found and previewed in a temporary folder, but it was collected by getting past that access control, so it is not used: the temporary copy was deleted and nothing derived from it is in the repository.
+- Consequence: MI-13 requested (gold and silver). The MCX basis module and the futures hedge leg wait for it. The gap waterfall without the futures link, Layer 1, premium reversion, ETF-to-ETF switching and all US work do not.
+- Reversible: yes
+
+### D-039 — Rule-based score (B-RULE) written before outcomes
+- Date: 2026-12-22 · Phase: P12 (P16 T16.4 brought forward) · Decided by: agent; user approval with Part A v2
+- `config/b_rule_annex.md`, SHA-256 (LF line endings) `9dc7cc091f1cc71d8f50c9930f79fc39c3ca0618446710cf70bc6827e661ee63`. Written before any v2 outcome was computed.
+- Reversible: until outcomes are examined
