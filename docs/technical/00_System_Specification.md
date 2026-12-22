@@ -392,6 +392,8 @@ All v2 targets look ahead at most `max(HORIZONS) = 5` trading days, so `EMBARGO 
 
 **4.19.2 Cost model** (`reference/cost_schedule.csv`, dated, `verified` flag): India: brokerage (assumed bps), exchange transaction charges, SEBI fee, stamp duty, GST on charges, STT where applicable to ETF units, CTT on commodity futures (sell side), half-spread (`f4_edge_spread21 / 2`, floored at `MIN_HALF_SPREAD_BPS`), margin funding at the funding rate, roll cost if the position crosses expiry. US: commission 0, half-spread, borrow fee `US_BORROW_BPS` p.a. on short ETF legs, futures fees, financing. Headline results are net of costs; gross and a 2× cost stress are also reported.
 
+**4.19.2a What the test uses (D-040, D-048, D-052).** Order sizes Rs 1 lakh (measured cost) and Rs 10 lakh; exit one close after the target is seen (`EXIT_EXEC_LAG`), at most `HOLD_MAIN` days; the premium and its distance from normal must point to the same side; training rows whose trade reaches the test year are dropped. For decisions the result is split into the gain while the trade is open and the trading cost; `known_cost_bps` is that cost as it can be stated on day t.
+
 **4.19.3 Capacity.** Maximum notional per trade = `CAP_FRAC` × median 20-day traded value of the thinner leg; P&L is reported per ₹1 crore and at capacity.
 
 **4.19.4 Investor views.** Holder: T-RICH, T-PEER. Buyer: T-CHEAP, T-BUYER, and a daily **opportunity heat map** ranking same-metal Indian ETFs (and the FoF route) by expected cost to buy. Product/AMC: breakdown warning and FoF subscription context.
@@ -440,6 +442,8 @@ Cross-market rule: before MI-11, any model (including pooled US+India models) ma
 | `EXPIRY_EXCL_DAYS` | 2 | Days before expiry excluded from basis targets |
 | `ENTRY_LAG` | 1 | Trade entry at the close of t + 1 |
 | `HOLD_MAX` | [1, 3, 5] (sensitivity 10, 20) | Maximum holding period |
+| `HOLD_MAIN` | 20 | Longest holding time of the main trade test (D-052) |
+| `EXIT_EXEC_LAG` | 1 | Exit one close after the target is seen (D-040, D-052) |
 | `PEER_GAP_BPS` | 50 | Minimum premium gap for T-PEER |
 | `EDGE_MIN_BPS` | 0 | Minimum expected net edge for a signal |
 | `CAP_FRAC` | 0.10 | Capacity as a share of median traded value |
@@ -630,6 +634,8 @@ LightGBM (binary or quantile objective; deterministic; tuning ranges as in the a
 | B-RULE | Rule-based bucket score (Quant Analyst's suggestion, N2): four economic signals (gap size, gap persistence, basis/backwardation, volume surge), each bucketed with points fixed in P16 **before** outcomes are examined | Classification, signals |
 | B-PERS / B-AR | Zero change / AR(1) mean reversion of `dev` | Continuous targets |
 | B-ALWAYS | Trade every elevated day (no model) | Trades and signals |
+| B-BIG | Trade gaps of 200 bps or more | Trades and signals |
+| B-EDGE | Expected gain as a straight line in the size of the gap, fitted on past trades; trade if it exceeds the cost known on the signal day | Trades and signals |
 
 ### 8.4 Feature-evidence report (N3)
 
@@ -659,7 +665,7 @@ Calibration on the time-ordered calibration block (isotonic or sigmoid, chosen o
 
 Month-block bootstrap (`BOOT_N` 2,000, seed `SEED`), paired across models; counts beside every metric; headline results repeated excluding March 2020 (US) and excluding Oct 2025 and Feb 2026 (India).
 
-### 9.4 Hypotheses (final wording and numbers in Part A v2)
+### 9.4 Hypotheses (final wording and numbers in `config/pre_registration.md`, which takes precedence)
 
 | ID | Hypothesis |
 |---|---|
@@ -671,6 +677,7 @@ Month-block bootstrap (`BOOT_N` 2,000, seed `SEED`), paired across models; count
 | H-TRADE | Signals earn a positive mean net return per signal after costs, 95% interval above zero, per market |
 | H-WHERE | Skill over B1 on `rev_5` is higher for core-tier commodity ETFs (US commodity; India gold/silver) than for India monitor-tier and control ETFs |
 | H-EXPL | Tags agree with the catalogue's primary mechanism above the majority-class rate |
+| H-CARRY | Owning gold through the near MCX future with T-bills costs less than a gold ETF (`esw.trading.carry`, D-052) |
 | H-CASE | Case studies (Oct 2025 India silver; Feb 2026 crash; Apr 2020 USO): descriptive, with the disclosure of D-033 |
 
 ### 9.5 Trading backtest protocol
@@ -809,4 +816,5 @@ A phase is `VERIFIED` only when **all** of these hold:
 | 1.1 | 2026-11-17 | §4.4: `LP_NAV` before 2026-04-01 is a notional delivery premium, not 0. §7: AMFI NAV `known_at` uses the upload timestamp | D-005, D-008 |
 | 1.2 | 2026-11-17 | §11: automation-first access; browser-like clients allowed for public files | D-010 |
 | 2.1 | 2026-12-22 | §4.4, §4.15, §4.16: spot at the ETF close with street fallback, per-unit duty, COMEX basis in bps | D-047 |
+| 2.2 | 2026-12-22 | §4.19, §4.23, §8.3, §9.4: exit one close later, 20-day main trade, known cost, B-BIG and B-EDGE, H-CARRY | D-052 |
 | 2.0 | 2026-12-17 | Revised direction after the Mirae Asset review: commodity-first tiers (§5), gap waterfall and fair NAV (§4.15), basis (§4.16), reversion/Layer-1/basis/composite targets (§4.17–§4.18), trades and costs (§4.19), multi-horizon levels (§4.20), signal states and language (§4.21, §12), four-way splits (§4.22), v2 parameters (§4.23), new tables and PIT rules (§6–§7), scorecard-first modelling (§8), evaluation incl. trading metrics and H-WHERE (§9), outputs (§10), phase map P12–P22 (§13) | D-027–D-034 |

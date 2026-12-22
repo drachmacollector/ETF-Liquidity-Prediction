@@ -1,0 +1,13 @@
+{
+  "always_hi": 3.57,
+  "always_lo": 0.41,
+  "always_pct": 2.03,
+  "holding_cost_hi": 2.73,
+  "holding_cost_lo": 0.94,
+  "holding_cost_pct": 1.84,
+  "last_date": "2023-12-29",
+  "power_holding_cost_2pct": 0.567,
+  "power_price_2pct": 0.32,
+  "rule_pct": 2.57,
+  "structural_pct": 2.25
+}

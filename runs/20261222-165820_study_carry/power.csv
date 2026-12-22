@@ -1,0 +1,37 @@
+true_pct,pass,half_width,measure
+0.0,0.0145,2.7341188808663803,"GOLDBEES price, always future"
+1.0,0.106,2.7341188808663803,"GOLDBEES price, always future"
+1.5,0.204,2.7341188808663803,"GOLDBEES price, always future"
+2.0,0.32,2.7341188808663803,"GOLDBEES price, always future"
+2.5,0.461,2.7341188808663803,"GOLDBEES price, always future"
+3.0,0.6015,2.7341188808663803,"GOLDBEES price, always future"
+0.0,0.0045,2.6079034202672857,"GOLDBEES price, cheaper route"
+1.0,0.0855,2.6079034202672857,"GOLDBEES price, cheaper route"
+1.5,0.179,2.6079034202672857,"GOLDBEES price, cheaper route"
+2.0,0.31,2.6079034202672857,"GOLDBEES price, cheaper route"
+2.5,0.481,2.6079034202672857,"GOLDBEES price, cheaper route"
+3.0,0.6515,2.6079034202672857,"GOLDBEES price, cheaper route"
+0.0,0.0095,3.006140817179011,"average of four funds, always future"
+1.0,0.0905,3.006140817179011,"average of four funds, always future"
+1.5,0.1815,3.006140817179011,"average of four funds, always future"
+2.0,0.293,3.006140817179011,"average of four funds, always future"
+2.5,0.432,3.006140817179011,"average of four funds, always future"
+3.0,0.5545,3.006140817179011,"average of four funds, always future"
+0.0,0.0325,2.2448274082466484,"GOLDBEES NAV, always future"
+1.0,0.183,2.2448274082466484,"GOLDBEES NAV, always future"
+1.5,0.313,2.2448274082466484,"GOLDBEES NAV, always future"
+2.0,0.452,2.2448274082466484,"GOLDBEES NAV, always future"
+2.5,0.584,2.2448274082466484,"GOLDBEES NAV, always future"
+3.0,0.7,2.2448274082466484,"GOLDBEES NAV, always future"
+0.0,0.0005,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+1.0,0.0075,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+1.5,0.027,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+2.0,0.0525,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+2.5,0.098,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+3.0,0.162,5.4117186956237795,"P14 way (plain months), GOLDBEES price, always future"
+0.0,0.0245,1.7449578161864792,holding-cost advantage per roll
+1.0,0.3115,1.7449578161864792,holding-cost advantage per roll
+1.5,0.4825,1.7449578161864792,holding-cost advantage per roll
+2.0,0.5665,1.7449578161864792,holding-cost advantage per roll
+2.5,0.7155,1.7449578161864792,holding-cost advantage per roll
+3.0,0.8805,1.7449578161864792,holding-cost advantage per roll

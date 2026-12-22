@@ -58,6 +58,8 @@ params_v2:                    # draft, frozen at P16 (System Specification §4.2
   ENTRY_LAG: 1                # §4.19 trade entry at the close of t + 1
   HOLD_MAX: [1, 3, 5]         # §4.19 maximum holding periods, trading days
   HOLD_MAX_SENS: [10, 20]     # §4.19 sensitivity only
+  HOLD_MAIN: 20               # §4.19 longest holding time of the main trade test (D-052)
+  EXIT_EXEC_LAG: 1            # §4.19 exit one close after the target is seen (D-040)
   PEER_GAP_BPS: 50            # §4.19 minimum premium gap for T-PEER
   EDGE_MIN_BPS: 0             # §4.21 minimum expected net edge for a signal
   CAP_FRAC: 0.10              # §4.19.3 capacity as a share of the median 20-day traded value

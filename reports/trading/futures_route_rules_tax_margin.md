@@ -21,7 +21,7 @@ Model estimate for internal research. Not investment advice. Checked on 22 Dec 2
 | Company treasury | No SEBI cap found; board policy decides | 5 tonnes (client limit) | ~25.2% every year | Partly |
 | Individual, 30% slab | Yes | 5 tonnes | 31.2% to 39% every year | Mostly no, if the ETF would be held over 12 months |
 
-(a) Inside a fund the gain is smaller than 2%, because the fund still charges its own expenses. Taking the 0.8% ETF cost assumed in `carry.py`: (2.1 - 0.8) x 50% = about 0.6%. This is our arithmetic. Measured from quoted prices without the ETF cost, the future was 1.0% a year cheaper than holding metal (0.1 to 1.9), so about 0.5% for the whole fund.
+(a) Inside a fund the gain is smaller than 2%, because the fund still charges its own expenses. Taking the 0.8% ETF cost assumed in `carry.py`: (2.1 - 0.8) x 50% = about 0.6%. This is our arithmetic. Measured from quoted prices without the ETF cost, the future was 1.0% a year cheaper than holding metal (0.1 to 1.9), so about 0.5% for the whole fund. From 2021 to 2023 that figure was zero (always using futures); see F28 in `records/FINDINGS.md`.
 (b) We could not settle whether the 10% single-commodity cap also binds a SIF.
 
 ## 2. Fund rules

@@ -377,3 +377,28 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - A manual MCX export still takes precedence where present. The frozen store is unchanged: it uses the afternoon rate (D-047). Taking over the blend there could be done with the next planned rebuild.
 - IBJA asks users of its rates for valuation or products to subscribe: internal research only (D-045).
 - Reversible: yes
+
+### D-052 — Main tests, trade definition and simple methods for Part A v2 (APPROVED)
+- Date: 2026-12-22 · Phase: P16 · Proposed by: agent · **Decided by: user** in the project chat, before the freeze
+- **D-039 approved:** the points score stays exactly as written.
+- **D-040 approved:** all seven fixes to the trade rules (settings `EXIT_EXEC_LAG: 1`).
+- **Three main tests approved:** H-CARRY (gold through the MCX future with T-bills costs less than a gold ETF), H-TRADE (signals for Indian gold and silver ETFs against the future earn money after costs, Rs 1 lakh, up to 20 days, `HOLD_MAIN: 20`), H-REV (the model tells which gaps close better than the best simple method). Other tests support or limit these.
+- **H-WHERE** uses ROC-AUC, which does not depend on how often gaps close. **H-BASIS** covers MCX and COMEX, one day ahead. Oil and gas are dropped as forecasts: their spot prices are published about ten days late.
+- **Holding time, asked twice.** The first question said that every simple rule lost or barely broke even at 1 to 5 days. That was wrong: the cost-aware rule (B-EDGE) earned +49 bps on 63 trades at 5 days and +31 bps on 152 trades at 10 days, against +19 bps on 193 trades at 20 days. The question was corrected and asked again with these figures; the user chose 20 days. 5 and 10 days are reported beside it.
+- Two simple trade rules added as marks to beat: B-BIG (gaps of 200 bps or more) and B-EDGE (expected gain from the size of the gap against the cost known on the signal day).
+- H-CARRY is measured by the holding cost at each contract change, because it is the quietest honest measure: it confirms a true 2% a year in about 57 of 100 cases, against 32 for the ETF price. The gain against the traded price of GOLDBEES must be positive too.
+- **Later the same day the user wrote:** "I know i did approve off on these questions but to be quite frank i've understood quite little about the questions that you posed to me." The approval is therefore treated as provisional: the points were explained again in plain words, and P16 is not marked VERIFIED until the user confirms. No held-out year is open, so nothing is lost by changing them.
+- Reversible: until MI-11, with a logged reason and a new hash
+
+### D-P16-PREREG-A — Pre-registration Part A v2 frozen
+- Date: 2026-12-22 · Phase: P16 · Decided by: user approval (D-052); sign-off of the whole file at MI-11
+- File: `config/pre_registration.md`, written by `esw prereg --baseline-run 20261222-165043_baselines_dev_v2`; exact bytes kept (`.gitattributes`). Part A v1: `config/archive/pre_registration_v1_partA.md` (D-031).
+- SHA-256: 46b005a393b4b402e83446afa0089d1cc2d4d4aea02e86c2ca6b45dca4e5193c
+- MI-14: not received; Mirae cannot be asked before the second presentation (D-043). Costs and alert limits without a source are stated as assumptions.
+- Reversible: until MI-11
+
+### D-053 — Proposal: make "metal or futures?" for a gold fund a main product (needs user approval)
+- Date: 2026-12-22 · Phase: P16 · Proposed by: agent (D-034)
+- Evidence: F28. Always using futures gave a fund nothing from 2021 to 2023; using them only when the quoted cost is lower stayed positive in every period tested (first look, switching cost assumed).
+- What changes: P17 first tests the switch in real prices and builds a per-contract signal; Part A gets this rule as a named test (new hash). Held-out years stay closed.
+- Status: PROPOSED

@@ -72,6 +72,7 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 | P04 | CHANGED (D-041): CORN, WEAT, SOYB added; SIVR, PPLT and PALL stay out because no daily NAV history is published |
 | P07 | DELIVERED: Akshaya Tritiya, Dhanteras, wedding season, Budget, rebalancing |
 | B01 | Forward log started (`outputs/forward_log/monitors.csv`) |
+| R12, R17 | Points score tested as a yardstick; honest results of simple methods on development years (P16) |
 | all others | Planned |
 
 Updated at the end of each phase from P12 onwards.

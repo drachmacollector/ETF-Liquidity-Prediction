@@ -124,6 +124,8 @@ class ParamsV2(_Strict):
     ENTRY_LAG: int = Field(ge=1)
     HOLD_MAX: list[int]
     HOLD_MAX_SENS: list[int]
+    HOLD_MAIN: int = Field(ge=1)
+    EXIT_EXEC_LAG: int = Field(ge=0, le=1)
     PEER_GAP_BPS: float = Field(gt=0)
     EDGE_MIN_BPS: float
     CAP_FRAC: float = Field(gt=0, le=1)

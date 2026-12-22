@@ -351,7 +351,10 @@ def test_known_cost_uses_nothing_after_the_signal(costs):
     later_etf, later_spread = etf.copy(), spread.copy()
     later_etf[1:] *= 1.3
     later_spread[1:] = 400
-    b = outcome(make("T-RICH", "IN", d, np.full(12, 200.0), later_etf, 200.0, etf_spread=later_spread, roll=roll), costs)
+    b = outcome(
+        make("T-RICH", "IN", d, np.full(12, 200.0), later_etf, 200.0, etf_spread=later_spread, roll=roll),
+        costs,
+    )
     assert b.known_cost_bps == pytest.approx(a.known_cost_bps)
     c = outcome(make("T-RICH", "IN", d, np.full(12, 200.0), etf, 200.0, etf_spread=spread), costs)
     assert c.known_cost_bps < a.known_cost_bps  # no roll scheduled

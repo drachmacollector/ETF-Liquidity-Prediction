@@ -215,13 +215,13 @@ Percent a year, after costs, before tax. Gold from 2015; silver metal from 2015,
 | strategy                                               | from       |   years |   mean_pct |   lo |   hi | years_positive   |   worst_12m_pct |
 |:-------------------------------------------------------|:-----------|--------:|-----------:|-----:|-----:|:-----------------|----------------:|
 | Gold: future and T-bills instead of GOLDBEES           | 2015-01-01 |     9   |        2.1 | -1.2 |  5.4 | 8/9              |            -7.4 |
-| Gold: the better route at each roll, against GOLDBEES  | 2015-01-01 |     9   |        2.4 |  0.2 |  4.8 | 8/9              |            -0.6 |
+| Gold: the better route at each roll, against GOLDBEES  | 2015-01-01 |     9   |        2.6 | -0   |  5.3 | 8/9              |            -1.8 |
 | Gold: future and T-bills instead of HDFCGOLD           | 2015-01-01 |     9   |        2.2 | -0.8 |  5.1 | 8/9              |            -6.7 |
-| Gold: the better route at each roll, against HDFCGOLD  | 2015-01-01 |     9   |        1.8 | -0.3 |  3.9 | 7/9              |            -5   |
+| Gold: the better route at each roll, against HDFCGOLD  | 2015-01-01 |     9   |        2   | -0.1 |  4.3 | 8/9              |            -1.8 |
 | Gold: future and T-bills instead of SBIGOLD            | 2015-01-01 |     9   |        2   | -0.6 |  4.7 | 8/9              |            -7.1 |
-| Gold: the better route at each roll, against SBIGOLD   | 2015-01-01 |     9   |        2.2 |  0.3 |  4.1 | 7/9              |            -2   |
+| Gold: the better route at each roll, against SBIGOLD   | 2015-01-01 |     9   |        2.1 |  0.2 |  4.1 | 8/9              |            -1.6 |
 | Gold: future and T-bills instead of GOLD1              | 2015-01-01 |     9   |        1.9 | -1.7 |  5.4 | 7/9              |            -6.7 |
-| Gold: the better route at each roll, against GOLD1     | 2015-01-01 |     9   |        2.4 | -0.6 |  5.4 | 8/9              |            -0.9 |
+| Gold: the better route at each roll, against GOLD1     | 2015-01-01 |     9   |        2.5 | -0.7 |  5.6 | 8/9              |            -1.7 |
 | Silver: own metal, sell the future, above T-bills      | 2015-05-06 |     8.6 |        1.1 | -2.9 |  4.8 | 8/9              |            -4.1 |
 | Silver: own SILVERBEES, sell the future, above T-bills | 2022-02-08 |     1.9 |        0.1 | -7.3 |  8.5 | 1/2              |            -2.5 |
 

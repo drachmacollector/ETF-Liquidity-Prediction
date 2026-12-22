@@ -150,3 +150,13 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Same day: the user approved D-050 (futures data pooled by exchange). All 16 gates pass. **P14 VERIFIED.** Next: P16.
 - MCX spot export for 17 Nov to 22 Dec received, checked and loaded into the live store; frozen data unchanged (I-013).
 - `esw monitors` now fills the Indian spot price by itself from IBJA (D-051); no monthly export needed (I-013 resolved).
+
+## 2026-12-22 — P16 — session 3
+- Monitors run; no new complete trading day, so the forward log did not grow.
+- Built: one loader for all 114 questions with the held-out guard, Indian test years, measures for changes in bps, a trading cost known on the signal day, simple methods and trade rules, reports, Part A v2.
+- Gold lead stress-tested by a helper; one timing slip in the "cheaper route" rule fixed (2.4 to 2.6% a year; target card refreshed). Rules, tax and margins researched in SEBI and tax papers.
+- Evidence: runs `20261222-165043_baselines_dev_v2` (repeats `163245` exactly), `20261222-165820_study_carry`; reports in `reports/evaluation/` and `reports/trading/`.
+- User approved D-039, D-040 and the main tests; the holding-time question was corrected and asked again. Part A frozen, hash in D-P16-PREREG-A.
+- The user then said they had understood little of the questions, and that the project must end in a way to make or save money. The approval is treated as provisional and the points were explained again in plain words.
+- Found while checking: for a gold fund, always using futures gave nothing from 2021 to 2023. Using them only when quoted cheaper stayed positive (first look, D-053 proposed). A too rosy line in FINDINGS was corrected.
+- Not done: P17. P16 is IMPLEMENTED, not VERIFIED, until the user confirms.

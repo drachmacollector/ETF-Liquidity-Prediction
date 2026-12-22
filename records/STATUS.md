@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-22 — **P13, P14 and P15 VERIFIED.** The price chain, live monitors, targets, trade outcomes and 131 features are in place. Strongest lead: gold through futures and T-bills beat the gold ETF by about 2% a year after costs (development data).
+**Last updated:** 2026-12-22 — **P16 built and tested; waiting for the user's confirmation.** Harness, simple methods and pre-registration Part A v2 are done. Gold futures instead of metal or ETF is the main money lead; small Indian orders on gaps of 2% or more are the second.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P16, not started.
-**Waiting on user:** nothing now. Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Current phase:** P16, IMPLEMENTED.
+**Waiting on user:** confirm D-052 after the plain-language explanation, and decide D-053 (gold fund: metal or futures). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -29,7 +29,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P13 | Commodity pricing v2: waterfall, basis, fair NAV, monitors | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P13](walkthroughs/P13_walkthrough.md) | [P13](acceptance/P13_acceptance.md) | | D-047; forward log running since 17 Nov 2026 data |
 | P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P14](walkthroughs/P14_walkthrough.md) | [P14](acceptance/P14_acceptance.md) | | D-048, D-050; all 16 data gates pass |
 | P15 | Features v2: basis, macro, positioning; feature evidence | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P15](walkthroughs/P15_walkthrough.md) | [P15](acceptance/P15_acceptance.md) | | D-049; 131 features; evidence report refreshed in P17 |
-| P16 | Evaluation and trading harness v2; pre-registration A v2 | NOT_STARTED | | | | | | | MI-14 recommended before freeze |
+| P16 | Evaluation and trading harness v2; pre-registration A v2 | IMPLEMENTED | 2026-12-22 | 2026-12-22 | | [P16](walkthroughs/P16_walkthrough.md) | [P16](acceptance/P16_acceptance.md) | User confirmation of D-052 | D-052, D-053; all acceptance tests pass |
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | NOT_STARTED | | | | | | | |
 | P18 | Explainability: reasons, tags, analogues, narratives | NOT_STARTED | | | | | | | Requests MI-11 |
 | P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | NOT_STARTED | | | | | | | Hard gate: MI-11 |
@@ -45,7 +45,7 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 |---|---|---|
 | `DATA_CUTOFF` | 2026-11-16 | P07 |
 | Pre-registration Part A v1 hash (superseded, never signed; D-031) | `b9930d16fbd196a23cd53243ae608fe9b9032e57d9e2ba26c6433c979dd952a7` | D-P11-PREREG-A |
-| Pre-registration Part A v2 hash | — | D-P16-PREREG-A |
+| Pre-registration Part A v2 hash (provisional until the user confirms) | `46b005a393b4b402e83446afa0089d1cc2d4d4aea02e86c2ca6b45dca4e5193c` | D-P16-PREREG-A |
 | India split | dev ≤ 2023-12-31; lockbox ≥ 2024-01-01 | D-028 |
 | Pre-registration Part B hash | — | D-P17-PREREG-B |
 | Pre-registration final hash | — | D-P18-PREREG-EXPL |

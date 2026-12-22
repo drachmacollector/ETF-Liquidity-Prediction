@@ -81,6 +81,8 @@ EXPECTED_V2 = {
     "ENTRY_LAG": 1,
     "HOLD_MAX": [1, 3, 5],
     "HOLD_MAX_SENS": [10, 20],
+    "HOLD_MAIN": 20,
+    "EXIT_EXEC_LAG": 1,
     "PEER_GAP_BPS": 50,
     "EDGE_MIN_BPS": 0,
     "CAP_FRAC": 0.10,

@@ -654,20 +654,19 @@ def evaluate_baselines_v2_cmd() -> None:
 
 @app.command("prereg")
 def prereg_cmd(
-    baseline_run: str = typer.Option(..., "--baseline-run", help="Run ID of the development baseline run."),
-    mi10: str = typer.Option(
-        "not done when Part A was written (MI-10 requested); default budgets kept",
-        "--mi10",
-        help="MI-10 outcome.",
+    baseline_run: str = typer.Option(..., "--baseline-run", help="Run ID of `esw evaluate baselines-v2`."),
+    approval: str = typer.Option(
+        "", "--approval", help="The user's approval; without it only a draft is written."
     ),
 ) -> None:
-    """P11 T11.8: write Part A of config/pre_registration.md and print its SHA-256."""
+    """P16 T16.6: write Part A v2 of the pre-registration and print its SHA-256."""
     from esw.evaluation.prereg import write_part_a
 
     settings = get_settings()
-    out = settings.path("config") / "pre_registration.md"
+    draft = not approval
+    out = settings.path("config") / ("pre_registration_draft.md" if draft else "pre_registration.md")
     run_dir = settings.path("runs") / baseline_run
-    h = write_part_a(settings, run_dir, out, mi10)
+    h = write_part_a(settings, run_dir, out, approval or "pending", draft)
     typer.echo(f"{out}")
     typer.echo(f"SHA-256 {h}")
 
