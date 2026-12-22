@@ -10,6 +10,7 @@
 | 1 | [Research Document](research/ETF_Stress_Research_Document.md) (RD-01) | Why and what: ETF mechanics, the arbitrage pipe and how it breaks, NAV clocks and the two-layer gap, incident record, regulation (US/India), Mirae context and business value, literature, data landscape, feasibility, rationale, critical reassessment of the proposal, open questions | Everyone |
 | 2 | [System Specification](technical/00_System_Specification.md) (TS-00) | Canonical definitions (premium, dislocation, episode, target), parameters, architecture, repository layout, data contracts, point-in-time rules, modelling and evaluation summary, outputs, tooling, Definition of Done, phase map | Builders, reviewers |
 | 3 | Phase documents (below) | What to build, in order, with deliverables, tests, acceptance criteria and verification checklists | Builders, orchestrator |
+| 3b | [Findings](../records/FINDINGS.md) | The story so far in plain language: results, data found, lessons, presentation points | Everyone, first for new sessions |
 | 4 | [Documentation, Logging and Phase-Gate Protocol](process/Documentation_Logging_and_Phase_Gates.md) (PR-01) | How progress, decisions, issues, runs and verification are recorded; walkthrough standard; session ritual | Builders, orchestrator |
 | 5 | [Manual interventions](manual/MI-00_Index.md) | Step-by-step guides for everything the user must do | The user |
 | — | [Source proposals](source/) | The two PDFs that define the revised direction | Context |

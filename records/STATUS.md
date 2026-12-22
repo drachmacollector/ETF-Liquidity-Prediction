@@ -3,6 +3,7 @@
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
 **Last updated:** 2026-12-22 — P12 in progress: gold futures, rates, macro, positioning, Teucrium funds, cost and contract tables done; IBJA street prices running; silver futures wait for MI-13. P13 waterfall and basis code and early after-cost studies exist (exploratory). Earlier code for P14/P16 (targets, trading engine, data guard) is in place but those phases have not started formally.
+**Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
 **Current phase:** P12 (pivot data probes and acquisition), in progress.
 **Waiting on user:** MI-13 (MCX silver futures; one test file first). MI-14, now more important: real bid-ask spreads and brokerage for gold/silver ETFs decide whether the trades earn money. Later: approval of D-040 with Part A v2 (P16), MI-11 (end of P18), MI-12 (P21/P22).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
