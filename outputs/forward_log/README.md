@@ -35,7 +35,7 @@ Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "L
 
 ## Limits
 
-- MCX does not let scripts download its spot price. It is recovered from the NAVs of Indian gold and silver ETFs, which have been struck on that spot since 1 April 2026. An MCX export placed in `data/manual_drop/in_spot/` replaces it.
+- MCX does not let scripts download its spot price. After the last MCX export in `data/manual_drop/in_spot/`, the price comes from the IBJA midday and afternoon rates, blended to 15:15 and moved to MCX's level; on days without them, from the NAVs of Indian gold and silver ETFs (D-051). No manual step is needed.
 - COMEX backwardation is not covered: only one COMEX contract is free, and comparing it with the London price, set hours earlier, gave false alarms on a third of the days up to 2019.
 - On the day a US fund pays a distribution its published NAV may still include it. Such a day looks like a discount of a few percent; the fund is left out and named in `run_summary`.
 - Oil and gas basis is not covered: the free futures curve ended in April 2024.

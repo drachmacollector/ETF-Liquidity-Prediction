@@ -7,7 +7,7 @@ import pytest
 from esw.monitors import MonitorParams, triggers
 from esw.monitors import log as L
 from esw.monitors import rules as R
-from esw.monitors.live import _extend, ex_dividend_mismatch, nav_implied_spot
+from esw.monitors.live import _extend, ex_dividend_mismatch, nav_implied_spot, street_spot
 
 P = MonitorParams()
 
@@ -163,3 +163,35 @@ def test_discount_caused_by_a_distribution_is_recognised():
     p["prem_bps"] = [-310.0, -310.0, 5.0]  # a: 3.0 paid out; b: nothing paid; c: NAV already adjusted
     div = pd.DataFrame({"instrument_id": ["a", "c"], "date": d, "vendor_div_cash": 3.0})
     assert ex_dividend_mismatch(p, div).tolist() == [True, False, False]
+
+
+def test_street_spot_blends_midday_and_afternoon_at_mcx_level():
+    d = pd.bdate_range("2026-10-01", periods=40)
+    day = pd.DataFrame({"metal": "silver", "date": d[:35], "price_inr": 100.0})
+    st = pd.concat(
+        [
+            pd.DataFrame({"metal": "silver", "purity": 999, "session": x, "date": d, "price_inr": 102.0})
+            for x in ("AM", "PM")
+        ],
+        ignore_index=True,
+    )
+    st.loc[st["session"].eq("PM") & st["date"].eq(d[36]), "price_inr"] = 112.2  # +10% after midday
+    st = st[~(st["session"].eq("AM") & st["date"].eq(d[37]))]  # no midday rate: the afternoon one is used
+    st = st[~(st["session"].eq("PM") & st["date"].eq(d[38]))]  # no afternoon rate yet: no price
+    out = street_spot(day, st).set_index("date")["price_inr"]
+    assert out.index.tolist() == [d[35], d[36], d[37], d[39]]
+    assert out[d[35]] == pytest.approx(100.0)
+    assert out[d[36]] == pytest.approx(100 * 1.1**0.65)
+
+
+def test_ibja_charts_of_the_current_page():
+    from esw.ingest.ibja import parse_current_charts
+
+    g = '{"labels":["21/12/2026","22/12/2026"],"purity999":[124890,null]}'.replace('"', "&quot;")
+    s = '{"labels":["22/12/2026"],"silverRate":[143500]}'.replace('"', "&quot;")
+    page = f'<html><input id="HdnGold" value="{g}"/><input id="HdnSilver" value="{s}"/></html>'.encode()
+    got = parse_current_charts(page)
+    assert [(r[0], str(r[1].date()), r[3]) for r in got] == [
+        ("gold", "2026-12-21", 124890.0),
+        ("silver", "2026-12-22", 143500.0),
+    ]

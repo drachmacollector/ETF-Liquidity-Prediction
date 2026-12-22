@@ -10,10 +10,12 @@ Scope: funds of `ELEVATED_GROUPS` (US commodity, Indian gold, silver and interna
 `HISTORY_START`, long enough for every trailing window. History comes from the frozen store; only later dates are taken
 from the new files, except where a split has rescaled a source's history (`_extend`).
 
-**Indian spot.** MCX's polled spot cannot be downloaded by script. Since 1 Apr 2026 the NAV of Indian gold and silver
-ETFs is struck on that very spot, so it is recovered as the median over funds of NAV / (metal per unit), with metal per
-unit measured on the last `K_WIN` days that have a poll (`nav_implied_spot`). A newer MCX export dropped in
-`data/manual_drop/in_spot/` replaces it. The slow loss of metal to fund costs (under 0.1% in a month) is ignored.
+**Indian spot.** MCX refuses scripts, and that is respected. The newest MCX export in `data/manual_drop/in_spot/` is used
+as far as it goes. Later days are filled without anyone's help, best source first:
+1. IBJA's midday and afternoon rates, blended to 15:15 by the clock and moved to MCX's level (`street_spot`). Tested on
+   2014 to 2023: typically 7 bps (gold) and 16 bps (silver) from MCX.
+2. The NAVs of Indian metal ETFs, which are struck on the MCX spot since 1 Apr 2026 (`nav_implied_spot`), for days
+   without an IBJA rate.
 """
 
 from __future__ import annotations
@@ -32,6 +34,8 @@ from esw.monitors.rules import ELEVATED_GROUPS
 
 HISTORY_START = pd.Timestamp("2024-01-01")
 K_WIN, K_MIN_FUNDS = 20, 3
+IBJA_PM_WEIGHT = 0.65  # rates of 12:00 and 17:00 IST, blended to 15:15
+LEVEL_WIN, LEVEL_MIN = 60, 20
 LATE_NAV_DAYS = 5
 SERIES = ["gold_usd_fut", "silver_usd_fut", "usdinr_yf", "ust3m"]
 RESCALE_TOL = 0.01
@@ -204,6 +208,35 @@ def _extend(old: pd.DataFrame, new: pd.DataFrame | None, value: str | None) -> t
     return pd.concat([keep, add], ignore_index=True), rescaled
 
 
+def _ibja(s: Settings, run_id: str) -> int:
+    from esw.ingest.base import stage
+    from esw.ingest.ibja import fetch_current
+
+    d = fetch_current(s, run_id)
+    stage(d, "in_spot_street", "ibja", s)
+    return d["date"].nunique()
+
+
+def street_spot(day: pd.DataFrame, street: pd.DataFrame) -> pd.DataFrame:
+    """Domestic spot for the days after the last MCX price, from IBJA rates. `day`: metal, date, price_inr (MCX, one a
+    day); `street`: metal, purity, session, date, price_inr. Returns metal, date, price_inr."""
+    from esw.pricing.layer1 import street_price
+
+    out = []
+    for metal, g in day.groupby("metal"):
+        d = g.set_index("date")["price_inr"].sort_index()
+        pm = street_price(street, metal).dropna()
+        am = street_price(street.assign(session=street["session"].map({"AM": "PM", "PM": "AM"})), metal)
+        am = am.reindex(pm.index).fillna(pm)
+        blend = pm**IBJA_PM_WEIGHT * am ** (1 - IBJA_PM_WEIGHT)
+        ratio = (d / blend).dropna().iloc[-LEVEL_WIN:]
+        new = blend[blend.index > d.index[-1]]
+        if len(ratio) >= LEVEL_MIN and len(new):
+            r = (new * ratio.median()).rename("price_inr").rename_axis("date").reset_index()
+            out.append(r.assign(metal=metal))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["date", "price_inr", "metal"])
+
+
 def nav_implied_spot(polls: pd.DataFrame, nav: pd.DataFrame, metal_of: dict[str, str]) -> pd.DataFrame:
     """Domestic spot for the days after the last MCX poll, from fund NAVs (see the module notes).
 
@@ -225,7 +258,7 @@ def nav_implied_spot(polls: pd.DataFrame, nav: pd.DataFrame, metal_of: dict[str,
 
 
 def _fill_spot(s: Settings, base: Settings) -> pd.DataFrame:
-    """Real polls (including a newer manual export) plus NAV-implied days."""
+    """Real polls (including a newer manual export), then IBJA days, then NAV-implied days."""
     from esw.ingest.india import stage_spot
     from esw.pricing.layer1 import daily_spot
     from esw.reference import load
@@ -246,11 +279,18 @@ def _fill_spot(s: Settings, base: Settings) -> pd.DataFrame:
     nav = pd.concat(nav, ignore_index=True)[["instrument_id", "date", "nav"]]
     nav = nav.drop_duplicates(["instrument_id", "date"])
     imp = nav_implied_spot(day, nav, dict(zip(g["instrument_id"], g["group"].map(metal), strict=True)))
+    ib = street_spot(day, pd.read_parquet(s.path("staged") / "in_spot_street" / "ibja.parquet"))
+    for x in (ib, imp):
+        x["date"] = pd.to_datetime(x["date"]).astype("datetime64[ns]")
+    have = pd.MultiIndex.from_frame(ib[["metal", "date"]])
+    imp = imp[~pd.MultiIndex.from_frame(imp[["metal", "date"]]).isin(have)]
+    imp = pd.concat([ib.assign(origin="ibja"), imp.assign(origin="nav")], ignore_index=True)
     unit = polls.groupby("metal")["unit"].last()
+    kind = imp["origin"].map({"ibja": "ibja_blend", "nav": "nav_implied_spot"})
     rows = imp.assign(
         polled_at_ist=(imp["date"] + pd.Timedelta(hours=15, minutes=30)).dt.tz_localize(IST),
         spot_time_local="15:30", unit=imp["metal"].map(unit), purity=None, location="", dup_polls=1,
-        conflicting_polls=False, series_type="nav_implied_spot", source_id="in_nav_implied", raw_path="",
+        conflicting_polls=False, series_type=kind, source_id=imp["origin"].map({"ibja": "in_ibja_blend", "nav": "in_nav_implied"}), raw_path="",
         ingested_at=pd.Timestamp.now(tz="UTC").floor("s"),
     )[polls.columns]  # fmt: skip
     for c in ("date", "polled_at_ist"):
@@ -320,6 +360,7 @@ def update_live(settings: Settings | None = None, run_id: str = "", refresh: boo
         "us_files": lambda: _us(s, base, run_id),
         "series_files": lambda: _series(s, run_id),
         "mcx_months": lambda: _mcx(s, base, run_id, now),
+        "ibja_days": lambda: _ibja(s, run_id),
     }
     info: dict = {"stamp": stamp, "failed": {}}
     with ThreadPoolExecutor(len(jobs)) as ex:
@@ -337,8 +378,9 @@ def update_live(settings: Settings | None = None, run_id: str = "", refresh: boo
             d.to_parquet(s.path("staged") / "series" / f"{d['series_id'].iloc[0]}.parquet", index=False)
     info["notes"] = _merge_staged(s, base, now)
     imp = _fill_spot(s, base)
-    info["implied_spot_days"] = imp.groupby("metal").size().to_dict()
-    info["implied_spot_spread_bps"] = imp.groupby("metal")["spread_bps"].median().round(1).to_dict()
+    info["filled_spot_days"] = {
+        f"{m} {o}": int(n) for (m, o), n in imp.groupby(["metal", "origin"]).size().items()
+    }
     res = build_all(s)
     px = res["px"]
     (s.path("curated") / "DATA_CUTOFF.txt").write_text(f"{px['date'].max().date()}\n", encoding="utf-8")

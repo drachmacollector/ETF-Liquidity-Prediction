@@ -75,11 +75,11 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - `esw build labels` took 52 minutes; the 27 variants now run in 6 processes. The primary labels and the feature build still run in one process.
 - Update 2026-12-22 (P15): the feature build takes about a minute for both markets (peer features rewritten, same results). The 27 label variants remain the slow part (27 minutes on a busy machine); from now on a variant is only recomputed when its rows, parameters or code change.
 
-### I-013 — MCX spot in the live store is inferred after 17 Nov 2026 [OPEN]
+### I-013 — MCX spot in the live store is inferred after 17 Nov 2026 [RESOLVED 2026-12-22]
 - Found: 2026-12-22 · Phase: P13 · Severity: low
 - MCX's spot page cannot be downloaded by a script. After the last export the live store takes the Indian spot from the NAVs of the ETFs, which are built on it since April 2026 (funds agree within 9 bps for gold, 23 for silver).
 - Fix: a fresh manual export of the MCX spot prices (guide MI-05) replaces the inferred days automatically.
-- Update 2026-12-22: the user exported 17 Nov to 22 Dec. All inferred days are replaced; the forward log did not change, because no monitor had fired on them. Against the real prices the estimate was typically 21 bps off in gold and 38 in silver, at worst 149 and 196, more than the spread between funds had suggested. Days after 22 Dec are inferred again until the next export: fine for the log, too rough for a basis signal.
+- Update 2026-12-22: the user exported 17 Nov to 22 Dec. All inferred days are replaced; the forward log did not change, because no monitor had fired on them. Against the real prices the estimate was typically 21 bps off in gold and 38 in silver, at worst 149 and 196, more than the spread between funds had suggested. Later days now come from IBJA automatically (D-051), typically 16 bps (gold) and 20 bps (silver) from MCX. No regular export is needed.
 
 ## Resolved
 

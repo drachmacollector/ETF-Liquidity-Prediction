@@ -368,3 +368,12 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Options, judged on counts only: (a) **pool by exchange**: MCX 233, COMEX 330, NYMEX 288, all pass, definition unchanged; (b) lower the threshold from 2.0 to 1.5 units, more days but weaker signals; (c) drop the basis forecast.
 - Decision: (a). MCX 233, COMEX 330 and NYMEX 288 days pass; definitions and targets are unchanged, and P17 fits one futures-mispricing model per exchange. Treat it as a side result. One-day mispricing is mostly noise from prices taken hours apart: 93 to 99% of MCX and COMEX cases close within 3 days, and trading them earned 2 bps (gold) before costs of 44. The useful basis result is the slow one: the futures curve against the T-bill yield (`esw.trading.carry`).
 - Reversible: yes, before the P16 freeze
+
+### D-051 — Indian spot in the live store fills itself from IBJA; no script on mcxindia.com
+- Date: 2026-12-22 · Phase: P13 (live log) · Decided by: agent, after the user asked for an automatic fetch, for example with Playwright
+- mcxindia.com refuses every script, also on its robots and terms pages (HTTP 403). A browser robot would work only by passing as a person, so it was not built or tried. D-038 stands. The user finds a browser visit acceptable, since the data are public, and agreed to go with the other source if it does the job.
+- Instead `esw monitors` reads ibjarates.com, which is open to scripts: the page and its 30-day sheet, two requests with our own user agent. They cover about four months, so missed weeks are filled later.
+- The midday and afternoon rates are blended to 15:15 by the clock (weight 0.65 on the afternoon) and moved to MCX's level. Typical error on 2014 to 2023: 7 bps gold, 16 bps silver (afternoon rate alone: 10 and 22). Simulated on 17 Nov to 22 Dec 2026 without the user's export: 16 and 20 bps, worst day 100 and 120; the old NAV estimate had 21 and 38, worst 149 and 196. NAVs remain the fallback for days without an IBJA rate.
+- A manual MCX export still takes precedence where present. The frozen store is unchanged: it uses the afternoon rate (D-047). Taking over the blend there could be done with the next planned rebuild.
+- IBJA asks users of its rates for valuation or products to subscribe: internal research only (D-045).
+- Reversible: yes

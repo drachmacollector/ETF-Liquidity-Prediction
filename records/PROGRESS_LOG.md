@@ -149,3 +149,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Next: the user's answer on D-050, then P16 (approval of D-039 and D-040).
 - Same day: the user approved D-050 (futures data pooled by exchange). All 16 gates pass. **P14 VERIFIED.** Next: P16.
 - MCX spot export for 17 Nov to 22 Dec received, checked and loaded into the live store; frozen data unchanged (I-013).
+- `esw monitors` now fills the Indian spot price by itself from IBJA (D-051); no monthly export needed (I-013 resolved).

@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.parse import quote, urljoin
 
 import pandas as pd
 from lxml import html as lxml_html
@@ -34,6 +35,7 @@ from esw.ingest.http import PoliteSession
 from esw.runlog import sha256_file
 
 CDX = "https://web.archive.org/cdx/search/cdx"
+HOME = "https://www.ibjarates.com/"
 WAYBACK = "https://web.archive.org/web/{ts}id_/{original}"
 SOURCE_HTML, SOURCE_PDF = "in_ibja_wayback", "in_ibja_wayback_pdf"
 MIN_SECONDS = 4.0  # the archive answers 503 when hurried
@@ -381,3 +383,49 @@ def stage_ibja(settings: Settings | None = None) -> dict[str, pd.DataFrame]:
     stage(df, "in_spot_street", "ibja", settings)
     stage(conflicts, "in_spot_street", "ibja_conflicts", settings)
     return {"rows": df, "conflicts": conflicts, "observations": obs, "files": files}
+
+
+# ----------------------------------------------------------------------------- today's site (live store only)
+def parse_current_charts(raw: bytes) -> list[tuple]:
+    """Closing prices of the last months from the two charts of today's page. Kept apart from `parse_page`, so that
+    the frozen store is built from archived pages exactly as before."""
+    doc, out = lxml_html.document_fromstring(raw.decode("utf-8", "replace")), []
+    for box, metal, key in (("HdnGold", "gold", "purity999"), ("HdnSilver", "silver", "silverRate")):
+        v = doc.xpath(f'//input[@id="{box}"]/@value')
+        d = json.loads(v[0]) if v and v[0].strip() else {}
+        for label, x in zip(d.get("labels", []), d.get(key, []), strict=True):
+            day = _day(label)
+            if day is not None and x is not None and (price := _price(str(x))) is not None:
+                out.append((metal, day, "PM", price, 999, "chart"))
+    return out
+
+
+def fetch_current(settings: Settings, run_id: str = "") -> pd.DataFrame:
+    """Prices on ibjarates.com now: the page and the 30-day sheet it links to. The site is open to scripts (no login,
+    no block); two requests with the project's own user agent."""
+    s, f = PoliteSession(settings, timeout=60, min_seconds=MIN_SECONDS), Fetcher(settings, run_id)
+    now = pd.Timestamp.now(tz="UTC")
+    folder = _raw_dir(settings) / "current"
+
+    def get(url, params=None, headers=None):
+        return s.get(url, params=params, headers=headers)
+
+    page = folder / "home.html"
+    if f.run(FetchTask("in_ibja_site", None, HOME, page), get, validate=_is_file["html"]).path is None:
+        raise RuntimeError("ibjarates.com did not answer")
+    raw = page.read_bytes()
+    stamp = pd.Timestamp(page.stat().st_mtime, unit="s", tz="UTC") if page.exists() else now
+    obs = [pd.concat([parse_page(raw, f"{stamp:%Y%m%d%H%M%S}")[0],
+                      pd.DataFrame(parse_current_charts(raw), columns=ROW_COLS)])]  # fmt: skip
+    obs[0]["raw_path"] = page.relative_to(settings.root).as_posix()
+    link = lxml_html.document_fromstring(raw.decode("utf-8", "replace")).xpath(
+        '//a[contains(@href,"30DaysPdf")]/@href'
+    )
+    if link:
+        sheet = folder / "last_30_days.pdf"
+        url = quote(urljoin(HOME, link[0]), safe=":/")
+        if f.run(FetchTask("in_ibja_site", None, url, sheet), get, validate=_is_file["pdf"]).path is not None:
+            d = parse_pdf_text(_pdf_text(sheet))[0]
+            obs.append(d.assign(raw_path=sheet.relative_to(settings.root).as_posix()))
+    out = pd.concat([x for x in obs if len(x)], ignore_index=True).assign(source_id="in_ibja_site")
+    return resolve(out.astype({"date": "datetime64[ns]"}))[0]
