@@ -16,6 +16,11 @@ DEV_TEST_YEARS = list(range(2010, 2020))
 TUNING_YEARS = list(range(2010, 2017))
 CONFIRMATION_YEARS = [2017, 2018, 2019]
 CALIB_FRACTION = 0.20
+# P16 T16.2: market -> (exchange calendar, development test years, tuning years, first lockbox year)
+MARKET_FOLDS = {
+    "US": ("XNYS", DEV_TEST_YEARS, TUNING_YEARS, 2020),
+    "IN": ("XNSE", list(range(2014, 2024)), list(range(2014, 2021)), 2024),
+}
 
 
 @dataclass(frozen=True)
@@ -37,6 +42,24 @@ def make_fold(year: int, days: pd.DatetimeIndex, embargo: int, role: str) -> Fol
     i0 = days.searchsorted(pd.Timestamp(f"{year}-01-01"))
     i1 = days.searchsorted(pd.Timestamp(f"{year + 1}-01-01")) - 1
     return Fold(year, days[i0 - embargo], days[i0], days[i1], role)
+
+
+def market_days(market: str, settings: Settings | None = None) -> pd.DatetimeIndex:
+    return trading_days(settings or get_settings(), MARKET_FOLDS[market][0])
+
+
+def folds_for(market: str, period: str = "dev", settings: Settings | None = None) -> list[Fold]:
+    """Annual walk-forward folds of a market: `dev` (tuning and confirmation years) or `lockbox`. The lockbox folds are
+    only dates; their rows need `frozen=True` in `esw.evaluation.dataset`."""
+    settings = settings or get_settings()
+    days, e = market_days(market, settings), settings.params.EMBARGO
+    _, dev, tuning, first = MARKET_FOLDS[market]
+    if period == "dev":
+        return [make_fold(y, days, e, "tuning" if y in tuning else "confirmation") for y in dev]
+    if period != "lockbox":
+        raise ValueError("period must be dev or lockbox")
+    last = pd.Timestamp(settings.params.DATA_CUTOFF).year
+    return [make_fold(y, days, e, "lockbox") for y in range(first, last + 1)]
 
 
 def dev_folds(settings: Settings | None = None, days: pd.DatetimeIndex | None = None) -> list[Fold]:
@@ -61,13 +84,20 @@ def purge(train: pd.DataFrame, fold: Fold, days: pd.DatetimeIndex, window: int) 
 
 
 def split(
-    df: pd.DataFrame, fold: Fold, settings: Settings | None = None, days: pd.DatetimeIndex | None = None
+    df: pd.DataFrame,
+    fold: Fold,
+    settings: Settings | None = None,
+    days: pd.DatetimeIndex | None = None,
+    window: int | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """`window`: how many trading days the target of a row looks ahead (default: the onset label). Training rows that
+    reach the test period are dropped, so a window longer than the embargo (trades held 20 days) is covered too."""
     settings = settings or get_settings()
     s = settings.params
     days = days if days is not None else trading_days(settings)
     train = df[df["date"] <= fold.train_end]
-    train = purge(train, fold, days, s.HORIZON + s.PERSIST_MIN + s.GAP_BRIDGE)
+    window = s.HORIZON + s.PERSIST_MIN + s.GAP_BRIDGE if window is None else window
+    train = purge(train, fold, days, window)
     test = df[(df["date"] >= fold.test_start) & (df["date"] <= fold.test_end)]
     return train, test
 

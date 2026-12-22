@@ -310,11 +310,25 @@ def ingest_p12_cmd(
 
 @app.command("study")
 def study_cmd(
-    name: str = typer.Argument(..., help="switching (ETF against ETF) or hedged (ETF against MCX future)."),
+    name: str = typer.Argument(
+        ...,
+        help="switching (ETF against ETF), hedged (ETF against MCX future) or carry (own gold by future).",
+    ),
     floor_lakh: float = typer.Option(10, help="Minimum median traded value per day, INR lakh."),
     metal: str = typer.Option("gold", help="gold or silver."),
 ) -> None:
     """After-cost trade studies on development data only (Indian metal ETFs). Exploratory, not the P20 backtest."""
+    if name == "carry":
+        from esw.trading.carry_study import carry_study
+
+        st = get_settings()
+        with RunContext(
+            phase="P16", purpose="gold by future and T-bills, dev only", slug="study_carry", settings=st
+        ) as r:
+            res = carry_study(st, r.dir, st.path("reports") / "trading")
+            r.log_metrics(res)
+        typer.echo(res)
+        return
     from esw.trading import hedged, switching
 
     mod = {"switching": switching, "hedged": hedged}[name]
@@ -611,6 +625,31 @@ def evaluate_baselines_cmd() -> None:
             }
         )
     typer.echo(res["best"])
+
+
+@evaluate_app.command("baselines-v2")
+def evaluate_baselines_v2_cmd() -> None:
+    """P16 T16.5: all baselines on every v2 target and trade, development years of both markets."""
+    from esw.evaluation.baselines_run_v2 import run
+    from esw.evaluation.report_v2 import write_report
+
+    settings = get_settings()
+    with RunContext(
+        phase="P16", purpose="baselines v2 on development folds", slug="baselines_dev_v2", settings=settings
+    ) as r:
+        tab = run(settings, r.dir)
+        write_report(settings, r.dir, settings.path("reports") / "evaluation")
+        last = {i["task"]: i["last_date"] for i in tab["info"]}
+        r.log_metrics(
+            {
+                "tasks": len(last),
+                "score_rows": len(tab["scores"]),
+                "trade_rows": len(tab["trades"]),
+                "last_date_US": max(v for k, v in last.items() if "|US|" in k),
+                "last_date_IN": max(v for k, v in last.items() if "|IN|" in k),
+            }
+        )
+    typer.echo(tab["best"][tab["best"]["horizon"].eq(5)].to_string(index=False))
 
 
 @app.command("prereg")

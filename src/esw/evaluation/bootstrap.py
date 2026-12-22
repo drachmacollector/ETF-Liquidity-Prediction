@@ -38,3 +38,41 @@ def ci(values: np.ndarray, level: float = 0.95) -> tuple[float, float]:
         return float("nan"), float("nan")
     a = (1 - level) / 2
     return float(np.quantile(v, a)), float(np.quantile(v, 1 - a))
+
+
+MAX_LEVELS = 3000
+
+
+def ranking_boot(y, p, months, n_rep: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Replicates of (PR-AUC, ROC-AUC). Rows are first counted per month and forecast level, so that a replicate is one
+    matrix product. More than MAX_LEVELS different forecasts are grouped into as many equal-count levels; this only
+    affects the interval, by far less than its width."""
+    y, p = np.asarray(y, float), np.asarray(p, float)
+    counts, codes = month_counts(pd.Series(np.asarray(months)), n_rep, seed)
+    levels, at = np.unique(p, return_inverse=True)
+    if len(levels) > MAX_LEVELS:
+        cuts = np.unique(np.quantile(p, np.linspace(0, 1, MAX_LEVELS + 1)[1:-1]))
+        at = np.searchsorted(cuts, p, side="right")
+        levels = np.arange(len(cuts) + 1)
+    k, m = len(levels), counts.shape[1]
+    down = k - 1 - at  # highest forecast first
+    cell = down * m + codes
+    pos = np.bincount(cell, y, k * m).reshape(k, m)
+    neg = np.bincount(cell, 1 - y, k * m).reshape(k, m)
+    tp, fp = counts @ pos.T, counts @ neg.T
+    ctp, cfp = np.cumsum(tp, 1), np.cumsum(fp, 1)
+    n1, n0 = ctp[:, -1], cfp[:, -1]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ap = (tp * ctp / np.maximum(ctp + cfp, 1e-300)).sum(1) / n1
+        auc = (fp * (ctp - tp / 2)).sum(1) / (n1 * n0)
+    return ap, auc
+
+
+def mean_boot(rows: np.ndarray, months, n_rep: int, seed: int) -> np.ndarray:
+    """Replicates of the mean of each column of `rows`; paired with every other call on the same months and seed."""
+    rows = np.asarray(rows, float).reshape(len(rows), -1)
+    counts, codes = month_counts(pd.Series(np.asarray(months)), n_rep, seed)
+    m = counts.shape[1]
+    sums = np.column_stack([np.bincount(codes, c, m) for c in rows.T])
+    n = counts @ np.bincount(codes, minlength=m)
+    return (counts @ sums) / n[:, None]

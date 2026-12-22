@@ -156,13 +156,15 @@ def run(
     frozen: bool = False,
     n_rep: int | None = None,
     seed: int | None = None,
+    notional: float | None = None,
 ) -> BacktestResult:
     """Backtest one market and one HOLD_MAX.
 
     `predictions`: `instrument_id`, `date` (signal day t), `oos` (all True) and what the rule needs; with a `trade`
     column a prediction applies to that trade type only. `outcomes`: rows of `trade_outcomes`/`buyer_outcomes`.
     `trade_data`: `TradeData` by `key`, for daily mark-to-market. `days`: trading days of the test period (default:
-    the dates of predictions and trades, which understates idle days if predictions are sparse)."""
+    the dates of predictions and trades, which understates idle days if predictions are sparse). `notional`: money per
+    position (default §4.19.1); it only scales the amounts in currency."""
     settings = settings or get_settings()
     n_rep = n_rep or settings.params.BOOT_N
     seed = settings.params.SEED if seed is None else seed
@@ -201,7 +203,8 @@ def run(
         last = max(predictions["date"].max(), tr["exit_date"].max() if len(tr) else pd.Timestamp.min)
         days = days[(days >= predictions["date"].min()) & (days <= last)]
     days = pd.DatetimeIndex(days).unique().sort_values()
-    notional = NOTIONAL[outcomes["market"].iloc[0]] if len(outcomes) else float("nan")
+    if notional is None:
+        notional = NOTIONAL[outcomes["market"].iloc[0]] if len(outcomes) else float("nan")
     daily, metrics = [], []
     for trade in sorted(outcomes["trade"].unique()):
         x = tr[tr["trade"] == trade]

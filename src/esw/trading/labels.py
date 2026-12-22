@@ -39,8 +39,8 @@ METAL = {"IN_GOLD": ("GOLD", "mcx_gold", "GOLDBEES"), "IN_SILVER": ("SILVER", "m
 KEEP = [
     "instrument_id", "peer_id", "market", "group", "trade", "route", "size", "hold_max", "exit_exec_lag", "date",
     "direction", "dev_bps", "z", "liquid", "sign_agrees", "dir_conflict", "entry_date", "exit_date", "window_end",
-    "signal_pos", "exit_pos", "exit_reason", "status", "gross_bps", "conv_bps", "cost_bps", "net_bps", "net_2x_bps",
-    "net_holder_bps", "capacity",
+    "signal_pos", "exit_pos", "exit_reason", "status", "gross_bps", "conv_bps", "cost_bps", "gain_bps", "known_cost_bps",
+    "net_bps", "net_2x_bps", "net_holder_bps", "capacity",
 ]  # fmt: skip
 
 

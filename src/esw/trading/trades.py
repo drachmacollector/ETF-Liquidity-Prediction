@@ -37,6 +37,12 @@ one purchase of the future per roll while the position is open), `borrow` (short
 funding rate × calendar days/365 on net cash paid for ETF legs plus futures margin. `credit` is the interest on
 cash released by selling an ETF (0 unless CostModel.short_credit_frac is set).
 net = gross + credit − cost; `net_2x` doubles every cost and not the credit.
+
+For decisions, net is split in two (P16): `gain_bps` = gross + credit − borrow − financing, what the position earns while
+it is open, and the trading cost (entry, exit and roll). `known_cost_bps` is that trading cost as it can be stated on
+day t: both sides of both legs at the charges and spreads of day t, plus every roll scheduled before the longest
+possible exit. Expiries are fixed long in advance, so it uses nothing from after t. It is an upper estimate, because a
+position closed early may not reach the roll.
 """
 
 from __future__ import annotations
@@ -218,6 +224,8 @@ OUTCOME_COLUMNS = [
     "financing_bps",
     "credit_bps",
     "cost_bps",
+    "gain_bps",
+    "known_cost_bps",
     "net_bps",
     "net_2x_bps",
     "capacity",
@@ -285,6 +293,7 @@ def trade_outcomes(
     cal_days[ok] = (dates[x[ok]] - dates[e[ok]]) / np.timedelta64(1, "D")
     io, eo, xo, to = np.flatnonzero(ok), e[ok], x[ok], t[ok]
     acc = {c: np.zeros(len(io)) for c in ("gross", "entry", "exit", "roll", "borrow", "financing", "credit")}
+    known = np.zeros(len(io))
     rate = td.funding_rate[to]
     if np.isnan(rate).any():
         raise ValueError(f"{td.key}: funding rate missing on a signal day")
@@ -310,6 +319,11 @@ def trade_outcomes(
         closing = np.where(side > 0, charge("sell", xo), charge("buy", xo))
         acc["entry"] += opening + half[to]
         acc["exit"] += (closing + half[to]) * np.abs(ratio)
+        both = charge("buy", to) + charge("sell", to) + 2 * half[to]
+        known += both
+        if leg.kind == "future" and leg.roll is not None:
+            sched = np.cumsum(leg.roll)
+            known += both * (sched[end[ok] - 1] - sched[eo])
         if leg.kind == "etf":
             acc["borrow"] += np.where(side < 0, costs.borrow_bps(td.market, cal_days[ok]), 0.0)
         elif len(io):
@@ -369,6 +383,8 @@ def trade_outcomes(
             "financing_bps": full(acc["financing"]),
             "credit_bps": full(acc["credit"]),
             "cost_bps": full(cost),
+            "gain_bps": full(acc["gross"] + acc["credit"] - acc["borrow"] - acc["financing"]),
+            "known_cost_bps": full(known),
             "net_bps": full(acc["gross"] + acc["credit"] - cost),
             "net_2x_bps": full(acc["gross"] + acc["credit"] - 2 * cost),
             "capacity": capacity(td, cap_frac)[t],
@@ -446,6 +462,8 @@ def buyer_outcomes(
         gross_bps=np.where(ok, a - z, np.nan),
         conv_bps=np.where(ok, a - z, np.nan),
         cost_bps=np.where(ok, cost, np.nan),
+        gain_bps=np.where(ok, a - z - cost, np.nan),
+        known_cost_bps=np.where(ok, 0.0, np.nan),
         net_bps=np.where(ok, a - z - cost, np.nan),
         net_2x_bps=np.where(ok, a - z - 2 * cost, np.nan),
         financing_bps=np.where(ok, cost, np.nan),

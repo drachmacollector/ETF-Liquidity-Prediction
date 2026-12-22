@@ -85,6 +85,33 @@ def roc_auc(y, p) -> float:
     return float(roc_auc_score(y, p)) if 0 < y.sum() < len(y) else float("nan")
 
 
+QUANTILES = (0.1, 0.5, 0.9)
+
+
+def pinball_rows(y, q: np.ndarray, taus=QUANTILES) -> np.ndarray:
+    """Pinball loss of each row, averaged over the quantiles. `q`: rows x quantiles."""
+    e = np.asarray(y, float)[:, None] - np.asarray(q, float)
+    t = np.asarray(taus)
+    return np.maximum(t * e, (t - 1) * e).mean(axis=1)
+
+
+def quantile_summary(y, q: np.ndarray, q_ref: np.ndarray, taus=QUANTILES) -> dict:
+    """Pinball loss, skill against a reference, share of outcomes inside the 10-90% range, error and direction of the
+    median forecast (rows whose median forecast is 0 have no direction)."""
+    y, q = np.asarray(y, float), np.asarray(q, float)
+    loss, ref = pinball_rows(y, q, taus).mean(), pinball_rows(y, q_ref, taus).mean()
+    mid = q[:, taus.index(0.5)]
+    has = (mid != 0) & (y != 0)
+    return {
+        "pinball": float(loss),
+        "skill": float(1 - loss / ref),
+        "coverage": float(((y >= q[:, 0]) & (y <= q[:, -1])).mean()),
+        "mae": float(np.abs(y - mid).mean()),
+        "direction": float((np.sign(mid[has]) == np.sign(y[has])).mean()) if has.any() else float("nan"),
+        "n_rows": int(len(y)),
+    }
+
+
 def summary(y, p, p_ref=None) -> dict:
     slope, icpt = calibration_slope_intercept(y, p)
     out = {

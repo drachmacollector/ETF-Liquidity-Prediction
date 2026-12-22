@@ -4,7 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from esw.trading.carry import choose, futures_route
+from esw.config import load_settings
+from esw.evaluation.dataset import LockboxError
+from esw.trading import carry
+from esw.trading.carry import advantage_per_roll, choose, futures_route, rule_excess, study_end
 
 
 def test_futures_route_by_hand():
@@ -32,3 +35,57 @@ def test_rule_decides_on_roll_days_with_yesterdays_numbers():
     later = slope.copy()
     later.iloc[5] = 50.0
     assert choose(later, pd.Series(0.07, index=d), roll, 0.008, 0.01, 0.0).iloc[5] == use.iloc[5]
+
+
+# ---------------------------------------------------------------- held-out guard, rule accounting, holding cost
+def test_held_out_days_need_the_frozen_flag():
+    s = load_settings()
+    assert study_end(s) == pd.Timestamp("2023-12-31")
+    assert study_end(s, end="2020-06-30") == pd.Timestamp("2020-06-30")
+    with pytest.raises(LockboxError):
+        study_end(s, end="2024-01-01")
+    assert study_end(s, frozen=True) == pd.Timestamp(s.params.DATA_CUTOFF)
+
+
+def test_compare_stops_before_reading_any_data(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("data were read")
+
+    monkeypatch.setattr(carry, "_inputs", boom)
+    for f in (carry.compare, carry.holding_cost_advantage):
+        with pytest.raises(LockboxError):
+            f(settings=load_settings(), end="2024-01-02")
+
+
+def test_etf_prices_of_held_out_days_are_refused(monkeypatch):
+    d = pd.to_datetime(["2023-12-29", "2024-01-01"])
+    p = pd.DataFrame({"instrument_id": "IN:X", "date": d, "close": [1.0, 2.0], "traded_value": 1.0})
+    monkeypatch.setattr(carry, "_cur", lambda *a: pd.DataFrame({"ticker": ["X"], "instrument_id": ["IN:X"]}))
+    monkeypatch.setattr(carry.pd, "read_parquet", lambda *a, **k: p)
+    f = pd.DataFrame({"index": [1.0, 1.0]}, index=d)
+    with pytest.raises(LockboxError):
+        carry._etf_against_future("X", f, load_settings(), d[-1])
+    r = carry._etf_against_future("X", f, load_settings(), d[-1], frozen=True)
+    assert r.iloc[-1] == pytest.approx(np.log(2))
+
+
+def test_a_new_route_earns_from_the_day_after_the_switch():
+    d = pd.bdate_range("2023-01-02", periods=5)
+    x = pd.DataFrame(
+        {"use_future": [True, True, False, False, True], "excess": [0.01, 0.02, 0.03 - 0.001, 0.05, 0.07],
+         "roll_cost": [0, 0, 0.001, 0, 0.001], "switch_cost": 0.002},
+        index=d,
+    )  # fmt: skip
+    r = rule_excess(x)
+    assert np.isnan(r.iloc[0])
+    # day 3: held the future until the close, sold it (switch, no roll); day 4: ETF; day 5: ETF, switch at the close
+    assert r.iloc[1:].tolist() == pytest.approx([0.02, 0.03 - 0.002, 0.0, -0.002])
+
+
+def test_advantage_per_roll_by_hand():
+    d = pd.to_datetime(["2023-01-02", "2023-01-12", "2023-01-22", "2023-02-01"])
+    interest = pd.Series([0.0, 0.002, 0.002, 0.002], index=d)
+    prem = pd.Series([0.001, 0.005], index=d[[0, 2]])
+    x = advantage_per_roll(prem, interest, pd.Series(0.0015, index=d), 0.0073)
+    assert len(x) == 1 and x["days"].iloc[0] == 20  # the last period is not finished
+    assert x["advantage"].iloc[0] == pytest.approx(0.004 + 0.0073 * 20 / 365 - 0.001 - 0.0015)
