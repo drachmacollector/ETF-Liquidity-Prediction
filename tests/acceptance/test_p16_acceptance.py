@@ -114,8 +114,9 @@ def test_ac_16_5_part_a_complete_and_hashed():
         assert row and len(row.group(1).split("|")) == 4, h
     assert "What was already seen" in part_a and "MI-14" in part_a
     dec = (ROOT / "records" / "DECISIONS.md").read_text(encoding="utf-8")
-    m = re.search(r"### D-P16-PREREG-A[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec)
-    assert m and m.group(1) == sha256(PREREG)
+    frozen = dict(re.findall(r"### D-P\d+-(PREREG-\w+)[^\n]*\n[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec))
+    newest = next(frozen[k] for k in ("PREREG-EXPL", "PREREG-B", "PREREG-A") if k in frozen)
+    assert newest == sha256(PREREG)
 
 
 def test_ac_16_5_inputs_pinned_and_first_version_archived():

@@ -169,3 +169,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Forecast cards by a helper, checked independently. No trees adopted. Alert levels in settings.
 - Evidence: runs `20261222-184245_study_money_rules`, `20261222-183654_study_gold_switch`, `20261222-193050_models_dev`; not to be used: `20261222-183654_study_money_rules`, `20261222-191932_models_dev` (failed).
 - Part B drafted; waiting for the user's approval. P17 is IMPLEMENTED, not VERIFIED.
+- Later the same day: the user approved Part B and the three changed tests ("yes appoved"). Frozen, hash in D-P17-PREREG-B; draft removed. `esw prereg` now refuses to overwrite the frozen file, and a test compares frozen code and settings with the text. 459 unit and 183 acceptance tests pass; integration tests not repeated (no pipeline change). **P17 VERIFIED.** Next: P18 in a new chat. OQ-40 to settle before MI-11.

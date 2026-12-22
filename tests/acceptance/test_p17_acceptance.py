@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from esw.config import find_repo_root, get_settings
-from esw.evaluation.prereg import sha256
+from esw.evaluation.prereg import sha256, write_part_a
 from esw.evaluation.prereg_b import CODE, frozen_text, part_b
 from esw.reporting.wording import has_disclaimer, scan
 
@@ -64,14 +64,26 @@ def test_ac_17_3_part_b_is_drafted_or_frozen_with_its_hash():
     frozen = re.search(r"### D-P17-PREREG-B[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec)
     pre = ROOT / "config" / "pre_registration.md"
     if frozen:
-        assert frozen.group(1) == sha256(pre)
-        assert "⟨P17⟩" not in pre.read_text(encoding="utf-8")
+        text = pre.read_text(encoding="utf-8")
+        if "### D-P18-PREREG-EXPL" not in dec:
+            assert frozen.group(1) == sha256(pre)
+        assert "⟨P17⟩" not in text and text.count("## Part B") == 1
+        assert part_b(ST, RUN) in text, "frozen code, settings or alert levels changed after the freeze"
         return
     draft = (ROOT / "config" / "pre_registration_part_b_draft.md").read_text(encoding="utf-8")
     assert part_b(ST, RUN) in draft, "the code or a configuration changed: run `esw prereg-b` again"
     assert all(c in draft for c in CODE)
     whole = frozen_text(ST, RUN, "test")
     assert "⟨P17⟩" not in whole and whole.count("## Part B") == 1 and "daily metal-or-future rule" in whole
+
+
+def test_ac_17_3_frozen_file_cannot_be_overwritten(tmp_path):
+    copy = tmp_path / "pre_registration.md"
+    copy.write_bytes((ROOT / "config" / "pre_registration.md").read_bytes())
+    before = sha256(copy)
+    with pytest.raises(ValueError):
+        write_part_a(ST, ROOT / "runs" / "20261222-165043_baselines_dev_v2", copy, "again", False)
+    assert sha256(copy) == before
 
 
 def test_ac_17_4_reports():

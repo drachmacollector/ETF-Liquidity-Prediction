@@ -15,6 +15,7 @@ The project's story in plain language, for new sessions and for the final presen
 7. **Small trades (F31):** only one side is worth it: the ETF you hold is at least 2% dearer than usual, so sell it, buy the future and keep the cash in T-bills. About +76 bps a trade at Rs 10 lakh (-8 to 160), only about two to three chances a year. Not proven.
 8. **The forecasts promised to the panel work (F36, F37):** a points card anyone can fill in by hand says how likely a gap is to close in 1, 3 or 5 days, and warns of lasting breakdowns. Clearly better than simple methods up to 2020, a little better or equal from 2021.
 9. **Other clear uses:** telling a buyer which gold ETF is cheapest today (F6), warning a buyer to wait when the ETF is dear (F24), and explaining why India moved differently from the world (F12).
+10. **The rules are now fixed (D-P17-PREREG-B).** The gold rule, the dear-ETF trade and the forecast cards were frozen with the user's approval before any later year was opened, so the later years can judge them fairly.
 
 ## 2. Results so far
 

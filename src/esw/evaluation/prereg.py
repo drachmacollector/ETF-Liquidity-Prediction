@@ -245,6 +245,10 @@ The 200 bps limit and the {v.HOLD_MAIN} days were chosen on these same years, so
 
 - User: ⟨name⟩, ⟨date⟩: "I have read this pre-registration (hash ⟨first 12 characters⟩) and authorise opening the US and India lockboxes."
 """
+    if out.exists() and "### B1." in out.read_text(encoding="utf-8"):
+        raise ValueError(
+            f"{out.name} already holds the frozen Part B (D-P17-PREREG-B); it is not overwritten"
+        )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8", newline="\n")
     return sha256(out)

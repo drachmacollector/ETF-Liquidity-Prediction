@@ -89,7 +89,7 @@
 - Trades: average bps per trade after costs (main), share won, middle value, total, worst fall, trades per year, result with costs doubled, result before costs.
 - Ranges: 95%, 2000 draws of whole calendar months, seed 20261117, the same draws for methods that are compared. For the holding-cost advantage: Student's t (as many degrees of freedom as whole blocks of three contract periods) times the block-bootstrap standard error.
 - Alert limits per fund: HIGH at most 1 alert day a quarter, WATCH at most 1 a month. These, and all cost assumptions without a source, are ours: Mirae cannot be asked before the second presentation (MI-14, D-043).
-- **How P17 sets the trade signal:** a model predicts the gain before trading costs; the cost known on the signal day is subtracted; a trade is made if at least M bps are left. M is taken from 0, 25, 50, 75, 100: the value with the highest total profit after costs on the tuning years 2014 to 2020 among those with at least 30 trades. The confirmation years do not change M.
+- **How the trade signal was set (P17):** the planned method (a model predicts the gain, the known cost is subtracted) was tried in 244 versions and dropped, because its results fell apart under small changes (F33). The signal is the fixed rule of B3.
 
 ### A5. Simple methods to beat (development years, run `20261222-165043_baselines_dev_v2`)
 - B0 average of past years; B1 "alert when the gap is already big"; B2 table by size and age of the gap; B3 small model on 10 signals; B-RULE points for four signals (`config/b_rule_annex.md`, SHA-256 `9dc7cc091f1cc71d8f50c9930f79fc39c3ca0618446710cf70bc6827e661ee63`, written before any outcome was computed, D-039); B-PERS no change; B-AR a fixed share of the gap closes.
@@ -113,7 +113,7 @@
 | dprem_e_h5 | IN       | core   |          |           |          | B-AR 41.266 |
 | dprem_e_h5 | US       | core   |          |           |          | B-AR 20.894 |
 
-- Trades of Indian funds against the future on the development years, bps per trade:
+- Trades of Indian funds against the future on the development years, bps per trade (1 kg contract, no interest on the sale money, so not directly comparable with B3):
 
 | rule     | order      |   trades |   before costs |   after costs |   low |   high |
 |:---------|:-----------|---------:|---------------:|--------------:|------:|-------:|
@@ -135,7 +135,7 @@ The 200 bps limit and the 20 days were chosen on these same years, so B-BIG is n
 | ID | Claim | Measured on the held-out years | Pass |
 |---|---|---|---|
 | H-CARRY | The MCX gold future with T-bills is a cheaper way to own gold than a gold ETF | Holding-cost advantage, % a year, all contract periods that start in the Indian held-out years | Lower end above 0 **and** the gain against the traded price of GOLDBEES (month averages, base Dec 2023) above 0 as a point figure |
-| H-TRADE | The signals of Part B earn money after costs | Average bps per trade after costs, Indian gold and silver ETFs against the future, Rs 1 lakh, up to 20 days | Lower end above 0, with at least 20 trades |
+| H-TRADE | Selling an Indian gold or silver ETF that is dear, and buying the future instead, earns money after costs (rule in B3) | Average bps per trade after costs, against keeping the ETF; Rs 1 lakh, contract that fits the order; Rs 10 lakh beside it | Lower end above 0, with at least 20 trades |
 | H-REV | The model tells which unusual Indian premiums will close | PR-AUC for `rev_5`, Indian gold and silver, minus that of B2 (development: 0.696) | Lower end of the paired difference above 0 |
 
 **Other tests.** Reported with the same care; they support or limit the main claims.
@@ -143,8 +143,8 @@ The 200 bps limit and the 20 days were chosen on these same years, so B-BIG is n
 | ID | Claim | Measured on the held-out years | Pass |
 |---|---|---|---|
 | H-SIMPLE | Trading every Indian gap of 200 bps or more earns money after costs, without a model (B-BIG) | As H-TRADE | Lower end above 0 |
-| H-FUND | A gold fund saves money by holding the future with T-bills instead of metal, only when the future is quoted cheaper (`esw.trading.carry.fund_switch`) | % a year on the money that may switch, against metal at the Indian spot price (month averages, base Dec 2023); 5 bps half-spread, 10 bps for each metal purchase or sale; range from blocks of three months | Lower end above 0 |
-| H-SELECT | The model picks better trades than the size of the gap alone | Total profit after costs of the Part B signals minus that of B-EDGE, same days and funds | Lower end of the paired difference above 0 |
+| H-FUND | A gold fund saves money by the daily metal-or-future rule (B2) | % a year on the money that may switch, against metal at the Indian spot price (month averages, base Dec 2023); costs of B2; range from blocks of three months | Lower end above 0 |
+| H-SELECT | The rule of B3 picks better trades than the size of the gap alone | Average bps per trade after costs of H-TRADE minus that of B-BIG, both with the costs, contracts and interest of B3 | Lower end of the difference above 0 |
 | H-DPREM | The model forecasts the change of an unusual premium | Pinball skill for `dprem_5`, Indian gold and silver, unusual days, against B-AR (harder than "no change") | Lower end above 0 |
 | H-BRK | The model warns of lasting breakdowns better than the best simple method | PR-AUC for `y_5` minus that of B3 (India) and B2 (US); share warned at the HIGH limit shown beside it | Lower end above 0, per market |
 | H-WHERE | Premiums of commodity ETFs are more predictable than those of other Indian ETFs | ROC-AUC for `rev_5`, India: gold and silver minus all other funds. ROC-AUC because it does not depend on how often gaps close | Lower end above 0 |
@@ -155,8 +155,8 @@ The 200 bps limit and the 20 days were chosen on these same years, so B-BIG is n
 
 **What we expect, stated in advance.**
 - H-CARRY: development figure 1.8% a year (0.9 to 2.7), only 0.8% from 2021. If the true gain is 2% a year, the 34 held-out months confirm it in about 57 of 100 cases; at 1%, in about 31. A positive figure with a range that includes 0 means "not confirmed", not "wrong".
-- H-FUND: development figure 1.75% a year from 2015 (0.6 to 2.9), but only 0.9% from 2018 and 0.2% from 2021, both with 0 inside the range. We expect a small positive figure that may well not pass.
-- H-TRADE and H-SIMPLE: with about 35 to 55 trades the range will be about 55 bps wide on each side. A true gain of 40 bps would pass in about 1 of 3 cases.
+- H-FUND: development figure of the new rule 2.2% a year from 2015 (1.3 to 3.2) and 1.5% from 2021 (0.4 to 2.7); careful figures 1.8% and 1.0%. If the true gain is 2% a year, the held-out months confirm it in about 70 of 100 cases; at 1%, in about 20.
+- H-TRADE: development figure +73 bps at Rs 1 lakh (gold and silver, 71 trades; 21 to 117), only +18 on the 23 trades from 2021. A true gain of 80 bps would pass in about half of all cases. H-SIMPLE: as before, about 1 of 3 cases at 40 bps.
 - H-REV for US funds is not tested: 99.7% of unusual gaps close within 5 days, so there is nothing to tell apart. US results are reported as description.
 - H-WHERE: on development data the simple methods rank other Indian funds *better* (0.79) than gold and silver (0.65). We expect this claim to fail.
 - H-L1 and H-BASIS: the simple methods found next to nothing on development data. The one exception, 0.63 for MCX, only says that silver gaps close faster than gold ones, which B0 already knows.
@@ -178,13 +178,77 @@ The 200 bps limit and the 20 days were chosen on these same years, so B-BIG is n
 - User approval of D-039, D-040, the holding time and order size of the main trade, H-CARRY as a main test, and the wording of H-WHERE and H-BASIS: given on 22 Dec 2026 in the project chat, and confirmed there after a plain-language explanation, before any held-out year was opened (D-052, D-053)
 - "Results will be reported whatever they are. No model, signal, target, threshold, trade definition or cost assumption will be changed after a held-out year is opened. Any analysis not listed here is reported as exploratory."
 
-**Part A hash (D-P16-PREREG-A):** recorded in `records/DECISIONS.md`; a file cannot hold its own hash.
+**Part A** was frozen in P16 (D-P16-PREREG-A) and changed in P17 before any held-out year was opened: H-TRADE, H-FUND, H-SELECT, the trade signal in A4 and their expectations (D-055, D-056).
 
 ## Part B: Frozen model specification (P17)
 
-⟨P17⟩
+### B1. Forecasts
+- **Scorecard for every question.** Signals in groups, points per group, one card for all three horizons, so a longer horizon never gets a lower chance. Trees (LightGBM) were tried for every question and never beat the card by the rule of §8.2; they are reported beside it.
+- Development run `20261222-193050_models_dev`, report `reports/models/model_dev_report_v2.md`. 1,374 settings were tried.
+- Signals, directions and settings per question (SHA-256, LF line ends):
+  - `config/model_configs/bas_rev_IN_mcx.yaml`: `f985ed9bec7ccc37fe31e498489d995398d017a090b3a748470aaf36aba30105`
+  - `config/model_configs/bas_rev_US_comex.yaml`: `7e89d57d933540681effaf64c7cb5a52b83872107fdddfb9729898c0bffbc4f1`
+  - `config/model_configs/lp_rev_IN_metals.yaml`: `c51a0d202d12af7ed8bd398e2fdab5bd7c542c7a195b5d0da5ac0d9d4d174c46`
+  - `config/model_configs/rev_IN_core.yaml`: `a99d45a42124c4bc60e9c22a39f5ef3d780c6522b816ee3ac73c002bb5a09edc`
+  - `config/model_configs/rev_IN_other.yaml`: `dfa36fbc6b92e7b2ecfec63b83a480b1dbaca329827893d693805185c19c3233`
+  - `config/model_configs/rev_US_core.yaml`: `c0e0958ddcdbb05cd4126c5d3a667f2ae748f12b495bd46ea19a92e3105d8a0a`
+  - `config/model_configs/rev_US_other.yaml`: `c72bed456729ae63aa2ac604a6fc57a1c06787fa9c0d5c8515c59fb582b4c5c1`
+  - `config/model_configs/thresholds.yaml`: `ee6feb3fc1f0bf8490d7b94655be8d0df6c6301a9dbc30ecb387075a4c4df2da`
+  - `config/model_configs/y_IN_all.yaml`: `7287e8a9f07fc293d03dfd9772699848bef98fc5faf4438a388f17b49f8d0bf1`
+  - `config/model_configs/y_US_all.yaml`: `523e2c961a1117757bdebfdb0a742657b51203ca731c59475bc9aa6f3bbfdb54`
+- Points are not adjusted afterwards: calibration made the forecasts worse on the tuning years.
+- **Breakdowns in India:** the best simple method (B3) is shown beside the card, because the card showed no gain on the confirmation years.
+- One signal (`x_recent_close`, in the US, import-premium and futures cards) uses the outcomes of earlier gaps, also of the same year, but only once their whole window is over.
+- Alert levels:
 
-**Part A+B hash (D-P17-PREREG-B):** ⟨P17⟩
+| market   |   days ahead |   WATCH |    HIGH |
+|:---------|-------------:|--------:|--------:|
+| IN       |            1 | 0.01107 | 0.03162 |
+| IN       |            3 | 0.03349 | 0.08897 |
+| IN       |            5 | 0.05604 | 0.1468  |
+| US       |            1 | 0.00328 | 0.00879 |
+| US       |            3 | 0.00972 | 0.02582 |
+| US       |            5 | 0.01611 | 0.04218 |
+
+- No forecast is used to pick trades: the chance that a gap closes did not go with the gain of a trade (F38).
+
+### B2. Metal or futures? (H-FUND, `esw.trading.gold_switch`)
+- Gap: T-bill interest to expiry minus the price of the MCX gold future over metal, average of 10 days, known the day before. Future: middle of the day's range. Metal: Indian spot price.
+- Metal to future above the cost of one change in and one out; back below 0. Main costs: 5 bps half-spread per futures leg, 10 bps per purchase or sale of metal, charges of the cost schedule; exchange margin earns nothing.
+- Contract change 5 trading days before expiry; a new position takes the first contract with more than 12 trading days left. Every change in five equal parts on five days.
+- Reported beside it: always futures; all cases of `reports/trading/gold_switch_dev.md` section 3; holders of GOLDBEES, SBI and HDFC; silver.
+
+### B3. The ETF you hold is dear (H-TRADE, `esw.trading.dear_etf`)
+- Premium positive and at least 200 bps above its usual level; fund trades at least Rs 10 lakh a day (middle value of 20 days); one ETF trade of the order size costs at most 30 bps that day.
+- At the next close sell the ETF and buy the near future; back after 20 trading days; one open trade per fund. No early exit.
+- Rs 1 lakh: 8 g gold and 1 kg silver contracts, 10 bps half-spread. Rs 10 lakh: 100 g gold and 5 kg silver, 5 bps.
+- The money from the sale earns the T-bill yield, except 7% margin. Before tax.
+- The other side (buy a cheap ETF, sell the future) is reported, not used.
+
+### B4. Buyers (`esw.trading.buyers`; reported, not tested)
+- Cheapest fund: lowest premium plus trading cost there and back, among funds that trade at least Rs 10 lakh a day, against GOLDBEES, held 20, 60 and 250 days.
+- Waiting 5 and 20 days when a fund is 100, 200 or 300 bps dear, measured against gold in India.
+
+### B5. Refits
+- Held-out years: the cards are refitted at the start of each calendar year on all earlier rows of the market (A3), with the same signals, directions and settings. Groups and points come from the refit; alert levels stay fixed. The rules of B2 to B4 have nothing to refit.
+- Daily use (P21): cards refitted once a year in January.
+
+### B6. Code at the freeze (SHA-256, LF line ends)
+  - `src/esw/trading/gold_switch.py`: `e7c2755cb190a7cd3080a5d04801cebcd48fa1e480fab62a7b833d19eadb0deb`
+  - `src/esw/trading/dear_etf.py`: `1e4ab919b2ca02688296441a1b3a72a5547e4226a55bc5ee987f32ce291f02b0`
+  - `src/esw/trading/buyers.py`: `5be4848774ad26c6e2afee5e4525226b9c15c74d6e1349a7bdc2e7a2f78b7f9a`
+  - `src/esw/models/inputs.py`: `14105383c504737e2fc677fb0ddcb4c82e2155ad6dc31b570be773c681a6bd82`
+  - `src/esw/models/scorecard.py`: `f4199ab3454286cd504ca5459224213f227ba951481cf13139d9c19e62eb397e`
+  - `src/esw/models/quantile.py`: `13866ca3b51ac308986ed2834b29076fc8f978eb264c5d827c6d4c84fb2942ca`
+  - `src/esw/models/train.py`: `35c87f2315facb3c47c0bda697a1d0d9bd0c400520c62741f8cd3721dfbbfa25`
+
+### B7. How much was tried
+- Money rules: about 3,400 combinations of settings, prices and costs (`reports/models/trials_money.csv`). Forecasts: 1,374 (`reports/models/trials_forecasts.csv`). The confirmation years were visible while we worked. Development figures are therefore flattering; the held-out years decide.
+
+### B8. Approval
+- User approval of Part B and of the changes to Part A: given by the user in the project chat on 2026-12-23 ("yes appoved"), after a plain-words explanation of the three changed tests. Sign-off for the held-out years (MI-11) is separate and still open.
+
+**Part A+B hash (D-P17-PREREG-B):** recorded in `records/DECISIONS.md`.
 
 ## Appendix: Explainability rules (P18)
 

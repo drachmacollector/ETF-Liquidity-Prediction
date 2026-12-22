@@ -19,7 +19,7 @@
 | T17.3, T17.4 Confirmation, report | Done | Run `20261222-193050_models_dev` |
 | T17.5 Alert levels | Done | Per market and horizon, in settings |
 | T17.6 Trade signal | Changed | Fixed rule in place of a model (D-056) |
-| T17.7 Part B | Drafted | `config/pre_registration_part_b_draft.md`; frozen only after the user's approval |
+| T17.7 Part B | Done | `config/pre_registration.md`, frozen on 23 Dec 2026 after the user's approval (D-P17-PREREG-B) |
 
 ## 2. Findings
 
@@ -42,7 +42,7 @@ The trade marks are not on equal terms: the new figure counts interest on the sa
 
 ## 4. Decisions
 
-D-055 (gold rule), D-056 (trade rule), D-057 (`.gitignore`). H-FUND, H-TRADE and H-SELECT change in Part A if the user approves.
+D-055 (gold rule), D-056 (trade rule), D-057 (`.gitignore`). H-FUND, H-TRADE and H-SELECT changed in Part A with the user's approval (D-P17-PREREG-B).
 
 ## 5. Deviations and limits
 

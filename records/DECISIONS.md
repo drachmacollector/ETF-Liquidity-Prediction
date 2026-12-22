@@ -428,3 +428,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 
 ### D-057 — `models/` in `.gitignore` limited to the top folder
 - Date: 2026-12-23 · Phase: P17 · Decided by: agent. The old line also hid `src/esw/models` and `reports/models`.
+
+### D-P17-PREREG-B — Pre-registration Part B frozen, Part A changed in three tests (APPROVED)
+- Date: 2026-12-23 · Phase: P17 · **Decided by: user** in the project chat ("yes appoved"), after a plain-words explanation; sign-off of the whole file at MI-11
+- File: `config/pre_registration.md`, written by `esw prereg-b --models-run 20261222-193050_models_dev --approval "..."`. The draft was removed; it stays in git history.
+- SHA-256: 3f6ba5581f1b65c8caa4135e20ed85e1cbc993646df161bcfe29aca67216fbd7
+- Replaces the hash of D-P16-PREREG-A. H-FUND uses the daily rule (D-055); H-TRADE covers only the dear side with interest on the sale money, decided at Rs 1 lakh, gold and silver (D-056); H-SELECT compares that rule with trading every gap of 2% or more. As a consequence the trade signal in A4 is a fixed rule, and the stated expectations follow the new rules.
+- No held-out year was opened. From here on rules, settings, alert levels and code of B6 change only with a logged reason, a new hash and the user's approval. A test compares them with the frozen text.
+- Reversible: until MI-11
