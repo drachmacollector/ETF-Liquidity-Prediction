@@ -6,6 +6,7 @@
 Entry at the close of t+1; exit one close after the target is seen (D-040) or at HOLD_MAX. ETF legs trade at the
 15:30 close, futures at the evening settlement: a zero-mean clock error in single trades. Unlike a pair of ETFs,
 this trade also earns or pays the change in the Indian premium over futures, which is what the panel asked about.
+ETF costs come from NSE's measured impact cost (`esw.trading.spread`), for orders of INR 1 lakh and 10 lakh.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from esw.evaluation.dataset import assert_no_lockbox, dev_end
 from esw.pricing.panel import _cur
 from esw.trading.backtest import mean_ci, one_position_at_a_time
 from esw.trading.costs import CostModel
+from esw.trading.spread import load_model, study_spreads
 from esw.trading.trades import Leg, TradeData, held_contract_index, trade_outcomes
 
 
@@ -37,11 +39,7 @@ def outcomes(
     panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
     panel = panel[panel["group"].eq(group) & (panel["date"] <= end)]
     assert_no_lockbox(panel, settings)
-    f = pd.read_parquet(
-        settings.path("derived") / "features" / "features_in.parquet",
-        columns=["instrument_id", "date", "f4_edge_spread21"],
-    )
-    panel = panel.merge(f, on=["instrument_id", "date"], how="left")
+    model = load_model(settings)
     fut = _future(symbol, settings, end)
     r = _cur(settings, "series_daily")
     r = r[r["series_id"].eq("in_tbill91")].set_index("date")["value"].sort_index() / 100
@@ -58,8 +56,7 @@ def outcomes(
         elev = g["z"].abs().ge(v2.ELEV_Z) & g["excess_bps"].fillna(0).ne(0)
         elev &= g["dev_bps"].abs().ge(v2.ELEV_MIN_BPS) & adv.ge(floor_inr)
         elev &= np.sign(g["prem_bps"]).eq(np.sign(g["dev_bps"]))  # the premium itself must agree (D-040)
-        for case in ("edge", "floor"):
-            spread = g["f4_edge_spread21"].to_numpy() if case == "edge" else None
+        for case, spread in study_spreads(iid, g.index, model).items():
             etf = Leg(
                 "etf", "etf", "etf_commodity", g["close"].where(ok).to_numpy(), spread, g["traded_value"]
             )

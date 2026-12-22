@@ -21,7 +21,7 @@
 | T12.4 Contract and calendar tables | Done | US expiries verified; MCX expiries by rule |
 | T12.5 Street prices | Done | IBJA AM/PM from 2014 out of archived pages |
 | T12.6 Excluded US funds | Done | CORN, WEAT, SOYB in; SIVR, PPLT, PALL out with reasons (D-041) |
-| T12.7 Costs | Done | 183 dated rows; brokerage is an assumption (C1, C2) |
+| T12.7 Costs | Done | 183 dated rows; brokerage is an assumption (C1, C2). ETF spreads from NSE impact cost, 41 months |
 | T12.8 Curation | Done | `futures_daily`, `spot_street`, new series; commands `esw ingest-p12`, `esw build chain` |
 
 Also done: GOLDBEES and LIC gold NAV back to 2007 and 2011 (I-003 closed); three closed gold ETFs added (D-044); frozen MCX spot treated as missing (D-045).
@@ -42,8 +42,8 @@ Written early, outside this phase: waterfall and basis tables (P13), reversion t
 - **MCX gold data are genuine.** Lots never exceed MCX's own daily totals for 2023 and equal them on 99 of 256 days; the official average price is inside the day's range on 99.6% of days.
 - **Known fact reproduced:** MCX gold futures stood about 2% below local spot in the second half of 2013.
 - **US commodity premiums are mostly clock noise.** Elevated gaps close within 5 days about 99% of the time, but entering the next day captures about 0 bps.
-- **Trades in Indian gold ETFs depend on the real spread** (exploratory, development data, many settings tried; `esw study hedged`, `esw study switching`): against MCX futures at gaps of 2% or more, +59 and +82 bps after costs with a 5 bps spread, -23 and +3 bps with the daily-price spread estimate. Switching between funds mostly loses after costs. The first figures quoted for switching (+45 and +68 bps) ignored costs and overlap and are withdrawn.
-- **The daily-price spread estimate is far too high for busy funds** (I-011).
+- **Simple trades in Indian gold ETFs do not clearly beat realistic costs** (exploratory, development data, many settings tried; `esw study hedged`, `esw study switching`). At gaps of 2% or more, 20-day hold, ETF against MCX future with measured costs: +33 and +53 bps (rich and cheap side) for Rs 1 lakh orders, -22 and -10 bps for Rs 10 lakh. Before costs both are clearly positive (+101 and +157 bps). So the gap closing is real, and choosing trades by expected gain minus known cost is the task for the models. Earlier figures in the log that assumed a 5 bps spread, or no costs, are replaced.
+- **Trading costs are now measured, not guessed** (I-011): NSE's monthly impact-cost files, `esw.trading.spread`. Costs for orders above Rs 1 lakh are extrapolated, and signal days may cost more than the six-month average.
 - **IBJA silver is 1.6 to 2.2% above MCX in 2014-2016**, then close to it. Do not pool levels across mid-2017.
 
 ## 5. Decisions

@@ -125,3 +125,10 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
   - Gross: rich ETF, gap >= 2%: +101 bps (46 to 142), n = 81. Cheap ETF: +157 bps (105 to 211), n = 63. At a 10-day hold the rich side was positive before costs in all 11 years, the cheap side in 8 of 9.
   - Net with the 5 bps spread floor: +59 bps (4 to 100) and +82 bps (32 to 132). Net with the estimated spread: -23 bps (-75 to 26) and +3 bps (-78 to 81). Smaller gaps roughly break even at best.
   - Median capacity about Rs 5-6 lakh per trade at development-period volumes. The real ETF spread decides whether this earns money.
+- P12 continued: IBJA street prices 2014 on (12,433 rows); frozen MCX spot treated as missing (D-045); three closed gold ETFs (D-044); IDBI gold NAV gap of 2018 filled; P12 stays open for silver futures (D-043).
+- **ETF trading costs measured (I-011).** NSE Clearing's monthly impact-cost files (41 months, 2010-02 to 2023-12) give the one-way cost of a Rs 1 lakh order: GOLDBEES 3-4 bps, SBI/HDFC/Kotak gold 4-15 bps, thin funds 40-250 bps. Estimator `esw.trading.spread`, evidence `reference/spread_evidence.csv`, report `reports/data/india_etf_spreads.md`. Larger orders are extrapolated.
+- **Both trade studies rerun with measured costs; these replace all earlier net figures** (runs `*_study_hedged`, `*_study_switching`; gold ETFs, dev to 2023, 20-day hold, gap >= 2%):
+  - ETF against MCX future, Rs 1 lakh orders: rich +33 bps (-17 to 71, n = 81), cheap +53 bps (3 to 102, n = 63). Rs 10 lakh orders: -22 (-70 to 20) and -10 (-58 to 39). Smaller gaps: about zero or negative.
+  - Funds costing 10 bps or less to trade: +35 bps at Rs 1 lakh (-18 to 91, n = 34), +13 bps at Rs 10 lakh (-39 to 70).
+  - Holder switching once at Rs 1 lakh: +34 bps (-2 to 67); loses at Rs 10 lakh. Desk pair trade loses in every case.
+  - Reading: gaps do close in traded prices, but a fixed "gap is big" rule does not clearly beat realistic costs. A model has to pick the trades (P16-P17), and costs must enter the signal.

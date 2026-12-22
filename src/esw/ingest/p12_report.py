@@ -19,6 +19,7 @@ PROBES = [
     ("in_ibja_archive", "IBJA AM/PM street rates", "Internet Archive", "OK", "Archive asks for slow access (503); 3 s between requests", "ibjarates.com itself shows only the last 30 days"),
     ("in_tbill_moi", "91-day T-bill auction yields", "CSV", "OK", "Site is open to machine readers", "Republication of RBI DBIE report 307"),
     ("in_fbil", "MIBOR / FBIL benchmarks", "script", "NOT_USED", "JavaScript application with reCAPTCHA", "T-bill yield is the funding rate; MIBOR not needed"),
+    ("in_nse_impact_cost", "ETF impact cost for Rs 1 lakh orders", "NSE archive and Internet Archive", "OK", "Monthly files; 41 months 2010-2023", "Months missing: Jun 2016 to Feb 2019, Jul 2021 to Apr 2023"),
     ("mkt_fred", "T-bill, SOFR, fed funds, TIPS, breakeven", "CSV", "OK", "No key needed", "5 new series"),
     ("mkt_eia", "WTI Cushing and Henry Hub spot", "XLS", "OK", "Weekly release: 7 business-day lag used", "Henry Hub is thin before 2007"),
     ("mkt_cftc", "Commitments of Traders, disaggregated", "ZIP", "OK", "Public domain", "Released Friday 15:30 ET; shutdown delays handled"),
@@ -42,6 +43,9 @@ def spans(settings: Settings) -> dict[str, tuple[str, str, int]]:
             out[sid] = _span(g)
     if (st / "in_spot_street" / "ibja.parquet").exists():
         out["in_ibja_archive"] = _span(rd("in_spot_street", "ibja.parquet"))
+    e = pd.read_csv(settings.path("reference") / "spread_evidence.csv")
+    e = e[e["measure"].eq("nse_impact_cost")].assign(date=lambda d: pd.to_datetime(d["date"]))
+    out["in_nse_impact_cost"] = _span(e)
     out["in_tbill_moi"] = _span(rd("in_rates", "in_tbill91.parquet"))
     out["mkt_cftc"] = _span(rd("cot", "cot.parquet"))
     out["us_iss_teucrium"] = _span(rd("us_nav", "us_iss_teucrium.parquet"))

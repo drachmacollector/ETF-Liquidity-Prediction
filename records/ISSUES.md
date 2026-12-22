@@ -63,11 +63,12 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
 - Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Stays open until P19 reports it.
 
-### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN]
+### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN, narrowed 2026-12-22]
 - Found: 2026-12-22 · Phase: P12 · Severity: high
 - Symptom: the only spread estimate comes from daily open/high/low/close (EDGE). It gives about 50 bps for SLV and 294 bps for GOLDBEES in 2021, which is far too high for busy funds.
 - Impact: early after-cost studies change sign between the 5 bps floor and this estimate, so whether the trades earn money cannot be settled from the data in hand.
-- Plan (D-043: without Mirae for now): published evidence (NSE impact cost, market-maker rules, studies) and a better estimator tested on US funds with known spreads. Until then every result shows both cases.
+- Update 2026-12-22: measured for Rs 1 lakh orders from NSE's monthly impact-cost files (41 months, 2010-2023; `esw.trading.spread`, walk-forward error about 18%). Still open: larger orders (extrapolated), days with a large premium (the published figure is a six-month average), and months with no file (Jun 2016 to Feb 2019, Jul 2021 to Apr 2023).
+- Options to narrow it further, none needed for P12: record live order books through a free broker API the user opens; NSE historical order data (paid).
 
 ### I-012 — Label build and rebuild times [OPEN]
 - Found: 2026-12-22 · Severity: low

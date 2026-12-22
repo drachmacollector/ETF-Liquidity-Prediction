@@ -7,8 +7,7 @@ threshold. The switch is done at the close of t+1 on both funds and valued at tr
     round_trip  a desk that opens the pair and closes it after the holding period: four trades
 
 `liquid` = median 20-day traded value through t >= the floor, on both funds. Each rich fund has at most one open
-switch at a time. Spread cases: `edge` (daily-price estimate, tends to be too high for busy funds) and `floor`
-(MIN_HALF_SPREAD_BPS a side, too low for thin funds); the truth lies between them.
+switch at a time. ETF costs come from NSE's measured impact cost (`esw.trading.spread`), INR 1 lakh and 10 lakh orders.
 """
 
 from __future__ import annotations
@@ -21,6 +20,7 @@ from esw.evaluation.dataset import assert_no_lockbox, dev_end
 from esw.pricing.panel import _cur
 from esw.trading.backtest import mean_ci, one_position_at_a_time
 from esw.trading.costs import CostModel
+from esw.trading.spread import STUDY_CASES, load_model, study_spreads
 from esw.trading.trades import Leg, TradeData, peer_condition, trade_outcomes
 
 NEVER = 1e6  # rev_frac so large that the target exit is never met: hold for the full period
@@ -31,16 +31,11 @@ def load_wide(group: str, settings: Settings) -> dict[str, pd.DataFrame]:
     p = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet", columns=cols)
     p = p[p["group"].eq(group) & (p["date"] <= dev_end("IN", settings))]
     assert_no_lockbox(p, settings)
-    f = pd.read_parquet(
-        settings.path("derived") / "features" / "features_in.parquet",
-        columns=["instrument_id", "date", "f4_edge_spread21"],
-    )
-    p = p.merge(f, on=["instrument_id", "date"], how="left")
     traded = p["traded_value"].fillna(0).gt(0) & p["lock_class"].ne("confirmed_locked")
     p["px"] = p["close"].where(traded)
     out = {
         c: p.pivot(index="date", columns="instrument_id", values=c).sort_index()
-        for c in ("prem_bps", "px", "traded_value", "f4_edge_spread21")
+        for c in ("prem_bps", "px", "traded_value")
     }
     r = _cur(settings, "series_daily")
     r = r[r["series_id"].eq("in_tbill91")].set_index("date")["value"].sort_index() / 100
@@ -64,17 +59,19 @@ def outcomes(
     cond = peer_condition(w["prem_bps"].where(liq), liq, min_gap)
     cond = cond[cond["instrument_id"] != cond["peer_id"]]
     dates, frames = w["px"].index, []
+    model = load_model(settings)
+    spreads = {k: study_spreads(k, dates, model) for k in w["px"].columns}
     for (rich, cheap), g in cond.groupby(["instrument_id", "peer_id"]):
         flag = dates.isin(g["date"])
         gap = (w["prem_bps"][rich] - w["prem_bps"][cheap]).to_numpy()
-        for case in ("edge", "floor"):
+        for case in STUDY_CASES:
             legs = tuple(
                 Leg(
                     k,
                     "etf",
                     "etf_commodity",
                     w["px"][k].to_numpy(),
-                    w["f4_edge_spread21"][k].to_numpy() if case == "edge" else None,
+                    spreads[k][case],
                     w["traded_value"][k].to_numpy(),
                 )
                 for k in (rich, cheap)
