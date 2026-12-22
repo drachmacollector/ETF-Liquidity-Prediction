@@ -1,0 +1,4 @@
+instrument_id,date,close,reason,source_url
+US:CORN,2014-01-10,31.16,Tiingo bar is about 20% too low; the issuer's market price and the next day's open agree with 31.16,https://etfs.teucrium.com/assets/data/FilepointTeucrium.40TZ.TZ_Combined_Daily.csv
+US:CORN,2014-05-19,32.78,Tiingo bar is about 20% too low; issuer market price and NAV agree with 32.78,https://etfs.teucrium.com/assets/data/FilepointTeucrium.40TZ.TZ_Combined_Daily.csv
+US:CORN,2014-09-05,25.15,Tiingo bar is about 4% too high; issuer market price and NAV agree with 25.15,https://etfs.teucrium.com/assets/data/FilepointTeucrium.40TZ.TZ_Combined_Daily.csv

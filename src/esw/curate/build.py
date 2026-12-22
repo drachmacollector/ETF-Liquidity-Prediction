@@ -149,6 +149,7 @@ def build_px(settings: Settings, times: dict, actions: pd.DataFrame, inst: pd.Da
     india["known_at"] = pit.india_bhav_known_at(india["date"])
     px = pd.concat([us, india], ignore_index=True)
     px = px[px["instrument_id"].isin(inst["instrument_id"])]
+    px = correct_px(px, settings)
     px["ingested_at"] = _ingested(px["raw_path"], times)
     px["source"] = px["price_source"]
     parts = []
@@ -160,6 +161,19 @@ def build_px(settings: Settings, times: dict, actions: pd.DataFrame, inst: pd.Da
         parts.append(g)
     px = pd.concat(parts, ignore_index=True)
     return px.reindex(columns=PX_COLS)
+
+
+def correct_px(px: pd.DataFrame, settings: Settings) -> pd.DataFrame:
+    """Vendor bars proven wrong (`reference/px_corrections.csv`): sourced close, open/high/low removed."""
+    p = settings.path("reference") / "px_corrections.csv"
+    if not p.exists():
+        return px
+    c = pd.read_csv(p, parse_dates=["date"])[["instrument_id", "date", "close"]]
+    px = px.merge(c.rename(columns={"close": "_fix"}), on=["instrument_id", "date"], how="left")
+    bad = px["_fix"].notna()
+    px.loc[bad, ["open", "high", "low"]] = np.nan
+    px.loc[bad, "close"] = px.loc[bad, "_fix"]
+    return px.drop(columns="_fix")
 
 
 # ----------------------------------------------------------------------------- NAV

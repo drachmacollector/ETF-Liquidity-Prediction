@@ -286,3 +286,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Found while building `esw.trading` and `esw.labels.reversion` (synthetic tests only). The code supports both the spec and the proposal; the spec stays the default until approved.
 - (1) Exit one close after the target is seen (`exit_exec_lag = 1`). The spec sells at the same close, but that day's NAV is published only that night. (2) Judge trades by P&L, not by `rev_h`: a gap that closes on day t+1 cannot be traded by someone who enters at that close. (3) Trade only when the premium's sign agrees with the signal and `dir_conflict` is false. (4) Purge and embargo must cover ENTRY_LAG + HOLD_MAX in the 10- and 20-day sensitivities (11 and 21 days against EMBARGO 10). (5) Basis targets are null across a contract roll. (6) The cost-schedule key includes `side`. (7) A fund holder who switches pays one sale and one purchase, not a round trip on both funds: report this holder view beside the round-trip trade.
 - To check before the FoF route is used: whether Indian funds of funds value their ETF units at market price (then the premium is not avoided).
+
+### D-041 — US commodity universe and silver spot after P12
+- Date: 2026-12-22 · Phase: P12 (T12.6, OQ-35) · Decided by: agent
+- CORN, WEAT and SOYB are included: Teucrium publishes daily NAV and price since launch, and its price equals Tiingo's close on at least 99.9% of days. Three wrong Tiingo bars for CORN (2014-01-10, 2014-05-19, 2014-09-05) are replaced through `reference/px_corrections.csv`.
+- SIVR stays excluded: its NAV can only be rebuilt from a public index and SEC filings (within 7 bps at quarter-ends to 2021), so it is a model, not an issuer NAV. PPLT and PALL stay excluded: no daily NAV history is published.
+- US silver spot = SLV NAV / ounces per share, with ounces fitted to 10-K figures up to 2019 (error at most 3.4 bps, also after 2019). It is set at London noon, so a single day's gap to COMEX is mostly clock noise (median absolute 80 bps).
+- Held-out data: while probing, the agent saw some 2025-26 SIVR premium values and compared the SIVR index with filings after 2019 to find where it breaks. Only the SIVR cut-off date rests on that; SIVR is not modelled. Added to the D-033 disclosure.
+- Reversible: yes

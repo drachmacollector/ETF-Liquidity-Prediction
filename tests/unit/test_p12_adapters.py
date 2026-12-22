@@ -61,3 +61,22 @@ def test_indian_clocks():
     k = pit.ibja_known_at(d, pd.Series(["AM", "PM"]))
     assert [str(x)[11:16] for x in k] == ["07:00", "12:00"]
     assert str(pit.tbill_known_at(d).iloc[0])[11:16] == "13:30"
+
+
+def test_px_corrections_touch_only_the_listed_bar():
+    from esw.config import get_settings
+    from esw.curate.build import correct_px
+
+    px = pd.DataFrame(
+        {
+            "instrument_id": "US:CORN",
+            "date": pd.to_datetime(["2014-01-09", "2014-01-10"]),
+            "open": [30.35, 24.56],
+            "high": [30.35, 25.18],
+            "low": [29.66, 24.27],
+            "close": [29.94, 25.09],
+        }
+    )
+    out = correct_px(px, get_settings())
+    assert out["close"].tolist() == [29.94, 31.16]
+    assert out["open"].notna().tolist() == [True, False]

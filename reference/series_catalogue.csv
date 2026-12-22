@@ -7,6 +7,11 @@ aaa10y,Moody's Aaa minus 10y Treasury,mkt_fred,AAA10Y,percent,daily,1,America/Ne
 ust10y,10y Treasury CMT,mkt_fred,DGS10,percent,daily,1,America/New_York,1962-01-02,
 ust2y,2y Treasury CMT,mkt_fred,DGS2,percent,daily,1,America/New_York,1976-06-01,
 tedrate,TED spread (discontinued 2022),mkt_fred,TEDRATE,percent,daily,1,America/New_York,1986-01-02,
+ust3m,3m Treasury bill secondary-market rate (discount basis),mkt_fred,DTB3,percent,daily,1,America/New_York,1954-01-04,Funding rate for the basis; quoted on a discount basis (convert before comparing with SOFR). H.15 is published the next business day
+sofr,Secured Overnight Financing Rate,mkt_fred,SOFR,percent,daily,1,America/New_York,2018-04-03,Published by the New York Fed about 08:00 on the next business day; no values before 2018-04-03 (use ust3m or fedfunds)
+fedfunds,Effective federal funds rate,mkt_fred,DFF,percent,daily (7 days),1,America/New_York,1954-07-01,Published the next business day; weekends and holidays repeat the previous business day
+tips10y,10y TIPS real yield CMT,mkt_fred,DFII10,percent,daily,1,America/New_York,2003-01-02,
+breakeven10y,10y breakeven inflation (DGS10 - DFII10),mkt_fred,T10YIE,percent,daily,1,America/New_York,2003-01-02,
 usd_broad,Nominal broad dollar index (2006+),mkt_fred,DTWEXBGS,index,daily,1,America/New_York,2006-01-02,
 usd_major_old,Major-currencies dollar index (to 2019),mkt_fred,DTWEXM,index,daily,1,America/New_York,1973-01-02,
 usdinr,INR per USD,mkt_fred,DEXINUS,INR/USD,daily,1,America/New_York,1973-01-02,FRED H.10; RBI/FBIL reference rate is the Indian alternative (P06)
@@ -37,6 +42,8 @@ hh_c1,NYMEX natural gas contract 1 (EIA),mkt_eia,RNGC1,USD/MMBtu,daily,1,America
 hh_c2,NYMEX natural gas contract 2 (EIA),mkt_eia,RNGC2,USD/MMBtu,daily,1,America/New_York,1994-01-12,As hh_c1
 hh_c3,NYMEX natural gas contract 3 (EIA),mkt_eia,RNGC3,USD/MMBtu,daily,1,America/New_York,1994-01-19,As hh_c1
 hh_c4,NYMEX natural gas contract 4 (EIA),mkt_eia,RNGC4,USD/MMBtu,daily,1,America/New_York,1993-12-20,As hh_c1
+wti_spot,WTI Cushing spot price FOB (EIA),mkt_eia,RWTC,USD/bbl,daily,7,America/New_York,1986-01-02,"Released weekly, not daily: on Tue 2026-12-22 the last value was Tue 2026-12-15. A Wednesday price waits for the next Wednesday release (5 business days); 7 covers a release that stops at Monday plus a holiday delay. Many missing days before 2007 at the source (FRED DCOILWTICO is identical)"
+hh_spot,Henry Hub natural gas spot price (EIA),mkt_eia,RNGWHHD,USD/MMBtu,daily,7,America/New_York,1997-01-07,"Released weekly on Wednesday with data to Tuesday (EIA table page: released 2026-12-16, next 2026-12-23); lag as wti_spot. Only about 60-100 values a year in 1998-2006 at the source (FRED DHHNGSP is identical)"
 idx_spx,S&P 500,mkt_yf,^GSPC,index,daily,0,America/New_York,1927-12-30,
 idx_ndx,Nasdaq-100,mkt_yf,^NDX,index,daily,0,America/New_York,1985-10-01,
 idx_nyfang,NYSE FANG+,mkt_yf,^NYFANG,index,daily,0,America/New_York,2014-09-22,
@@ -48,7 +55,7 @@ idx_xu100,BIST 100,mkt_yf,XU100.IS,index,daily,0,Europe/Istanbul,1997-07-01,
 idx_athex,Athens General Composite,mkt_yf,GD.AT,index,daily,0,Europe/Athens,1997-07-01,
 idx_nifty50,Nifty 50,mkt_yf,^NSEI,index,daily,0,Asia/Kolkata,2007-09-17,
 gold_usd_navimpl,GLD NAV per share / ounces per share (approx. LBMA Gold Price PM),derived,us_iss_spdr_gold:GLD,USD/oz,daily,0,Europe/London,2004-11-18,Derived from the SPDR Gold archive (P04/P06)
-silver_usd_navimpl,SLV NAV / ounces per share,derived,us_iss_ishares:SLV,USD/oz,daily,0,Europe/London,,UNAVAILABLE: iShares download has no ounces-per-share column; features using it fall back to silver_usd_fut
+silver_usd_navimpl,SLV NAV per share / ounces per share (approx. LBMA Silver Price),derived,us_iss_ishares:SLV,USD/oz,daily,0,Europe/London,2006-04-21,"Ounces per share from the decay path fitted on SLV 10-K filings to 2019 (reference/slv_ounces.csv; esw.ingest.slv_ounces); within 4 bps of every later redemption figure in the 10-Ks. London noon price: about 80 bps typical daily gap to the COMEX settlement (time difference), 8 bps median"
 india_vix,India VIX close,in_indiavix,^INDIAVIX,index,daily,0,Asia/Kolkata,2008-03-03,yfinance (NSE site not scripted in P01)
 in_gold_spot,MCX polled gold spot (Ahmedabad) per 10 g,in_spot_mcx,MCX Spot Market Price GOLD,INR/10g,intraday polls (2-5 per day),0,Asia/Kolkata,2005-06-06,MI-05 manual file (2005-06-06..2026-11-17); purity not stated in the file (995 per MCX spot polling practice; confirm in P05)
 in_silver_spot,MCX polled silver spot (Ahmedabad) per kg,in_spot_mcx,MCX Spot Market Price SILVER,INR/kg,intraday polls (2-5 per day),0,Asia/Kolkata,2005-05-14,MI-05 manual file (2005-05-14..2026-11-17); purity 999 per MCX practice (confirm in P05)

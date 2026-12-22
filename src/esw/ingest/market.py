@@ -53,6 +53,25 @@ SERIES: dict[str, tuple[str, str, str, str, int, str]] = {
         1,
         "Major-currencies dollar index (to 2019)",
     ),
+    "ust3m": ("mkt_fred", "DTB3", "percent", "America/New_York", 1, "3m Treasury bill, discount basis"),
+    "sofr": (
+        "mkt_fred",
+        "SOFR",
+        "percent",
+        "America/New_York",
+        1,
+        "Secured Overnight Financing Rate (2018+)",
+    ),
+    "fedfunds": ("mkt_fred", "DFF", "percent", "America/New_York", 1, "Effective federal funds rate (7-day)"),
+    "tips10y": ("mkt_fred", "DFII10", "percent", "America/New_York", 1, "10y TIPS real yield CMT (2003+)"),
+    "breakeven10y": (
+        "mkt_fred",
+        "T10YIE",
+        "percent",
+        "America/New_York",
+        1,
+        "10y breakeven inflation (2003+)",
+    ),
     # FX (FRED H.10 noon NY)
     "usdinr": ("mkt_fred", "DEXINUS", "INR/USD", "America/New_York", 1, "INR per USD"),
     "usdjpy": ("mkt_fred", "DEXJPUS", "JPY/USD", "America/New_York", 1, "JPY per USD"),
@@ -113,6 +132,10 @@ SERIES: dict[str, tuple[str, str, str, str, int, str]] = {
         )
         for i in range(1, 5)
     },
+    # EIA physical spot. Released weekly (Wednesday, data to the day before): 7 business days of lag
+    # cover a Wednesday price waiting for the next release, plus a holiday delay.
+    "wti_spot": ("mkt_eia", "RWTC", "USD/bbl", "America/New_York", 7, "WTI Cushing spot FOB (EIA)"),
+    "hh_spot": ("mkt_eia", "RNGWHHD", "USD/MMBtu", "America/New_York", 7, "Henry Hub natural gas spot (EIA)"),
     # equity indices (closure detection, market stress)
     "idx_spx": ("mkt_yf", "^GSPC", "index", "America/New_York", 0, "S&P 500"),
     "idx_ndx": ("mkt_yf", "^NDX", "index", "America/New_York", 0, "Nasdaq-100"),
@@ -256,12 +279,41 @@ def nav_implied_gold(settings: Settings) -> pd.DataFrame | None:
     return out
 
 
-def stage_series(settings: Settings | None = None) -> dict[str, int]:
+def nav_implied_silver(settings: Settings) -> pd.DataFrame | None:
+    """SLV NAV / ounces of silver per share (approx. the LBMA Silver Price, set at noon in London).
+
+    The iShares file has no ounces column, so ounces per share come from the decay path fitted on SEC
+    filings (`esw.ingest.slv_ounces`). Both sides are on the current share basis: the iShares NAV history is
+    already adjusted for the 10-for-1 split of 2008-07-24 and the filing values are adjusted to match.
+    """
+    from esw.ingest.slv_ounces import fit_decay, load_ounces, ounces_per_share
+
+    p = settings.path("staged") / "us_nav" / "us_iss_ishares.parquet"
+    table = load_ounces(settings)
+    if not p.exists() or table is None:
+        return None
+    s = pd.read_parquet(p)
+    s = s[(s["ticker"] == "SLV") & s["nav"].gt(0)]
+    return pd.DataFrame(
+        {
+            "series_id": "silver_usd_navimpl",
+            "date": s["date"],
+            "value": s["nav"] / ounces_per_share(s["date"], fit_decay(table)),
+            "unit": "USD/oz",
+            "source_id": "derived",
+            "raw_path": s["raw_path"],
+        }
+    )
+
+
+def stage_series(settings: Settings | None = None, series: list[str] | None = None) -> dict[str, int]:
+    """Stage every series, or only `series`."""
     settings = settings or get_settings()
     now = pd.Timestamp.now(tz="UTC").floor("s")
     counts = {}
-    frames = {sid: _parse(sid, settings) for sid in SERIES}
-    frames["gold_usd_navimpl"] = nav_implied_gold(settings)
+    derived = {"gold_usd_navimpl": nav_implied_gold, "silver_usd_navimpl": nav_implied_silver}
+    frames = {sid: _parse(sid, settings) for sid in SERIES if series is None or sid in series}
+    frames |= {sid: build(settings) for sid, build in derived.items() if series is None or sid in series}
     # Single-contract curves after the EIA series end (2024-04-05) are NOT built: yfinance drops expired
     # contracts, so only still-live contracts exist and they are not the front month in the past (D-017).
     for sid, df in frames.items():
