@@ -1,0 +1,7 @@
+metal,purity,session,date,price_inr,reason
+gold,999,AM,2014-06-05,26845,Digit typo in later copies (29845); earlier archived copy has 26845 and that day's PM is 26850
+gold,999,AM,2014-06-20,28385,Digit typo in later copies (27385); earlier archived copy has 28385 and that day's PM is 28300
+gold,999,AM,2015-12-28,25355,Later copies repeat the 995 price (25205); earlier archived copy has 25355
+gold,999,AM,2014-03-26,,Probable source typo (28000 against about 29000); no better copy so removed
+gold,995,PM,2015-11-04,,Probable source typo (26950 against about 25950); no better copy so removed
+gold,995,AM,2019-08-14,,Probable source typo (27239 against about 37239); no better copy so removed

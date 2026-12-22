@@ -321,6 +321,15 @@ def build_spot_street(settings: Settings, times: dict) -> pd.DataFrame | None:
     if not p.exists():
         return None
     d = pd.read_parquet(p)
+    fix = settings.path("reference") / "street_corrections.csv"  # typos in the source; blank price = removed
+    if fix.exists():
+        keys = ["metal", "purity", "session", "date"]
+        c = pd.read_csv(fix, parse_dates=["date"]).rename(columns={"price_inr": "_fix"})
+        c["purity"] = c["purity"].astype(d["purity"].dtype)
+        d = d.merge(c[[*keys, "_fix"]], on=keys, how="left", indicator=True)
+        hit = d.pop("_merge").eq("both")
+        d.loc[hit, "price_inr"] = d.loc[hit, "_fix"]
+        d = d.drop(columns="_fix").dropna(subset=["price_inr"])
     d["known_at"], d["source"] = pit.ibja_known_at(d["date"], d["session"]), d["source_id"]
     d["ingested_at"] = _ingested(d["raw_path"], times)
     keep = ["metal", "purity", "date", "session", "price_inr", "unit", "known_at", "source", "ingested_at"]

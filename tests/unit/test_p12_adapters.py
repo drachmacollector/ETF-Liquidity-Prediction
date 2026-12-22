@@ -101,3 +101,35 @@ def test_mcx_activity_report_checks_the_contract_files():
     c = mcx.check_activity(mcx.parse_bhavcopy(WEB), a).iloc[0]
     assert c["lots_ratio"] == pytest.approx(1200 / 1250)
     assert c["vwap"] == pytest.approx(55050.0) and c["vwap_in_range"]
+
+
+def test_frozen_spot_is_not_a_price_of_the_day():
+    from esw.pricing.layer1 import daily_spot, layer1
+
+    d = pd.bdate_range("2020-03-23", periods=4)
+    polls = pd.DataFrame(
+        {
+            "metal": "gold",
+            "date": d,
+            "polled_at_ist": (d + pd.Timedelta(hours=15)).tz_localize("Asia/Kolkata"),
+            "price_inr": [40989.0, 40989.0, 40989.0, 41200.0],
+            "unit": "per_10g",
+        }
+    )
+    s = daily_spot(polls)
+    assert s["stale"].tolist() == [False, True, True, False]
+    flat = pd.Series([1500.0, 75.0], index=pd.to_datetime(["2020-03-01", "2020-03-02"]))
+    duty = pd.DataFrame(
+        {"metal": ["gold"], "effective_from": [pd.Timestamp("2019-07-06")], "effective_to": [pd.NaT],
+         "total_pct": [12.5], "verified": ["y"]}
+    )  # fmt: skip
+    out = layer1("gold", pd.Series(d), s, flat, flat, duty)
+    assert out["lp_null_reason"].tolist() == ["", "stale_domestic_spot", "stale_domestic_spot", ""]
+    assert out["lp_bps"].isna().tolist() == [False, True, True, False]
+
+
+def test_street_corrections_are_well_formed():
+    from esw.config import get_settings
+
+    c = pd.read_csv(get_settings().path("reference") / "street_corrections.csv", parse_dates=["date"])
+    assert not c.duplicated(["metal", "purity", "session", "date"]).any() and c["reason"].notna().all()

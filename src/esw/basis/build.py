@@ -55,6 +55,7 @@ def build_basis(settings: Settings | None = None) -> pd.DataFrame:
     cal = _cur(settings, "calendar")
     days = pd.DatetimeIndex(cal[cal["market"].eq("XNSE") & cal["is_trading"]]["date"])
     spot = daily_spot(_cur(settings, "in_spot_polls"))
+    spot = spot[~spot["stale"]]  # frozen polls are not prices of the day (D-045)
     for name, (metal, symbol) in MCX.items():
         f = fut[fut["symbol"].eq(symbol)] if fut is not None else pd.DataFrame()
         if f.empty:

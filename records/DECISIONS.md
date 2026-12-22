@@ -312,3 +312,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Why: leaving out closed funds biases results toward survivors, and it adds development data. Only rows up to 2019 are added, so no held-out data are touched. No result was used to choose the funds.
 - The missing NAV days of the IDBI gold ETF (Mar to Jun 2018, about 80) are filled from AMFI daily reports.
 - Reversible: yes (`include = false`)
+
+### D-045 — Frozen MCX spot prices are treated as missing
+- Date: 2026-12-22 · Phase: P12 (amends the `D(t)` rule of System Specification §4.4) · Decided by: agent
+- Found while checking IBJA street prices: MCX repeats its last polled price when it cannot poll. In the development period 185 gold days and 214 silver days equal the previous day to the rupee, mostly 17 to 30 Mar 2012 and 10 Mar to 12 Apr 2016 (jewellers' strikes), 23 Mar to 2 Jun 2020 (48 days) and 23 Apr to 21 May 2021 (lockdowns), and holidays.
+- Rule: a domestic spot equal to the previous day's is missing (`lp_null_reason = stale_domestic_spot`). It uses earlier days only, so it is point in time. Layer 1, basis and waterfall change on those days; premiums, labels and the P12 trade studies do not use the spot.
+- To consider in P13: use the IBJA street price on such days where it exists. IBJA silver sits 1.6 to 2.2% above MCX in 2014-2016 and 0.1 to 0.3% from 2018, so it needs a level adjustment.
+- IBJA data: 2014 to 2019 nearly complete, 2020 to early 2025 patchy. Six source typos are corrected or removed in `reference/street_corrections.csv`. IBJA asks users of its rates for valuation or products to subscribe: internal research only; Mirae would need its own licence.

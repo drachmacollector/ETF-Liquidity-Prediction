@@ -28,16 +28,13 @@ def _cur(settings: Settings, name: str) -> pd.DataFrame | None:
 
 
 def _street(street: pd.DataFrame | None, metal: str) -> pd.Series:
-    """IBJA PM rate on the same purity as the MCX spot (gold 995, silver 999), by date."""
+    """IBJA PM rate on the purity of the MCX spot, by date. Gold 995 is sparse before 2020, so missing days use
+    the 999 rate times 0.996 (IBJA's own ratio; about 0.994 before 2018, an error of at most 20 bps)."""
     if street is None:
         return pd.Series(dtype=float)
-    want = 995 if metal == "gold" else 999
-    s = street[
-        street["metal"].eq(metal)
-        & street["session"].eq("PM")
-        & pd.to_numeric(street["purity"], errors="coerce").eq(want)
-    ]
-    return s.set_index("date")["price_inr"]
+    s = street[street["metal"].eq(metal) & street["session"].eq("PM")]
+    w = s.assign(purity=s["purity"].astype(int)).pivot(index="date", columns="purity", values="price_inr")
+    return w[995].fillna(w[999] * 0.996) if metal == "gold" else w[999]
 
 
 def build_waterfall(settings: Settings | None = None) -> pd.DataFrame:

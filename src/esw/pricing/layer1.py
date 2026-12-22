@@ -17,14 +17,20 @@ UNIT = {"gold": (10.0, 0.995), "silver": (1000.0, 0.999)}  # grams per quote uni
 
 
 def daily_spot(polls: pd.DataFrame, close_hhmm: str = "15:30") -> pd.DataFrame:
-    """One domestic price per metal and day: last poll at or before the close, else the first after."""
+    """One domestic price per metal and day: last poll at or before the close, else the first after.
+
+    `stale`: the price equals the previous day's to the rupee. MCX repeats the last value when it cannot poll
+    (jewellers' strikes of 2012 and 2016, the lockdowns of 2020 and 2021, holidays), so such a price is not a
+    price of that day (D-045). Only earlier days are used, so the flag is known on the day itself."""
     p = polls.copy()
     p["t"] = p["polled_at_ist"].dt.strftime("%H:%M")
     p["before"] = p["t"] <= close_hhmm
     p["key"] = np.where(p["before"], p["t"], "99:" + p["t"])  # prefer the latest poll before the close
     best = p.sort_values(["metal", "date", "before", "key"], ascending=[True, True, False, False])
     best = best.groupby(["metal", "date"], as_index=False).first()
-    return best[["metal", "date", "price_inr", "unit", "t"]].rename(
+    best = best.sort_values(["metal", "date"])
+    best["stale"] = best.groupby("metal")["price_inr"].diff().eq(0)
+    return best[["metal", "date", "price_inr", "unit", "t", "stale"]].rename(
         columns={"price_inr": "domestic_spot_inr", "t": "spot_time_local"}
     )
 
@@ -45,8 +51,11 @@ def layer1(
 ) -> pd.DataFrame:
     """g_usd and fx: series indexed by date (US/London dates); the previous available value is used."""
     df = pd.DataFrame({"date": pd.to_datetime(dates.values)})
-    s = spot[spot["metal"] == metal][["date", "domestic_spot_inr"]]
-    df = df.merge(s, on="date", how="left")
+    s = spot[spot["metal"] == metal]
+    frozen = set(s.loc[s["stale"], "date"]) if "stale" in s else set()
+    df = df.merge(s[["date", "domestic_spot_inr"]], on="date", how="left")
+    stale = df["date"].isin(frozen)
+    df.loc[stale, "domestic_spot_inr"] = np.nan
     prev = df["date"] - pd.Timedelta(days=1)
     gi = g_usd.sort_index()
     fi = fx.sort_index()
@@ -59,12 +68,19 @@ def layer1(
     df["lp_bps"] = 1e4 * (df["domestic_spot_inr"] / df["parity_inr"] - 1)
     reason = np.select(
         [
+            stale,
             df["domestic_spot_inr"].isna(),
             df["g_usd"].isna() | df["fx"].isna(),
             ~du["duty_verified"].values,
             df["duty_total_pct"].isna(),
         ],
-        ["no_domestic_spot", "no_global_or_fx", "duty_unverified", "duty_not_ad_valorem"],
+        [
+            "stale_domestic_spot",
+            "no_domestic_spot",
+            "no_global_or_fx",
+            "duty_unverified",
+            "duty_not_ad_valorem",
+        ],
         default="",
     )
     df["lp_null_reason"] = reason
