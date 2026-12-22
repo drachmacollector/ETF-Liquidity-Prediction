@@ -1,0 +1,14 @@
+{
+  "baseline_run": "20261222-165043_baselines_dev_v2",
+  "last_date_IN": "2023-12-28",
+  "last_date_US": "2019-12-30",
+  "pr_auc_bas_rev_IN_mcx": 0.9931,
+  "pr_auc_bas_rev_US_comex": 1.0,
+  "pr_auc_lp_rev_IN_metals": 0.4582,
+  "pr_auc_rev_IN_core": 0.7975,
+  "pr_auc_rev_IN_other": 0.9483,
+  "pr_auc_rev_US_core": 0.9999,
+  "pr_auc_rev_US_other": 0.9974,
+  "pr_auc_y_IN_all": 0.1143,
+  "pr_auc_y_US_all": 0.0121
+}

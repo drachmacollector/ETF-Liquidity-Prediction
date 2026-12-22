@@ -1,0 +1,204 @@
+without,horizon,period,pr_auc_lost,roc_auc_lost,target,market,pool
+how near the limit,1,tuning,0.02184,0.1399,y,IN,all
+how near the limit,1,confirmation,-0.26395,0.11144,y,IN,all
+how near the limit,1,all,0.00286,0.12033,y,IN,all
+how near the limit,3,tuning,0.0434,0.13822,y,IN,all
+how near the limit,3,confirmation,-0.32148,0.10513,y,IN,all
+how near the limit,3,all,0.01336,0.118,y,IN,all
+how near the limit,5,tuning,0.05996,0.13793,y,IN,all
+how near the limit,5,confirmation,-0.30166,0.08642,y,IN,all
+how near the limit,5,all,0.01895,0.11432,y,IN,all
+trading costs of the fund,1,tuning,-0.00018,0.00447,y,IN,all
+trading costs of the fund,1,confirmation,-0.0818,-0.00196,y,IN,all
+trading costs of the fund,1,all,-0.00695,0.00574,y,IN,all
+trading costs of the fund,3,tuning,0.00301,0.00469,y,IN,all
+trading costs of the fund,3,confirmation,-0.02948,-0.00027,y,IN,all
+trading costs of the fund,3,all,0.00028,0.0062,y,IN,all
+trading costs of the fund,5,tuning,0.00441,0.00374,y,IN,all
+trading costs of the fund,5,confirmation,-0.01865,0.00129,y,IN,all
+trading costs of the fund,5,all,0.00207,0.00553,y,IN,all
+stress in world markets,1,tuning,0.00501,0.0003,y,IN,all
+stress in world markets,1,confirmation,-0.01592,0.00088,y,IN,all
+stress in world markets,1,all,0.00363,-0.0004,y,IN,all
+stress in world markets,3,tuning,0.01004,0.0035,y,IN,all
+stress in world markets,3,confirmation,0.01087,0.00545,y,IN,all
+stress in world markets,3,all,0.00983,0.00351,y,IN,all
+stress in world markets,5,tuning,0.01256,0.00265,y,IN,all
+stress in world markets,5,confirmation,0.03199,0.01711,y,IN,all
+stress in world markets,5,all,0.01382,0.00562,y,IN,all
+price of the metal in India,1,tuning,0.00171,0.00085,y,IN,all
+price of the metal in India,1,confirmation,0.02602,0.00298,y,IN,all
+price of the metal in India,1,all,0.00409,0.00115,y,IN,all
+price of the metal in India,3,tuning,0.00443,0.00131,y,IN,all
+price of the metal in India,3,confirmation,0.03091,0.00336,y,IN,all
+price of the metal in India,3,all,0.00837,0.00155,y,IN,all
+price of the metal in India,5,tuning,0.00512,0.00192,y,IN,all
+price of the metal in India,5,confirmation,0.02794,0.00558,y,IN,all
+price of the metal in India,5,all,0.0093,0.00218,y,IN,all
+last days,1,tuning,0.00129,0.00235,y,IN,all
+last days,1,confirmation,0.02162,0.00153,y,IN,all
+last days,1,all,0.00319,0.00187,y,IN,all
+last days,3,tuning,0.00226,0.00185,y,IN,all
+last days,3,confirmation,0.01657,0.00134,y,IN,all
+last days,3,all,0.0042,0.00142,y,IN,all
+last days,5,tuning,0.00279,0.00184,y,IN,all
+last days,5,confirmation,0.0134,9e-05,y,IN,all
+last days,5,all,0.00478,0.00113,y,IN,all
+how near the limit,1,tuning,0.00128,0.11434,y,US,all
+how near the limit,1,confirmation,-0.00095,-0.07371,y,US,all
+how near the limit,1,all,0.00098,0.06697,y,US,all
+how near the limit,3,tuning,0.00082,0.10201,y,US,all
+how near the limit,3,confirmation,-0.00035,-0.07511,y,US,all
+how near the limit,3,all,0.00054,0.05744,y,US,all
+how near the limit,5,tuning,0.00099,0.09165,y,US,all
+how near the limit,5,confirmation,-4e-05,-0.03344,y,US,all
+how near the limit,5,all,0.0008,0.05762,y,US,all
+stress in world markets,1,tuning,0.00128,-0.00635,y,US,all
+stress in world markets,1,confirmation,-0.0,0.01548,y,US,all
+stress in world markets,1,all,0.0012,-0.00247,y,US,all
+stress in world markets,3,tuning,0.00266,-0.00479,y,US,all
+stress in world markets,3,confirmation,-0.00183,0.02145,y,US,all
+stress in world markets,3,all,0.00238,0.00046,y,US,all
+stress in world markets,5,tuning,0.00421,-0.00273,y,US,all
+stress in world markets,5,confirmation,-0.00434,0.01098,y,US,all
+stress in world markets,5,all,0.00363,0.00189,y,US,all
+last days,1,tuning,-0.0,0.0,y,US,all
+last days,1,confirmation,0.0,0.0,y,US,all
+last days,1,all,-0.0,2e-05,y,US,all
+last days,3,tuning,-6e-05,0.00013,y,US,all
+last days,3,confirmation,0.0,1e-05,y,US,all
+last days,3,all,-6e-05,0.00011,y,US,all
+last days,5,tuning,-1e-05,0.00037,y,US,all
+last days,5,confirmation,1e-05,3e-05,y,US,all
+last days,5,all,-1e-05,0.00023,y,US,all
+how long the gap has lasted,1,tuning,0.03274,0.03025,rev,IN,core
+how long the gap has lasted,1,confirmation,-0.01547,0.00766,rev,IN,core
+how long the gap has lasted,1,all,0.01181,0.02423,rev,IN,core
+how long the gap has lasted,3,tuning,0.04676,0.04763,rev,IN,core
+how long the gap has lasted,3,confirmation,-0.00415,0.02497,rev,IN,core
+how long the gap has lasted,3,all,0.02829,0.03997,rev,IN,core
+how long the gap has lasted,5,tuning,0.04208,0.04706,rev,IN,core
+how long the gap has lasted,5,confirmation,0.00973,0.03529,rev,IN,core
+how long the gap has lasted,5,all,0.03128,0.04295,rev,IN,core
+what happened today,1,tuning,0.00915,0.00258,rev,IN,core
+what happened today,1,confirmation,0.01436,-0.00392,rev,IN,core
+what happened today,1,all,0.01038,0.00089,rev,IN,core
+what happened today,3,tuning,0.00391,0.00026,rev,IN,core
+what happened today,3,confirmation,0.01137,-0.00366,rev,IN,core
+what happened today,3,all,0.00682,-7e-05,rev,IN,core
+what happened today,5,tuning,0.00108,-0.00035,rev,IN,core
+what happened today,5,confirmation,-0.00157,-0.00659,rev,IN,core
+what happened today,5,all,0.00154,-0.0013,rev,IN,core
+other funds,1,tuning,0.03406,-0.0046,rev,IN,core
+other funds,1,confirmation,-0.01059,-0.00327,rev,IN,core
+other funds,1,all,0.01182,-0.00569,rev,IN,core
+other funds,3,tuning,0.00925,-0.00727,rev,IN,core
+other funds,3,confirmation,0.00094,0.00261,rev,IN,core
+other funds,3,all,-0.00049,-0.00736,rev,IN,core
+other funds,5,tuning,0.00413,-0.00719,rev,IN,core
+other funds,5,confirmation,-0.00443,-0.00854,rev,IN,core
+other funds,5,all,-0.00214,-0.00893,rev,IN,core
+price of the metal in India,1,tuning,0.00033,0.00096,rev,IN,core
+price of the metal in India,1,confirmation,0.00834,0.00197,rev,IN,core
+price of the metal in India,1,all,0.00343,0.00141,rev,IN,core
+price of the metal in India,3,tuning,0.00081,0.00164,rev,IN,core
+price of the metal in India,3,confirmation,0.00627,-0.0024,rev,IN,core
+price of the metal in India,3,all,0.00247,0.00036,rev,IN,core
+price of the metal in India,5,tuning,0.00145,0.00254,rev,IN,core
+price of the metal in India,5,confirmation,0.00444,-0.00298,rev,IN,core
+price of the metal in India,5,all,0.00245,0.0007,rev,IN,core
+how long the gap has lasted,1,tuning,0.00371,0.00852,rev,IN,other
+how long the gap has lasted,1,confirmation,0.04313,0.0355,rev,IN,other
+how long the gap has lasted,1,all,0.01852,0.02364,rev,IN,other
+how long the gap has lasted,3,tuning,0.00203,0.01048,rev,IN,other
+how long the gap has lasted,3,confirmation,0.02491,0.03851,rev,IN,other
+how long the gap has lasted,3,all,0.01295,0.02963,rev,IN,other
+how long the gap has lasted,5,tuning,0.00209,0.00965,rev,IN,other
+how long the gap has lasted,5,confirmation,0.01673,0.03443,rev,IN,other
+how long the gap has lasted,5,all,0.00864,0.02712,rev,IN,other
+what happened today,1,tuning,-0.0056,0.00299,rev,IN,other
+what happened today,1,confirmation,0.01483,0.00403,rev,IN,other
+what happened today,1,all,0.00197,0.00505,rev,IN,other
+what happened today,3,tuning,-0.00215,0.00067,rev,IN,other
+what happened today,3,confirmation,0.00929,0.00812,rev,IN,other
+what happened today,3,all,0.0022,0.00484,rev,IN,other
+what happened today,5,tuning,-0.00323,-0.00414,rev,IN,other
+what happened today,5,confirmation,0.00473,0.00646,rev,IN,other
+what happened today,5,all,-0.00017,0.00172,rev,IN,other
+other funds,1,tuning,0.02518,0.01701,rev,IN,other
+other funds,1,confirmation,-0.00917,-0.01122,rev,IN,other
+other funds,1,all,0.00298,0.00098,rev,IN,other
+other funds,3,tuning,-0.00011,0.01707,rev,IN,other
+other funds,3,confirmation,-0.01267,-0.01221,rev,IN,other
+other funds,3,all,-0.01061,-0.00169,rev,IN,other
+other funds,5,tuning,0.00425,0.03899,rev,IN,other
+other funds,5,confirmation,-0.00503,-0.00292,rev,IN,other
+other funds,5,all,-0.00223,0.01428,rev,IN,other
+how long the gap has lasted,1,tuning,0.01658,0.036,rev,US,core
+how long the gap has lasted,1,confirmation,0.02055,0.03282,rev,US,core
+how long the gap has lasted,1,all,0.01847,0.03367,rev,US,core
+how long the gap has lasted,3,tuning,5e-05,0.05014,rev,US,core
+how long the gap has lasted,3,confirmation,-0.002,-0.05596,rev,US,core
+how long the gap has lasted,3,all,-0.00056,0.02823,rev,US,core
+how long the gap has lasted,5,tuning,0.0007,0.09667,rev,US,core
+how long the gap has lasted,5,all,0.0003,0.07253,rev,US,core
+what happened today,1,tuning,0.0028,0.00191,rev,US,core
+what happened today,1,confirmation,-0.00895,-0.00716,rev,US,core
+what happened today,1,all,-0.00083,0.0001,rev,US,core
+what happened today,3,tuning,-0.00029,-0.0015,rev,US,core
+what happened today,3,confirmation,-0.00042,0.01761,rev,US,core
+what happened today,3,all,-0.00021,0.00053,rev,US,core
+what happened today,5,tuning,-1e-05,-0.00174,rev,US,core
+what happened today,5,all,-1e-05,-0.00234,rev,US,core
+other funds,1,tuning,-0.00417,-0.00983,rev,US,core
+other funds,1,confirmation,0.01052,0.0105,rev,US,core
+other funds,1,all,0.00186,-0.00224,rev,US,core
+other funds,3,tuning,-0.0,-0.00352,rev,US,core
+other funds,3,confirmation,0.00024,-0.01447,rev,US,core
+other funds,3,all,1e-05,-0.00527,rev,US,core
+other funds,5,tuning,-1e-05,-0.00167,rev,US,core
+other funds,5,all,-1e-05,-0.0015,rev,US,core
+price of the metal in India,1,tuning,0.0066,0.00667,rev,US,core
+price of the metal in India,1,confirmation,-0.00968,-0.00468,rev,US,core
+price of the metal in India,1,all,0.00069,0.00273,rev,US,core
+price of the metal in India,3,tuning,0.0005,0.00442,rev,US,core
+price of the metal in India,3,confirmation,-0.00032,0.00169,rev,US,core
+price of the metal in India,3,all,0.0,0.00461,rev,US,core
+price of the metal in India,5,tuning,-0.0,0.0,rev,US,core
+price of the metal in India,5,all,0.0,9e-05,rev,US,core
+how long the gap has lasted,1,tuning,0.03924,0.04835,rev,US,other
+how long the gap has lasted,1,confirmation,0.08051,0.11962,rev,US,other
+how long the gap has lasted,1,all,0.06583,0.06634,rev,US,other
+how long the gap has lasted,3,tuning,0.00915,0.08086,rev,US,other
+how long the gap has lasted,3,confirmation,0.01008,0.09793,rev,US,other
+how long the gap has lasted,3,all,0.01076,0.08024,rev,US,other
+how long the gap has lasted,5,tuning,0.00532,0.08296,rev,US,other
+how long the gap has lasted,5,confirmation,0.00162,0.10938,rev,US,other
+how long the gap has lasted,5,all,0.00397,0.07899,rev,US,other
+what happened today,1,tuning,-0.00198,-0.00011,rev,US,other
+what happened today,1,confirmation,-0.00053,0.00249,rev,US,other
+what happened today,1,all,-0.00171,0.00016,rev,US,other
+what happened today,3,tuning,-0.00052,-0.00031,rev,US,other
+what happened today,3,confirmation,-0.00016,0.00183,rev,US,other
+what happened today,3,all,-2e-05,1e-05,rev,US,other
+what happened today,5,tuning,-1e-05,-0.00046,rev,US,other
+what happened today,5,confirmation,7e-05,0.00639,rev,US,other
+what happened today,5,all,2e-05,0.00024,rev,US,other
+other funds,1,tuning,-0.00363,-0.00072,rev,US,other
+other funds,1,confirmation,-4e-05,-0.00012,rev,US,other
+other funds,1,all,-0.00033,-0.00015,rev,US,other
+other funds,3,tuning,-0.00063,0.0001,rev,US,other
+other funds,3,confirmation,-1e-05,-0.00022,rev,US,other
+other funds,3,all,-8e-05,4e-05,rev,US,other
+other funds,5,tuning,-3e-05,-0.00047,rev,US,other
+other funds,5,confirmation,-2e-05,-0.0012,rev,US,other
+other funds,5,all,-2e-05,-0.00047,rev,US,other
+price of the metal in India,1,tuning,0.0,0.0,rev,US,other
+price of the metal in India,1,confirmation,0.0,0.0,rev,US,other
+price of the metal in India,1,all,0.0,0.0,rev,US,other
+price of the metal in India,3,tuning,0.0,0.0,rev,US,other
+price of the metal in India,3,confirmation,0.0,0.0,rev,US,other
+price of the metal in India,3,all,0.0,0.0,rev,US,other
+price of the metal in India,5,tuning,0.0,0.0,rev,US,other
+price of the metal in India,5,confirmation,0.0,0.0,rev,US,other
+price of the metal in India,5,all,0.0,0.0,rev,US,other

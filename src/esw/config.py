@@ -134,8 +134,8 @@ class ParamsV2(_Strict):
     INDIA_DEV_END: date
     INDIA_LOCKBOX_START: date
     THR_SIG: dict[int, float | None]
-    THR_WATCH: dict[int, float | None]
-    THR_HIGH: dict[int, float | None]
+    THR_WATCH: dict[str, dict[int, float | None]]  # per market
+    THR_HIGH: dict[str, dict[int, float | None]]
 
     @field_validator("HORIZONS", "HOLD_MAX", "HOLD_MAX_SENS")
     @classmethod
@@ -148,16 +148,21 @@ class ParamsV2(_Strict):
     def _consistency(self) -> ParamsV2:
         if self.INDIA_LOCKBOX_START <= self.INDIA_DEV_END:
             raise ValueError("INDIA_LOCKBOX_START must be after INDIA_DEV_END")
-        for name in ("THR_SIG", "THR_WATCH", "THR_HIGH"):
-            thr = getattr(self, name)
+        tables = {"THR_SIG": self.THR_SIG}
+        for name in ("THR_WATCH", "THR_HIGH"):
+            if set(getattr(self, name)) != {"US", "IN"}:
+                raise ValueError(f"{name} needs exactly the markets US and IN")
+            tables |= {f"{name} {m}": v for m, v in getattr(self, name).items()}
+        for name, thr in tables.items():
             if sorted(thr) != self.HORIZONS:
                 raise ValueError(f"{name} needs exactly one entry per horizon")
             if any(v is not None and not 0 < v < 1 for v in thr.values()):
                 raise ValueError(f"{name} must hold probabilities in (0, 1)")
-        for h in self.HORIZONS:
-            w, hi = self.THR_WATCH[h], self.THR_HIGH[h]
-            if w is not None and hi is not None and w >= hi:
-                raise ValueError("THR_WATCH must be below THR_HIGH at every horizon")
+        for m in ("US", "IN"):
+            for h in self.HORIZONS:
+                w, hi = self.THR_WATCH[m][h], self.THR_HIGH[m][h]
+                if w is not None and hi is not None and w >= hi:
+                    raise ValueError("THR_WATCH must be below THR_HIGH at every horizon")
         return self
 
 

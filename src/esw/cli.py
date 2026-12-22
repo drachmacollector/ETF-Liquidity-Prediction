@@ -663,6 +663,39 @@ def evaluate_baselines_v2_cmd() -> None:
     typer.echo(tab["best"][tab["best"]["horizon"].eq(5)].to_string(index=False))
 
 
+models_app = typer.Typer(no_args_is_help=True, help="Forecast models (P17).")
+app.add_typer(models_app, name="models")
+
+
+@models_app.command("dev")
+def models_dev_cmd(
+    baseline_run: str = typer.Option(
+        "20261222-165043_baselines_dev_v2", "--baseline-run", help="Run ID of `esw evaluate baselines-v2`."
+    ),
+) -> None:
+    """P17: scorecards and challengers on the development folds of both markets, and their report."""
+    from esw.models.report import write_report
+    from esw.models.train import run
+
+    settings = get_settings()
+    with RunContext(
+        phase="P17", purpose="forecast models on development folds", slug="models_dev", settings=settings
+    ) as r:
+        tab = run(settings, r.dir, settings.path("runs") / baseline_run)
+        out = write_report(settings, r.dir, settings.path("reports") / "models", r.run_id)
+        a = tab["against"]
+        a = a[a["metric"].eq("pr_auc") & a["period"].eq("all") & a["horizon"].eq(5)]
+        r.log_metrics(
+            {
+                "baseline_run": baseline_run,
+                **{f"last_date_{m}": g["last_date"].max() for m, g in tab["info"].groupby("market")},
+                **{f"pr_auc_{x.target}_{x.market}_{x.pool}": round(x.value, 4) for x in a.itertuples()},
+            }
+        )
+    typer.echo(a[["target", "market", "pool", "reference", "value", "low", "high"]].to_string(index=False))
+    typer.echo(out)
+
+
 @app.command("prereg")
 def prereg_cmd(
     baseline_run: str = typer.Option(..., "--baseline-run", help="Run ID of `esw evaluate baselines-v2`."),
@@ -680,6 +713,19 @@ def prereg_cmd(
     h = write_part_a(settings, run_dir, out, approval or "pending", draft)
     typer.echo(f"{out}")
     typer.echo(f"SHA-256 {h}")
+
+
+@app.command("prereg-b")
+def prereg_b_cmd(
+    models_run: str = typer.Option(..., "--models-run", help="Run ID of `esw models dev`."),
+    approval: str = typer.Option("", "--approval", help="The user's approval; without it only a draft."),
+) -> None:
+    """P17 T17.7: draft or freeze Part B of the pre-registration and print the SHA-256."""
+    from esw.evaluation.prereg_b import build
+
+    st = get_settings()
+    path, h = build(st, st.path("runs") / models_run, approval)
+    typer.echo(f"{path}\nSHA-256 {h}")
 
 
 if __name__ == "__main__":

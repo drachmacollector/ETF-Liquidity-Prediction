@@ -1,0 +1,445 @@
+{
+ "bas_rev_IN_mcx": {
+  "target": "bas_rev",
+  "market": "IN",
+  "pool": "mcx",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "f1_abs_z": 0,
+    "f1_n_absz_gt2_5": -1,
+    "s_z_mean5": -1,
+    "s_z_slope5": 1,
+    "x_recent_close": 1,
+    "x_dear": 0,
+    "x_silver": 0,
+    "x_abs_dev": 0
+   }
+  }
+ },
+ "bas_rev_US_comex": {
+  "target": "bas_rev",
+  "market": "US",
+  "pool": "comex",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "f1_abs_z": 0,
+    "f1_n_absz_gt2_5": -1,
+    "s_z_mean5": -1,
+    "s_z_slope5": 1,
+    "x_recent_close": 1,
+    "x_dear": 0,
+    "x_silver": 0,
+    "x_abs_dev": 0
+   }
+  }
+ },
+ "lp_rev_IN_metals": {
+  "target": "lp_rev",
+  "market": "IN",
+  "pool": "metals",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "f1_abs_z": 0,
+    "f1_n_absz_gt2_5": -1,
+    "s_z_mean5": -1,
+    "s_z_slope5": 1,
+    "x_recent_close": 1,
+    "x_dear": 0,
+    "x_silver": 0,
+    "x_abs_dev": 0
+   }
+  }
+ },
+ "rev_IN_core": {
+  "target": "rev",
+  "market": "IN",
+  "pool": "core",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1
+   }
+  },
+  "trees": {
+   "day_weight": 0.5,
+   "seeds": 3,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1
+   },
+   "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 2,
+    "min_data_in_leaf": 200,
+    "lambda_l2": 100.0,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.9,
+    "rounds": 250
+   }
+  },
+  "families": {
+   "how long the gap has lasted": [
+    "x_age",
+    "x_ar20",
+    "x_cross20"
+   ],
+   "what happened today": [
+    "x_jump_share",
+    "x_touch1"
+   ],
+   "other funds": [
+    "x_peer_wide",
+    "x_mkt_absdev20"
+   ],
+   "price of the metal in India": [
+    "s_lp_z"
+   ]
+  },
+  "change": {
+   "bins": 10,
+   "smooth": 50.0
+  }
+ },
+ "rev_IN_other": {
+  "target": "rev",
+  "market": "IN",
+  "pool": "other",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1
+   }
+  },
+  "trees": {
+   "day_weight": 0.5,
+   "seeds": 3,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1
+   },
+   "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 2,
+    "min_data_in_leaf": 200,
+    "lambda_l2": 100.0,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.9,
+    "rounds": 250
+   }
+  },
+  "families": {
+   "how long the gap has lasted": [
+    "x_age",
+    "x_ar20",
+    "x_cross20"
+   ],
+   "what happened today": [
+    "x_jump_share",
+    "x_touch1"
+   ],
+   "other funds": [
+    "x_peer_wide",
+    "x_mkt_absdev20"
+   ]
+  },
+  "change": {
+   "bins": 10,
+   "smooth": 50.0
+  }
+ },
+ "rev_US_core": {
+  "target": "rev",
+  "market": "US",
+  "pool": "core",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1,
+    "x_noise_ratio": -1,
+    "x_touch5": 1,
+    "x_ar60": -1,
+    "x_recent_close": 1
+   }
+  },
+  "trees": {
+   "day_weight": 0.5,
+   "seeds": 3,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1,
+    "x_noise_ratio": -1,
+    "x_touch5": 1,
+    "x_ar60": -1,
+    "x_recent_close": 1
+   },
+   "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 2,
+    "min_data_in_leaf": 200,
+    "lambda_l2": 100.0,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.9,
+    "rounds": 250
+   }
+  },
+  "families": {
+   "how long the gap has lasted": [
+    "x_age",
+    "x_ar20",
+    "x_cross20",
+    "x_ar60",
+    "x_recent_close"
+   ],
+   "what happened today": [
+    "x_jump_share",
+    "x_touch1",
+    "x_touch5",
+    "x_noise_ratio"
+   ],
+   "other funds": [
+    "x_peer_wide",
+    "x_mkt_absdev20"
+   ],
+   "price of the metal in India": [
+    "s_lp_z"
+   ]
+  },
+  "change": {
+   "bins": 10,
+   "smooth": 50.0
+  }
+ },
+ "rev_US_other": {
+  "target": "rev",
+  "market": "US",
+  "pool": "other",
+  "card": {
+   "l2": 50.0,
+   "day_weight": 0.5,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1,
+    "x_noise_ratio": -1,
+    "x_touch5": 1,
+    "x_ar60": -1,
+    "x_recent_close": 1
+   }
+  },
+  "trees": {
+   "day_weight": 0.5,
+   "seeds": 3,
+   "signals": {
+    "x_age": -1,
+    "x_ar20": -1,
+    "x_cross20": 1,
+    "x_jump_share": 1,
+    "x_touch1": 1,
+    "x_peer_wide": -1,
+    "x_mkt_absdev20": -1,
+    "s_lp_z": -1,
+    "x_noise_ratio": -1,
+    "x_touch5": 1,
+    "x_ar60": -1,
+    "x_recent_close": 1
+   },
+   "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 2,
+    "min_data_in_leaf": 200,
+    "lambda_l2": 100.0,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.9,
+    "rounds": 250
+   }
+  },
+  "families": {
+   "how long the gap has lasted": [
+    "x_age",
+    "x_ar20",
+    "x_cross20",
+    "x_ar60",
+    "x_recent_close"
+   ],
+   "what happened today": [
+    "x_jump_share",
+    "x_touch1",
+    "x_touch5",
+    "x_noise_ratio"
+   ],
+   "other funds": [
+    "x_peer_wide",
+    "x_mkt_absdev20"
+   ],
+   "price of the metal in India": [
+    "s_lp_z"
+   ]
+  },
+  "change": {
+   "bins": 10,
+   "smooth": 50.0
+  }
+ },
+ "y_IN_all": {
+  "target": "y",
+  "market": "IN",
+  "pool": "all",
+  "card": {
+   "l2": 20.0,
+   "min_share": 0.02,
+   "signals": {
+    "x_dist_max5": 1,
+    "x_dist": 1,
+    "x_dist_max60": 1,
+    "f4_edge_spread21_z": 1,
+    "f12_gvz_z": 1,
+    "f8_us_credit_chg20": 1,
+    "s_lp_z": 1,
+    "s_ret_px5": -1
+   }
+  },
+  "trees": {
+   "seeds": 2,
+   "signals": {
+    "x_dist_max5": 1,
+    "x_dist": 1,
+    "x_dist_max60": 1,
+    "x_big_step20": 1,
+    "f12_gvz_z": 1,
+    "f8_global_vix_z": 1,
+    "f4_edge_spread21_z": 1
+   },
+   "params": {
+    "learning_rate": 0.02,
+    "num_leaves": 2,
+    "min_data_in_leaf": 300,
+    "lambda_l2": 5.0,
+    "feature_fraction": 0.4,
+    "bagging_fraction": 0.7,
+    "rounds": 400
+   }
+  },
+  "families": {
+   "how near the limit": [
+    "x_dist_max5",
+    "x_dist",
+    "x_dist_max60"
+   ],
+   "trading costs of the fund": [
+    "f4_edge_spread21_z"
+   ],
+   "stress in world markets": [
+    "f12_gvz_z",
+    "f8_us_credit_chg20"
+   ],
+   "price of the metal in India": [
+    "s_lp_z"
+   ],
+   "last days": [
+    "s_ret_px5"
+   ]
+  }
+ },
+ "y_US_all": {
+  "target": "y",
+  "market": "US",
+  "pool": "all",
+  "card": {
+   "l2": 20.0,
+   "min_share": 0.02,
+   "signals": {
+    "x_dist_max5": 1,
+    "x_dist": 1,
+    "x_dist_max60": 1,
+    "x_big_step20": 1,
+    "f12_gvz_z": 1,
+    "f8_global_vix_z": 1
+   }
+  },
+  "trees": {
+   "seeds": 2,
+   "signals": {
+    "x_dist_max5": 1,
+    "x_dist": 1,
+    "x_dist_max60": 1,
+    "x_big_step20": 1,
+    "f12_gvz_z": 1,
+    "f8_global_vix_z": 1
+   },
+   "params": {
+    "learning_rate": 0.02,
+    "num_leaves": 2,
+    "min_data_in_leaf": 300,
+    "lambda_l2": 5.0,
+    "feature_fraction": 0.4,
+    "bagging_fraction": 0.7,
+    "rounds": 400
+   }
+  },
+  "families": {
+   "how near the limit": [
+    "x_dist_max5",
+    "x_dist",
+    "x_dist_max60"
+   ],
+   "stress in world markets": [
+    "f12_gvz_z",
+    "f8_global_vix_z"
+   ],
+   "last days": [
+    "x_big_step20"
+   ]
+  }
+ }
+}

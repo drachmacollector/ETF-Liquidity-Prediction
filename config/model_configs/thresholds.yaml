@@ -1,0 +1,12 @@
+# Alert levels for lasting breakdowns, set on the development out-of-fold forecasts of run 20261222-193050_models_dev so that
+# HIGH fires on at most 1 day per fund and quarter and WATCH on at most 1 day per fund and month. Forecast = chance that a
+# breakdown starts within h trading days.
+alert_levels:
+  IN:
+    h1: {WATCH: 0.01107, HIGH: 0.03162}
+    h3: {WATCH: 0.03349, HIGH: 0.08897}
+    h5: {WATCH: 0.05604, HIGH: 0.1468}
+  US:
+    h1: {WATCH: 0.00328, HIGH: 0.00879}
+    h3: {WATCH: 0.00972, HIGH: 0.02582}
+    h5: {WATCH: 0.01611, HIGH: 0.04218}

@@ -161,3 +161,11 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Found while checking: for a gold fund, always using futures gave nothing from 2021 to 2023. Using them only when quoted cheaper stayed positive (first look, D-053 proposed). A too rosy line in FINDINGS was corrected.
 - Not done: P17. P16 is IMPLEMENTED, not VERIFIED, until the user confirms.
 - Later: the user confirmed D-052 and D-053 and asked to keep improving until something useful works (D-054). The metal-or-futures idea was then tested in real prices (`esw.trading.carry.fund_switch`): strong from 2015, weak from 2021, less than the first look the user had seen. Added to Part A as H-FUND, new hash. **P16 VERIFIED.** Next: P17 in a new chat.
+
+## 2026-12-23 — P17 — session 4
+- Monitors run for 22 Dec; new daily monitor `metal_or_future` starts with the next run.
+- Gold: the old rule was weak because T-bills paid little in 2021 and because it looked at the wrong gap, too seldom, with prices hours apart. New daily rule: about 1.8% a year from 2015, 1.0% from 2021 (careful figures); main version 2.2 and 1.5.
+- Trades: prediction models dropped after two false positives; the dear-ETF rule stands at +76 bps for Rs 10 lakh, 21 trades, not proven.
+- Forecast cards by a helper, checked independently. No trees adopted. Alert levels in settings.
+- Evidence: runs `20261222-184245_study_money_rules`, `20261222-183654_study_gold_switch`, `20261222-193050_models_dev`; not to be used: `20261222-183654_study_money_rules`, `20261222-191932_models_dev` (failed).
+- Part B drafted; waiting for the user's approval. P17 is IMPLEMENTED, not VERIFIED.

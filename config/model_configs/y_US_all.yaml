@@ -1,0 +1,41 @@
+# Same question for US funds: six signals chosen by reasoning, no search of their own.
+target: y
+market: US
+pool: all
+card:
+  l2: 20.0
+  min_share: 0.02
+  signals:
+    x_dist_max5: 1
+    x_dist: 1
+    x_dist_max60: 1
+    x_big_step20: 1
+    f12_gvz_z: 1
+    f8_global_vix_z: 1
+trees:
+  seeds: 2
+  signals:
+    x_dist_max5: 1
+    x_dist: 1
+    x_dist_max60: 1
+    x_big_step20: 1
+    f12_gvz_z: 1
+    f8_global_vix_z: 1
+  params:
+    learning_rate: 0.02
+    num_leaves: 2
+    min_data_in_leaf: 300
+    lambda_l2: 5.0
+    feature_fraction: 0.4
+    bagging_fraction: 0.7
+    rounds: 400
+families:
+  how near the limit:
+  - x_dist_max5
+  - x_dist
+  - x_dist_max60
+  stress in world markets:
+  - f12_gvz_z
+  - f8_global_vix_z
+  last days:
+  - x_big_step20

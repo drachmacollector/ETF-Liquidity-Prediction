@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-22 — **P16 VERIFIED.** Harness, simple methods and pre-registration Part A v2 are done and confirmed by the user. Lead idea: gold, metal or futures? Second: small Indian orders on gaps of 2% or more.
+**Last updated:** 2026-12-23 — **P17 IMPLEMENTED.** New daily gold rule (metal or futures), dear-ETF trade, buyer savings, forecast cards. Part B is drafted.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P17, not started.
-**Waiting on user:** nothing now. Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Current phase:** P17, waiting for approval of Part B.
+**Waiting on user:** approval of Part B and of the changes to H-FUND, H-TRADE and H-SELECT (`config/pre_registration_part_b_draft.md`, D-055, D-056). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -30,7 +30,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P14](walkthroughs/P14_walkthrough.md) | [P14](acceptance/P14_acceptance.md) | | D-048, D-050; all 16 data gates pass |
 | P15 | Features v2: basis, macro, positioning; feature evidence | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P15](walkthroughs/P15_walkthrough.md) | [P15](acceptance/P15_acceptance.md) | | D-049; 131 features; evidence report refreshed in P17 |
 | P16 | Evaluation and trading harness v2; pre-registration A v2 | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P16](walkthroughs/P16_walkthrough.md) | [P16](acceptance/P16_acceptance.md) | | D-052 to D-054 |
-| P17 | Models: scorecard primary, challenger; thresholds; Part B | NOT_STARTED | | | | | | | |
+| P17 | Models: scorecard primary, challenger; thresholds; Part B | IMPLEMENTED | 2026-12-22 | 2026-12-23 | | [P17](walkthroughs/P17_walkthrough.md) | [P17](acceptance/P17_acceptance.md) | Approval of Part B | D-055 to D-057 |
 | P18 | Explainability: reasons, tags, analogues, narratives | NOT_STARTED | | | | | | | Requests MI-11 |
 | P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | NOT_STARTED | | | | | | | Hard gate: MI-11 |
 | P20 | Trading-signal backtest and business value | NOT_STARTED | | | | | | | |

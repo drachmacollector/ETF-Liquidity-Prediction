@@ -2,25 +2,26 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
+**P17 is finished except for one thing: the user's approval of Part B.** If it was given after this file was written, freeze it first: `esw prereg-b --models-run 20261222-193050_models_dev --approval "..."`, record the hash as D-P17-PREREG-B, point the P16 acceptance test at the newest hash, run the tests, and set P17 to VERIFIED.
+
 ```
-Continue the ETF Arbitrage-Stress project in this repository at phase P17. P00 to P16 are verified.
+Continue the ETF Arbitrage-Stress project in this repository at phase P18. P00 to P16 are verified; for P17 see records/STATUS.md.
 
-Read first, in this order: CLAUDE.md, records/STATUS.md, records/FINDINGS.md, records/walkthroughs/P16_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-034, D-039, D-040 and D-052 to D-054 in records/DECISIONS.md, docs/stakeholder/, config/pre_registration.md, reports/trading/carry_dev.md, then docs/technical/phases/P17_*.md. Then tell me in a few plain lines what you understand and how you will start.
+Read first, in this order: CLAUDE.md, records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, records/walkthroughs/P17_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-052 to D-057 in records/DECISIONS.md, config/pre_registration.md (and config/pre_registration_part_b_draft.md if it still exists), reports/trading/gold_switch_dev.md, reports/trading/money_rules_dev.md, reports/models/model_dev_report_v2.md, then docs/technical/phases/P18_*.md. Then tell me in a few plain lines what you understand and how you will start.
 
-Goal of this chat: complete P17, money first.
-1. Gold, metal or futures (F28, H-FUND)? It earned 1.75% a year from 2015 but only 0.2% from 2021. Find out why recent years are weak and whether a better rule fixes it (when to enter and leave, how much to switch, futures price against metal at the switch, cheaper roll days, real trading cost of the roll). End with one clear signal per contract: hold metal or futures, and the expected saving in rupees.
-2. Trades (F22): a model that predicts the gain before trading costs, subtracts the cost known that day and trades only when enough is left. It must beat "gaps of 2% or more" (+43 bps) and "expected gain above known cost" (+19 bps). Look hard for a version that also works at Rs 10 lakh, for example only the cheapest funds.
-3. The forecasts I promised the panel: will the gap close in 1, 3 or 5 days, and is a lasting breakdown coming? Marks to beat: Part A, section A5.
-4. Savings for buyers: cheapest fund today (F6) and wait when it is dear (F24).
+Goal of this chat: complete P18, so that every signal explains itself.
+1. For each of the three outputs (metal or futures, dear ETF, will the gap close / is a breakdown coming): the signal, the reasons in plain words, what it earned or how often it was right before, and the main risk.
+2. The closest past case for each signal.
+3. Root-cause tags checked against the incident list, as Part A says (H-EXPL).
+4. Prepare MI-11, my sign-off for opening the held-out years. Offer me to open them in two parts (D-054) and explain in plain words what I would gain and lose.
 
 What to know:
-- The goal is a way to make or save money, as close as possible to what I presented and what the panel asked. On development years you may change rules, periods, models and design freely and test again, as often as needed (D-054). Log every trial, because the best of many trials looks better than it is.
-- Development data only: US to 2019, India to 2023. The later years are opened once, after my sign-off (MI-11). Before that, offer me to open them in two parts (D-054).
-- Test every money idea in real traded prices before telling me a figure. First looks have been too rosy twice.
+- Results to plan with (F29 to F38): gold rule about 1.8% a year from 2015 and 1.0% from 2021; dear-ETF trade +76 bps at Rs 10 lakh on 21 trades, not proven; the forecasts beat simple methods clearly up to 2020 and a little from 2021.
+- The biggest open question is what trading really costs (F35). If I can get a broker's order book for the MCX gold spread in a contract-change week, or bullion dealer quotes, use them.
+- Development data only: US to 2019, India to 2023, until I sign MI-11. After Part B is frozen, rules and models do not change without a logged reason, a new hash and my approval.
 - Explain everything in plain words with rupee examples; no statistics terms in questions to me.
-- Do not spend effort on: US premium trades, pairs of ETFs, one-day futures mispricing, oil and gas forecasts.
-- Run `esw monitors` at the start and commit outputs/forward_log.
+- Run `esw monitors` at the start and commit outputs/forward_log. It now also logs the metal-or-future signal.
 - Mirae cannot be asked for data until after my second presentation. I can download files by hand if a site blocks you.
 
-How to work: small clear updates, regular commits, keep records/FINDINGS.md current, use subagents to save time, split slow jobs into parallel parts (16 GB of memory: at most 6 workers with 2 threads each). Ask before freezing Part B. Stop at a verified phase and update records/HANDOFF.md.
+How to work: small clear updates, regular commits, keep records/FINDINGS.md current, use subagents to save time, at most 6 workers with 2 threads each (16 GB of memory). Stop at a verified phase and update records/HANDOFF.md.
 ```

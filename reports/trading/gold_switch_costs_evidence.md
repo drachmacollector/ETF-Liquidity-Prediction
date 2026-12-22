@@ -81,7 +81,7 @@ Delivery is cheap for a few days and dear for storage. It could avoid the dealer
 | Item | Figure | Year | Source | How sure |
 |---|---|---|---|---|
 | SEBI permission | Central government securities count as cash equivalents, 10% haircut, no limit | 1 Oct 2015 | [SEBI circular](https://www.sebi.gov.in/sebi_data/attachdocs/1443700933819.pdf) | High |
-| MCX practice then | Cash equivalents listed: bank guarantees and fixed deposits only | Sept 2016 | [MCX/C&S/328/2016, broker copy](https://www.ventura1.com/Commodity/Circular/636108261532073530_Circular%20328-2016.pdf) | High. One form in it does mention treasury bills |
+| MCX practice then | Cash equivalents listed: bank sureties and fixed deposits only | Sept 2016 | [MCX/C&S/328/2016, broker copy](https://www.ventura1.com/Commodity/Circular/636108261532073530_Circular%20328-2016.pdf) | High. One form in it does mention treasury bills |
 | Haircut cut to 2% | T-bills and liquid government bonds under 3 years | 21 Feb 2019 | [SEBI circular](https://www.sebi.gov.in/sebi_data/attachdocs/feb-2019/1550749495553.pdf) | High. SEBI's 2023 commodity circular still prints 10% |
 | In use at MCX's clearing house | Government securities counted in members' collateral | Feb 2022 | [MCXCCL/088/2022, broker copy](https://www.ventura1.com/Commodity/Circular/637807729604795807_circular---088--2022.pdf) | High. Start date not found |
 

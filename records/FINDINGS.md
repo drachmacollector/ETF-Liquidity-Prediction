@@ -4,7 +4,7 @@ The project's story in plain language, for new sessions and for the final presen
 
 *Model estimate for internal research. Not investment advice.*
 
-## 1. Where things stand (23 Dec 2026, during P17)
+## 1. Where things stand (23 Dec 2026, end of P17)
 
 1. **ETF price gaps are real and do close**, but how, and whether anyone can earn from it, differs a lot by market.
 2. **US commodity ETFs:** big gaps are mostly a clock effect. Nothing left to earn a day later.
@@ -13,7 +13,8 @@ The project's story in plain language, for new sessions and for the final presen
 5. **Who can use it.** A gold ETF may hold up to half its assets in gold futures and pays no tax. Tax takes most of the gain from a person in the 30% bracket.
 6. **The metal-or-future rule was improved and now works in recent years too (F29).** Compare the future with metal every day, T-bill interest included; change only when the gap pays for the way in and out. Plan with about 1.8% a year from 2015 and 1.0% from 2021 on the money that may switch (the old rule had 0.2% from 2021). On a fund of Rs 1,000 crore with half able to switch, 1.0% is about Rs 5 crore a year. Costs are assumptions, and only later years can confirm it.
 7. **Small trades (F31):** only one side is worth it: the ETF you hold is at least 2% dearer than usual, so sell it, buy the future and keep the cash in T-bills. About +76 bps a trade at Rs 10 lakh (-8 to 160), only about two to three chances a year. Not proven.
-8. **Other clear uses:** telling a buyer which gold ETF is cheapest today (F6), warning a buyer to wait when the ETF is dear (F24), and explaining why India moved differently from the world (F12).
+8. **The forecasts promised to the panel work (F36, F37):** a points card anyone can fill in by hand says how likely a gap is to close in 1, 3 or 5 days, and warns of lasting breakdowns. Clearly better than simple methods up to 2020, a little better or equal from 2021.
+9. **Other clear uses:** telling a buyer which gold ETF is cheapest today (F6), warning a buyer to wait when the ETF is dear (F24), and explaining why India moved differently from the world (F12).
 
 ## 2. Results so far
 
@@ -48,6 +49,9 @@ The project's story in plain language, for new sessions and for the final presen
 | F33 | Models that predict the gain of a trade from several signals | First looks of +87 and +166 bps collapsed when the fit changed slightly or the right contract was used | `reports/models/trials_money.csv` | Dropped (negative) |
 | F34 | Buyers, one-year view | Cheapest fund of the day (premium plus trading cost) instead of GOLDBEES: Rs 655 per Rs 1 lakh, Rs 250 from 2021. Waiting 5 days when 2% dear: Rs 545, but gold's own move is four times larger | `money_rules_dev.md` §3, §4 | Stands; extends F6 and F24 |
 | F35 | What it costs to trade gold futures and metal | No official spread for MCX gold exists in public. Best guess 1 to 6 bps a leg for small orders, 3 to 10 for large ones, 5 to 25 for metal. Custody and insurance cost a big fund 6 to 8 bps a year | `reports/trading/gold_switch_costs_evidence.md` | Open: ask a broker and a dealer |
+| F36 | Which unusual gaps close? A points card, India gold and silver | Against the best simple method (PR-AUC, 1 is perfect): 1 day 0.51 against 0.37, 3 days 0.72 against 0.60, 5 days 0.80 against 0.70. Clear on the tuning years; on 2021 to 2023 only 0.75 against 0.70 for 5 days, with 0 inside the range. When it says 70% or more, 82% closed; below 30%, 24% | `esw models dev`, `reports/models/model_dev_report_v2.md` | Best forecast of the project. Mostly tells calm from stressed times; 1,374 settings were tried |
+| F37 | Is a lasting breakdown coming? India | At one alert day per fund and quarter the card warned of 66 of 141 breakdowns, about 3 days ahead; the simple method of 37. On 2021 to 2023 both warned of 15 of 22 | same | Better on the whole, not confirmed in recent years: show both |
+| F38 | Does the closing forecast pick better trades? | No: on the dear-ETF trades with a forecast, those with the highest chance to close earned least at Rs 1 lakh (39 bps against 212 for the lowest) | `notebooks/p17_exploration/forecast_checks.py` | Stands (negative); confirms F16: closing is not earning |
 | F22 | Simple trading rules, tested year by year on unseen later years (India, ETF against future, up to 20 days) | Rs 1 lakh: every gap +3 (-25 to 27); gaps of 200 bps or more +43 (10 to 75), 133 trades; dear side alone +67 (31 to 99). Rs 10 lakh: all lose except "expected gain above known cost" at +19 (-16 to 52) | `reports/evaluation/baselines_dev_v2.md` §2 | Stands. The 200 bps limit was chosen on these years, so it still needs the held-out test |
 | F23 | The rule-based points score | Ranks closing gaps a little (AUC 0.58) but does not pick better trades: -7 bps against +3 for trading everything | same | Stands (negative) |
 | F24 | A buyer who waits when an Indian metal ETF is unusually dear | Avoids +52 bps of premium in 5 days (11 to 82) and +101 in 20 days (27 to 158); 68% and 75% of cases. The gold price can move meanwhile | same | Stands |
@@ -106,6 +110,8 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 |---|---|
 | "Can I make money from this?" | Yes, still to be confirmed on held-out years. For a gold fund: a daily signal, metal or futures, worth about 1 to 2% a year on the half that may switch (F29). For a holder: sell an ETF that is 2% dear and buy the future, about 0.8% a trade, a few times a year (F31) |
 | Where does it work? | Not in US commodity premiums (clock effect). Indian gold is where gaps last and pay |
+| Will the premium come down? | A chance for 1, 3 and 5 days with the reasons in points. Said 70% or more: 82% came down. Said below 30%: 24% (F36) |
+| Why not a rule-based score? | It is one: signals in groups, points per group, no black box. Decision trees were tried and never did better |
 | Contra trade with futures | Built and tested with NSE's measured trading costs |
 | Who benefits? | Buyers first (cheapest fund), then holders, in small sizes |
 | Why did India move differently from the world? | The breakdown (world price, rupee, duty, Indian premium, ETF) adds up exactly; eight worked examples, best one 2013: world -27%, GOLDBEES -6% |
@@ -120,5 +126,5 @@ Caution before any use outside internal research: IBJA asks users of its prices 
 - Silver (F10): owning the metal and selling the future earned about 1% a year above T-bills after costs, with a wide range; SILVERBEES has under two years of data. Not conclusive.
 - F11: the rules allow a gold ETF to hold 50% in futures, but HDFC says it will do so only rarely. Would SEBI and Mirae's compliance accept it as a steady policy? What does a contract change really cost at size? To ask Mirae after the second presentation.
 - Costs on days with a large premium and for orders above Rs 1 lakh (I-011).
-- Does a model that weighs expected gain against known cost turn F4 positive at a useful size? The simplest version does at Rs 10 lakh (+19 bps), but its range includes zero (F22).
+- What do a futures contract change and a metal sale really cost at size (F35)? This decides whether F29 is worth 1% or nothing in recent years. A broker's order book in one contract-change week and two dealer quotes would settle it.
 - Everything here must still be confirmed on the held-out years (US from 2020, India from 2024).

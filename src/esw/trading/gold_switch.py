@@ -190,6 +190,8 @@ def pick_by_past(yearly: pd.DataFrame, first: int) -> pd.DataFrame:
 
 
 __all__ = [
+    "cost_rule",
+    "first_live",
     "Costs",
     "Market",
     "Rule",

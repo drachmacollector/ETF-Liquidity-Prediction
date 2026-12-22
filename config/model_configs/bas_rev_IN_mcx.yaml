@@ -1,0 +1,16 @@
+# MCX future against fair value: does half the gap close? One card, no tuning.
+target: bas_rev
+market: IN
+pool: mcx
+card:
+  l2: 50.0
+  day_weight: 0.5
+  signals:
+    f1_abs_z: 0
+    f1_n_absz_gt2_5: -1
+    s_z_mean5: -1
+    s_z_slope5: 1
+    x_recent_close: 1
+    x_dear: 0
+    x_silver: 0
+    x_abs_dev: 0

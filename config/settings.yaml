@@ -67,9 +67,10 @@ params_v2:                    # draft, frozen at P16 (System Specification §4.2
   US_BORROW_BPS: 50           # §4.19.2 borrow fee for short US ETF legs, bps per year
   INDIA_DEV_END: 2023-12-31         # §4.22 last date of the Indian development period  (D-028, frozen now)
   INDIA_LOCKBOX_START: 2024-01-01   # §4.22 first date of the Indian lockbox            (D-028, frozen now)
-  THR_SIG: {1: null, 3: null, 5: null}     # signal thresholds per horizon; set in P17
-  THR_WATCH: {1: null, 3: null, 5: null}   # breakdown WATCH per horizon; set in P17
-  THR_HIGH: {1: null, 3: null, 5: null}    # breakdown HIGH per horizon; set in P17
+  THR_SIG: {1: null, 3: null, 5: null}     # not used: the closing forecast does not pick better trades (P17, D-056)
+  # breakdown alert levels per horizon, from the alert budgets on the development years (P17; config/model_configs/thresholds.yaml)
+  THR_WATCH: {IN: {1: 0.01107, 3: 0.03349, 5: 0.05604}, US: {1: 0.00328, 3: 0.00972, 5: 0.01611}}
+  THR_HIGH: {IN: {1: 0.03162, 3: 0.08897, 5: 0.1468}, US: {1: 0.00879, 3: 0.02582, 5: 0.04218}}
 
 sensitivity_grid:             # §4.13, used in P09 (labels) and P14 (evaluation)
   ABS_FLOOR_BPS: [100, 200, 300]

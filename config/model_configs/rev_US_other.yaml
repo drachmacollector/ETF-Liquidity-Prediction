@@ -1,0 +1,64 @@
+# Same question, US funds. The compact Indian card plus four signals, best of 3 cards on the tuning years 2010-2016.
+target: rev
+market: US
+pool: other
+card:
+  l2: 50.0
+  day_weight: 0.5
+  signals:
+    x_age: -1
+    x_ar20: -1
+    x_cross20: 1
+    x_jump_share: 1
+    x_touch1: 1
+    x_peer_wide: -1
+    x_mkt_absdev20: -1
+    s_lp_z: -1
+    x_noise_ratio: -1
+    x_touch5: 1
+    x_ar60: -1
+    x_recent_close: 1
+trees:
+  day_weight: 0.5
+  seeds: 3
+  signals:
+    x_age: -1
+    x_ar20: -1
+    x_cross20: 1
+    x_jump_share: 1
+    x_touch1: 1
+    x_peer_wide: -1
+    x_mkt_absdev20: -1
+    s_lp_z: -1
+    x_noise_ratio: -1
+    x_touch5: 1
+    x_ar60: -1
+    x_recent_close: 1
+  params:
+    learning_rate: 0.05
+    num_leaves: 2
+    min_data_in_leaf: 200
+    lambda_l2: 100.0
+    feature_fraction: 0.8
+    bagging_fraction: 0.9
+    rounds: 250
+families:
+  how long the gap has lasted:
+  - x_age
+  - x_ar20
+  - x_cross20
+  - x_ar60
+  - x_recent_close
+  what happened today:
+  - x_jump_share
+  - x_touch1
+  - x_touch5
+  - x_noise_ratio
+  other funds:
+  - x_peer_wide
+  - x_mkt_absdev20
+  price of the metal in India:
+  - s_lp_z
+change:
+  bins: 10
+  smooth: 50.0

@@ -1,0 +1,10 @@
+target,market,pool,family,used,horizon_order_fixed,last_date
+y,IN,all,y_IN_all,card,0,2023-12-21
+y,US,all,y_US_all,card,0,2019-12-23
+bas_rev,IN,mcx,bas_rev_IN_mcx,card,0,2023-12-08
+bas_rev,US,comex,bas_rev_US_comex,card,0,2019-12-13
+lp_rev,IN,metals,lp_rev_IN_metals,card,0,2023-10-17
+rev,IN,core,rev_IN_core,card,0,2023-12-26
+rev,IN,other,rev_IN_other,card,0,2023-12-28
+rev,US,core,rev_US_core,card,0,2019-12-30
+rev,US,other,rev_US_other,card,0,2019-12-30
