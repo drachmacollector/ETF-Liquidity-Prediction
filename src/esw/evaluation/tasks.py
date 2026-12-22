@@ -133,6 +133,7 @@ def state_features(x: pd.DataFrame, z: str = "z") -> pd.DataFrame:
 @_cached
 def _etf_frame(market: str, settings: Settings) -> pd.DataFrame:
     t = _read(settings, "labels/targets_v2", filters=[("market", "==", market)])
+    t = t.drop(columns=[c for c in t if c.startswith(("rev_full_adj", "dprem_adj"))])  # not used here
     f = _read(
         settings, f"features/features_{market.lower()}",
         ["instrument_id", "date", "asset_class", *B3_FEATURES, "f11_backw_run", "f6_lp_z"],

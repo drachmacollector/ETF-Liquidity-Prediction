@@ -30,6 +30,8 @@ runs/*/predictions.parquet
 runs/*/oof_*.parquet
 runs/*/*.pkl
 runs/*/models/
+runs/*/oof/
+runs/*/trade_book.parquet
 
 # Logs
 logs/

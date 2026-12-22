@@ -1,2 +1,4 @@
 # Hashed documents: keep the exact bytes (no end-of-line conversion), so recorded SHA-256 values stay valid
 config/pre_registration.md -text
+config/archive/pre_registration_v1_partA.md -text
+config/b_rule_annex.md text eol=lf

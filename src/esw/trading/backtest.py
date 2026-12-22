@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from esw.config import Settings, get_settings
-from esw.evaluation.bootstrap import bootstrap, ci
+from esw.evaluation.bootstrap import ci, mean_boot
 from esw.evaluation.dataset import assert_no_lockbox, dev_end
 from esw.trading.trades import NOTIONAL, TradeData, trade_path
 
@@ -83,30 +83,29 @@ def mean_ci(x: pd.Series, dates: pd.Series, n_rep: int, seed: int) -> tuple[floa
     """Month-block bootstrap 95% interval of the mean, blocks = calendar month of the signal."""
     if x.empty:
         return float("nan"), float("nan")
-    v = x.to_numpy(float)
     months = pd.Series(pd.DatetimeIndex(dates).to_period("M").astype(str))
-
-    def stat(w: np.ndarray) -> float:
-        return float((w * v).sum() / w.sum()) if w.sum() else float("nan")
-
-    return ci(bootstrap(stat, months, n_rep, seed))
+    return ci(mean_boot(x.to_numpy(float), months, n_rep, seed)[:, 0])
 
 
 def _daily(tr: pd.DataFrame, data: Mapping[str, TradeData], days: pd.DatetimeIndex) -> pd.DataFrame:
     """Daily P&L summed over positions; a trade without market data is booked at its exit."""
     pnl = pd.DataFrame(0.0, index=days, columns=["gross_bps", "net_bps"])
     opened = np.zeros(len(days) + 1)
-    for o in tr.itertuples(index=False):
-        if o.key in data:
-            p = trade_path(data[o.key], o).set_index("date")
-        else:
-            p = pd.DataFrame({"gross_bps": [o.gross_bps], "net_bps": [o.net_bps]}, index=[o.exit_date])
+    first, last = days.get_indexer(tr["entry_date"]), days.get_indexer(tr["exit_date"])
+    if (first < 0).any() or (last < 0).any():
+        raise ValueError("`days` does not cover every day of the traded positions")
+    np.add.at(opened, first, 1)  # held from the entry close to the exit close
+    np.add.at(opened, last, -1)
+    known = tr["key"].isin(list(data)).to_numpy(bool)
+    values = pnl.to_numpy(copy=True)
+    np.add.at(values, last[~known], tr.loc[~known, ["gross_bps", "net_bps"]].to_numpy(float))
+    for o in tr[known].itertuples(index=False):
+        p = trade_path(data[o.key], o).set_index("date")
         at = days.get_indexer(p.index)
         if (at < 0).any():
             raise ValueError("`days` does not cover every day of the traded positions")
-        pnl.iloc[at] += p.to_numpy()
-        opened[days.get_loc(o.entry_date)] += 1  # held from the entry close to the exit close
-        opened[days.get_loc(o.exit_date)] -= 1
+        values[at] += p.to_numpy()
+    pnl[:] = values
     pnl["open_positions"] = np.cumsum(opened)[:-1].round().astype(int)
     pnl["equity_bps"] = pnl["net_bps"].cumsum()
     return pnl.rename_axis("date").reset_index()

@@ -59,12 +59,15 @@ def ranking_boot(y, p, months, n_rep: int, seed: int) -> tuple[np.ndarray, np.nd
     cell = down * m + codes
     pos = np.bincount(cell, y, k * m).reshape(k, m)
     neg = np.bincount(cell, 1 - y, k * m).reshape(k, m)
-    tp, fp = counts @ pos.T, counts @ neg.T
-    ctp, cfp = np.cumsum(tp, 1), np.cumsum(fp, 1)
-    n1, n0 = ctp[:, -1], cfp[:, -1]
-    with np.errstate(divide="ignore", invalid="ignore"):
-        ap = (tp * ctp / np.maximum(ctp + cfp, 1e-300)).sum(1) / n1
-        auc = (fp * (ctp - tp / 2)).sum(1) / (n1 * n0)
+    ap, auc = np.empty(n_rep), np.empty(n_rep)
+    for a in range(0, n_rep, 200):  # in slices, to keep memory small
+        c = counts[a : a + 200]
+        tp, fp = c @ pos.T, c @ neg.T
+        ctp, cfp = np.cumsum(tp, 1), np.cumsum(fp, 1)
+        n1, n0 = ctp[:, -1], cfp[:, -1]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ap[a : a + 200] = (tp * ctp / np.maximum(ctp + cfp, 1e-300)).sum(1) / n1
+            auc[a : a + 200] = (fp * (ctp - tp / 2)).sum(1) / (n1 * n0)
     return ap, auc
 
 

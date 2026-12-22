@@ -335,3 +335,23 @@ def test_cached_charges_equal_the_itemised_ones():
             assert cm.turnover_bps("IN", kind, itype, side, d[::-1]).tolist() == pytest.approx(
                 slow[::-1].tolist()
             )
+
+
+def test_known_cost_uses_nothing_after_the_signal(costs):
+    """P16: gain minus trading cost is the net result, and the cost stated on day t ignores later spreads and prices."""
+    d = pd.bdate_range("2023-06-05", periods=12)
+    roll = np.zeros(12, bool)
+    roll[3] = True  # scheduled inside the longest window (entry day 1, exit day 6 at the latest)
+    spread = np.full(12, 16.0)
+    etf = np.full(12, 100.0)
+    a = outcome(make("T-RICH", "IN", d, np.full(12, 200.0), etf, 200.0, etf_spread=spread, roll=roll), costs)
+    trading = a.entry_cost_bps + a.exit_cost_bps + a.roll_cost_bps
+    assert a.gain_bps - trading == pytest.approx(a.net_bps)
+    assert a.known_cost_bps == pytest.approx(trading)  # prices unchanged, held to the end: exact
+    later_etf, later_spread = etf.copy(), spread.copy()
+    later_etf[1:] *= 1.3
+    later_spread[1:] = 400
+    b = outcome(make("T-RICH", "IN", d, np.full(12, 200.0), later_etf, 200.0, etf_spread=later_spread, roll=roll), costs)
+    assert b.known_cost_bps == pytest.approx(a.known_cost_bps)
+    c = outcome(make("T-RICH", "IN", d, np.full(12, 200.0), etf, 200.0, etf_spread=spread), costs)
+    assert c.known_cost_bps < a.known_cost_bps  # no roll scheduled

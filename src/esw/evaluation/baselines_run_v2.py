@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
 from esw.config import Settings, get_settings
 from esw.evaluation import events, metrics, splits, tasks
@@ -200,13 +201,14 @@ def best_baselines(scores: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- trades
-def load_trades(settings: Settings, market: str, period: str = "dev", frozen: bool = False) -> pd.DataFrame:
-    """Trade outcomes joined with the rule-based score of their signal day."""
+def load_trades(
+    settings: Settings, market: str, trades=None, period: str = "dev", frozen: bool = False
+) -> pd.DataFrame:
+    """Trade outcomes (all, or only the named `trades`) joined with the rule-based score of their signal day."""
     if period != "dev" and not frozen:
         raise LockboxError("trade outcomes after the development end need frozen=True")
-    o = pd.read_parquet(
-        settings.path("derived") / "labels" / "trade_outcomes.parquet", filters=[("market", "==", market)]
-    )
+    keep = [("market", "==", market)] + ([("trade", "in", list(trades))] if trades else [])
+    o = pd.read_parquet(settings.path("derived") / "labels" / "trade_outcomes.parquet", filters=keep)
     if not frozen:
         assert_no_lockbox(o, settings)
     o["key"] = o["trade"] + "|" + o["instrument_id"] + "|" + o["peer_id"].fillna(o["route"]).fillna("")
@@ -250,8 +252,7 @@ FAMILIES = {
 
 def run_trades(market: str, family: str, settings: Settings) -> tuple[pd.DataFrame, pd.DataFrame]:
     """All trade rules for one market and trade family: every order size, holding time and exit rule."""
-    o = load_trades(settings, market)
-    o = o[o["trade"].isin(FAMILIES[family])].reset_index(drop=True)
+    o = load_trades(settings, market, FAMILIES[family])
     o = o[tradable(o)]
     first = pd.Timestamp(f"{splits.MARKET_FOLDS[market][1][0]}-01-01")
     all_days = splits.market_days(market, settings)
@@ -299,6 +300,12 @@ def _trade_row(g: pd.DataFrame, settings: Settings) -> dict:
 
 
 # ---------------------------------------------------------------- run
+def _two_threads() -> None:
+    """Each worker process gets two compute threads; without a limit they slow each other down tenfold."""
+    global _LIMIT
+    _LIMIT = threadpool_limits(2)
+
+
 def run(settings: Settings | None, run_dir: Path) -> dict:
     """Runs everything in parallel and stores tables in `run_dir`."""
     settings = settings or get_settings()
@@ -311,7 +318,7 @@ def run(settings: Settings | None, run_dir: Path) -> dict:
         for f in FAMILIES
         if m == "IN" or f in ("ETF against future", "buyer waits")
     ]
-    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
+    with ProcessPoolExecutor(max_workers=WORKERS, initializer=_two_threads) as pool:
         ft = [pool.submit(run_trades, m, f, settings) for m, f in trade_jobs]
         # big tables first; one market after the other keeps each worker's cached tables useful
         order = sorted(jobs, key=lambda t: (not t.target.startswith("y"), t.source, t.market))

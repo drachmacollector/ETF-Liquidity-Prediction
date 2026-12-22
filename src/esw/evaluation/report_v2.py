@@ -1,4 +1,5 @@
-"""P16 T16.5: `reports/evaluation/baselines_dev_v2.md` from the tables of a baseline run."""
+"""P16 T16.5: `reports/evaluation/baselines_dev_v2.md` (what matters) and `baselines_dev_v2_all.md` (every target, horizon
+and metric) from the tables of a baseline run."""
 
 from __future__ import annotations
 
@@ -80,16 +81,21 @@ def trade_table(t: pd.DataFrame, **where) -> pd.DataFrame:
     return out.round(1)
 
 
+MAIN = ["rev", "rev_adj", "y", "lp_rev", "bas_rev"]
+
+
 def write_report(settings: Settings, run_dir: Path, out_dir: Path) -> Path:
     s, a, t, b = (pd.read_csv(run_dir / f"{k}.csv") for k in ("scores", "alerts", "trades", "best"))
     binary = s[~s["target"].str.startswith("d")]
+    main = binary[binary["target"].isin(MAIN) & binary["horizon"].eq(5) & binary["pool"].ne("nymex")]
+    changes = s[s["target"].eq("dprem_e") & s["horizon"].eq(5)]
     head = dict(hold_max=HEADLINE_HOLD, exit_exec_lag=HEADLINE_LAG, part="all")
     al = a[a["slice"].eq("all") & a["target"].eq("y") & a["horizon"].eq(5)]
     al = al[["market", "level", "model", "onsets", "warned", "recall", "low", "high", "median_lead"]]
     piv = b.pivot(
         index=["target", "market", "pool", "horizon"], columns="metric", values="best"
     ).reset_index()
-    piv = piv.sort_values(["target", "market", "pool", "horizon"])
+    piv = piv.sort_values(["target", "market", "pool", "horizon"]).fillna("")
     piv["pool"] = piv["pool"].map(POOLS)
     lag = t[t["part"].eq("all") & t["hold_max"].eq(HEADLINE_HOLD) & t["family"].eq("ETF against future")]
     lag = lag[lag["rule"].isin(["B-ALWAYS", "B-BIG"])].pivot(
@@ -100,13 +106,15 @@ def write_report(settings: Settings, run_dir: Path, out_dir: Path) -> Path:
         "sell one close later (proposed rule)",
     ]
     lag = lag.reset_index().replace({"size": SIZES})
+    wait = t[t["family"].eq("buyer waits") & t["part"].eq("all") & t["hold_max"].isin([5, HEADLINE_HOLD])]
     md = lambda x, f=".2f": x.to_markdown(index=False, floatfmt=f)  # noqa: E731
     lines = [
         "# Baselines on the development years (P16)",
         "",
         f"*{DISCLAIMER}* Run `{run_dir.name}`. US test years 2010 to 2019, Indian test years 2014 to 2023. Each year is "
         "predicted from earlier years of the same market only. Ranges are 95% intervals that resample whole months. No "
-        "held-out row was read. These are the simple methods the models of P17 have to beat.",
+        "held-out row was read. These are the simple methods the models of P17 have to beat. Every target, horizon and "
+        "measure: `baselines_dev_v2_all.md`.",
         "",
         "## 1. The simple methods",
         "",
@@ -121,24 +129,53 @@ def write_report(settings: Settings, run_dir: Path, out_dir: Path) -> Path:
         "| B-ALWAYS, B-BIG | Trade every unusual gap; trade gaps of 200 bps or more |",
         "| B-EDGE | Expects a gain from the size of the gap, fitted on past trades; trades if it exceeds the known cost |",
         "",
-        "## 2. Yes or no questions: how well are the days ranked?",
+        f"## 2. Trades, held up to {HEADLINE_HOLD} days",
         "",
-        "ROC-AUC: 0.50 is a coin toss, 1.00 is perfect. It does not depend on how common the event is, so markets can be "
-        "compared. Below 0.50 means that the method ranks the wrong way round in new years.",
+        "Basis points per trade, one trade at a time per fund, entry a day later, exit one close after half the gap has "
+        "closed. `low` and `high` belong to `after costs`. US costs are the lowest plausible ones.",
         "",
-        md(classification_table(binary)),
+        md(trade_table(t[t["family"].ne("buyer waits")], **head), ".1f"),
         "",
-        "## 3. The same with PR-AUC",
+        "Read with care: the 200 bps limit and the 20 days were chosen on these same years (P12, P14), so B-BIG is not "
+        "an independent test. B-EDGE and B-RULE are.",
         "",
-        "PR-AUC has to be compared with the share of days on which the event happens (`rate`).",
+        "### Indian funds against the future, by metal and side (Rs 1 lakh)",
         "",
-        md(classification_table(binary, "pr_auc")),
+        md(trade_table(t[t["part"].ne("all")], market="IN", family="ETF against future", size="small_1L",
+                       hold_max=HEADLINE_HOLD, exit_exec_lag=HEADLINE_LAG), ".1f"),
         "",
-        "## 4. By how much does the gap change?",
+        "### By longest holding time (Rs 1 lakh)",
+        "",
+        md(trade_table(t, market="IN", family="ETF against future", size="small_1L", part="all",
+                       exit_exec_lag=HEADLINE_LAG), ".1f"),
+        "",
+        "### What the exit rule changes (D-040)",
+        "",
+        "Average after costs in bps. The planned rule sells at a close whose NAV is published only that night.",
+        "",
+        md(lag, ".1f"),
+        "",
+        "### A buyer who waits when the ETF is dear",
+        "",
+        "Premium avoided in bps, compared with buying at once; the metal's own move while waiting is not counted.",
+        "",
+        md(trade_table(wait), ".1f"),
+        "",
+        "## 3. Yes or no questions, 5 days ahead: how well are the days ranked?",
+        "",
+        "ROC-AUC: 0.50 is a coin toss, 1.00 is perfect. It does not depend on how common the event is. Below 0.50 means "
+        "that the method ranks the wrong way round in new years.",
+        "",
+        md(classification_table(main)),
+        "",
+        "Where nearly every case has the same outcome (US funds, futures mispricing) there are only a few exceptions to "
+        "rank, so these figures say little.",
+        "",
+        "## 4. By how much does an unusual gap change in 5 days?",
         "",
         "Skill is the share of the forecast error removed, compared with expecting no change. `coverage` should be 80%.",
         "",
-        md(change_table(s)),
+        md(change_table(changes)),
         "",
         "## 5. Warnings of lasting breakdowns (5 days ahead) at the allowed number of alerts",
         "",
@@ -146,39 +183,35 @@ def write_report(settings: Settings, run_dir: Path, out_dir: Path) -> Path:
         "",
         "Per tier and per horizon: `alerts.csv` in the run folder.",
         "",
-        f"## 6. Trades, held up to {HEADLINE_HOLD} days",
+    ]  # fmt: skip
+    full = [
+        "# Baselines on the development years: every target, horizon and measure (P16)",
         "",
-        "Basis points per trade, one trade at a time per fund, entry a day later, exit one close after half the gap has "
-        "closed. `low` and `high` belong to `after costs`. US costs are the lowest plausible ones.",
+        f"*{DISCLAIMER}* Run `{run_dir.name}`. Explanations: `baselines_dev_v2.md`. NYMEX is marked not usable because its "
+        "spot prices are published about ten days late: the forecast window is over before the forecast can be made.",
         "",
-        md(trade_table(t, **head), ".1f"),
+        "## 1. ROC-AUC (0.50 is a coin toss)",
         "",
-        "## 7. Indian funds against the future, by metal and side",
+        md(classification_table(binary)),
         "",
-        md(trade_table(t[t["part"].ne("all")], market="IN", family="ETF against future", size="small_1L",
-                       hold_max=HEADLINE_HOLD, exit_exec_lag=HEADLINE_LAG), ".1f"),
+        "## 2. PR-AUC (compare with `rate`)",
         "",
-        "## 8. Shorter and longer holding, Indian funds against the future, Rs 1 lakh",
+        md(classification_table(binary, "pr_auc")),
         "",
-        md(trade_table(t, market="IN", family="ETF against future", size="small_1L", part="all",
-                       exit_exec_lag=HEADLINE_LAG), ".1f"),
+        "## 3. Changes in bps",
         "",
-        "## 9. What the exit rule changes (D-040)",
+        md(change_table(s)),
         "",
-        "Average after costs in bps. The planned rule sells at a price that belongs to a NAV published only that night.",
-        "",
-        md(lag, ".1f"),
-        "",
-        "## 10. Best simple method per question",
+        "## 4. Best simple method per question",
         "",
         "Fixed in the pre-registration; not chosen again on held-out data.",
         "",
         md(piv),
         "",
-    ]  # fmt: skip
-    text = "\n".join(lines)
-    assert_output_ok(text)
+    ]
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "baselines_dev_v2.md"
-    path.write_text(text, encoding="utf-8", newline="\n")
-    return path
+    for name, x in (("baselines_dev_v2.md", lines), ("baselines_dev_v2_all.md", full)):
+        text = "\n".join(x)
+        assert_output_ok(text)
+        (out_dir / name).write_text(text, encoding="utf-8", newline="\n")
+    return out_dir / "baselines_dev_v2.md"

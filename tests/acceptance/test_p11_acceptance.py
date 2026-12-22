@@ -1,5 +1,5 @@
 """P11 acceptance: baseline run on development folds only, best baselines recorded, pre-registration Part A
-complete and its hash recorded (AC-11.2 to AC-11.4)."""
+complete and its hash recorded (AC-11.2 to AC-11.4). Part A v1 is superseded and archived (D-031)."""
 
 import json
 import re
@@ -43,13 +43,13 @@ def test_ac_11_2_baselines_dev_only_with_cis():
 def test_ac_11_3_best_baselines_recorded():
     best = json.loads((_baseline_run() / "best_baselines.json").read_text(encoding="utf-8"))["best"]
     assert set(best) >= {"pr_auc", "brier", "event_recall_high_budget"}
-    text = (ROOT / "config" / "pre_registration.md").read_text(encoding="utf-8")
+    text = (ROOT / "config" / "archive" / "pre_registration_v1_partA.md").read_text(encoding="utf-8")
     for v in best.values():
         assert v in text
 
 
 def test_ac_11_4_part_a_complete_and_hash_recorded():
-    p = ROOT / "config" / "pre_registration.md"
+    p = ROOT / "config" / "archive" / "pre_registration_v1_partA.md"
     text = p.read_text(encoding="utf-8")
     part_a = text.split("## Part B")[0]
     assert "⟨" not in part_a  # every placeholder of Part A filled
