@@ -1,6 +1,6 @@
 """Configuration: load `config/settings.yaml` and `.env` into a validated Settings object.
 
-Parameter names and defaults follow System Specification §4.13. Unknown keys are an error.
+Parameter names and defaults follow System Specification §4.13 (`params`) and §4.23 (`params_v2`). Unknown keys are an error.
 """
 
 from __future__ import annotations
@@ -105,6 +105,60 @@ class Params(_Strict):
         return self
 
 
+class MarketBps(_Strict):
+    """A bps value per market."""
+
+    US: float = Field(ge=0)
+    IN: float = Field(ge=0)
+
+
+class ParamsV2(_Strict):
+    """v2.0 parameters (System Specification §4.23): draft until the P16 pre-registration."""
+
+    HORIZONS: list[int]
+    ELEV_Z: float = Field(gt=0)
+    ELEV_MIN_BPS: float = Field(ge=0)
+    REV_FRAC: float = Field(gt=0, le=1)
+    ROLL_DAYS: int = Field(ge=0)
+    EXPIRY_EXCL_DAYS: int = Field(ge=0)
+    ENTRY_LAG: int = Field(ge=1)
+    HOLD_MAX: list[int]
+    HOLD_MAX_SENS: list[int]
+    PEER_GAP_BPS: float = Field(gt=0)
+    EDGE_MIN_BPS: float
+    CAP_FRAC: float = Field(gt=0, le=1)
+    MIN_HALF_SPREAD_BPS: MarketBps
+    US_BORROW_BPS: float = Field(ge=0)
+    INDIA_DEV_END: date
+    INDIA_LOCKBOX_START: date
+    THR_SIG: dict[int, float | None]
+    THR_WATCH: dict[int, float | None]
+    THR_HIGH: dict[int, float | None]
+
+    @field_validator("HORIZONS", "HOLD_MAX", "HOLD_MAX_SENS")
+    @classmethod
+    def _increasing(cls, v: list[int]) -> list[int]:
+        if not v or min(v) < 1 or v != sorted(set(v)):
+            raise ValueError("must be a non-empty, strictly increasing list of positive trading days")
+        return v
+
+    @model_validator(mode="after")
+    def _consistency(self) -> ParamsV2:
+        if self.INDIA_LOCKBOX_START <= self.INDIA_DEV_END:
+            raise ValueError("INDIA_LOCKBOX_START must be after INDIA_DEV_END")
+        for name in ("THR_SIG", "THR_WATCH", "THR_HIGH"):
+            thr = getattr(self, name)
+            if sorted(thr) != self.HORIZONS:
+                raise ValueError(f"{name} needs exactly one entry per horizon")
+            if any(v is not None and not 0 < v < 1 for v in thr.values()):
+                raise ValueError(f"{name} must hold probabilities in (0, 1)")
+        for h in self.HORIZONS:
+            w, hi = self.THR_WATCH[h], self.THR_HIGH[h]
+            if w is not None and hi is not None and w >= hi:
+                raise ValueError("THR_WATCH must be below THR_HIGH at every horizon")
+        return self
+
+
 class SensitivityGrid(_Strict):
     ABS_FLOOR_BPS: list[float]
     K_MULT: list[float]
@@ -128,6 +182,7 @@ class RuntimeCfg(_Strict):
 class Settings(_Strict):
     paths: PathsCfg
     params: Params
+    params_v2: ParamsV2
     sensitivity_grid: SensitivityGrid
     http: HttpCfg
     runtime: RuntimeCfg
@@ -135,6 +190,14 @@ class Settings(_Strict):
 
     # Not part of the YAML; filled by load_settings.
     root: Path | None = None
+
+    @model_validator(mode="after")
+    def _embargo_covers_v2(self) -> Settings:
+        v2 = self.params_v2
+        reach = max(max(v2.HORIZONS), v2.ENTRY_LAG + max(v2.HOLD_MAX)) + 1
+        if reach > self.params.EMBARGO:
+            raise ValueError("EMBARGO must cover the look-ahead of every v2 target and headline trade")
+        return self
 
     def path(self, name: str) -> Path:
         """Absolute path for a key of `paths`."""

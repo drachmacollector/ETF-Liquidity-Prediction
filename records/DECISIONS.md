@@ -280,3 +280,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Date: 2026-12-22 · Phase: P12 (P16 T16.4 brought forward) · Decided by: agent; user approval with Part A v2
 - `config/b_rule_annex.md`, SHA-256 (LF line endings) `9dc7cc091f1cc71d8f50c9930f79fc39c3ca0618446710cf70bc6827e661ee63`. Written before any v2 outcome was computed.
 - Reversible: until outcomes are examined
+
+### D-040 — Trade-definition fixes proposed for Part A v2 (not yet adopted)
+- Date: 2026-12-22 · Phase: P12 (P14/P16 code written early) · Proposed by: agent · **Needs user approval with Part A v2**
+- Found while building `esw.trading` and `esw.labels.reversion` (synthetic tests only). The code supports both the spec and the proposal; the spec stays the default until approved.
+- (1) Exit one close after the target is seen (`exit_exec_lag = 1`). The spec sells at the same close, but that day's NAV is published only that night. (2) Judge trades by P&L, not by `rev_h`: a gap that closes on day t+1 cannot be traded by someone who enters at that close. (3) Trade only when the premium's sign agrees with the signal and `dir_conflict` is false. (4) Purge and embargo must cover ENTRY_LAG + HOLD_MAX in the 10- and 20-day sensitivities (11 and 21 days against EMBARGO 10). (5) Basis targets are null across a contract roll. (6) The cost-schedule key includes `side`. (7) A fund holder who switches pays one sale and one purchase, not a round trip on both funds: report this holder view beside the round-trip trade.
+- To check before the FoF route is used: whether Indian funds of funds value their ETF units at market price (then the premium is not avoided).

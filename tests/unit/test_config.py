@@ -70,6 +70,53 @@ def test_paths_resolve_inside_repo(settings):
         assert root in settings.path(name).parents
 
 
+# System Specification §4.23 (draft, frozen at P16).
+EXPECTED_V2 = {
+    "HORIZONS": [1, 3, 5],
+    "ELEV_Z": 2.0,
+    "ELEV_MIN_BPS": 30,
+    "REV_FRAC": 0.5,
+    "ROLL_DAYS": 5,
+    "EXPIRY_EXCL_DAYS": 2,
+    "ENTRY_LAG": 1,
+    "HOLD_MAX": [1, 3, 5],
+    "HOLD_MAX_SENS": [10, 20],
+    "PEER_GAP_BPS": 50,
+    "EDGE_MIN_BPS": 0,
+    "CAP_FRAC": 0.10,
+    "MIN_HALF_SPREAD_BPS": {"US": 2, "IN": 5},
+    "US_BORROW_BPS": 50,
+    "INDIA_DEV_END": date(2023, 12, 31),
+    "INDIA_LOCKBOX_START": date(2024, 1, 1),
+}
+
+
+def test_v2_parameters(settings):
+    v2 = settings.params_v2.model_dump()
+    assert set(v2) == set(EXPECTED_V2) | {"THR_SIG", "THR_WATCH", "THR_HIGH"}
+    assert {k: v2[k] for k in EXPECTED_V2} == EXPECTED_V2
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"INDIA_LOCKBOX_START": "2023-06-01"},
+        {"HORIZONS": [5, 3, 1]},
+        {"ENTRY_LAG": 0},  # entry at the signal close would be look-ahead
+        {"THR_SIG": {1: 0.5}},
+        {"HOLD_MAX": [1, 3, 5, 20]},  # look-ahead longer than EMBARGO
+        {"TYPO": 1},
+    ],
+)
+def test_invalid_v2_rejected(tmp_path, override):
+    raw = yaml.safe_load((find_repo_root() / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    raw["params_v2"] |= override
+    p = tmp_path / "settings.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(ValidationError):
+        load_settings(path=p)
+
+
 def _write_modified(tmp_path: Path, **overrides) -> Path:
     root = find_repo_root()
     raw = yaml.safe_load((root / "config" / "settings.yaml").read_text(encoding="utf-8"))
