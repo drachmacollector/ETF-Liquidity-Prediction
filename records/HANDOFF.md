@@ -3,7 +3,7 @@
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository at phase P16. P00 to P13 and P15 are verified. P14 is built and tested; it closes with my decision on D-050 (check records/DECISIONS.md whether I have answered).
+Continue the ETF Arbitrage-Stress project in this repository at phase P16. P00 to P15 are verified.
 
 Read first, in this order: CLAUDE.md, records/STATUS.md, records/FINDINGS.md, the walkthroughs P13, P14 and P15 in records/walkthroughs/, the last entries of records/PROGRESS_LOG.md, decisions D-034 to D-050 in records/DECISIONS.md, records/ISSUES.md, docs/stakeholder/, then docs/technical/phases/P16_*.md (and P17) and the System Specification sections they name. Then tell me in a few lines what you understand and how you will start.
 

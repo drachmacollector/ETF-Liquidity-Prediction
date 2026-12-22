@@ -85,3 +85,4 @@ run_id,started_utc,ended_utc,phase,purpose,model_id,data_cutoff,train_end,test_p
 20261222-144005_evidence,2026-12-22T14:40:05Z,2026-12-22T14:40:21Z,P15,feature evidence,,,,,"{""survive_0"": 11, ""survive_1"": 0, ""survive_2"": 2}",ok,52198121fdac719c5f68dd2f788335b67a2d403b+dirty,
 20261222-144833_evidence,2026-12-22T14:48:33Z,2026-12-22T14:48:54Z,P15,feature evidence,,,,,"{""survive_0"": 11, ""survive_1"": 0, ""survive_2"": 2}",ok,52198121fdac719c5f68dd2f788335b67a2d403b+dirty,
 20261222-145004_monitors,2026-12-22T14:50:04Z,2026-12-22T14:50:06Z,P13,monitors,,,,,"{""days"": ""{'US': 0, 'IN': 0}"", ""failed_sources"": """", ""incomplete_days"": ""{'US': [], 'IN': ['2026-12-22']}"", ""lines_written"": ""0""}",ok,52198121fdac719c5f68dd2f788335b67a2d403b+dirty,
+20261222-150123_target_card,2026-12-22T15:01:23Z,2026-12-22T15:01:53Z,P14,target card v2,,,,,"{""gates"": 16, ""gates_passed"": 16}",ok,38c5dd0cfcb76e8a68dfd604fd312a6734904f85+dirty,

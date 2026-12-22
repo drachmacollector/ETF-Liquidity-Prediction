@@ -55,7 +55,7 @@ Define, in the isolated label module, every outcome the v2.0 models and backtest
 |---|---|
 | Elevated rows with defined `rev_5`, core tier, each development split | ≥ 1,000 rows and ≥ 100 distinct instrument-months |
 | `rev_5` positive rate | Reported (expected 20–70%) |
-| Basis mispricing elevated rows per underlying (development) | ≥ 200 |
+| Basis mispricing elevated rows per exchange (development; pooled by D-050) | ≥ 200 |
 | Breakdown onsets | As P09 (US dev ≥ 40); India dev reported |
 | Trades per type (development) | ≥ 50 or the type is reported as exploratory |
 

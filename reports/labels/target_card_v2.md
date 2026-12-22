@@ -19,27 +19,24 @@
 
 ## 2. Is there enough data?
 
-| gate                                           |   value |   needed | passed   | note                   |
-|:-----------------------------------------------|--------:|---------:|:---------|:-----------------------|
-| Elevated premium rows, core funds, US          |    2232 |     1000 | yes      |                        |
-| Distinct fund-months, US                       |    1035 |      100 | yes      |                        |
-| Elevated premium rows, core funds, India       |    2856 |     1000 | yes      |                        |
-| Distinct fund-months, India                    |     717 |      100 | yes      |                        |
-| Elevated mispricing rows, mcx_gold             |     102 |      200 | **no**   |                        |
-| Elevated mispricing rows, mcx_silver           |     131 |      200 | **no**   |                        |
-| Elevated mispricing rows, comex_gold           |     181 |      200 | **no**   |                        |
-| Elevated mispricing rows, comex_silver         |     149 |      200 | **no**   |                        |
-| Elevated mispricing rows, nymex_natgas         |     130 |      200 | **no**   |                        |
-| Elevated mispricing rows, nymex_wti            |     158 |      200 | **no**   |                        |
-| Breakdown rows with an onset within 5 days, US |     288 |       40 | yes      | P09 gate counts onsets |
-| Separate trades, T-CARRY, IN                   |     146 |       50 | yes      |                        |
-| Separate trades, T-CHEAP, IN                   |     231 |       50 | yes      |                        |
-| Separate trades, T-PEER, IN                    |    5398 |       50 | yes      |                        |
-| Separate trades, T-RICH, IN                    |     326 |       50 | yes      |                        |
-| Separate trades, T-CHEAP, US                   |     970 |       50 | yes      |                        |
-| Separate trades, T-RICH, US                    |    1007 |       50 | yes      |                        |
-| Separate trades, T-BUYER, IN                   |     355 |       50 | yes      |                        |
-| Separate trades, T-BUYER, US                   |     554 |       50 | yes      |                        |
+| gate                                           |   value |   needed | passed   | note                       |
+|:-----------------------------------------------|--------:|---------:|:---------|:---------------------------|
+| Elevated premium rows, core funds, US          |    2232 |     1000 | yes      |                            |
+| Distinct fund-months, US                       |    1035 |      100 | yes      |                            |
+| Elevated premium rows, core funds, India       |    2856 |     1000 | yes      |                            |
+| Distinct fund-months, India                    |     717 |      100 | yes      |                            |
+| Elevated mispricing rows, MCX                  |     233 |      200 | yes      | pooled by exchange (D-050) |
+| Elevated mispricing rows, COMEX                |     330 |      200 | yes      | pooled by exchange (D-050) |
+| Elevated mispricing rows, NYMEX                |     288 |      200 | yes      | pooled by exchange (D-050) |
+| Breakdown rows with an onset within 5 days, US |     288 |       40 | yes      | P09 gate counts onsets     |
+| Separate trades, T-CARRY, IN                   |     146 |       50 | yes      |                            |
+| Separate trades, T-CHEAP, IN                   |     231 |       50 | yes      |                            |
+| Separate trades, T-PEER, IN                    |    5398 |       50 | yes      |                            |
+| Separate trades, T-RICH, IN                    |     326 |       50 | yes      |                            |
+| Separate trades, T-CHEAP, US                   |     970 |       50 | yes      |                            |
+| Separate trades, T-RICH, US                    |    1007 |       50 | yes      |                            |
+| Separate trades, T-BUYER, IN                   |     355 |       50 | yes      |                            |
+| Separate trades, T-BUYER, US                   |     554 |       50 | yes      |                            |
 
 ## 3. How often does an unusual premium close by half?
 

@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-22 — **P13 and P15 VERIFIED, P14 built and tested, waiting for one decision (D-050).** The price chain, live monitors, targets, trade outcomes and 131 features are in place. Strongest lead: gold through futures and T-bills beat the gold ETF by about 2% a year after costs (development data).
+**Last updated:** 2026-12-22 — **P13, P14 and P15 VERIFIED.** The price chain, live monitors, targets, trade outcomes and 131 features are in place. Strongest lead: gold through futures and T-bills beat the gold ETF by about 2% a year after costs (development data).
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P14 closes with the user's answer on D-050; then P16.
-**Waiting on user:** D-050 (pool the futures-mispricing data by exchange). Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Current phase:** P16, not started.
+**Waiting on user:** an optional MCX spot export for the live log (I-013). Before the P16 freeze: approval of the trade-definition fixes (D-040) and the rule-based score (D-039). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -27,7 +27,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P11 | Evaluation harness, baselines, pre-registration A | VERIFIED | 2026-12-03 | 2026-12-03 | 2026-12-03 | [P11](walkthroughs/P11_walkthrough.md) | [P11](acceptance/P11_acceptance.md) | | Harness and baselines reused by P16; Part A v1 superseded (D-031); MI-10 done (D-032) |
 | P12 | Pivot data probes and acquisition (futures, street spot, rates, macro, costs) | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P12](walkthroughs/P12_walkthrough.md) | [P12](acceptance/P12_acceptance.md) | | D-037 to D-046; MI-13 closed |
 | P13 | Commodity pricing v2: waterfall, basis, fair NAV, monitors | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P13](walkthroughs/P13_walkthrough.md) | [P13](acceptance/P13_acceptance.md) | | D-047; forward log running since 17 Nov 2026 data |
-| P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | IMPLEMENTED | 2026-12-22 | 2026-12-22 | | [P14](walkthroughs/P14_walkthrough.md) | [P14](acceptance/P14_acceptance.md) | D-050 (user) | D-048; 13 of 19 data gates pass, the other six wait for D-050 |
+| P14 | Targets v2: reversion, basis, multi-horizon breakdown, trades | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P14](walkthroughs/P14_walkthrough.md) | [P14](acceptance/P14_acceptance.md) | | D-048, D-050; all 16 data gates pass |
 | P15 | Features v2: basis, macro, positioning; feature evidence | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P15](walkthroughs/P15_walkthrough.md) | [P15](acceptance/P15_acceptance.md) | | D-049; 131 features; evidence report refreshed in P17 |
 | P16 | Evaluation and trading harness v2; pre-registration A v2 | NOT_STARTED | | | | | | | MI-14 recommended before freeze |
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | NOT_STARTED | | | | | | | |

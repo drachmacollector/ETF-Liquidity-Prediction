@@ -111,12 +111,9 @@ def test_ac_14_4_one_trade_by_hand(o):
 
 def test_ac_14_5_gates():
     g = pd.read_csv(REP / "gates_v2.csv")
-    core = g[g["gate"].str.contains("core funds|fund-months|Breakdown")]
-    assert core["passed"].all()
-    failed = g[~g["passed"]]["gate"]
-    assert failed.str.startswith("Elevated mispricing rows").all()  # handled by a recorded decision
-    if len(failed):
-        assert "D-050" in (ROOT / "records" / "DECISIONS.md").read_text(encoding="utf-8")
+    assert g["passed"].all()
+    pooled = g[g["gate"].str.startswith("Elevated mispricing rows")]
+    assert set(pooled["gate"].str.split(", ").str[1]) == {"MCX", "COMEX", "NYMEX"}  # D-050
 
 
 def test_ac_14_6_target_card():

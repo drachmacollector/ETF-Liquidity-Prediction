@@ -362,9 +362,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - The four slow peer features now take seconds instead of minutes, with identical results; a full feature build takes under a minute per market.
 - Reversible: yes
 
-### D-050 — Basis gate of P14 fails per market: pool by exchange (PROPOSED, waits for the user)
-- Date: 2026-12-22 · Phase: P14 (T14.5) · Proposed by: agent · **Needs the user's decision**
+### D-050 — Basis gate of P14 fails per market: pool by exchange (APPROVED)
+- Date: 2026-12-22 · Phase: P14 (T14.5) · Proposed by: agent · **Decided by: user**, same day: "as far as D-50 goes yeah that seems like a good idea to group them. go ahead with it."
 - The gate asks for 200 unusual days in the futures mispricing per market in the development period. Found: MCX gold 102, MCX silver 131, COMEX gold 181, COMEX silver 149, WTI 158, natural gas 130.
 - Options, judged on counts only: (a) **pool by exchange**: MCX 233, COMEX 330, NYMEX 288, all pass, definition unchanged; (b) lower the threshold from 2.0 to 1.5 units, more days but weaker signals; (c) drop the basis forecast.
-- Recommendation: (a), and treat it as a side result. One-day mispricing is mostly noise from prices taken hours apart: 93 to 99% of MCX and COMEX cases close within 3 days, and trading them earned 2 bps (gold) before costs of 44. The useful basis result is the slow one: the futures curve against the T-bill yield (`esw.trading.carry`).
+- Decision: (a). MCX 233, COMEX 330 and NYMEX 288 days pass; definitions and targets are unchanged, and P17 fits one futures-mispricing model per exchange. Treat it as a side result. One-day mispricing is mostly noise from prices taken hours apart: 93 to 99% of MCX and COMEX cases close within 3 days, and trading them earned 2 bps (gold) before costs of 44. The useful basis result is the slow one: the futures curve against the T-bill yield (`esw.trading.carry`).
 - Reversible: yes, before the P16 freeze

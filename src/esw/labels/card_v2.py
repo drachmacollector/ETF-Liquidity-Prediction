@@ -83,8 +83,9 @@ def gates(c: pd.DataFrame, o: pd.DataFrame, settings: Settings) -> pd.DataFrame:
         & c["horizon"].eq(5)
         & c["split"].str.endswith("dev")
     ]
-    for g in b.itertuples():
-        add(f"Elevated mispricing rows, {g.group}", g.rows, 200)
+    # pooled by exchange (user decision D-050); the count per market is in event_counts_v2.csv
+    for name, n in b.groupby(b["group"].str.split("_").str[0], sort=False)["rows"].sum().items():
+        add(f"Elevated mispricing rows, {name.upper()}", int(n), 200, "pooled by exchange (D-050)")
     y = c[c["target"].eq("breakdown starts") & c["horizon"].eq(5) & c["split"].eq("US_dev")]
     add(
         "Breakdown rows with an onset within 5 days, US", int(y["events"].sum()), 40, "P09 gate counts onsets"

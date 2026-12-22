@@ -19,7 +19,7 @@
 | T14.2 Indian premium and futures mispricing | Done | Never measured across a contract change |
 | T14.3 Breakdowns, with and without creation stops | Done | The stops add cases mainly in Indian funds that hold foreign shares |
 | T14.4 Trade outcomes | Done | 572,615 rows: every trade type, holding periods of 1 to 20 days, both exit rules, two order sizes |
-| T14.5 Data gates | 13 of 19 pass | The six misses are the futures-mispricing gates, one per market. Decision asked: D-050 |
+| T14.5 Data gates | Done | All 16 pass, with the futures data pooled by exchange (D-050) |
 | T14.6 Target card | Done | `reports/labels/target_card_v2.md` |
 | T14.7 Catalogue | Done | Two incidents added, one extended (D-048) |
 | Added | Done | The owner's study: gold through futures and T-bills against the ETF |
@@ -41,7 +41,7 @@ The ETF-against-future figures equal those of the P12 study, so the two calculat
 
 ## 4. Decisions
 
-D-048 (how outcomes are built). D-050 (futures gate) waits for the user. D-039 and D-040 still wait for the P16 freeze. Relevant for D-040: on no development day did the two measures of "unusual" point in opposite directions, so item 3 changes little.
+D-048 (how outcomes are built). D-050 (futures data pooled by exchange, user). D-039 and D-040 still wait for the P16 freeze. Relevant for D-040: on no development day did the two measures of "unusual" point in opposite directions, so item 3 changes little.
 
 ## 5. Deviations from the plan
 
