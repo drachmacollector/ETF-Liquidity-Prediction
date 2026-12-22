@@ -53,3 +53,4 @@ Document map: `docs/00_INDEX.md`. Rationale and facts: `docs/research/ETF_Stress
 ## Environment
 
 Windows 11, Python 3.11, package `esw` in `src/esw/`, CLI `python -m esw <command>` (`.venv/Scripts/python.exe -m esw …`). No Makefile. Use `pathlib`; keep code OS-neutral. Tests: `pytest -q` (note: `tests/integration/test_rebuild_determinism.py` rebuilds `data/curated/`); lint: `ruff check .` and `ruff format --check .`.
+This laptop device also has an RTX 4060 GPU, whenever needed use that instead of the CPU as it would naturally speed up any training or other work. if unable to reach or access it, notify the user. 
