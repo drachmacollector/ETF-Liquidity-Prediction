@@ -411,3 +411,20 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **On development years (US to 2019, India to 2023):** anything may be changed and tested again. Part A may be changed too until MI-11, with a logged reason and a new hash. The limit of three design revisions per target family (P17 §9) is lifted; every trial is logged, because the best of many trials looks better than it is.
 - **After the held-out years are opened:** work goes on as well, but a rule that was changed after seeing those years cannot be proved on the same years. Such results are shown as "improved after the first test" and are checked on data that came later: the live record kept since 17 Nov 2026.
 - To offer the user before MI-11: open the held-out Indian years in two parts (for example 2024 to mid-2025 first), so that a second, still unseen part is left for an improved version. The price is a weaker first test.
+
+### D-055 — Daily metal-or-future rule replaces the rule of D-053 on development years
+- Date: 2026-12-23 · Phase: P17 · Decided by: agent under D-054. **The change of H-FUND in Part A needs the user's approval.**
+- Rule: compare the MCX gold future with metal itself, T-bill interest included, average of ten days, price of the future taken at the middle of the day's range. Enter above the cost of one change in and one out (36 bps in the main cost case), leave below 0, contract change 5 trading days before expiry, each change spread over five days. The two limits follow from the costs; the ten and the five days were chosen among a few values.
+- Why: F29, F30. The old rule had 0.2% a year from 2021; the new one about 1.0% with settings chosen on earlier years only.
+- Tested before the choice: 2,400 combinations of settings, prices and costs (`reports/models/trials_money.csv`).
+- Reversible: yes
+
+### D-056 — Trade rule: only the dear side, for people who hold the ETF
+- Date: 2026-12-23 · Phase: P17 · Decided by: agent under D-054. **The change of H-TRADE in Part A needs the user's approval.**
+- Rule: premium positive and at least 200 bps above usual, one ETF trade costs at most 30 bps that day, out at the next close, back after 20 trading days. Contract that fits the order. The sale money earns the T-bill yield except for the margin.
+- What changes against P16: (1) the interest on the sale money is counted, because a seller who owns the ETF gets the cash; about 40 bps a trade; (2) the side "buy a cheap ETF, sell the future" is dropped: unreliable; (3) small contracts instead of the 1 kg contract, with a dearer spread for the smallest.
+- The planned method (a model predicts the gain, the known cost is subtracted) was tried in 244 versions and dropped (F33).
+- Reversible: yes
+
+### D-057 — `models/` in `.gitignore` limited to the top folder
+- Date: 2026-12-23 · Phase: P17 · Decided by: agent. The old line also hid `src/esw/models` and `reports/models`.
