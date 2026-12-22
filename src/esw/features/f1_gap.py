@@ -7,7 +7,7 @@ import pandas as pd
 
 from esw.config import get_settings
 from esw.features.registry import FeatureContext, feature
-from esw.features.util import days_since, roll
+from esw.features.util import days_since, prior_median, roll
 
 M = {"US", "IN"}
 P = ["pricing_panel.prem_bps", "b_bps", "s_bps", "z", "band_*"]
@@ -136,3 +136,21 @@ def f1_band_width_rel(ctx):
 @feature("f1_prem_bps_abs_level", "GAP", M, True, 1, "bps", P, "|prem(t)| in bps")
 def f1_prem_bps_abs_level(ctx):
     return ctx.df["prem_bps"].abs()
+
+
+@feature(
+    "f1_prem_adj_z", "GAP", M, False, 250, "z", ["fairnav_daily.adj_z"],
+    "z of the premium against the fair NAV, i.e. without the clock effect (P13); null without a same-day proxy",
+)  # fmt: skip
+def f1_prem_adj_z(ctx):
+    return ctx.df["adj_z"]
+
+
+@feature(
+    "f1_local_gap_bps", "GAP", {"IN"}, False, 60, "bps", ["px_daily.close", "domestic_spot_inr"],
+    "ETF price against Indian metal at the same hour, relative to its median over the 60 days before",
+)  # fmt: skip
+def f1_local_gap_bps(ctx):
+    d = ctx.df
+    r = 1e4 * np.log(d["close"] / d["domestic_spot_inr"].where(d["domestic_spot_inr"] > 0))
+    return r - prior_median(d, r, 60, 20)

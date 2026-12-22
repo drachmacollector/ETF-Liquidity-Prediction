@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from esw.features.build import NAV_DEPENDENT, _pit_gap, compute
+from esw.features.f11_basis import underlying_of
 from esw.features.pit import decision_times
 from esw.features.registry import REGISTRY, FeatureContext
 
@@ -55,7 +56,7 @@ def _market(ids: dict, market: str, seed: int = 0, days=None) -> FeatureContext:
                     "low": close * 0.99,
                     "close": close,
                     "volume": rng.integers(1_000, 10_000, N).astype(float),
-                    "traded_value": np.nan,
+                    "traded_value": 2e6 if grp == "IN_GOLD" else np.nan,
                     "n_trades": rng.integers(10, 100, N).astype(float),
                     "nav": nav,
                     "shares_out": 1e6 + 1e3 * np.arange(N) * (k + 1),
@@ -65,6 +66,10 @@ def _market(ids: dict, market: str, seed: int = 0, days=None) -> FeatureContext:
                     "post_strike_move_bps": rng.normal(0, 5, N) if iid == "US:GLD" else np.nan,
                     "lp_bps_med5": rng.normal(50, 20, N) if grp == "IN_GOLD" else np.nan,
                     "band_regime_code": "t2_nav_20" if market == "IN" else None,
+                    "domestic_spot_inr": 1000 * nav if grp == "IN_GOLD" else np.nan,
+                    "prem_adj_bps": prem / 2,
+                    "adj_z": prem / 20,
+                    "prem_peer_bps": prem - 1.0,
                 }
             )
         )
@@ -102,6 +107,17 @@ def _market(ids: dict, market: str, seed: int = 0, days=None) -> FeatureContext:
         "idx_nyfang",
         "wti_c1",
         "wti_c2",
+        "silver_usd_fut",
+        "copper_usd_fut",
+        "tips10y",
+        "breakeven10y",
+        "ust3m",
+        "in_tbill91",
+        "gvz",
+        "ovx",
+        *(f"cot_{m}_mm_net_pct_oi" for m in ("gold", "silver", "wti", "natgas")),
+        "flow20_gold",
+        "flow20_silver",
     ):
         series[sid] = 20 + np.abs(np.cumsum(rng.normal(0, 1, len(df))))
     events = pd.DataFrame(
@@ -122,9 +138,21 @@ def _market(ids: dict, market: str, seed: int = 0, days=None) -> FeatureContext:
         }
     )
     cals = {mic: days, "XTKS": days.delete(150)}
+    mapped = underlying_of(df).notna()
+    noise = pd.DataFrame(
+        {c: rng.normal(0, 5, len(df)) for c in
+         ("mispr_z", "mispr_med5", "mispr_bps", "carry_spr", "carry_z", "slope", "gap_in_us_bps", "basis_pct")}
+    )  # fmt: skip
+    basis = noise.assign(r=6.0, d1=30.0, backw_run=25.0).where(mapped)
+    gold = df["group"].eq("IN_GOLD")
+    l1 = pd.DataFrame({"metal": np.where(gold, "gold", None), "street_gap_bps": 10.0, "duty_total_pct": 10.0})
+    l1.loc[df["date"] >= days[200], "duty_total_pct"] = 12.5
+    l1.loc[~gold, ["street_gap_bps", "duty_total_pct"]] = np.nan
+    duty = pd.DataFrame({"metal": "gold", "effective_from": [pd.Timestamp("2007-01-01"), days[200]]})
     return FeatureContext(
-        market, df, pd.DataFrame(series), events, cap, cals, pd.DataFrame(), listing_mic=mic
-    )
+        market, df, pd.DataFrame(series), events, cap, cals, pd.DataFrame(), listing_mic=mic,
+        basis=basis, layer1=l1, duty=duty,
+    )  # fmt: skip
 
 
 @pytest.fixture(scope="module")
@@ -293,3 +321,96 @@ def test_pit_gap_recomputes_spike_days():
     out = _pit_gap(df)
     assert out.loc[1, "prem_bps"] == pytest.approx(1000) and out.loc[1, "z"] == pytest.approx(99.5)
     assert out.loc[1, "excess_bps"] == pytest.approx(980)
+
+
+def test_f11_maps_funds_to_their_market(us, ind):
+    ctx, o = us
+    u = underlying_of(ctx.df)
+    assert set(u[ctx.df["instrument_id"].eq("US:USO")]) == {"nymex_wti"}
+    assert u[ctx.df["instrument_id"].isin(["US:SPY", "US:EWJ"])].isna().all()
+    assert o.loc[u.isna(), "f11_slope"].isna().all()
+    i = _row(ctx, "US:USO", 100)
+    assert o.loc[i, "f11_curve_carry"] == pytest.approx(ctx.basis.loc[i, "slope"] - 6.0)
+    assert o.loc[i, "f11_backw_run"] == 20  # capped
+    assert "f11_gap_in_us" not in o and "f11_gap_in_us" in ind[1]
+
+
+def test_f12_changes_and_ratios(us):
+    ctx, o = us
+    i, j = _row(ctx, "US:GLD", 60), _row(ctx, "US:GLD", 40)
+    s = ctx.series["tips10y"]
+    assert o.loc[i, "f12_real_yield_chg20"] == pytest.approx(s[i] - s[j])
+    assert o.loc[i, "f12_policy_spread"] == pytest.approx(
+        ctx.series["ust3m"][i] - ctx.series["in_tbill91"][i]
+    )
+
+
+def test_f13_uses_the_funds_own_commodity(us):
+    ctx, o = us
+    i, j = _row(ctx, "US:USO", 60), _row(ctx, "US:USO", 40)
+    s = ctx.series["cot_wti_mm_net_pct_oi"]
+    assert o.loc[i, "f13_cot_mm_net_chg"] == pytest.approx(s[i] - s[j])
+    assert pd.isna(o.loc[i, "f13_etf_flow_agg20"])  # flows exist for gold and silver only
+
+
+def test_f6_duty_change_lasts_twenty_days(ind):
+    ctx, o = ind
+    v = o.loc[ctx.df["instrument_id"].eq("IN:G1"), "f6_duty_change_recent"].to_numpy()
+    assert v[199] == 0 and (v[200:220] == 2.5).all() and v[220] == 0
+
+
+def test_f7_peer_gap_is_measured_from_the_cheapest_liquid_fund(ind):
+    ctx, o = ind
+    d = ctx.df
+    day = d[d["date"].eq(d["date"].iloc[50]) & d["group"].eq("IN_GOLD")]
+    assert o.loc[day.index, "f7_peer_gap_bps"].tolist() == pytest.approx(
+        (day["prem_bps"] - day["prem_bps"].min()).tolist()
+    )
+
+
+def test_f1_local_gap_measures_the_price_in_metal(ind):
+    ctx, o = ind
+    d = ctx.df
+    g = d[d["instrument_id"].eq("IN:G2")]
+    r = 1e4 * np.log(g["close"] / g["domestic_spot_inr"])
+    assert o.loc[g.index[100], "f1_local_gap_bps"] == pytest.approx(r.iloc[100] - r.iloc[40:100].median())
+
+
+def test_flow_series_is_known_when_the_last_fund_has_published():
+    from esw.features.build import flow_series
+
+    d = pd.bdate_range("2015-01-01", periods=280)
+    nav = pd.concat(
+        [
+            pd.DataFrame(
+                {"instrument_id": i, "date": d, "nav": 100.0, "shares_out": so * (1 + 0.01 * np.arange(280)),
+                 "known_at": d.tz_localize("UTC") + pd.Timedelta(hours=h)}
+            )
+            for i, so, h in (("US:GLD", 300.0, 20), ("US:IAU", 100.0, 30), ("US:SLV", 50.0, 20))
+        ]
+    )  # fmt: skip
+    f = flow_series(nav)
+    g = f[f["series_id"].eq("flow20_gold")]
+    assert len(g) == 30 and g["value"].iloc[0] == pytest.approx(100 * 0.20 / 3.30)
+    assert g["known_at"].iloc[0] == d[250].tz_localize("UTC") + pd.Timedelta(hours=30)
+
+
+def test_peer_statistics_equal_the_direct_calculation():
+    from esw.features.f7_demand import _others
+
+    rng = np.random.default_rng(3)
+    v = np.round(rng.normal(0, 3, 400), 1)  # rounding makes ties
+    v[rng.random(400) < 0.2] = np.nan
+    g = rng.integers(0, 60, 400)
+    direct = {
+        "median": np.median,
+        "iqr": lambda x: np.percentile(x, 75) - np.percentile(x, 25),
+        "share_gt2": lambda x: np.mean(np.abs(x) > 2),
+    }
+    for stat, fn in direct.items():
+        got, count = _others(v, g, stat)
+        for i in range(400):
+            x = np.delete(v[g == g[i]], np.flatnonzero(np.flatnonzero(g == g[i]) == i))
+            x = x[~np.isnan(x)]
+            assert count[i] == len(x)
+            assert (np.isnan(got[i]) and len(x) < 2) or got[i] == pytest.approx(fn(x), abs=1e-12)

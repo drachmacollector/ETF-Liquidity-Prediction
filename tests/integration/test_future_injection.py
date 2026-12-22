@@ -6,7 +6,8 @@ For sampled decision dates t, every input row not known by τ(t) is perturbed:
 * external series rows with known_at > τ(t) (values scaled);
 * capacity rows with known_at > τ(t) (values scaled);
 * operational events with known_at > τ(t) (known_at and effective_at shifted later; their end and any
-  ended_known_at > τ(t) shifted too); NAV upload times after τ(t) shifted later.
+  ended_known_at > τ(t) shifted too); NAV upload times after τ(t) shifted later;
+* basis, Layer-1 and fair-NAV rows (P13) not known by τ(t) (values scaled).
 Features are recomputed on the perturbed inputs; for every instrument the row dated t must equal the
 stored feature panel exactly. The test needs the built data (skipped otherwise)."""
 
@@ -61,7 +62,16 @@ def _perturbed(settings, panel, market, t, tau, rng):
     ev.loc[em, "effective_at"] = ev.loc[em, "effective_at"] + shift
     endm = ev["ended_known_at"] > tau
     ev.loc[endm, "ended_known_at"] = ev.loc[endm, "ended_known_at"] + pd.Timedelta(days=7)
-    return p, {"nav_daily": nav, "series_daily": ser, "capacity": cap, "operational_event": ev}
+    over = {"nav_daily": nav, "series_daily": ser, "capacity": cap, "operational_event": ev}
+    # derived tables of P13: rows not known by tau are scaled (their own construction: test_chain_injection.py)
+    for name in ("basis/basis_daily", "waterfall/layer1_daily"):
+        x = pd.read_parquet(settings.path("derived") / f"{name}.parquet")
+        num = [c for c in x if pd.api.types.is_float_dtype(x[c])]
+        over[name.split("/")[1]] = _scale(x, x["known_at"] > tau, num, rng)
+    x = pd.read_parquet(settings.path("derived") / "waterfall" / "fairnav_daily.parquet")
+    num = [c for c in x if pd.api.types.is_float_dtype(x[c])]
+    over["fairnav_daily"] = _scale(x, x["date"] > t, num, rng)
+    return p, over
 
 
 @pytest.mark.parametrize("market", ["US", "IN"])

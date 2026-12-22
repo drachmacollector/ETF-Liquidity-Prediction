@@ -19,6 +19,9 @@ FAMILY_CODES = {
     8: "MKT",
     9: "CAL",
     10: "CTX",
+    11: "BAS",
+    12: "MAC",
+    13: "POS",
 }
 
 
@@ -46,6 +49,7 @@ REGISTRY: dict[str, FeatureSpec] = {}
 # Features listed in P10 T10.2 that are not built, with the reason (AC-10.1).
 OMITTED: dict[str, str] = {
     "f6_roll_window": "USCF/Teucrium roll calendars are not published as dated tables; an approximate window would be invented (D-022)",
+    "f6_wf_parity_to_spot": "identical to f6_lp_med5, which exists since P10",
 }
 
 
@@ -81,6 +85,9 @@ class FeatureContext:
     calendars: dict[str, pd.DatetimeIndex]
     instruments: pd.DataFrame
     listing_mic: str = "XNYS"
+    basis: pd.DataFrame | None = None  # basis rows of the mapped underlying, aligned to df (P15)
+    layer1: pd.DataFrame | None = None  # metal-level Layer-1 rows, aligned to df (India gold and silver)
+    duty: pd.DataFrame | None = None
 
     def grp(self, col: str):
         return self.df.groupby("instrument_id", sort=False)[col]

@@ -43,6 +43,10 @@ def build_layer1(settings: Settings | None = None) -> pd.DataFrame:
         d = pd.Series(sorted(days[days >= max(s["date"].min(), pd.Timestamp("2007-01-01"))]))
         x = layer1(metal, d, spot, ser(f"{metal}_usd_fut"), ser("usdinr_yf"), _cur(settings, "duty"))
         x["spot_source"] = s.set_index("date")["spot_source"].reindex(x["date"]).values
+        ib = street_price(_cur(settings, "spot_street"), metal).reindex(x["date"]).values
+        x["street_gap_bps"] = (1e4 * (ib / x["domestic_spot_inr"] - 1)).where(x["spot_source"].eq("mcx"))
+        late = pd.to_datetime(x["date"]) + pd.Timedelta(days=1, minutes=30)  # polls run to 21:00 IST
+        x["known_at"] = late.dt.tz_localize("Asia/Kolkata").dt.tz_convert("UTC").astype("datetime64[ns, UTC]")
         x["duty_verified"] = ~x["lp_null_reason"].isin(["duty_unverified", "duty_unknown"])
         st = gap_state(x["lp_bps_med5"], x["lp_bps_med5"].notna(), settings.params).add_prefix("lp_")
         out.append(pd.concat([x.assign(metal=metal), st], axis=1))

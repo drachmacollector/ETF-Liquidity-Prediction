@@ -161,6 +161,9 @@ def test_ac_10_1_registry_matches_spec():
                 8: "MKT",
                 9: "CAL",
                 10: "CTX",
+                11: "BAS",
+                12: "MAC",
+                13: "POS",
             }[s.family_no]
         )
         if s.core:

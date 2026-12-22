@@ -172,3 +172,44 @@ def f6_lp_chg20(ctx):
 @feature("f6_lp_z", "UND", M, True, 255, "z", ["lp"], "f6_lp_med5 standardised vs own 250")
 def f6_lp_z(ctx):
     return own_z(ctx.df, _lp(ctx))
+
+
+IN_METAL = ["IN_GOLD", "IN_SILVER"]
+
+
+@feature(
+    "f6_wf_spot_to_future", "UND", {"IN"}, False, 5, "bps", ["basis_daily.basis_pct"],
+    "near MCX future against the Indian spot price, 5-day median (gold and silver ETFs)",
+)  # fmt: skip
+def f6_wf_spot_to_future(ctx):
+    v = (100 * ctx.basis["basis_pct"]).where(ctx.df["group"].isin(IN_METAL))
+    return roll(ctx.df, v, 5, "median", 3)
+
+
+@feature(
+    "f6_street_gap", "UND", {"IN"}, False, 5, "bps", ["layer1_daily.street_gap_bps"],
+    "IBJA street price against the MCX spot, 5-day median (from 2014; patchy 2020 to early 2025)",
+)  # fmt: skip
+def f6_street_gap(ctx):
+    return roll(ctx.df, ctx.layer1["street_gap_bps"], 5, "median", 2)
+
+
+@feature(
+    "f6_duty_change_recent", "UND", {"IN"}, False, 20, "pct points", ["duty_india"],
+    "change of the import duty during the last 20 trading days (in force = already announced), else 0",
+)  # fmt: skip
+def f6_duty_change_recent(ctx):
+    d = ctx.df
+    now = ctx.layer1["duty_total_pct"]
+    # the rupee duties before 2012 move with the price as a percentage: only a change of the table row counts
+    out = pd.Series(np.nan, index=d.index)
+    for metal, g in ctx.duty.groupby("metal"):
+        m = ctx.layer1["metal"].eq(metal)
+        row = pd.Series(
+            np.searchsorted(np.sort(g["effective_from"].to_numpy()), d.loc[m, "date"].to_numpy(), "right"),
+            index=d.index[m],
+        )
+        prev = row.groupby(d.loc[m, "instrument_id"], sort=False).shift(20)
+        chg = now[m] - now[m].groupby(d.loc[m, "instrument_id"], sort=False).shift(20)
+        out[m] = chg.where(row.ne(prev), 0.0).where(prev.notna())
+    return out

@@ -339,3 +339,32 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - (6) **IAU NAV clock:** COMEX settlement until Nov 2010, London afternoon price from Dec 2010, measured from prices.
 - (7) `lp_null_reason` `duty_not_ad_valorem` is now `duty_unknown`; a missing spot no longer hides the import cost in the waterfall.
 - Reversible: yes
+
+### D-048 — How the P14 trade outcomes and targets are built
+- Date: 2026-12-22 · Phase: P14 · Decided by: agent. Nothing frozen changes; the points of D-040 still wait for the user's approval with Part A v2.
+- (1) **Order sizes.** India: Rs 1 lakh and Rs 10 lakh, the sizes for which cost evidence exists, instead of the Rs 1 crore of §4.19.1, which most funds do not trade in a day.
+- (2) **Both exit rules** are stored for every trade: the Spec's (sell at the close at which the target is seen) and the D-040 proposal (one close later). Reports use the later, realistic one.
+- (3) **US trades** are hedged with the fund's own basket (its NAV) and charged the lowest plausible cost, because single US contracts are not in our data. US results are therefore upper bounds.
+- (4) **T-BUYER** covers waiting. The fund-of-funds route needs fund-of-funds NAVs, which we do not hold; the futures route is covered by the owner's study in (6).
+- (5) **Basis targets** are never measured across a contract change (D-040 item 5).
+- (6) **Added: the owner's version of T-CARRY** (`esw.trading.carry`): own the metal through the ETF, or through the near future with the cash in T-bills, whichever is cheaper at each contract change. The rule compares two numbers known the day before and has nothing fitted.
+- (7) **Trade outcomes are built for the development period only.** P19 builds the held-out years with the frozen flag. Target tables cover all dates; reports show only counts for held-out ones.
+- (8) **Catalogue (T14.7):** two incidents added (SLV in May 2011; Indian gold ETFs below NAV in 2015-2016) and three closed funds added to the 2013 gold incident. The oil-fund premiums of March 2020 are left for P19: describing them now would mean looking at held-out premiums.
+- Reversible: yes
+
+### D-049 — P15 features: additions, omissions, definitions
+- Date: 2026-12-22 · Phase: P15 · Decided by: agent
+- Added beyond the plan: `f1_local_gap_bps` (ETF price against Indian metal, from the P13 finding), `f7_prem_peer_bps`, `f11_curve_carry` (term slope minus T-bill; no clock noise), `f11_mispr_med5`, and five calendar features.
+- Not added: `f6_wf_parity_to_spot` (identical to `f6_lp_med5`).
+- US rates in the basis table are now the last value published before the decision time (they were one day early). The basis and Layer-1 tables carry `known_at`, and features join them by it.
+- The flow signal leaves out each fund's first year (launch growth).
+- Festival and Budget dates come from `reference/calendar_events_in.csv`, checked in two sources each; the wedding season is an approximate almanac rule (OQ-38 closed). Sources: `reports/data/india_calendar_sources.md`.
+- The four slow peer features now take seconds instead of minutes, with identical results; a full feature build takes under a minute per market.
+- Reversible: yes
+
+### D-050 — Basis gate of P14 fails per market: pool by exchange (PROPOSED, waits for the user)
+- Date: 2026-12-22 · Phase: P14 (T14.5) · Proposed by: agent · **Needs the user's decision**
+- The gate asks for 200 unusual days in the futures mispricing per market in the development period. Found: MCX gold 102, MCX silver 131, COMEX gold 182, COMEX silver 148, WTI 157, natural gas 130.
+- Options, judged on counts only: (a) **pool by exchange**: MCX 233, COMEX 330, NYMEX 287, all pass, definition unchanged; (b) lower the threshold from 2.0 to 1.5 units, more days but weaker signals; (c) drop the basis forecast.
+- Recommendation: (a), and treat it as a side result. One-day mispricing is mostly noise from prices taken hours apart: 93 to 99% of MCX and COMEX cases close within 3 days, and trading them earned 2 bps (gold) before costs of 44. The useful basis result is the slow one: the futures curve against the T-bill yield (`esw.trading.carry`).
+- Reversible: yes, before the P16 freeze

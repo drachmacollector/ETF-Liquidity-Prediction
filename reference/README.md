@@ -137,3 +137,11 @@ One column `date`: days with Athens General Index (`GD.AT`, yfinance) data, used
 ## source_registry.csv — data sources and fallbacks (P01)
 
 Built in P01; see `reports/data/source_probe_report.md`.
+
+## calendar_events_in.csv — Indian gold-buying days and Union Budgets (P15 T15.4)
+
+`event (akshaya_tritiya|dhanteras|union_budget), date, known_at, known_basis (almanac|custom|announced|assumed), verified, source_url, second_source, notes`. Festival dates come from almanacs, known years ahead, and are stamped 1 January of their year. Budget dates on the customary day (last working day of February to 2016, 1 February from 2018) are stamped 1 January too; the others carry the day they were announced (`announced`) or 14 days before the speech (`assumed`). Where the festival spans two days, the day on which the exchanges and the gold trade marked it is stored. Sources and doubts: `reports/data/india_calendar_sources.md`.
+
+## wedding_season_in.csv — Hindu wedding season (P15 T15.4)
+
+`start, end, season, start_rule, end_rule, known_at, source_url`. Computed from the positions of the sun and moon; an approximation of North Indian practice, not a list of wedding dates.

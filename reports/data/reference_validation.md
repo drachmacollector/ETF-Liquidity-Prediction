@@ -23,6 +23,8 @@
 - band_regimes_india: schema OK (21 rows)
 - series_catalogue: schema OK (61 rows)
 - calendar_overrides_in: schema OK (29 rows)
+- calendar_events_in: schema OK (66 rows)
+- wedding_season_in: schema OK (67 rows)
 - amfi_code_history: schema OK (17 rows)
 - cost_schedule: schema OK (183 rows)
 - contract_spec: schema OK (24 rows)

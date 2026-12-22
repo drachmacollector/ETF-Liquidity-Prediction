@@ -550,6 +550,19 @@ def report_targets_cmd() -> None:
     typer.echo(g.to_string(index=False))
 
 
+@report_app.command("evidence")
+def report_evidence_cmd() -> None:
+    """P15: how much each feature says about the outcomes, development data."""
+    from esw.evaluation.evidence import evidence_report
+
+    settings = get_settings()
+    with RunContext(phase="P15", purpose="feature evidence", slug="evidence", settings=settings) as run:
+        res = evidence_report(settings)
+        run.log_metrics({f"survive_{i}": int(x["survives"].sum()) for i, x in enumerate(res.values())})
+    for k, x in res.items():
+        typer.echo(f"{k}\n{x.head(12).round(3).to_string(index=False)}")
+
+
 @app.command("monitors")
 def monitors_cmd(
     asof: str = typer.Option("", "--asof", help="One day (YYYY-MM-DD); empty = every day not logged yet."),

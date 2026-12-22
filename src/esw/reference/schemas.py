@@ -107,6 +107,8 @@ TYPES: dict[str, dict[str, str]] = {
     },
     "series_catalogue": {"publication_lag_days": "int", "start_expected": "date"},
     "calendar_overrides_in": {"date": "date"},
+    "calendar_events_in": {"date": "date", "known_at": "date"},
+    "wedding_season_in": {"start": "date", "end": "date", "known_at": "date"},
     "amfi_code_history": {"amfi_scheme_code": "int", "valid_from": "date", "valid_to": "date"},
     "cost_schedule": {
         "effective_from": "date",
@@ -348,6 +350,33 @@ SCHEMAS: dict[str, DataFrameSchema] = {
             "verified": Column(str, Check.isin(YN)),
             "source_url": Column(str),
         },
+        strict=False,
+    ),
+    "calendar_events_in": DataFrameSchema(
+        {
+            "event": Column(str, Check.isin(["akshaya_tritiya", "dhanteras", "union_budget"])),
+            "date": Column(DATE),
+            "known_at": Column(DATE),
+            "known_basis": Column(str, Check.isin(["almanac", "custom", "announced", "assumed"])),
+            "verified": Column(str, Check.isin(YN)),
+            "source_url": Column(str),
+            "second_source": Column(str, nullable=True),
+            "notes": Column(str, nullable=True),
+        },
+        checks=[_unique(["event", "date"]), _ordered("known_at", "date"), _source_when("verified", "y")],
+        strict=False,
+    ),
+    "wedding_season_in": DataFrameSchema(
+        {
+            "start": Column(DATE, unique=True),
+            "end": Column(DATE),
+            "season": Column(str, Check.isin(["winter", "summer", "autumn"])),
+            "start_rule": Column(str),
+            "end_rule": Column(str),
+            "known_at": Column(DATE),
+            "source_url": Column(str),
+        },
+        checks=[_ordered("start", "end"), _ordered("known_at", "start")],
         strict=False,
     ),
     "amfi_code_history": DataFrameSchema(

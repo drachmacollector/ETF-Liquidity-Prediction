@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 import pandas as pd
 
 from esw.features.registry import feature
+from esw.reference import load
 
 M = {"US", "IN"}
 
@@ -32,33 +35,18 @@ DIWALI = [
     "2025-10-21",
     "2026-11-08",
 ]
-# Union Budget presentation dates [K]; 2012-03-16, 2019-07-05, 2021-02-01, 2023-02-01, 2024-07-23, 2026-02-01 read in P02 speeches
-BUDGET = [
-    "2007-02-28",
-    "2008-02-29",
-    "2009-02-16",
-    "2009-07-06",
-    "2010-02-26",
-    "2011-02-28",
-    "2012-03-16",
-    "2013-02-28",
-    "2014-02-17",
-    "2014-07-10",
-    "2015-02-28",
-    "2016-02-29",
-    "2017-02-01",
-    "2018-02-01",
-    "2019-02-01",
-    "2019-07-05",
-    "2020-02-01",
-    "2021-02-01",
-    "2022-02-01",
-    "2023-02-01",
-    "2024-02-01",
-    "2024-07-23",
-    "2025-02-01",
-    "2026-02-01",
-]
+CAP_DAYS = 30.0  # calendar days; a date further away has no effect on the feature
+
+
+@lru_cache(maxsize=2)
+def _table(name: str) -> pd.DataFrame:
+    """`calendar_events_in` or `wedding_season_in` (sources: reports/data/india_calendar_sources.md)."""
+    return load(name)
+
+
+def _events(event: str) -> pd.DataFrame:
+    t = _table("calendar_events_in")
+    return t[t["event"].eq(event)].sort_values("date")
 
 
 @feature("f9_dow", "CAL", M, True, 0, "0-4", ["calendar"], "day of week (Mon = 0)")
@@ -212,7 +200,7 @@ def _near(ctx, dates, w):
     0,
     "flag",
     ["hand table"],
-    "India: within 10 days of Dhanteras/Diwali (Akshaya Tritiya omitted: no verified date table, D-022)",
+    "India: within 10 days of Dhanteras/Diwali (Akshaya Tritiya: see f9_india_days_to_akshaya)",
 )
 def f9_india_festival_window(ctx):
     return _near(ctx, DIWALI, 10)
@@ -229,4 +217,94 @@ def f9_india_festival_window(ctx):
     "India: within 3 days of a Union Budget",
 )
 def f9_india_budget_window(ctx):
-    return _near(ctx, BUDGET, 3)
+    return _near(ctx, _events("union_budget")["date"], 3)
+
+
+def _known(ctx, known_at) -> pd.Series:
+    """True on rows whose decision time is at or after the publication day (Indian midnight)."""
+    return ctx.df["tau"] >= pd.Timestamp(known_at).tz_localize("Asia/Kolkata")
+
+
+def _distance(ctx, event: str, ahead: bool) -> pd.Series:
+    """Calendar days to the next (0 on the day) or since the last event, capped; only dates known by τ(t)."""
+    d = ctx.df["date"]
+    out = pd.Series(CAP_DAYS, index=ctx.df.index)
+    for r in _events(event).itertuples():
+        k = (r.date - d).dt.days if ahead else (d - r.date).dt.days
+        hit = k.between(0, CAP_DAYS) & _known(ctx, r.known_at)
+        out[hit] = np.minimum(out[hit], k[hit])
+    return out
+
+
+@feature(
+    "f9_india_days_to_akshaya",
+    "CAL",
+    {"IN"},
+    False,
+    0,
+    "days",
+    ["reference table"],
+    "India: calendar days to the next Akshaya Tritiya, a gold-buying day (0 on the day, capped 30)",
+)
+def f9_india_days_to_akshaya(ctx):
+    return _distance(ctx, "akshaya_tritiya", True)
+
+
+@feature(
+    "f9_india_days_to_dhanteras",
+    "CAL",
+    {"IN"},
+    False,
+    0,
+    "days",
+    ["reference table"],
+    "India: calendar days to the next Dhanteras, a gold-buying day (0 on the day, capped 30)",
+)
+def f9_india_days_to_dhanteras(ctx):
+    return _distance(ctx, "dhanteras", True)
+
+
+@feature(
+    "f9_india_wedding_season",
+    "CAL",
+    {"IN"},
+    False,
+    0,
+    "flag",
+    ["reference table"],
+    "India: in the Hindu wedding season (approximate, North Indian almanac rule)",
+)
+def f9_india_wedding_season(ctx):
+    d = ctx.df["date"]
+    out = pd.Series(0.0, index=ctx.df.index)
+    for r in _table("wedding_season_in").itertuples():
+        out[d.between(r.start, r.end) & _known(ctx, r.known_at)] = 1.0
+    return out
+
+
+@feature(
+    "f9_india_days_to_budget",
+    "CAL",
+    {"IN"},
+    False,
+    0,
+    "days",
+    ["reference table"],
+    "India: calendar days to the next Union Budget once its date is known (0 on the day, capped 30)",
+)
+def f9_india_days_to_budget(ctx):
+    return _distance(ctx, "union_budget", True)
+
+
+@feature(
+    "f9_india_days_since_budget",
+    "CAL",
+    {"IN"},
+    False,
+    0,
+    "days",
+    ["reference table"],
+    "India: calendar days since the last Union Budget, when duty changes take effect (capped 30)",
+)
+def f9_india_days_since_budget(ctx):
+    return _distance(ctx, "union_budget", False)

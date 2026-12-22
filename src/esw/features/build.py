@@ -22,6 +22,9 @@ from esw.features import (  # noqa: F401  (register features)
     f8_market,
     f9_calendar,
     f10_context,
+    f11_basis,
+    f12_macro,
+    f13_positioning,
 )
 from esw.features.pit import MIC, asof_series, decision_times, trading_days
 from esw.features.registry import REGISTRY, FeatureContext
@@ -31,14 +34,37 @@ SERIES_IDS = [
     "eurusd", "gold_usd_fut", "silver_usd_fut", "wti_fut", "hh_fut", "brent_fut", "rbob_fut", "copper_usd_fut",
     "wti_c1", "wti_c2", "hh_c1", "hh_c2", "idx_spx", "idx_ndx", "idx_nyfang", "idx_n225", "idx_hsi", "idx_bvsp",
     "idx_mxx", "idx_xu100", "idx_athex", "idx_nifty50",
+    "tips10y", "breakeven10y", "ust3m", "in_tbill91", "gvz", "ovx",
+    "cot_gold_mm_net_pct_oi", "cot_silver_mm_net_pct_oi", "cot_wti_mm_net_pct_oi", "cot_natgas_mm_net_pct_oi",
+    "flow20_gold", "flow20_silver",
 ]  # fmt: skip
 NAV_DEPENDENT_FAMILIES = {"GAP"}
 NAV_DEPENDENT = {
-    "f2_so_chg1", "f2_prem_no_creation5", "f2_disc_no_redemption5", "f2_creation_on_prem20", "f5_div_bps",
-    "f5_absdiv_mean5_z", "f5_nav_unchanged_run", "f5_corr_px_nav20", "f5_lead_corr60", "f6_nav_rv5", "f6_nav_rv20",
-    "f6_nav_rv_ratio", "f6_nav_dd20", "f6_nav_absret_max5", "f7_peer_z_median", "f7_own_minus_peer_z",
-    "f7_peer_z_dispersion", "f7_peer_share_absz_gt2", "f8_breadth_absz_gt2",
-}  # fmt: skip
+    "f2_so_chg1",
+    "f2_prem_no_creation5",
+    "f2_disc_no_redemption5",
+    "f2_creation_on_prem20",
+    "f5_div_bps",
+    "f5_absdiv_mean5_z",
+    "f5_nav_unchanged_run",
+    "f5_corr_px_nav20",
+    "f5_lead_corr60",
+    "f6_nav_rv5",
+    "f6_nav_rv20",
+    "f6_nav_rv_ratio",
+    "f6_nav_dd20",
+    "f6_nav_absret_max5",
+    "f7_peer_z_median",
+    "f7_own_minus_peer_z",
+    "f7_peer_z_dispersion",
+    "f7_peer_share_absz_gt2",
+    "f8_breadth_absz_gt2",
+    "f7_peer_gap_bps",
+    "f7_prem_peer_bps",
+}
+FLOW_FUNDS = {"gold": ["US:GLD", "US:IAU"], "silver": ["US:SLV"]}  # GLDM left out: it starts in 2018
+FLOW_MIN_AGE = 250
+FAIRNAV_COLS = ["prem_adj_bps", "adj_z", "prem_peer_bps"]  # fmt: skip
 
 
 def _read(settings: Settings, name: str) -> pd.DataFrame:
@@ -80,6 +106,35 @@ def _pit_gap(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def flow_series(nav: pd.DataFrame) -> pd.DataFrame:
+    """20-day change of the metal held by US physical funds, in % (units outstanding, weighted by fund size), as
+    `series_daily` rows that become known when the last fund has published."""
+    out = []
+    for metal, ids in FLOW_FUNDS.items():
+        x = nav[nav["instrument_id"].isin(ids) & nav["shares_out"].gt(0)]
+        so = x.pivot(index="date", columns="instrument_id", values="shares_out").sort_index().ffill(limit=5)
+        px = x.pivot(index="date", columns="instrument_id", values="nav").reindex(so.index).ffill(limit=5)
+        old = so.notna().cumsum() > FLOW_MIN_AGE  # a fund's first year is its launch, not a flow
+        base = (so.shift(20) * px).where(so.shift(20).notna() & so.notna() & old)
+        flow = (
+            100 * ((so - so.shift(20)) * px).where(base.notna()).sum(axis=1, min_count=1) / base.sum(axis=1)
+        )
+        known = x.groupby("date")["known_at"].max().reindex(so.index)
+        out.append(pd.DataFrame({"series_id": f"flow20_{metal}", "value": flow, "known_at": known}).dropna())
+    return pd.concat(out, ignore_index=True)
+
+
+def _asof_rows(df: pd.DataFrame, key: pd.Series, table: pd.DataFrame, by: str, max_age: str) -> pd.DataFrame:
+    """For every row of `df`, the latest row of `table` (same `by`) known by its decision time."""
+    left = pd.DataFrame({"tau": df["tau"], by: key.astype("object"), "_row": np.arange(len(df))})
+    left = left[left[by].notna()].sort_values("tau")
+    t = table.assign(**{by: table[by].astype("object")}).sort_values("known_at")
+    m = pd.merge_asof(
+        left, t, left_on="tau", right_on="known_at", by=by, tolerance=pd.Timedelta(max_age)
+    ).set_index("_row")
+    return m.reindex(np.arange(len(df))).set_axis(df.index).drop(columns=["tau"])
+
+
 def context(
     market: str,
     settings: Settings,
@@ -94,6 +149,14 @@ def context(
     def _cur(settings: Settings, name: str) -> pd.DataFrame:  # overridable reader (tests)
         return overrides[name] if name in overrides else _read(settings, name)
 
+    def _der(name: str) -> pd.DataFrame:
+        key = name.split("/")[-1]
+        return (
+            overrides[key]
+            if key in overrides
+            else pd.read_parquet(settings.path("derived") / f"{name}.parquet")
+        )
+
     if panel is None:
         panel = pd.read_parquet(settings.path("derived") / "pricing" / "pricing_panel.parquet")
     df = panel[panel["market"] == market].sort_values(["instrument_id", "date"]).reset_index(drop=True)
@@ -101,26 +164,39 @@ def context(
     df = df.merge(inst, on="instrument_id", how="left")
     days = trading_days(market, settings)
     df["tau"] = decision_times(df["date"], market, days).astype("datetime64[ns, UTC]")
-    nav = _cur(settings, "nav_daily")[["instrument_id", "date", "known_at"]].rename(
-        columns={"known_at": "nav_known_at"}
-    )
+    raw_nav = _cur(settings, "nav_daily")
+    nav = raw_nav[["instrument_id", "date", "known_at"]].rename(columns={"known_at": "nav_known_at"})
     df = df.merge(nav, on=["instrument_id", "date"], how="left")
     df["nav_late"] = df["nav_known_at"] > df["tau"]
+    fair = _der("waterfall/fairnav_daily")[
+        ["instrument_id", "date", *FAIRNAV_COLS]
+    ]  # null if not known by tau
+    df = df.merge(fair, on=["instrument_id", "date"], how="left")
     df = _pit_gap(df)
     if market == "IN":
         df["band_regime_code"] = _band_code(df, _cur(settings, "band_regime"))
-    series = _cur(settings, "series_daily")
+    series = pd.concat(
+        [_cur(settings, "series_daily")[["series_id", "value", "known_at"]], flow_series(raw_nav)],
+        ignore_index=True,
+    )
+    basis, l1 = _der("basis/basis_daily"), _der("waterfall/layer1_daily")
     ev = _cur(settings, "operational_event")
     cap = _cur(settings, "capacity")
     if cutoff_tau is not None:
         series = series[series["known_at"] <= cutoff_tau]
+        basis, l1 = basis[basis["known_at"] <= cutoff_tau], l1[l1["known_at"] <= cutoff_tau]
         ev = ev[ev["known_at"] <= cutoff_tau]
         ev = ev.assign(ended_known_at=ev["ended_known_at"].where(ev["ended_known_at"] <= cutoff_tau))
         cap = cap[cap["known_at"] <= cutoff_tau]
     sx = asof_series(series, SERIES_IDS, df["tau"])
     cal = _cur(settings, "calendar")
     cals = {m: pd.DatetimeIndex(sorted(g.loc[g["is_trading"], "date"])) for m, g in cal.groupby("market")}
-    return FeatureContext(market, df, sx, ev, cap, cals, inst, listing_mic=MIC[market])
+    metal = df["group"].map({"IN_GOLD": "gold", "IN_SILVER": "silver"})
+    return FeatureContext(
+        market, df, sx, ev, cap, cals, inst, listing_mic=MIC[market],
+        basis=_asof_rows(df, f11_basis.underlying_of(df), basis, "underlying", "8D"),
+        layer1=_asof_rows(df, metal, l1, "metal", "8D"), duty=_cur(settings, "duty"),
+    )  # fmt: skip
 
 
 def compute(ctx: FeatureContext) -> pd.DataFrame:

@@ -252,7 +252,11 @@ def waterfall_report(settings: Settings | None = None) -> pd.DataFrame:
         "smooth line. The **ETF price** nearly did. The **NAV** did not: it stood far below the line at the end of 2013 and above it in 2015 and 2016. Until March "
         "2026 the NAV was built from the London price, the rupee, duty and an add-on, not from the price of gold in "
         "India. After 2014 Indian gold lost its premium over import cost, but the NAV kept its old level against import "
-        "cost. So the ETF looked cheap without being cheap (and dear at the end of 2013, for the opposite reason). **A discount to NAV was then not a bargain.** Since April 2026 the NAV uses the Indian exchange price, "
+        "cost. So the ETF looked cheap without being cheap (and dear at the end of 2013, for the opposite reason). The "
+        "World Gold Council reported the same weakness, with a record local discount of USD 53 an ounce (about 4%) in "
+        "July 2016 ([source](https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2016/"
+        "key-themes)); our series shows up to 3% below import cost in that month. **A discount to NAV was then not a "
+        "bargain.** Since April 2026 the NAV uses the Indian exchange price, "
         "which should remove this effect.",
         "",
         grams.to_markdown(),

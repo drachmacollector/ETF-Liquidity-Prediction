@@ -5,8 +5,10 @@ f1_absz_max5,GAP,True,"IN,US",255.0,z,pricing_panel.prem_bps; b_bps; s_bps; z; b
 f1_band_width_rel,GAP,True,"IN,US",250.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,band width / s,0.09686409425042695,0.09782994551712429
 f1_days_since_absz_gt3,GAP,True,"IN,US",250.0,days,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,trading days since the last |z| > 3 (capped at 250),0.0,0.026091586794462194
 f1_excess_bps_rel,GAP,True,"IN,US",250.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,excess over the empirical band / s,0.09702249832933198,0.12281026685805127
+f1_local_gap_bps,GAP,False,IN,60.0,bps,px_daily.close; domestic_spot_inr,"ETF price against Indian metal at the same hour, relative to its median over the 60 days before",,0.47699526168758005
 f1_n_absz_gt2_20,GAP,True,"IN,US",270.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,days with |z| > 2 in the last 20,0.001826597034873648,0.030876201941627695
 f1_n_absz_gt2_5,GAP,True,"IN,US",255.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,days with |z| > 2 in the last 5,0.000202955226097072,0.026639502400024696
+f1_prem_adj_z,GAP,False,"IN,US",250.0,z,fairnav_daily.adj_z,"z of the premium against the fair NAV, i.e. without the clock effect (P13); null without a same-day proxy",0.7956735885949063,0.2194440585883842
 f1_prem_bps_abs_level,GAP,True,"IN,US",1.0,bps,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,|prem(t)| in bps,0.07266787119768334,0.058572949946751864
 f1_prem_std20_rel,GAP,True,"IN,US",270.0,ratio,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,std of prem over 20 days / s,0.09692844590748212,0.1049451312682317
 f1_rt_dd_count20,GAP,True,"IN,US",270.0,count,pricing_panel.prem_bps; b_bps; s_bps; z; band_*,"real-time threshold crossings |dev| >= max(ABS_FLOOR, K*s) in the last 20 days (unfrozen)",0.001826597034873648,0.030876201941627695
@@ -47,23 +49,28 @@ f5_lead_corr60,STL,True,"IN,US",61.0,corr,ret_px; ret_nav,rolling 60-day correla
 f5_nav_unchanged_run,STL,True,"IN,US",20.0,days,nav_daily.nav,consecutive days NAV unchanged (capped 20),0.0,0.026091586794462194
 f5_post_strike_move_abs,STL,False,US,1.0,bps,pricing_panel.post_strike_move_bps,|underlying move between NAV strike and ETF close| (gold funds),0.935123629433458,
 f5_unsched_closure_active,STL,True,"IN,US",1.0,flag,operational_event,active unscheduled market closure known by τ(t),0.0,0.0
-f6_lp_chg20,UND,True,"IN,US",25.0,bps,lp,change in f6_lp_med5 over 20 days,0.9353414350419523,0.5314318346683953
-f6_lp_med5,UND,True,"IN,US",5.0,bps,pricing_panel.lp_bps_med5; post_strike_move_bps,"Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)",0.9350444273940054,0.5173172199842571
-f6_lp_z,UND,True,"IN,US",255.0,z,lp,f6_lp_med5 standardised vs own 250,0.9359205999554489,0.5364402463305089
+f6_duty_change_recent,UND,False,IN,20.0,pct points,duty_india,"change of the import duty during the last 20 trading days (in force = already announced), else 0",,0.45333456807272615
+f6_lp_chg20,UND,True,"IN,US",25.0,bps,lp,change in f6_lp_med5 over 20 days,0.9353414350419523,0.46368322760877284
+f6_lp_med5,UND,True,"IN,US",5.0,bps,pricing_panel.lp_bps_med5; post_strike_move_bps,"Layer-1 local premium, 5-day median (India gold/silver; US gold: COMEX vs NAV-implied)",0.9350444273940054,0.4524239477705237
+f6_lp_z,UND,True,"IN,US",255.0,z,lp,f6_lp_med5 standardised vs own 250,0.9359205999554489,0.4715469741167755
 f6_nav_absret_max5,UND,True,"IN,US",5.0,pct,ret_nav,max |ret_nav| over 5 days,0.07322723560131673,0.029240172246145297
 f6_nav_dd20,UND,True,"IN,US",20.0,pct,nav,NAV drawdown from its 20-day high,0.07344504120981116,0.041193992992853944
 f6_nav_rv20,UND,True,"IN,US",21.0,ann. vol,ret_nav,realised volatility of NAV returns over 20 days (annualised),0.07455881988961216,0.031563025728882095
 f6_nav_rv5,UND,True,"IN,US",6.0,ann. vol,ret_nav,realised volatility of NAV returns over 5 days (annualised),0.07322723560131673,0.029240172246145297
 f6_nav_rv_ratio,UND,True,"IN,US",61.0,ratio,ret_nav,rv5 / rv60,0.07874662772566393,0.04397215662669198
 f6_roll_yield,UND,False,US,1.0,ann.,"series_daily.wti_c1/c2, hh_c1/c2","(front - second)/front x 12 for futures funds (EIA curve; null after 2024-04-05, D-017)",0.8806029255253323,
+f6_street_gap,UND,False,IN,5.0,bps,layer1_daily.street_gap_bps,"IBJA street price against the MCX spot, 5-day median (from 2014; patchy 2020 to early 2025)",,0.6712737880261147
 f6_und_ret5,UND,True,"IN,US",6.0,pct,series_daily (mapped underlying),5-day return of the mapped underlying,0.20130683365096652,0.006814218024108287
 f6_und_rv20_z,UND,True,"IN,US",271.0,z,series_daily (mapped underlying),"20-day realised vol of the mapped underlying, standardised vs own 250",0.2117615028586986,0.04188081678010835
+f6_wf_spot_to_future,UND,False,IN,5.0,bps,basis_daily.basis_pct,"near MCX future against the Indian spot price, 5-day median (gold and silver ETFs)",,0.5507940917720053
 f7_flow_lastmonth_pct,DEM,False,US,45.0,pct,nav_daily.shares_out,"net flow % in the last published month (month-end shares outstanding, available from the 10th of the next month); India AUM unavailable (D-018)",0.32619854961265254,
 f7_own_minus_peer_z,DEM,True,"IN,US",250.0,z,peers,z - peer median z,0.10346261416231468,0.18014847741198622
+f7_peer_gap_bps,DEM,False,IN,20.0,bps,pricing_panel.prem_bps; px_daily.traded_value,premium minus the lowest premium among liquid ETFs of the same metal: what a buyer saves by switching funds,,0.46420799185072
 f7_peer_share_absz_gt2,DEM,True,"IN,US",250.0,share,peers,share of peers with |z| > 2,0.10335371135806747,0.16553224984951614
 f7_peer_turnover_surge,DEM,True,"IN,US",65.0,ratio,peers,"median turnover surge across same-market, same-subgroup peers (self excluded)",0.10326955919114918,0.12567331882514546
 f7_peer_z_dispersion,DEM,True,"IN,US",250.0,z,peers,interquartile range of peers' z,0.10335371135806747,0.16553224984951614
 f7_peer_z_median,DEM,True,"IN,US",250.0,z,peers,median z across peers,0.10335371135806747,0.16553224984951614
+f7_prem_peer_bps,DEM,False,"IN,US",1.0,bps,fairnav_daily.prem_peer_bps,"premium minus the median premium of the other funds on the same commodity (US gold and oil, Indian gold and silver)",0.868970125980744,0.470127023815036
 f7_ret_px20,DEM,True,"IN,US",21.0,pct,px_daily.close,20-day price return,0.004123456178996609,0.04218950162831257
 f7_ret_px5,DEM,True,"IN,US",6.0,pct,px_daily.close,5-day price return,0.0010840779150063115,0.03383957648438826
 f7_turnover_surge5,DEM,True,"IN,US",65.0,ratio,px_daily,mean traded value over 5 days / median over the prior 60 days,0.004158107071257085,0.026816996187742123
@@ -80,7 +87,12 @@ f9_days_to_holiday,CAL,True,"IN,US",0.0,days,calendar,trading days to the next l
 f9_dow,CAL,True,"IN,US",0.0,0-4,calendar,day of week (Mon = 0),0.0,0.0
 f9_index_rebalance_window,CAL,False,US,0.0,flag,calendar,within 3 trading days of a quarterly third-Friday (Mar/Jun/Sep/Dec),0.0,
 f9_india_budget_window,CAL,False,IN,0.0,flag,hand table,India: within 3 days of a Union Budget,,0.0
-f9_india_festival_window,CAL,False,IN,0.0,flag,hand table,"India: within 10 days of Dhanteras/Diwali (Akshaya Tritiya omitted: no verified date table, D-022)",,0.0
+f9_india_days_since_budget,CAL,False,IN,0.0,days,reference table,"India: calendar days since the last Union Budget, when duty changes take effect (capped 30)",,0.0
+f9_india_days_to_akshaya,CAL,False,IN,0.0,days,reference table,"India: calendar days to the next Akshaya Tritiya, a gold-buying day (0 on the day, capped 30)",,0.0
+f9_india_days_to_budget,CAL,False,IN,0.0,days,reference table,"India: calendar days to the next Union Budget once its date is known (0 on the day, capped 30)",,0.0
+f9_india_days_to_dhanteras,CAL,False,IN,0.0,days,reference table,"India: calendar days to the next Dhanteras, a gold-buying day (0 on the day, capped 30)",,0.0
+f9_india_festival_window,CAL,False,IN,0.0,flag,hand table,India: within 10 days of Dhanteras/Diwali (Akshaya Tritiya: see f9_india_days_to_akshaya),,0.0
+f9_india_wedding_season,CAL,False,IN,0.0,flag,reference table,"India: in the Hindu wedding season (approximate, North Indian almanac rule)",,0.0
 f9_month_end_window,CAL,True,"IN,US",0.0,flag,calendar,within 2 trading days of month end (calendar as known at τ(t)),0.0,0.0
 f9_post_long_break,CAL,True,"IN,US",1.0,flag,calendar,first trading day after a closure of 3+ calendar days,0.0,0.0
 f10_age_log,CTX,True,"IN,US",0.0,log days,px_daily,log trading days since the first price,0.0,0.0
@@ -92,4 +104,29 @@ f10_log_aum,CTX,False,US,45.0,log USD,nav_daily,log AUM (NAV x shares) at the la
 f10_nav_basis,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical nav_basis,0.0,0.0
 f10_physical,CTX,True,"IN,US",0.0,flag,instrument.group,1 for physically backed funds,0.0,0.0
 f10_subgroup,CTX,False,"IN,US",0.0,cat,instrument / nav_clock,categorical subgroup,0.0,0.0
+f11_backw_run,BAS,True,"IN,US",20.0,days,basis_daily,days in a row with the future below spot or the next contract below the near one,0.7715219166893548,0.5730657035699402
+f11_basis_vol20,BAS,False,"IN,US",21.0,bps,basis_daily,standard deviation of daily changes of the mispricing over 20 days,0.7710467044526397,0.5562115108579896
+f11_carry_spr,BAS,True,"IN,US",5.0,% a year,basis_daily,"yield implied by future and spot minus the T-bill yield, 5-day median",0.7707546469321584,0.5507940917720053
+f11_carry_spr_z,BAS,True,"IN,US",250.0,z,basis_daily,carry spread against its own history,0.7844268989926491,0.5831133953789879
+f11_curve_carry,BAS,False,"IN,US",1.0,% a year,basis_daily,term slope minus the T-bill yield: below 0 = futures cheap to hold,0.8594856817563052,0.5825654797734253
+f11_days_to_expiry,BAS,False,"IN,US",1.0,days,basis_daily,calendar days to the expiry of the near contract,0.7801004875875553,0.5457162260190459
+f11_gap_in_us,BAS,False,IN,5.0,bps,basis_daily,MCX mispricing minus COMEX mispricing: the Indian part,,0.5514114614684138
+f11_mispr_med5,BAS,False,"IN,US",5.0,bps,basis_daily,"future against fair value, 5-day median",0.7705714922159246,0.5514114614684138
+f11_mispr_z,BAS,True,"IN,US",250.0,z,basis_daily,"future against fair value (spot + interest), in units of its own noise",0.7844268989926491,0.5831133953789879
+f11_slope,BAS,True,"IN,US",1.0,% a year,basis_daily,next contract against near contract; no COMEX (front month only),0.8594856817563052,0.5825654797734253
+f12_breakeven_chg20,MAC,True,"IN,US",21.0,pct points,series.breakeven10y,20-day change of US 10-year expected inflation,0.00405910452194144,0.01095831211125002
+f12_copper_gold_ratio_z,MAC,True,"IN,US",250.0,z,series.copper_usd_fut; series.gold_usd_fut,copper/gold price ratio against its last 250 days,0.011974358339727247,0.03232702072818756
+f12_gold_silver_ratio_z,MAC,True,"IN,US",250.0,z,series.gold_usd_fut; series.silver_usd_fut,gold/silver price ratio against its last 250 days,0.011974358339727247,0.03232702072818756
+f12_gvz_z,MAC,True,"IN,US",250.0,z,series.gvz,expected gold volatility (GVZ) against its last 250 days,0.11665965398609014,0.04799277677455202
+f12_in_bill,MAC,False,"IN,US",1.0,%,series.in_tbill91,Indian 91-day T-bill yield,0.0,0.0
+f12_inr_ret20,MAC,False,IN,21.0,pct,series.usdinr_yf,20-day change of USD/INR (above 0 = weaker rupee),,0.01095831211125002
+f12_ovx_z,MAC,True,"IN,US",250.0,z,series.ovx,expected oil volatility (OVX) against its last 250 days,0.08157810063609137,0.034673025574539676
+f12_policy_spread,MAC,True,"IN,US",1.0,pct points,series.ust3m; series.in_tbill91,US 3-month minus Indian 91-day T-bill yield,0.0,0.0
+f12_real_yield_chg20,MAC,True,"IN,US",21.0,pct points,series.tips10y,20-day change of the US 10-year real yield,0.00405910452194144,0.01095831211125002
+f12_us_bill,MAC,False,"IN,US",1.0,%,series.ust3m,US 3-month T-bill yield,0.0,0.0
+f12_usd_ret20,MAC,True,"IN,US",21.0,pct,series.usd_broad,20-day change of the broad dollar,0.04058609509194862,0.01095831211125002
+f13_cot_mm_net_chg,POS,True,"IN,US",21.0,% of open interest,series.cot_*_mm_net_pct_oi,change of that position over 20 trading days,0.7513798480310868,0.45333456807272615
+f13_cot_mm_net_z,POS,True,"IN,US",250.0,z,series.cot_*_mm_net_pct_oi,net position of money managers (% of open interest) against its last 250 days,0.7535034527139074,0.4659752126066892
+f13_etf_flow_agg20,POS,False,"IN,US",21.0,%,"nav_daily.shares_out (GLD, IAU, SLV)",20-day change of the metal held by the large US funds,0.9128579560923694,0.44685218626043743
 f6_roll_window,,False,,,,,OMITTED: USCF/Teucrium roll calendars are not published as dated tables; an approximate window would be invented (D-022),,
+f6_wf_parity_to_spot,,False,,,,,"OMITTED: identical to f6_lp_med5, which exists since P10",,

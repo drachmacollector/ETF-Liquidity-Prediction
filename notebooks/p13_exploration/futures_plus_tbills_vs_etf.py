@@ -33,8 +33,8 @@ for sym, grp, start in (("GOLD", "IN_GOLD", "2013-07-11"), ("SILVER", "IN_SILVER
     days = np.r_[0, np.diff(d.to_numpy()) / np.timedelta64(1, "D")]
     rate = r.reindex(r.index.union(d)).ffill().reindex(d).shift(1).bfill().to_numpy()
     half = costs.half_spread_bps("IN", np.full(len(d), np.nan))
-    ch = lambda a: costs.turnover_bps("IN", "future", "commodity_future", a, d)
-    roll = f["roll"].to_numpy(bool) * (ch("buy") + ch("sell") + 2 * half) / 1e4
+    buy, sell = (costs.turnover_bps("IN", "future", "commodity_future", a, d) for a in ("buy", "sell"))
+    roll = f["roll"].to_numpy(bool) * (buy + sell + 2 * half) / 1e4
     mf = costs.margin_frac("IN", "commodity_future", d)
     fr = f["index"].ffill().pct_change().fillna(0)
     syn = 1 + fr + (1 - mf) * rate * days / 365 - roll
@@ -55,7 +55,7 @@ for sym, grp, start in (("GOLD", "IN_GOLD", "2013-07-11"), ("SILVER", "IN_SILVER
     for t in liquid:
         e = g[g["t"].eq(t)].set_index("date")
         for name, col in ((t, "close"), (t + "_nav", "nav")):
-            z = pd.concat([syn_i, e[col]], axis=1, keys=["syn", "etf"]).dropna()
+            z = pd.concat([syn_i, e[col]], axis=1, keys=["syn", "etf"], sort=True).dropna()
             if len(z) < 200:
                 continue
             ye = z.groupby(z.index.year).last()

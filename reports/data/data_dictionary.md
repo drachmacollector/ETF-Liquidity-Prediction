@@ -170,7 +170,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## incident
 
-- Primary key: `incident_id`; source: reference (P03); `known_at`: first_public_known_at; rows: 25
+- Primary key: `incident_id`; source: reference (P03); `known_at`: first_public_known_at; rows: 27
 
 | Column | Type | Description |
 |---|---|---|

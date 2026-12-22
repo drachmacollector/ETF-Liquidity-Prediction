@@ -89,7 +89,47 @@ def f7_flow_lastmonth_pct(ctx):
     return pd.Series(flow.reindex(key).to_numpy(), index=d.index)
 
 
-def _peer(ctx: FeatureContext, col: pd.Series, fn, nav_dep: bool = False) -> pd.Series:
+def _others(values: np.ndarray, group: np.ndarray, stat: str) -> tuple[np.ndarray, np.ndarray]:
+    """For each element the statistic of the OTHER non-missing values of its group, and how many there are.
+    `stat`: median, iqr or share_gt2. Works on sorted groups at once: taking one value out of a sorted list only
+    shifts the ranks above it."""
+    n = len(values)
+    has = ~np.isnan(values)
+    order = np.lexsort((values, ~has, group))  # by group, missing values last
+    v, g = values[order], group[order]
+    start = np.r_[0, np.flatnonzero(np.diff(g)) + 1] if n else np.zeros(0, int)
+    size = np.diff(np.r_[start, n])
+    first = np.repeat(start, size)
+    known = np.repeat(np.add.reduceat(has[order].astype(int), start), size) if n else np.zeros(0, int)
+    rank = np.arange(n) - first
+    mine = has[order]
+    m = known - mine  # number of others with a value
+
+    def other(j: np.ndarray) -> np.ndarray:
+        j = np.clip(j, 0, np.maximum(m - 1, 0))
+        return v[np.minimum(first + j + (mine & (j >= rank)), n - 1)]
+
+    def quantile(q: float) -> np.ndarray:
+        pos = (m - 1) * q
+        lo = np.floor(pos).astype(int)
+        t, x, y = pos - lo, other(lo), other(lo + 1)
+        return np.where(t >= 0.5, y - (y - x) * (1 - t), x + (y - x) * t)
+
+    if stat == "median":
+        res = (other((m - 1) // 2) + other(m // 2)) / 2
+    elif stat == "iqr":
+        res = quantile(0.75) - quantile(0.25)
+    else:
+        big = (np.abs(np.nan_to_num(v)) > 2) & mine
+        total = np.repeat(np.add.reduceat(big.astype(int), start), size) if n else np.zeros(0, int)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            res = (total - big) / m
+    out, count = np.empty(n), np.empty(n, int)
+    out[order], count[order] = np.where(m >= 2, res, np.nan), m
+    return out, count
+
+
+def _peer(ctx: FeatureContext, col: pd.Series, stat: str, nav_dep: bool = False) -> pd.Series:
     """Peers (T10.3): same market and subgroup, eligible on t (s defined), self excluded, >= 2 needed.
     Where the subgroup has fewer than 2 such peers, fall back to the same asset class within the market
     (P10 §9; D-022). For a NAV-dependent column (z) a peer whose NAV for t is published after τ(t)
@@ -98,28 +138,21 @@ def _peer(ctx: FeatureContext, col: pd.Series, fn, nav_dep: bool = False) -> pd.
 
     if nav_dep:
         col = col.where(~ctx.df["nav_late"].fillna(False).astype(bool))
-    d = ctx.df.assign(_v=col, _elig=ctx.df["s_bps"].notna(), _ac=ctx.df["group"].map(ASSET_CLASS))
+    d = ctx.df
+    keep = d["s_bps"].notna()
     out = pd.Series(np.nan, index=d.index)
-    e = d[d["_elig"]]
-    for level in ("subgroup", "_ac"):
-        for _, g in e.groupby([level, "date"]):
-            if len(g) < 3:  # self excluded -> need >= 2 peers
-                continue
-            v = g["_v"].to_numpy()
-            for j, ix in enumerate(g.index):
-                if not np.isnan(out[ix]):
-                    continue  # already set at the subgroup level
-                peers = np.delete(v, j)
-                peers = peers[~np.isnan(peers)]
-                if len(peers) >= 2:
-                    out[ix] = fn(peers)
+    for level in (d["subgroup"], d["group"].map(ASSET_CLASS)):
+        ok = keep & level.notna()
+        ids = pd.MultiIndex.from_arrays([level[ok], d.loc[ok, "date"]])
+        v, _ = _others(col[ok].to_numpy(float), pd.factorize(ids)[0], stat)
+        out = out.fillna(pd.Series(v, index=d.index[ok]))
     return out
 
 
-def _peer_cache(ctx, key, col, fn, nav_dep=False):
+def _peer_cache(ctx, key, col, stat, nav_dep=False):
     name = f"_peer_{key}"
     if name not in ctx.df:
-        ctx.df[name] = _peer(ctx, col, fn, nav_dep)
+        ctx.df[name] = _peer(ctx, col, stat, nav_dep)
     return ctx.df[name]
 
 
@@ -134,12 +167,12 @@ def _peer_cache(ctx, key, col, fn, nav_dep=False):
     "median turnover surge across same-market, same-subgroup peers (self excluded)",
 )
 def f7_peer_turnover_surge(ctx):
-    return _peer_cache(ctx, "turn", _turn5(ctx), np.median)
+    return _peer_cache(ctx, "turn", _turn5(ctx), "median")
 
 
 @feature("f7_peer_z_median", "DEM", M, True, 250, "z", ["peers"], "median z across peers")
 def f7_peer_z_median(ctx):
-    return _peer_cache(ctx, "zmed", ctx.df["z"], np.median, nav_dep=True)
+    return _peer_cache(ctx, "zmed", ctx.df["z"], "median", nav_dep=True)
 
 
 @feature("f7_own_minus_peer_z", "DEM", M, True, 250, "z", ["peers"], "z - peer median z")
@@ -149,11 +182,33 @@ def f7_own_minus_peer_z(ctx):
 
 @feature("f7_peer_z_dispersion", "DEM", M, True, 250, "z", ["peers"], "interquartile range of peers' z")
 def f7_peer_z_dispersion(ctx):
-    return _peer_cache(
-        ctx, "ziqr", ctx.df["z"], lambda v: np.percentile(v, 75) - np.percentile(v, 25), nav_dep=True
-    )
+    return _peer_cache(ctx, "ziqr", ctx.df["z"], "iqr", nav_dep=True)
 
 
 @feature("f7_peer_share_absz_gt2", "DEM", M, True, 250, "share", ["peers"], "share of peers with |z| > 2")
 def f7_peer_share_absz_gt2(ctx):
-    return _peer_cache(ctx, "zgt2", ctx.df["z"], lambda v: float(np.mean(np.abs(v) > 2)), nav_dep=True)
+    return _peer_cache(ctx, "zgt2", ctx.df["z"], "share_gt2", nav_dep=True)
+
+
+LIQUID_INR = 1e6  # Rs 10 lakh median traded value over 20 days
+
+
+@feature(
+    "f7_peer_gap_bps", "DEM", {"IN"}, False, 20, "bps", ["pricing_panel.prem_bps", "px_daily.traded_value"],
+    "premium minus the lowest premium among liquid ETFs of the same metal: what a buyer saves by switching funds",
+)  # fmt: skip
+def f7_peer_gap_bps(ctx):
+    d = ctx.df
+    liquid = roll(d, d["traded_value"].fillna(0), 20, "median", 20).ge(LIQUID_INR)
+    late = d["nav_late"].fillna(False).astype(bool)
+    ok = d["group"].isin(["IN_GOLD", "IN_SILVER"]) & liquid & ~late & d["prem_bps"].notna()
+    low = d["prem_bps"].where(ok).groupby([d["group"], d["date"]]).transform("min")
+    return (d["prem_bps"] - low).where(d["group"].isin(["IN_GOLD", "IN_SILVER"]))
+
+
+@feature(
+    "f7_prem_peer_bps", "DEM", M, False, 1, "bps", ["fairnav_daily.prem_peer_bps"],
+    "premium minus the median premium of the other funds on the same commodity (US gold and oil, Indian gold and silver)",
+)  # fmt: skip
+def f7_prem_peer_bps(ctx):
+    return ctx.df["prem_peer_bps"]
