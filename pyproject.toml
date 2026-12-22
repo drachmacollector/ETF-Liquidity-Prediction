@@ -56,6 +56,9 @@ extend-exclude = ["docs", "archive", "records", "reports"]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 ignore = ["E501"]  # line length is handled by the formatter; long strings are allowed
 
+[tool.ruff.lint.per-file-ignores]
+"notebooks/p17_exploration/*" = ["F403", "F405", "F841", "E402", "E731", "E741", "B"]  # scratch studies, kept as a record
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
