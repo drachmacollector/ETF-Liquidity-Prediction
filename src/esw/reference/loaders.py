@@ -57,3 +57,9 @@ def load(name: str, settings: Settings | None = None, path: Path | None = None) 
     if name not in SCHEMAS:
         raise KeyError(f"unknown reference table {name!r}; known: {TABLES}")
     return validate_frame(name, read_raw(name, settings, path))
+
+
+def india_delisting(symbol_history: pd.DataFrame) -> pd.Series:
+    """Last trading day of closed Indian funds, by instrument_id: every NSE symbol row has an end date (D-044)."""
+    g = symbol_history[symbol_history["exchange"].eq("NSE")].groupby("instrument_id")["valid_to"]
+    return g.max()[g.apply(lambda v: v.notna().all())]

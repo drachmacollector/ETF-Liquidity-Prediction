@@ -19,13 +19,15 @@ The project's story in plain language, for new sessions and for the final presen
 | F1 | Big US commodity gaps close within 5 days but cannot be captured a day later | Close within 5 days: 96 to 100%. Next-day capture: -4 to +2 bps | `notebooks/p12_exploration/gap_closing_first_look.py` | Stands (before costs) |
 | F2 | Indian gold gaps close slowly, and part is still there a day later | Close by half within 5 days: 51 to 57%. The gap shrinks by 44 to 53 bps after a one-day delay | same | Stands; part of it is the NAV moving, not the price |
 | F3 | Indian gold ETFs traded well below NAV in 2015-2016, market-wide | Median discount about 2% in 2015 and 3% in 2016 for most funds; GOLDBEES 1.6% and 2.4%; HDFC 0.8% and 1.6% | `nav_timing_and_yearly_premium.py` | Stands; the cause (how the old NAV was built) is a P13 question |
-| F4 | ETF against MCX future, gap of 2% or more, up to 20 days | Before costs +101 bps (ETF rich, 81 trades) and +157 bps (ETF cheap, 63 trades). After measured costs: Rs 1 lakh +33 (-17 to 71) and +53 (3 to 102); Rs 10 lakh -22 and -10 | `esw study hedged` | Stands |
-| F5 | Switching from a dear to a cheap gold ETF | Holder, one switch, gap 2% or more, Rs 1 lakh: +34 bps (-2 to 67). Loses at Rs 10 lakh. A desk doing both legs and back loses | `esw study switching` | Stands |
-| F6 | A buyer who picks the cheapest liquid fund instead of GOLDBEES when it is 1% or more dearer | +46 bps over 20 days (24 to 68), 1,352 fund-days; only about +11 bps in 2023 | `buyer_picks_cheapest_fund.py` | Stands; a wider spread when selling later is not deducted |
+| F4 | ETF against MCX future, gap of 2% or more, up to 20 days | Before costs +101 bps (ETF rich, 90 trades) and +157 bps (ETF cheap, 70 trades). After measured costs: Rs 1 lakh +32 (-12 to 71) and +53 (1 to 93); Rs 10 lakh -26 and -12 | `esw study hedged` | Stands |
+| F5 | Switching from a dear to a cheap gold ETF | Holder, one switch, gap 2% or more, Rs 1 lakh: +26 bps (-5 to 55). Loses at Rs 10 lakh. A desk doing both legs and back loses | `esw study switching` | Stands |
+| F6 | A buyer who picks the cheapest liquid fund instead of GOLDBEES when it is 1% or more dearer | +47 bps over 20 days (26 to 67), 1,472 fund-days; only about +11 bps in 2023 | `buyer_picks_cheapest_fund.py` | Stands; a wider spread when selling later is not deducted |
 | F7 | MCX gold futures stood about 2% below local gold in late 2013 | Import curbs made metal scarce. From 2015 to 2023 futures are 0 to 70 bps below fair value | `esw build chain` | Known fact reproduced |
 | F8 | Trading size is small in most funds | Up to 2019, funds other than GOLDBEES typically traded about Rs 0.01 to 1.2 crore a day (middle value about Rs 9 lakh) | `nav_timing_and_yearly_premium.py` | Stands; volumes have grown since |
 
 **Replaced figures, do not quote:** switching +45 and +68 bps (ignored costs and overlapping trades); futures trade +59 and +82 bps (assumed a 5 bps spread for every fund).
+
+Figures use the complete fund list including closed funds (runs of 22 Dec 2026, 18:2x). Ranges are 95% intervals.
 
 ## 3. Data: what we found and what we took
 
@@ -38,7 +40,7 @@ The project's story in plain language, for new sessions and for the final presen
 | **Street gold and silver price (IBJA)** | IBJA sells its history | 12,433 prices from 2014 out of archived web pages; patchy 2020 to early 2025 | 99.9% of gold prices within 2% of MCX. Silver sits about 2% above MCX before mid-2017 |
 | **MCX local spot price** | Found frozen: 12 days in Mar 2012, 22 in Mar-Apr 2016, 48 in Mar-Jun 2020, 20 in Apr-May 2021 | Frozen days count as missing (D-045) | Found by comparing with IBJA |
 | **GOLDBEES NAV** | Missing before Nov 2016 because the fund changed owner twice | Joined through old AMFI codes: from Mar 2007 (D-037) | No false jump at the hand-overs |
-| **Closed gold ETFs** | Three funds that shut down were left out | R*Shares, MOSt Gold and Canara Robeco added (D-044) | Avoids counting only survivors |
+| **Closed gold ETFs** | Three funds that shut down were left out | R*Shares, MOSt Gold and Canara Robeco added (D-044) | Avoids counting only survivors. Results barely changed when they were added |
 | **US silver spot** | London prices are blocked to scripts | SLV's NAV divided by ounces per share | Within about 3 bps of SEC filings |
 | **US funds** | | Corn, wheat and soybean funds added; SIVR, PPLT, PALL stay out: no daily NAV history (D-041) | Issuer price equals the market close on 99.9% of days |
 | **Rates, macro, positioning** | | Indian T-bill auctions since 1993; US rates, inflation, oil and gas spot; CFTC positions since 2006 | Each stamped with its real publication time |

@@ -4,7 +4,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## instrument
 
-- Primary key: `instrument_id`; source: reference tables; `known_at`: known at all times; rows: 150
+- Primary key: `instrument_id`; source: reference tables; `known_at`: known at all times; rows: 151
 
 | Column | Type | Description |
 |---|---|---|
@@ -19,7 +19,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 | `underlying` | str |  |
 | `legal_form` | str |  |
 | `listing_date` | datetime64[us] | first trading day (India: first bhavcopy appearance or inception) |
-| `delisting_date` | datetime64[ns] |  |
+| `delisting_date` | datetime64[us] |  |
 | `currency` | str |  |
 | `is_mirae` | bool |  |
 | `rule_6c11` | str |  |
@@ -42,7 +42,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## px_daily
 
-- Primary key: `instrument_id, date`; source: Tiingo (US), NSE bhavcopy (India); `known_at`: US t 16:15 New York; India t 18:00 IST; rows: 398,121
+- Primary key: `instrument_id, date`; source: Tiingo (US), NSE bhavcopy (India); `known_at`: US t 16:15 New York; India t 18:00 IST; rows: 399,324
 
 | Column | Type | Description |
 |---|---|---|
@@ -64,7 +64,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## nav_daily
 
-- Primary key: `instrument_id, date`; source: issuer files/APIs (US), AMFI then mfapi (India); `known_at`: US t 20:00 New York; India AMFI upload time (else t 23:59 IST); rows: 357,686
+- Primary key: `instrument_id, date`; source: issuer files/APIs (US), AMFI then mfapi (India); `known_at`: US t 20:00 New York; India AMFI upload time (else t 23:59 IST); rows: 360,378
 
 | Column | Type | Description |
 |---|---|---|
@@ -259,7 +259,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## nav_clock
 
-- Primary key: `instrument_id, effective_from`; source: reference; `known_at`: known at all times; rows: 158
+- Primary key: `instrument_id, effective_from`; source: reference; `known_at`: known at all times; rows: 161
 
 | Column | Type | Description |
 |---|---|---|

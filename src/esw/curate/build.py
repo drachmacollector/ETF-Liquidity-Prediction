@@ -19,6 +19,7 @@ from esw.curate import pit
 from esw.curate.splits import apply_actions, detect_candidates
 from esw.reference import load
 from esw.reference.calendars import build_calendar_frame
+from esw.reference.loaders import india_delisting
 
 PX_COLS = [
     "instrument_id", "date", "open", "high", "low", "close", "volume", "traded_value", "n_trades",
@@ -99,10 +100,7 @@ def build_instrument(settings: Settings) -> pd.DataFrame:
         delisting_date=pd.NaT,
     )
     b["listing_date"] = b["listing_date"].fillna(b["inception_date"])
-    # closed funds: every NSE symbol row has an end date, so the panel stops at the last trading day (D-044)
-    sh = load("symbol_history", settings)
-    sh = sh[sh["exchange"].eq("NSE")].groupby("instrument_id")["valid_to"]
-    b["delisting_date"] = b["instrument_id"].map(sh.max().where(sh.apply(lambda v: v.notna().all())))
+    b["delisting_date"] = b["instrument_id"].map(india_delisting(load("symbol_history", settings)))
     b = b[a.columns]
     out = pd.concat([a, b], ignore_index=True)
     out["nav_basis_default"] = out["instrument_id"].map(first_basis)

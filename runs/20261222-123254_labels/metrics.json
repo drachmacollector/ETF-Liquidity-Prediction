@@ -1,0 +1,9 @@
+{
+  "anchors_refined": 14,
+  "episodes": 464,
+  "gate_us_dev": true,
+  "gate_us_lockbox": true,
+  "onsets_india": 361,
+  "onsets_us_dev": 72,
+  "onsets_us_lockbox": 31
+}

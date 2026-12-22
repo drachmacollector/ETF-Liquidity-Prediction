@@ -24,3 +24,14 @@ MCX contracts: 81, 2013-07-11 to 2026-11-24. Source and checks: D-042. Silver wa
 Before 2024 most contracts start about three months before expiry: the near contract is complete, the next one only partly, so the term slope is often missing.
 
 Expired contracts whose last price is more than 5 days before expiry: 0.
+
+## IBJA street rates: days per year
+
+| metal   |   purity | session   |   2014 |   2015 |   2016 |   2017 |   2018 |   2019 |   2020 |   2021 |   2022 |   2023 |   2024 |   2025 |   2026 |
+|:--------|---------:|:----------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
+| gold    |      995 | AM        |      0 |     43 |     35 |     20 |    108 |    133 |     68 |    137 |    138 |     60 |     64 |    167 |    237 |
+| gold    |      995 | PM        |      0 |     42 |     33 |     20 |    107 |    133 |     67 |    134 |    135 |     59 |     64 |    166 |    235 |
+| gold    |      999 | AM        |    239 |    244 |    245 |    246 |    243 |    231 |    139 |    194 |    138 |     60 |     64 |    167 |    237 |
+| gold    |      999 | PM        |    293 |    282 |    246 |    246 |    243 |    232 |    140 |    193 |    135 |     59 |     64 |    228 |    235 |
+| silver  |      999 | AM        |    240 |    244 |    245 |    246 |    243 |    231 |    139 |    194 |    138 |     60 |     64 |    167 |    237 |
+| silver  |      999 | PM        |    293 |    282 |    246 |    246 |    243 |    232 |    140 |    193 |    135 |     59 |     64 |    166 |    235 |

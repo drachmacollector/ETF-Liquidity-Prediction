@@ -7,6 +7,7 @@ import pytest
 
 from esw.config import find_repo_root, get_settings
 from esw.reference import load
+from esw.reference.loaders import india_delisting
 from esw.reference.validate import run_validation
 
 pytestmark = pytest.mark.acceptance
@@ -48,6 +49,9 @@ def test_ac_02_5_nav_clock_basis_change():
     nc = load("nav_clock")
     ind = load("instruments_in")
     metals = ind[ind["group"].isin(["IN_GOLD", "IN_SILVER"]) & ind["include"]]["instrument_id"]
+    closed = india_delisting(load("symbol_history"))  # funds that closed before the change have no new basis
+    assert len(closed) < 10
+    metals = metals[~metals.isin(closed[closed < pd.Timestamp("2026-04-01")].index)]
     spot = nc[(nc["nav_basis"] == "in_domestic_spot")]
     assert set(metals) <= set(spot["instrument_id"])
     assert (spot["effective_from"] >= pd.Timestamp("2026-04-01")).all()

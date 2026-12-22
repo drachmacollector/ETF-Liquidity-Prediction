@@ -1,6 +1,6 @@
 # Label card (P09)
 
-Run `20261222-114626_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
+Run `20261222-123254_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2026-11-16. Labels use future data by construction and are read only by the evaluation harness (P11).
 
 ## 1. Definitions (System Specification §4.5–4.8, §4.10)
 
@@ -16,7 +16,7 @@ Run `20261222-114626_labels`. Built by `esw build labels`. Data to DATA_CUTOFF 2
 
 | period     |   onsets |   groups |   years |   clusters |   structural |   timing_suspect |   y_rows |   y_positive_rate |
 |:-----------|---------:|---------:|--------:|-----------:|-------------:|-----------------:|---------:|------------------:|
-| India      |      336 |        5 |      18 |        103 |           20 |               47 |    92573 |            0.0131 |
+| India      |      361 |        5 |      18 |        109 |           21 |               50 |    95023 |            0.0137 |
 | US dev     |       72 |        4 |      12 |         33 |            0 |               23 |   110683 |            0.0026 |
 | US lockbox |       31 |        4 |       4 |         10 |            0 |                8 |    70112 |            0.0019 |
 
@@ -28,7 +28,7 @@ Gate: US development ≥ 40 onsets from ≥ 3 groups and ≥ 6 years — **PASS*
 |:---------|:-------------|-----------:|----------:|-----------:|-------------:|----------:|------------------:|---------------:|-------------:|-----------------:|-----------------------:|
 | IN       | IN_CTRL      |          8 |         8 |          0 |         3.50 |     10.50 |            915.38 |        1582.33 |            0 |                0 |                   0.00 |
 | IN       | IN_DEBT      |         29 |        14 |         15 |         6.00 |     14.00 |            399.87 |        1952.01 |            0 |                0 |                   0.00 |
-| IN       | IN_GOLD      |        189 |        82 |        107 |         6.00 |     29.20 |            440.12 |        2104.17 |           11 |               34 |                   0.18 |
+| IN       | IN_GOLD      |        214 |        98 |        116 |         6.00 |     27.80 |            458.43 |        2104.17 |           12 |               37 |                   0.17 |
 | IN       | IN_INTL      |         71 |        59 |         12 |        11.00 |     60.00 |           1155.80 |       21538.53 |            9 |                4 |                   0.06 |
 | IN       | IN_SILVER    |         39 |        12 |         27 |         6.00 |      9.00 |            510.49 |        2042.05 |            0 |                9 |                   0.23 |
 | US       | US_BOND      |         46 |        23 |         23 |         5.00 |     10.50 |            440.61 |        1227.41 |            0 |                7 |                   0.15 |
@@ -52,6 +52,7 @@ Timing-suspect shares are high where the NAV strike precedes the ETF close (gold
 | IN:INF204KB19I1#35 | IN_INTL | 2024-05-08 | 2024-08-01 |       60 | PREMIUM     |         1378.8 |
 | IN:INF205KA1BP1#3  | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1042.3 |
 | IN:INF205KA1BP1#6  | IN_GOLD | 2015-11-13 | 2016-02-09 |       60 | DISCOUNT    |        -1714.3 |
+| IN:INF247L01072#3  | IN_GOLD | 2013-10-03 | 2013-12-30 |       60 | PREMIUM     |         1270.2 |
 | IN:INF247L01AP3#4  | IN_INTL | 2016-11-21 | 2017-02-13 |       60 | PREMIUM     |         2015.5 |
 | IN:INF247L01AP3#5  | IN_INTL | 2018-11-13 | 2019-02-06 |       60 | DISCOUNT    |        -2218.4 |
 | IN:INF247L01AP3#7  | IN_INTL | 2024-12-09 | 2025-03-03 |       60 | PREMIUM     |         2207.3 |
@@ -129,7 +130,7 @@ An episode links to an incident when its instrument is listed and the onset lies
 | INC-US-2013-TAPER        | 2013-06-19          | 2013-06-19 | 2013-06-20      |                                1 | False            |
 | INC-US-2020-BOND         | 2020-03-06          | 2020-03-06 | 2020-03-09      |                                0 | False            |
 | INC-US-2020-USO          | 2020-04-06          | 2020-04-06 | 2020-04-07      |                               -9 | False            |
-| INC-US-2022-WEAT         | 2022-03-06          | 2022-02-28 | 2022-03-01      |                               -4 | False            |
+| INC-US-2022-WEAT         | 2022-02-28          | 2022-02-28 | 2022-03-01      |                               -4 | False            |
 | INC-IN-2013-GOLD         | 2013-08-21          | 2013-08-21 | 2013-08-22      |                               21 | True             |
 | INC-IN-2020-COVID        | 2020-02-27          | 2020-02-27 | 2020-02-28      |                               -6 | False            |
 | INC-IN-2022-INTL         | 2022-03-11          | 2022-03-11 | 2022-03-14      |                               27 | True             |
@@ -175,42 +176,42 @@ Anchors before P09 are recorded in D-024. Rows with `review_in_MI08 = True` have
 
 | trigger_type   |   count |
 |:---------------|--------:|
-| noquote        |     164 |
+| noquote        |     239 |
 | op_event       |      25 |
-| sebi           |     541 |
-| sec            |     487 |
+| sebi           |     580 |
+| sec            |     507 |
 
 ## 8. Sensitivity variants (System Specification §4.13 grid; HORIZON variants are `y_h1`, `y_h3`)
 
 | variant           |   India |   US dev |   US lockbox |
 |:------------------|--------:|---------:|-------------:|
-| floor100_k2.5_pm2 |     978 |      566 |          248 |
-| floor100_k2.5_pm3 |     616 |      213 |           79 |
-| floor100_k2.5_pm5 |     338 |       57 |           27 |
-| floor100_k3_pm2   |     725 |      410 |          175 |
-| floor100_k3_pm3   |     450 |      136 |           63 |
-| floor100_k3_pm5   |     256 |       45 |           26 |
-| floor100_k4_pm2   |     490 |      202 |          105 |
-| floor100_k4_pm3   |     305 |       64 |           47 |
-| floor100_k4_pm5   |     160 |       24 |           21 |
-| floor200_k2.5_pm2 |     654 |      270 |           82 |
-| floor200_k2.5_pm3 |     415 |       89 |           32 |
-| floor200_k2.5_pm5 |     234 |       31 |           10 |
-| floor200_k3_pm2   |     518 |      209 |           67 |
-| floor200_k3_pm3   |     336 |       72 |           31 |
-| floor200_k3_pm5   |     194 |       27 |           10 |
-| floor200_k4_pm2   |     382 |      123 |           50 |
-| floor200_k4_pm3   |     251 |       42 |           26 |
-| floor200_k4_pm5   |     135 |       17 |            9 |
-| floor300_k2.5_pm2 |     398 |      111 |           51 |
-| floor300_k2.5_pm3 |     264 |       36 |           10 |
-| floor300_k2.5_pm5 |     158 |       10 |            3 |
-| floor300_k3_pm2   |     342 |       87 |           41 |
-| floor300_k3_pm3   |     232 |       32 |            9 |
-| floor300_k3_pm5   |     135 |        8 |            3 |
-| floor300_k4_pm2   |     276 |       59 |           35 |
-| floor300_k4_pm3   |     185 |       23 |            9 |
-| floor300_k4_pm5   |      96 |        6 |            3 |
+| floor100_k2.5_pm2 |    1051 |      566 |          248 |
+| floor100_k2.5_pm3 |     657 |      213 |           79 |
+| floor100_k2.5_pm5 |     360 |       57 |           27 |
+| floor100_k3_pm2   |     776 |      410 |          175 |
+| floor100_k3_pm3   |     482 |      136 |           63 |
+| floor100_k3_pm5   |     276 |       45 |           26 |
+| floor100_k4_pm2   |     524 |      202 |          105 |
+| floor100_k4_pm3   |     328 |       64 |           47 |
+| floor100_k4_pm5   |     171 |       24 |           21 |
+| floor200_k2.5_pm2 |     690 |      270 |           82 |
+| floor200_k2.5_pm3 |     442 |       89 |           32 |
+| floor200_k2.5_pm5 |     246 |       31 |           10 |
+| floor200_k3_pm2   |     549 |      209 |           67 |
+| floor200_k3_pm3   |     361 |       72 |           31 |
+| floor200_k3_pm5   |     206 |       27 |           10 |
+| floor200_k4_pm2   |     414 |      123 |           50 |
+| floor200_k4_pm3   |     274 |       42 |           26 |
+| floor200_k4_pm5   |     145 |       17 |            9 |
+| floor300_k2.5_pm2 |     424 |      111 |           51 |
+| floor300_k2.5_pm3 |     283 |       36 |           10 |
+| floor300_k2.5_pm5 |     168 |       10 |            3 |
+| floor300_k3_pm2   |     365 |       87 |           41 |
+| floor300_k3_pm3   |     250 |       32 |            9 |
+| floor300_k3_pm5   |     145 |        8 |            3 |
+| floor300_k4_pm2   |     300 |       59 |           35 |
+| floor300_k4_pm3   |     203 |       23 |            9 |
+| floor300_k4_pm5   |     105 |        6 |            3 |
 
 Counts only; the variants are not used for any modelling choice before P14.
 

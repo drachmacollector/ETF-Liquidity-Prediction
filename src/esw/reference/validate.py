@@ -11,7 +11,7 @@ import pandas as pd
 import pandera.errors as pe
 
 from esw.config import Settings, get_settings
-from esw.reference.loaders import TABLES, coerce, read_raw, table_path
+from esw.reference.loaders import TABLES, coerce, india_delisting, read_raw, table_path
 from esw.reference.schemas import IN_GROUPS, SCHEMAS, US_GROUPS
 
 # P01 feasibility gate (P01 T01.8): group -> (minimum included, must include tickers/symbols)
@@ -90,9 +90,10 @@ def cross_checks(t: dict[str, pd.DataFrame], rep: Report) -> None:
     inst = pd.concat(
         [
             us[["instrument_id", "include", "listing_date", "delisting_date"]],
-            ind.assign(listing_date=ind["listing_date"].fillna(ind["inception_date"]), delisting_date=pd.NaT)[
-                ["instrument_id", "include", "listing_date", "delisting_date"]
-            ],
+            ind.assign(
+                listing_date=ind["listing_date"].fillna(ind["inception_date"]),
+                delisting_date=ind["instrument_id"].map(india_delisting(sh)),
+            )[["instrument_id", "include", "listing_date", "delisting_date"]],
         ]
     )
     _periods_ok(nc, ["instrument_id"], "nav_clock", rep)

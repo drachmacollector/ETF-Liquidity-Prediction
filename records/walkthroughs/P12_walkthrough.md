@@ -42,7 +42,7 @@ Written early, outside this phase: waterfall and basis tables (P13), reversion t
 - **MCX gold data are genuine.** Lots never exceed MCX's own daily totals for 2023 and equal them on 99 of 256 days; the official average price is inside the day's range on 99.6% of days.
 - **Known fact reproduced:** MCX gold futures stood about 2% below local spot in the second half of 2013.
 - **US commodity premiums are mostly clock noise.** Elevated gaps close within 5 days about 99% of the time, but entering the next day captures about 0 bps.
-- **Simple trades in Indian gold ETFs do not clearly beat realistic costs** (exploratory, development data, many settings tried; `esw study hedged`, `esw study switching`). At gaps of 2% or more, 20-day hold, ETF against MCX future with measured costs: +33 and +53 bps (rich and cheap side) for Rs 1 lakh orders, -22 and -10 bps for Rs 10 lakh. Before costs both are clearly positive (+101 and +157 bps). So the gap closing is real, and choosing trades by expected gain minus known cost is the task for the models. Earlier figures in the log that assumed a 5 bps spread, or no costs, are replaced.
+- **Simple trades in Indian gold ETFs do not clearly beat realistic costs** (exploratory, development data, many settings tried; `esw study hedged`, `esw study switching`). At gaps of 2% or more, 20-day hold, ETF against MCX future with measured costs: +32 and +53 bps (rich and cheap side) for Rs 1 lakh orders, -26 and -12 bps for Rs 10 lakh. Before costs both are clearly positive (+101 and +157 bps). So the gap closing is real, and choosing trades by expected gain minus known cost is the task for the models. Earlier figures in the log that assumed a 5 bps spread, or no costs, are replaced.
 - **Trading costs are now measured, not guessed** (I-011): NSE's monthly impact-cost files, `esw.trading.spread`. Costs for orders above Rs 1 lakh are extrapolated, and signal days may cost more than the six-month average.
 - **IBJA silver is 1.6 to 2.2% above MCX in 2014-2016**, then close to it. Do not pool levels across mid-2017.
 
@@ -62,7 +62,7 @@ D-038 to D-045 in `records/DECISIONS.md`. D-040 (trade-definition fixes) and D-0
 
 | Alternative | Outcome |
 |---|---|
-| Make "which gold ETF is cheapest to buy" a headline output: +46 bps over 20 days when GOLDBEES is 1% or more dearer than the cheapest liquid fund, no extra cost to a buyer | To propose in P16 with a proper test |
+| Make "which gold ETF is cheapest to buy" a headline output: +47 bps over 20 days when GOLDBEES is 1% or more dearer than the cheapest liquid fund, no extra cost to a buyer | To propose in P16 with a proper test |
 | Treat the US premium as a timing monitor and put US effort into basis and breakdown warning | To propose once P13 fair NAV is built |
 
 ## 8. Requirements advanced

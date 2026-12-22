@@ -132,3 +132,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
   - Funds costing 10 bps or less to trade: +35 bps at Rs 1 lakh (-18 to 91, n = 34), +13 bps at Rs 10 lakh (-39 to 70).
   - Holder switching once at Rs 1 lakh: +34 bps (-2 to 67); loses at Rs 10 lakh. Desk pair trade loses in every case.
   - Reading: gaps do close in traded prices, but a fixed "gap is big" rule does not clearly beat realistic costs. A model has to pick the trades (P16-P17), and costs must enter the signal.
+- Final P12 rebuild with closed funds, street prices, frozen-spot rule and the 2018 NAV gap: labels (India 361 episodes, US dev 72, US lockbox 31) and features rebuilt. Trade studies rerun on the complete fund list: little change (rich +32, cheap +53 bps at Rs 1 lakh; -26 and -12 at Rs 10 lakh). Current figures are kept in `records/FINDINGS.md`. The reference checks now understand closed funds.

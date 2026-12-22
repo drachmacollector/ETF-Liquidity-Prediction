@@ -6,8 +6,8 @@ Indian gold and silver ETF NAVs moved from LBMA-based import parity (plus a noti
 |:-----------------------|:----------|-------:|--------------------:|-----------------:|--------------------------:|----------------------------:|---------------------:|
 | after (domestic spot)  | IN_GOLD   |   3566 |                16.9 |             62.1 |                     0.959 |                       0.498 |                -93.6 |
 | after (domestic spot)  | IN_SILVER |   2481 |                20.6 |             84.1 |                     0.951 |                       0.433 |                170.6 |
-| before (import parity) | IN_GOLD   |   5307 |                31.8 |            125.2 |                     0.927 |                       0.414 |                -49   |
-| before (import parity) | IN_SILVER |   3796 |                34.7 |            278   |                     0.885 |                       0.419 |                 95.6 |
+| before (import parity) | IN_GOLD   |   5307 |                31.8 |            125.2 |                     0.935 |                       0.414 |                -49.6 |
+| before (import parity) | IN_SILVER |   3796 |                34.7 |            278   |                     0.901 |                       0.419 |                 95.6 |
 
 Conclusion: **Supported**: after 1 Apr 2026 NAV returns correlate more with domestic spot than with import parity, and less with parity than before.
 
