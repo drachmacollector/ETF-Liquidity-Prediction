@@ -50,3 +50,15 @@ def empirical_band(prem: pd.Series, valid: pd.Series, win: int, min_obs: int) ->
     return pd.DataFrame(
         {"band_lo_bps": lo, "band_hi_bps": hi, "band_width_bps": hi - lo, "excess_bps": excess}
     )
+
+
+def gap_state(x: pd.Series, valid: pd.Series, params, floor: float | None = None) -> pd.DataFrame:
+    """Usual level, spread and band of any gap series (premium, Layer 1, mispricing), all from rows before t:
+    columns `b, s, z, lo, hi`."""
+    p = params
+    floor = p.SCALE_FLOOR_BPS if floor is None else floor
+    a = baseline_scale(x, valid, p.BASE_WIN, p.BASE_MIN, p.SCALE_WIN, p.SCALE_MIN, floor)
+    e = empirical_band(x, valid, p.SCALE_WIN, p.SCALE_MIN)
+    return pd.DataFrame(
+        {"b": a["b_bps"], "s": a["s_bps"], "z": a["z"], "lo": e["band_lo_bps"], "hi": e["band_hi_bps"]}
+    )

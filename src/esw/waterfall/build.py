@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from esw.config import Settings, get_settings
+from esw.pricing.band import gap_state
 from esw.pricing.layer1 import daily_spot, fill_from_street, layer1, street_price
 from esw.waterfall.core import levels
 
@@ -25,6 +26,31 @@ KEEP = [
 def _cur(settings: Settings, name: str) -> pd.DataFrame | None:
     p = settings.path("curated") / f"{name}.parquet"
     return pd.read_parquet(p) if p.exists() else None
+
+
+def build_layer1(settings: Settings | None = None) -> pd.DataFrame:
+    """Indian premium over import cost per metal and NSE day, with its usual level, spread and band
+    -> `data/derived/waterfall/layer1_daily.parquet` (one series per metal, so it does not depend on any fund)."""
+    settings = settings or get_settings()
+    series, cal = _cur(settings, "series_daily"), _cur(settings, "calendar")
+    ser = lambda sid: series[series["series_id"].eq(sid)].set_index("date")["value"]  # noqa: E731
+    spot = fill_from_street(daily_spot(_cur(settings, "in_spot_polls")), _cur(settings, "spot_street"))
+    end = pd.Timestamp((settings.path("curated") / "DATA_CUTOFF.txt").read_text().strip())
+    days = cal[cal["market"].eq("XNSE") & cal["is_trading"] & (cal["date"] <= end)]["date"]
+    out = []
+    for metal in ("gold", "silver"):
+        s = spot[spot["metal"].eq(metal)]
+        d = pd.Series(sorted(days[days >= max(s["date"].min(), pd.Timestamp("2007-01-01"))]))
+        x = layer1(metal, d, spot, ser(f"{metal}_usd_fut"), ser("usdinr_yf"), _cur(settings, "duty"))
+        x["spot_source"] = s.set_index("date")["spot_source"].reindex(x["date"]).values
+        x["duty_verified"] = ~x["lp_null_reason"].isin(["duty_unverified", "duty_unknown"])
+        st = gap_state(x["lp_bps_med5"], x["lp_bps_med5"].notna(), settings.params).add_prefix("lp_")
+        out.append(pd.concat([x.assign(metal=metal), st], axis=1))
+    df = pd.concat(out, ignore_index=True)
+    path = settings.path("derived") / "waterfall" / "layer1_daily.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, index=False)
+    return df
 
 
 def build_waterfall(settings: Settings | None = None) -> pd.DataFrame:

@@ -1,0 +1,349 @@
+target,horizon,group,split,rows,fund_months,events,rate
+premium closes by half,1,IN_CTRL,IN_dev,491,257,322.0,0.6558044806517311
+premium closes by half,3,IN_CTRL,IN_dev,494,259,439.0,0.888663967611336
+premium closes by half,5,IN_CTRL,IN_dev,497,259,477.0,0.959758551307847
+premium closes by half,1,IN_DEBT,IN_dev,386,125,153.0,0.3963730569948187
+premium closes by half,3,IN_DEBT,IN_dev,395,124,285.0,0.7215189873417721
+premium closes by half,5,IN_DEBT,IN_dev,396,125,336.0,0.8484848484848485
+premium closes by half,1,IN_GOLD,IN_dev,2760,687,608.0,0.22028985507246376
+premium closes by half,3,IN_GOLD,IN_dev,2739,690,1170.0,0.42716319824753557
+premium closes by half,5,IN_GOLD,IN_dev,2744,695,1485.0,0.5411807580174927
+premium closes by half,1,IN_INTL,IN_dev,474,136,134.0,0.28270042194092826
+premium closes by half,3,IN_INTL,IN_dev,458,137,222.0,0.4847161572052402
+premium closes by half,5,IN_INTL,IN_dev,453,138,262.0,0.5783664459161147
+premium closes by half,1,IN_SILVER,IN_dev,113,22,17.0,0.1504424778761062
+premium closes by half,3,IN_SILVER,IN_dev,112,22,39.0,0.3482142857142857
+premium closes by half,5,IN_SILVER,IN_dev,112,22,54.0,0.48214285714285715
+premium closes by half,1,IN_CTRL,IN_lockbox,182,89,,
+premium closes by half,3,IN_CTRL,IN_lockbox,183,89,,
+premium closes by half,5,IN_CTRL,IN_lockbox,186,89,,
+premium closes by half,1,IN_DEBT,IN_lockbox,540,257,,
+premium closes by half,3,IN_DEBT,IN_lockbox,569,263,,
+premium closes by half,5,IN_DEBT,IN_lockbox,577,264,,
+premium closes by half,1,IN_GOLD,IN_lockbox,673,255,,
+premium closes by half,3,IN_GOLD,IN_lockbox,673,255,,
+premium closes by half,5,IN_GOLD,IN_lockbox,673,255,,
+premium closes by half,1,IN_INTL,IN_lockbox,344,67,,
+premium closes by half,3,IN_INTL,IN_lockbox,328,66,,
+premium closes by half,5,IN_INTL,IN_lockbox,313,65,,
+premium closes by half,1,IN_SILVER,IN_lockbox,503,172,,
+premium closes by half,3,IN_SILVER,IN_lockbox,482,172,,
+premium closes by half,5,IN_SILVER,IN_lockbox,489,172,,
+premium closes by half,1,US_BOND,US_dev,1163,424,572.0,0.49183147033533964
+premium closes by half,3,US_BOND,US_dev,1165,424,914.0,0.784549356223176
+premium closes by half,5,US_BOND,US_dev,1165,424,1028.0,0.8824034334763948
+premium closes by half,1,US_COMM_FUT,US_dev,1534,709,1235.0,0.8050847457627118
+premium closes by half,3,US_COMM_FUT,US_dev,1534,709,1486.0,0.9687092568448501
+premium closes by half,5,US_COMM_FUT,US_dev,1534,709,1503.0,0.9797913950456323
+premium closes by half,1,US_COMM_PHYS,US_dev,694,326,595.0,0.8573487031700289
+premium closes by half,3,US_COMM_PHYS,US_dev,696,325,689.0,0.9899425287356322
+premium closes by half,5,US_COMM_PHYS,US_dev,698,326,698.0,1.0
+premium closes by half,1,US_CTRL,US_dev,240,122,199.0,0.8291666666666667
+premium closes by half,3,US_CTRL,US_dev,240,122,238.0,0.9916666666666667
+premium closes by half,5,US_CTRL,US_dev,240,122,240.0,1.0
+premium closes by half,1,US_INTL,US_dev,1647,681,1303.0,0.7911353976927747
+premium closes by half,3,US_INTL,US_dev,1648,681,1618.0,0.9817961165048543
+premium closes by half,5,US_INTL,US_dev,1648,681,1643.0,0.9969660194174758
+premium closes by half,1,US_BOND,US_lockbox,557,181,,
+premium closes by half,3,US_BOND,US_lockbox,555,180,,
+premium closes by half,5,US_BOND,US_lockbox,555,180,,
+premium closes by half,1,US_COMM_FUT,US_lockbox,1524,686,,
+premium closes by half,3,US_COMM_FUT,US_lockbox,1524,686,,
+premium closes by half,5,US_COMM_FUT,US_lockbox,1524,686,,
+premium closes by half,1,US_COMM_PHYS,US_lockbox,450,212,,
+premium closes by half,3,US_COMM_PHYS,US_lockbox,450,212,,
+premium closes by half,5,US_COMM_PHYS,US_lockbox,450,212,,
+premium closes by half,1,US_CTRL,US_lockbox,27,11,,
+premium closes by half,3,US_CTRL,US_lockbox,27,11,,
+premium closes by half,5,US_CTRL,US_lockbox,27,11,,
+premium closes by half,1,US_INTL,US_lockbox,787,378,,
+premium closes by half,3,US_INTL,US_lockbox,788,378,,
+premium closes by half,5,US_INTL,US_lockbox,788,378,,
+premium back in normal band,1,IN_CTRL,IN_dev,491,257,367.0,0.7474541751527495
+premium back in normal band,3,IN_CTRL,IN_dev,495,259,460.0,0.9292929292929293
+premium back in normal band,5,IN_CTRL,IN_dev,497,259,485.0,0.9758551307847082
+premium back in normal band,1,IN_DEBT,IN_dev,386,125,203.0,0.5259067357512953
+premium back in normal band,3,IN_DEBT,IN_dev,394,125,340.0,0.8629441624365483
+premium back in normal band,5,IN_DEBT,IN_dev,402,126,377.0,0.9378109452736318
+premium back in normal band,1,IN_GOLD,IN_dev,2760,687,977.0,0.3539855072463768
+premium back in normal band,3,IN_GOLD,IN_dev,2765,698,1603.0,0.579746835443038
+premium back in normal band,5,IN_GOLD,IN_dev,2776,699,1863.0,0.6711095100864554
+premium back in normal band,1,IN_INTL,IN_dev,474,136,204.0,0.43037974683544306
+premium back in normal band,3,IN_INTL,IN_dev,467,138,313.0,0.6702355460385439
+premium back in normal band,5,IN_INTL,IN_dev,466,139,355.0,0.7618025751072961
+premium back in normal band,1,IN_SILVER,IN_dev,113,22,33.0,0.2920353982300885
+premium back in normal band,3,IN_SILVER,IN_dev,113,22,61.0,0.5398230088495575
+premium back in normal band,5,IN_SILVER,IN_dev,113,22,79.0,0.6991150442477876
+premium back in normal band,1,IN_CTRL,IN_lockbox,182,89,,
+premium back in normal band,3,IN_CTRL,IN_lockbox,186,89,,
+premium back in normal band,5,IN_CTRL,IN_lockbox,187,89,,
+premium back in normal band,1,IN_DEBT,IN_lockbox,540,257,,
+premium back in normal band,3,IN_DEBT,IN_lockbox,571,264,,
+premium back in normal band,5,IN_DEBT,IN_lockbox,579,265,,
+premium back in normal band,1,IN_GOLD,IN_lockbox,673,255,,
+premium back in normal band,3,IN_GOLD,IN_lockbox,674,255,,
+premium back in normal band,5,IN_GOLD,IN_lockbox,674,255,,
+premium back in normal band,1,IN_INTL,IN_lockbox,344,67,,
+premium back in normal band,3,IN_INTL,IN_lockbox,337,67,,
+premium back in normal band,5,IN_INTL,IN_lockbox,332,67,,
+premium back in normal band,1,IN_SILVER,IN_lockbox,503,172,,
+premium back in normal band,3,IN_SILVER,IN_lockbox,481,172,,
+premium back in normal band,5,IN_SILVER,IN_lockbox,472,172,,
+premium back in normal band,1,US_BOND,US_dev,1163,424,689.0,0.592433361994841
+premium back in normal band,3,US_BOND,US_dev,1165,424,985.0,0.8454935622317596
+premium back in normal band,5,US_BOND,US_dev,1165,424,1070.0,0.9184549356223176
+premium back in normal band,1,US_COMM_FUT,US_dev,1534,709,1248.0,0.8135593220338984
+premium back in normal band,3,US_COMM_FUT,US_dev,1534,709,1498.0,0.9765319426336375
+premium back in normal band,5,US_COMM_FUT,US_dev,1534,709,1513.0,0.9863102998696219
+premium back in normal band,1,US_COMM_PHYS,US_dev,694,326,586.0,0.8443804034582133
+premium back in normal band,3,US_COMM_PHYS,US_dev,698,326,692.0,0.9914040114613181
+premium back in normal band,5,US_COMM_PHYS,US_dev,698,326,698.0,1.0
+premium back in normal band,1,US_CTRL,US_dev,240,122,192.0,0.8
+premium back in normal band,3,US_CTRL,US_dev,240,122,232.0,0.9666666666666667
+premium back in normal band,5,US_CTRL,US_dev,240,122,239.0,0.9958333333333333
+premium back in normal band,1,US_INTL,US_dev,1647,681,1321.0,0.8020643594414086
+premium back in normal band,3,US_INTL,US_dev,1648,681,1619.0,0.9824029126213593
+premium back in normal band,5,US_INTL,US_dev,1648,681,1645.0,0.9981796116504854
+premium back in normal band,1,US_BOND,US_lockbox,557,181,,
+premium back in normal band,3,US_BOND,US_lockbox,555,180,,
+premium back in normal band,5,US_BOND,US_lockbox,555,180,,
+premium back in normal band,1,US_COMM_FUT,US_lockbox,1524,686,,
+premium back in normal band,3,US_COMM_FUT,US_lockbox,1524,686,,
+premium back in normal band,5,US_COMM_FUT,US_lockbox,1524,686,,
+premium back in normal band,1,US_COMM_PHYS,US_lockbox,450,212,,
+premium back in normal band,3,US_COMM_PHYS,US_lockbox,450,212,,
+premium back in normal band,5,US_COMM_PHYS,US_lockbox,450,212,,
+premium back in normal band,1,US_CTRL,US_lockbox,27,11,,
+premium back in normal band,3,US_CTRL,US_lockbox,27,11,,
+premium back in normal band,5,US_CTRL,US_lockbox,27,11,,
+premium back in normal band,1,US_INTL,US_lockbox,787,378,,
+premium back in normal band,3,US_INTL,US_lockbox,787,378,,
+premium back in normal band,5,US_INTL,US_lockbox,788,378,,
+clock-adjusted premium closes by half,1,IN_CTRL,IN_dev,491,257,322.0,0.6558044806517311
+clock-adjusted premium closes by half,3,IN_CTRL,IN_dev,494,259,439.0,0.888663967611336
+clock-adjusted premium closes by half,5,IN_CTRL,IN_dev,497,259,477.0,0.959758551307847
+clock-adjusted premium closes by half,1,IN_DEBT,IN_dev,386,125,152.0,0.39378238341968913
+clock-adjusted premium closes by half,3,IN_DEBT,IN_dev,396,124,286.0,0.7222222222222222
+clock-adjusted premium closes by half,5,IN_DEBT,IN_dev,397,125,337.0,0.8488664987405542
+clock-adjusted premium closes by half,1,IN_GOLD,IN_dev,2523,661,527.0,0.20887831946095917
+clock-adjusted premium closes by half,3,IN_GOLD,IN_dev,2484,670,1029.0,0.4142512077294686
+clock-adjusted premium closes by half,5,IN_GOLD,IN_dev,2469,676,1329.0,0.5382746051032807
+clock-adjusted premium closes by half,1,IN_INTL,IN_dev,0,0,0.0,
+clock-adjusted premium closes by half,3,IN_INTL,IN_dev,0,0,0.0,
+clock-adjusted premium closes by half,5,IN_INTL,IN_dev,0,0,0.0,
+clock-adjusted premium closes by half,1,IN_SILVER,IN_dev,105,22,19.0,0.18095238095238095
+clock-adjusted premium closes by half,3,IN_SILVER,IN_dev,105,22,45.0,0.42857142857142855
+clock-adjusted premium closes by half,5,IN_SILVER,IN_dev,104,21,57.0,0.5480769230769231
+clock-adjusted premium closes by half,1,IN_CTRL,IN_lockbox,182,89,,
+clock-adjusted premium closes by half,3,IN_CTRL,IN_lockbox,183,89,,
+clock-adjusted premium closes by half,5,IN_CTRL,IN_lockbox,186,89,,
+clock-adjusted premium closes by half,1,IN_DEBT,IN_lockbox,540,257,,
+clock-adjusted premium closes by half,3,IN_DEBT,IN_lockbox,569,263,,
+clock-adjusted premium closes by half,5,IN_DEBT,IN_lockbox,577,264,,
+clock-adjusted premium closes by half,1,IN_GOLD,IN_lockbox,565,258,,
+clock-adjusted premium closes by half,3,IN_GOLD,IN_lockbox,595,270,,
+clock-adjusted premium closes by half,5,IN_GOLD,IN_lockbox,604,273,,
+clock-adjusted premium closes by half,1,IN_INTL,IN_lockbox,0,0,,
+clock-adjusted premium closes by half,3,IN_INTL,IN_lockbox,0,0,,
+clock-adjusted premium closes by half,5,IN_INTL,IN_lockbox,0,0,,
+clock-adjusted premium closes by half,1,IN_SILVER,IN_lockbox,435,132,,
+clock-adjusted premium closes by half,3,IN_SILVER,IN_lockbox,426,140,,
+clock-adjusted premium closes by half,5,IN_SILVER,IN_lockbox,435,142,,
+clock-adjusted premium closes by half,1,US_BOND,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,3,US_BOND,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,5,US_BOND,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,1,US_COMM_FUT,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,3,US_COMM_FUT,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,5,US_COMM_FUT,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,1,US_COMM_PHYS,US_dev,559,270,459.0,0.8211091234347049
+clock-adjusted premium closes by half,3,US_COMM_PHYS,US_dev,564,271,542.0,0.9609929078014184
+clock-adjusted premium closes by half,5,US_COMM_PHYS,US_dev,564,271,552.0,0.9787234042553191
+clock-adjusted premium closes by half,1,US_CTRL,US_dev,240,122,199.0,0.8291666666666667
+clock-adjusted premium closes by half,3,US_CTRL,US_dev,240,122,238.0,0.9916666666666667
+clock-adjusted premium closes by half,5,US_CTRL,US_dev,240,122,240.0,1.0
+clock-adjusted premium closes by half,1,US_INTL,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,3,US_INTL,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,5,US_INTL,US_dev,0,0,0.0,
+clock-adjusted premium closes by half,1,US_BOND,US_lockbox,0,0,,
+clock-adjusted premium closes by half,3,US_BOND,US_lockbox,0,0,,
+clock-adjusted premium closes by half,5,US_BOND,US_lockbox,0,0,,
+clock-adjusted premium closes by half,1,US_COMM_FUT,US_lockbox,0,0,,
+clock-adjusted premium closes by half,3,US_COMM_FUT,US_lockbox,0,0,,
+clock-adjusted premium closes by half,5,US_COMM_FUT,US_lockbox,0,0,,
+clock-adjusted premium closes by half,1,US_COMM_PHYS,US_lockbox,486,185,,
+clock-adjusted premium closes by half,3,US_COMM_PHYS,US_lockbox,486,185,,
+clock-adjusted premium closes by half,5,US_COMM_PHYS,US_lockbox,486,185,,
+clock-adjusted premium closes by half,1,US_CTRL,US_lockbox,27,11,,
+clock-adjusted premium closes by half,3,US_CTRL,US_lockbox,27,11,,
+clock-adjusted premium closes by half,5,US_CTRL,US_lockbox,27,11,,
+clock-adjusted premium closes by half,1,US_INTL,US_lockbox,0,0,,
+clock-adjusted premium closes by half,3,US_INTL,US_lockbox,0,0,,
+clock-adjusted premium closes by half,5,US_INTL,US_lockbox,0,0,,
+breakdown starts,1,IN_CTRL,IN_dev,16402,833,7.0,0.00042677722228996463
+breakdown starts,3,IN_CTRL,IN_dev,16221,830,21.0,0.0012946180876641392
+breakdown starts,5,IN_CTRL,IN_dev,16043,830,35.0,0.002181636850963037
+breakdown starts,1,IN_DEBT,IN_dev,6634,409,16.0,0.002411817907747965
+breakdown starts,3,IN_DEBT,IN_dev,6265,404,48.0,0.007661612130885874
+breakdown starts,5,IN_DEBT,IN_dev,5927,399,73.0,0.01231651763117935
+breakdown starts,1,IN_GOLD,IN_dev,34790,1984,156.0,0.004484047139982753
+breakdown starts,3,IN_GOLD,IN_dev,33861,1969,461.0,0.013614482738253449
+breakdown starts,5,IN_GOLD,IN_dev,33024,1957,746.0,0.022589631782945735
+breakdown starts,1,IN_INTL,IN_dev,6030,371,25.0,0.0041459369817578775
+breakdown starts,3,IN_INTL,IN_dev,5731,370,70.0,0.012214273250741581
+breakdown starts,5,IN_INTL,IN_dev,5463,365,111.0,0.020318506315211423
+breakdown starts,1,IN_SILVER,IN_dev,1713,95,4.0,0.002335084646818447
+breakdown starts,3,IN_SILVER,IN_dev,1679,95,12.0,0.00714711137581894
+breakdown starts,5,IN_SILVER,IN_dev,1645,95,20.0,0.0121580547112462
+breakdown starts,1,IN_CTRL,IN_lockbox,4074,204,,
+breakdown starts,3,IN_CTRL,IN_lockbox,4014,204,,
+breakdown starts,5,IN_CTRL,IN_lockbox,3954,204,,
+breakdown starts,1,IN_DEBT,IN_lockbox,8175,505,,
+breakdown starts,3,IN_DEBT,IN_lockbox,7560,495,,
+breakdown starts,5,IN_DEBT,IN_lockbox,6989,488,,
+breakdown starts,1,IN_GOLD,IN_lockbox,12134,629,,
+breakdown starts,3,IN_GOLD,IN_lockbox,11898,629,,
+breakdown starts,5,IN_GOLD,IN_lockbox,11662,629,,
+breakdown starts,1,IN_INTL,IN_lockbox,2697,178,,
+breakdown starts,3,IN_INTL,IN_lockbox,2522,179,,
+breakdown starts,5,IN_INTL,IN_lockbox,2372,175,,
+breakdown starts,1,IN_SILVER,IN_lockbox,8214,435,,
+breakdown starts,3,IN_SILVER,IN_lockbox,8078,435,,
+breakdown starts,5,IN_SILVER,IN_lockbox,7944,435,,
+breakdown starts,1,US_BOND,US_dev,23868,1162,29.0,0.001215015920898274
+breakdown starts,3,US_BOND,US_dev,23864,1162,81.0,0.003394233992624874
+breakdown starts,5,US_BOND,US_dev,23860,1162,129.0,0.005406538139145012
+breakdown starts,1,US_COMM_FUT,US_dev,30902,1487,7.0,0.00022652255517442235
+breakdown starts,3,US_COMM_FUT,US_dev,30902,1487,21.0,0.0006795676655232671
+breakdown starts,5,US_COMM_FUT,US_dev,30902,1487,34.0,0.0011002524108471943
+breakdown starts,1,US_COMM_PHYS,US_dev,10835,522,5.0,0.00046146746654360867
+breakdown starts,3,US_COMM_PHYS,US_dev,10827,522,15.0,0.0013854253255749516
+breakdown starts,5,US_COMM_PHYS,US_dev,10819,522,25.0,0.002310749607172567
+breakdown starts,1,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown starts,3,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown starts,5,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown starts,1,US_INTL,US_dev,28795,1389,20.0,0.0006945650286508074
+breakdown starts,3,US_INTL,US_dev,28785,1389,60.0,0.0020844189682126106
+breakdown starts,5,US_INTL,US_dev,28775,1389,100.0,0.0034752389226759338
+breakdown starts,1,US_BOND,US_lockbox,13704,664,,
+breakdown starts,3,US_BOND,US_lockbox,13688,664,,
+breakdown starts,5,US_BOND,US_lockbox,13672,664,,
+breakdown starts,1,US_COMM_FUT,US_lockbox,25728,1245,,
+breakdown starts,3,US_COMM_FUT,US_lockbox,25696,1245,,
+breakdown starts,5,US_COMM_FUT,US_lockbox,25664,1245,,
+breakdown starts,1,US_COMM_PHYS,US_lockbox,6875,332,,
+breakdown starts,3,US_COMM_PHYS,US_lockbox,6867,332,,
+breakdown starts,5,US_COMM_PHYS,US_lockbox,6859,332,,
+breakdown starts,1,US_CTRL,US_lockbox,8615,415,,
+breakdown starts,3,US_CTRL,US_lockbox,8605,415,,
+breakdown starts,5,US_CTRL,US_lockbox,8595,415,,
+breakdown starts,1,US_INTL,US_lockbox,15366,747,,
+breakdown starts,3,US_INTL,US_lockbox,15344,747,,
+breakdown starts,5,US_INTL,US_lockbox,15322,747,,
+breakdown or creation stop,1,IN_CTRL,IN_dev,16402,833,7.0,0.00042677722228996463
+breakdown or creation stop,3,IN_CTRL,IN_dev,16221,830,21.0,0.0012946180876641392
+breakdown or creation stop,5,IN_CTRL,IN_dev,16043,830,35.0,0.002181636850963037
+breakdown or creation stop,1,IN_DEBT,IN_dev,6634,409,16.0,0.002411817907747965
+breakdown or creation stop,3,IN_DEBT,IN_dev,6265,404,48.0,0.007661612130885874
+breakdown or creation stop,5,IN_DEBT,IN_dev,5927,399,73.0,0.01231651763117935
+breakdown or creation stop,1,IN_GOLD,IN_dev,34790,1984,156.0,0.004484047139982753
+breakdown or creation stop,3,IN_GOLD,IN_dev,33861,1969,461.0,0.013614482738253449
+breakdown or creation stop,5,IN_GOLD,IN_dev,33024,1957,746.0,0.022589631782945735
+breakdown or creation stop,1,IN_INTL,IN_dev,6030,371,27.0,0.004477611940298508
+breakdown or creation stop,3,IN_INTL,IN_dev,5733,370,78.0,0.013605442176870748
+breakdown or creation stop,5,IN_INTL,IN_dev,5467,365,125.0,0.022864459484177795
+breakdown or creation stop,1,IN_SILVER,IN_dev,1713,95,4.0,0.002335084646818447
+breakdown or creation stop,3,IN_SILVER,IN_dev,1679,95,12.0,0.00714711137581894
+breakdown or creation stop,5,IN_SILVER,IN_dev,1645,95,20.0,0.0121580547112462
+breakdown or creation stop,1,IN_CTRL,IN_lockbox,4074,204,,
+breakdown or creation stop,3,IN_CTRL,IN_lockbox,4014,204,,
+breakdown or creation stop,5,IN_CTRL,IN_lockbox,3954,204,,
+breakdown or creation stop,1,IN_DEBT,IN_lockbox,8175,505,,
+breakdown or creation stop,3,IN_DEBT,IN_lockbox,7560,495,,
+breakdown or creation stop,5,IN_DEBT,IN_lockbox,6989,488,,
+breakdown or creation stop,1,IN_GOLD,IN_lockbox,12134,629,,
+breakdown or creation stop,3,IN_GOLD,IN_lockbox,11898,629,,
+breakdown or creation stop,5,IN_GOLD,IN_lockbox,11662,629,,
+breakdown or creation stop,1,IN_INTL,IN_lockbox,2699,178,,
+breakdown or creation stop,3,IN_INTL,IN_lockbox,2528,179,,
+breakdown or creation stop,5,IN_INTL,IN_lockbox,2382,175,,
+breakdown or creation stop,1,IN_SILVER,IN_lockbox,8214,435,,
+breakdown or creation stop,3,IN_SILVER,IN_lockbox,8079,435,,
+breakdown or creation stop,5,IN_SILVER,IN_lockbox,7947,435,,
+breakdown or creation stop,1,US_BOND,US_dev,23868,1162,29.0,0.001215015920898274
+breakdown or creation stop,3,US_BOND,US_dev,23864,1162,81.0,0.003394233992624874
+breakdown or creation stop,5,US_BOND,US_dev,23860,1162,129.0,0.005406538139145012
+breakdown or creation stop,1,US_COMM_FUT,US_dev,30902,1487,8.0,0.00025888292019933984
+breakdown or creation stop,3,US_COMM_FUT,US_dev,30902,1487,24.0,0.0007766487605980196
+breakdown or creation stop,5,US_COMM_FUT,US_dev,30902,1487,38.0,0.0012296938709468643
+breakdown or creation stop,1,US_COMM_PHYS,US_dev,10835,522,5.0,0.00046146746654360867
+breakdown or creation stop,3,US_COMM_PHYS,US_dev,10827,522,15.0,0.0013854253255749516
+breakdown or creation stop,5,US_COMM_PHYS,US_dev,10819,522,25.0,0.002310749607172567
+breakdown or creation stop,1,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown or creation stop,3,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown or creation stop,5,US_CTRL,US_dev,16327,782,0.0,0.0
+breakdown or creation stop,1,US_INTL,US_dev,28795,1389,20.0,0.0006945650286508074
+breakdown or creation stop,3,US_INTL,US_dev,28785,1389,60.0,0.0020844189682126106
+breakdown or creation stop,5,US_INTL,US_dev,28775,1389,100.0,0.0034752389226759338
+breakdown or creation stop,1,US_BOND,US_lockbox,13704,664,,
+breakdown or creation stop,3,US_BOND,US_lockbox,13688,664,,
+breakdown or creation stop,5,US_BOND,US_lockbox,13672,664,,
+breakdown or creation stop,1,US_COMM_FUT,US_lockbox,25728,1245,,
+breakdown or creation stop,3,US_COMM_FUT,US_lockbox,25696,1245,,
+breakdown or creation stop,5,US_COMM_FUT,US_lockbox,25664,1245,,
+breakdown or creation stop,1,US_COMM_PHYS,US_lockbox,6875,332,,
+breakdown or creation stop,3,US_COMM_PHYS,US_lockbox,6867,332,,
+breakdown or creation stop,5,US_COMM_PHYS,US_lockbox,6859,332,,
+breakdown or creation stop,1,US_CTRL,US_lockbox,8615,415,,
+breakdown or creation stop,3,US_CTRL,US_lockbox,8605,415,,
+breakdown or creation stop,5,US_CTRL,US_lockbox,8595,415,,
+breakdown or creation stop,1,US_INTL,US_lockbox,15366,747,,
+breakdown or creation stop,3,US_INTL,US_lockbox,15344,747,,
+breakdown or creation stop,5,US_INTL,US_lockbox,15322,747,,
+Indian premium (Layer 1) closes by half,1,gold,IN_dev,289,67,20.0,0.06920415224913495
+Indian premium (Layer 1) closes by half,3,gold,IN_dev,289,67,84.0,0.2906574394463668
+Indian premium (Layer 1) closes by half,5,gold,IN_dev,289,67,140.0,0.4844290657439446
+Indian premium (Layer 1) closes by half,1,silver,IN_dev,287,50,9.0,0.0313588850174216
+Indian premium (Layer 1) closes by half,3,silver,IN_dev,287,50,48.0,0.1672473867595819
+Indian premium (Layer 1) closes by half,5,silver,IN_dev,287,50,94.0,0.32752613240418116
+Indian premium (Layer 1) closes by half,1,gold,IN_lockbox,47,12,,
+Indian premium (Layer 1) closes by half,3,gold,IN_lockbox,47,12,,
+Indian premium (Layer 1) closes by half,5,gold,IN_lockbox,47,12,,
+Indian premium (Layer 1) closes by half,1,silver,IN_lockbox,58,11,,
+Indian premium (Layer 1) closes by half,3,silver,IN_lockbox,56,11,,
+Indian premium (Layer 1) closes by half,5,silver,IN_lockbox,58,11,,
+futures mispricing closes by half,1,mcx_gold,IN_dev,101,46,60.0,0.594059405940594
+futures mispricing closes by half,3,mcx_gold,IN_dev,100,47,93.0,0.93
+futures mispricing closes by half,5,mcx_gold,IN_dev,102,47,100.0,0.9803921568627451
+futures mispricing closes by half,1,mcx_silver,IN_dev,122,64,101.0,0.8278688524590164
+futures mispricing closes by half,3,mcx_silver,IN_dev,129,68,124.0,0.9612403100775194
+futures mispricing closes by half,5,mcx_silver,IN_dev,131,69,130.0,0.9923664122137404
+futures mispricing closes by half,1,mcx_gold,IN_lockbox,39,22,,
+futures mispricing closes by half,3,mcx_gold,IN_lockbox,44,24,,
+futures mispricing closes by half,5,mcx_gold,IN_lockbox,43,24,,
+futures mispricing closes by half,1,mcx_silver,IN_lockbox,52,21,,
+futures mispricing closes by half,3,mcx_silver,IN_lockbox,52,21,,
+futures mispricing closes by half,5,mcx_silver,IN_lockbox,55,21,,
+futures mispricing closes by half,1,comex_gold,US_dev,183,103,159.0,0.8688524590163934
+futures mispricing closes by half,3,comex_gold,US_dev,182,103,181.0,0.9945054945054945
+futures mispricing closes by half,5,comex_gold,US_dev,182,103,182.0,1.0
+futures mispricing closes by half,1,comex_silver,US_dev,151,89,132.0,0.8741721854304636
+futures mispricing closes by half,3,comex_silver,US_dev,149,88,148.0,0.9932885906040269
+futures mispricing closes by half,5,comex_silver,US_dev,148,88,148.0,1.0
+futures mispricing closes by half,1,nymex_natgas,US_dev,130,51,52.0,0.4
+futures mispricing closes by half,3,nymex_natgas,US_dev,128,49,99.0,0.7734375
+futures mispricing closes by half,5,nymex_natgas,US_dev,130,49,117.0,0.9
+futures mispricing closes by half,1,nymex_wti,US_dev,162,63,49.0,0.30246913580246915
+futures mispricing closes by half,3,nymex_wti,US_dev,158,65,115.0,0.7278481012658228
+futures mispricing closes by half,5,nymex_wti,US_dev,157,65,128.0,0.8152866242038217
+futures mispricing closes by half,1,comex_gold,US_lockbox,91,42,,
+futures mispricing closes by half,3,comex_gold,US_lockbox,86,41,,
+futures mispricing closes by half,5,comex_gold,US_lockbox,85,41,,
+futures mispricing closes by half,1,comex_silver,US_lockbox,95,50,,
+futures mispricing closes by half,3,comex_silver,US_lockbox,94,50,,
+futures mispricing closes by half,5,comex_silver,US_lockbox,94,50,,
+futures mispricing closes by half,1,nymex_natgas,US_lockbox,77,22,,
+futures mispricing closes by half,3,nymex_natgas,US_lockbox,72,22,,
+futures mispricing closes by half,5,nymex_natgas,US_lockbox,68,22,,
+futures mispricing closes by half,1,nymex_wti,US_lockbox,96,18,,
+futures mispricing closes by half,3,nymex_wti,US_lockbox,90,18,,
+futures mispricing closes by half,5,nymex_wti,US_lockbox,84,17,,

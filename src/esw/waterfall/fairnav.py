@@ -30,6 +30,7 @@ import pandas as pd
 
 from esw.config import Settings, get_settings
 from esw.features.pit import decision_times, trading_days
+from esw.pricing.band import gap_state
 
 CARRY_WIN, CARRY_MIN = 20, 10  # trailing median of futures / London price: the slow carry, not a clock effect
 US_METAL = {"US:GLD": "gold", "US:GLDM": "gold", "US:IAU": "gold", "US:SLV": "silver"}
@@ -46,7 +47,7 @@ PEERS = {
 MIN_PEERS = {"US": 2, "IN": 3}
 OUT = [
     "instrument_id", "date", "group", "close", "nav", "prem_bps", "move_bps", "fnav", "prem_adj_bps",
-    "proxy", "fnav_null_reason", "prem_peer_bps", "n_peers", "peer_null_reason",
+    "proxy", "fnav_null_reason", "adj_b", "adj_s", "adj_z", "adj_lo", "adj_hi", "prem_peer_bps", "n_peers", "peer_null_reason",
 ]  # fmt: skip
 
 
@@ -217,7 +218,13 @@ def build_fairnav(settings: Settings | None = None) -> pd.DataFrame:
         default="",
     )
     d["proxy"] = d["proxy"].where(~d["proxy"].str.startswith("no_"), "")
-    out = d[OUT].sort_values(k).reset_index(drop=True)
+    d = d.sort_values(k).reset_index(drop=True)
+    st = [
+        gap_state(g["prem_adj_bps"], g["prem_adj_bps"].notna(), settings.params).add_prefix("adj_")
+        for _, g in d.groupby("instrument_id", sort=False)
+        if g["prem_adj_bps"].notna().any()
+    ]
+    out = d.join(pd.concat(st))[OUT]
     path = settings.path("derived") / "waterfall" / "fairnav_daily.parquet"
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(path, index=False)

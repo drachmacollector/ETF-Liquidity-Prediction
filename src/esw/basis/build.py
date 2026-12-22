@@ -20,7 +20,7 @@ import pandas as pd
 
 from esw.basis.core import _run_length, basis_table, near_next
 from esw.config import Settings, get_settings
-from esw.pricing.band import baseline_scale
+from esw.pricing.band import gap_state
 from esw.pricing.layer1 import daily_spot, fill_from_street
 
 MCX = {"mcx_gold": ("gold", "GOLD"), "mcx_silver": ("silver", "SILVER")}
@@ -114,16 +114,10 @@ def build_basis(settings: Settings | None = None) -> pd.DataFrame:
     for b in out:
         b["mispr_med5"] = b["mispr_bps"].rolling(5, min_periods=3).median()
         for col, tag in (("mispr_bps", "mispr"), ("carry_spr", "carry")):
-            z = baseline_scale(
-                b[col],
-                b[col].notna() & ~b["expiry_excluded"],
-                p.BASE_WIN,
-                p.BASE_MIN,
-                p.SCALE_WIN,
-                p.SCALE_MIN,
-                p.SCALE_FLOOR_BPS if tag == "mispr" else 0.05,
-            )
-            b[f"{tag}_b"], b[f"{tag}_s"], b[f"{tag}_z"] = z["b_bps"], z["s_bps"], z["z"]
+            ok = b[col].notna() & ~b["expiry_excluded"]
+            z = gap_state(b[col], ok, p, p.SCALE_FLOOR_BPS if tag == "mispr" else 0.05)
+            for c in ("b", "s", "z", "lo", "hi"):
+                b[f"{tag}_{c}"] = z[c]
         tabs.append(b)
     med = {b["underlying"].iloc[0]: b.set_index("date")["mispr_med5"] for b in tabs}
     for b in tabs:

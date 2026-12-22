@@ -94,6 +94,7 @@ class CostModel:
         self._rows: dict[tuple[str, str, str], list] = {}
         for r in self.schedule.itertuples(index=False):
             self._rows.setdefault((r.market, r.item, r.instrument_type), []).append(r)
+        self._edges, self._turnover = None, {}
         self.min_half_spread_bps = dict(min_half_spread_bps)
         self.us_borrow_bps = float(us_borrow_bps)
         self.margin_override = margin_frac
@@ -191,8 +192,26 @@ class CostModel:
         return pd.DataFrame(out)
 
     def turnover_bps(self, market, kind, instrument_type, action, dates, contract_value=None) -> np.ndarray:
-        b = self.turnover_breakdown(market, kind, instrument_type, action, dates, contract_value)
-        return b.sum(axis=1).to_numpy()
+        """Total of `turnover_breakdown`. Charges are flat between schedule dates, so they are computed once per
+        interval and looked up (fees per contract depend on the price and are not cached)."""
+        d = pd.DatetimeIndex(dates).to_numpy()
+        if contract_value is not None or not len(d):
+            b = self.turnover_breakdown(market, kind, instrument_type, action, dates, contract_value)
+            return b.sum(axis=1).to_numpy()
+        if self._edges is None:
+            s = self.schedule
+            self._edges = np.unique(
+                np.r_[s["effective_from"].to_numpy(), (s["effective_to"] + pd.Timedelta(days=1)).to_numpy()]
+            )
+        key = (market, kind, instrument_type, action)
+        known = self._turnover.setdefault(key, {})
+        interval = np.searchsorted(self._edges, d, side="right")
+        ids, first, back = np.unique(interval, return_index=True, return_inverse=True)
+        new = [i for i, k in enumerate(ids) if k not in known]
+        if new:
+            b = self.turnover_breakdown(market, kind, instrument_type, action, d[first[new]])
+            known.update(zip(ids[new].tolist(), b.sum(axis=1).tolist(), strict=True))
+        return np.array([known[k] for k in ids.tolist()])[back]
 
     def half_spread_bps(self, market: str, spread_bps) -> np.ndarray:
         """Half of a full bid-ask spread in bps, floored; a missing estimate gets the floor."""

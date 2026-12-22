@@ -1,0 +1,42 @@
+# Forward log
+
+`monitors.csv` records, day by day, what the rule-based monitors said **before** the outcome was known. It starts on 17 November 2026, the first trading day after the research data end. No machine learning is involved. Model estimate for internal research. Not investment advice.
+
+**Read the `backfilled` column first.** `False` means the line was written before 08:00 (local time of the market) on the next trading day, so it is real forward evidence. `True` means it was written later, from data of that day. The days from 17 November to 21 December 2026 were filled in on 22 December 2026: they show what the monitors would have said, not what they did say.
+
+## Monitors
+
+| Monitor | Fires when |
+|---|---|
+| `basis_mispricing` | A future is more than 3 scale units away from its fair value, on the same side, for 2 or more days |
+| `backwardation` | The later MCX gold or silver contract is cheaper than the near one for 3 or more days, although the curve normally slopes up |
+| `layer1_extreme` | The Indian premium of gold or silver over import cost is more than 3 scale units from normal |
+| `etf_elevated` | An ETF's premium or discount is unusually far from its own normal (System Specification §4.17.1) |
+| `peer_gap` | An Indian fund costs at least 50 bps more, against its NAV, than the cheapest liquid fund of the same metal |
+| `cheapest_fund` | Logged every day: the cheapest liquid gold and silver ETF to buy |
+| `run_summary` | Logged every day: how many monitors fired. 0 means a quiet day, not a missing one |
+
+Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "Liquid" means at least Rs 10 lakh traded a day (20-day median). One bp is 0.01%. A scale unit is the robust day-to-day spread of the past year. Thresholds are in `MonitorParams` (`src/esw/monitors/rules.py`).
+
+## Columns
+
+| Column | Meaning |
+|---|---|
+| `asof_date`, `market`, `monitor`, `id`, `name` | The trading day and what the line is about |
+| `direction`, `value`, `unit`, `threshold`, `text` | The reading, the limit it is compared with, and a plain sentence |
+| `data_through` | Last date of each input used. An older date than `asof_date` means that input was missing |
+| `decision_time_utc`, `logged_at_utc`, `backfilled` | When a decision would be taken, when the line was written, and whether it was written too late to count |
+| `revision` | 0 for the first line. If data of a past day change, a new line with a higher number is added; old lines are never edited |
+| `git_commit` | Code version (`+dirty`: with uncommitted changes) |
+
+## How to run
+
+`update_live()` in `src/esw/monitors/live.py` downloads the new days into `data/live/`; `run_all()` in `src/esw/monitors/log.py` adds every complete day not yet logged. The frozen research store is not touched. **Run it each trading morning before 08:00 IST and commit the file**: Indian NAVs are published late in the evening and US NAVs overnight. A day is skipped until at least half of the funds have both price and NAV.
+
+## Limits
+
+- MCX does not let scripts download its spot price. It is recovered from the NAVs of Indian gold and silver ETFs, which have been struck on that spot since 1 April 2026. An MCX export placed in `data/manual_drop/in_spot/` replaces it.
+- COMEX backwardation is not covered: only one COMEX contract is free, and comparing it with the London price, set hours earlier, gave false alarms on a third of the days up to 2019.
+- On the day a US fund pays a distribution its published NAV may still include it. Such a day looks like a discount of a few percent; the fund is left out and named in `run_summary`.
+- Oil and gas basis is not covered: the free futures curve ended in April 2024.
+- `peer_gap` compares premiums to NAV and leaves out trading costs. A firing is not a profitable trade by itself.

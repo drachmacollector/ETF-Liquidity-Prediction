@@ -381,15 +381,38 @@ def build_pricing() -> None:
 
 @build_app.command("chain")
 def build_chain_cmd() -> None:
-    """P13: spot-futures basis, then the gap waterfall (needs `esw curate` and `esw build pricing`)."""
+    """P13: basis, Layer 1, gap waterfall and fair NAV (needs `esw curate` and `esw build pricing`)."""
     from esw.basis.build import build_basis
-    from esw.waterfall.build import build_waterfall
+    from esw.waterfall.build import build_layer1, build_waterfall
+    from esw.waterfall.fairnav import build_fairnav
 
     settings = get_settings()
-    with RunContext(phase="P13", purpose="build basis and waterfall", slug="chain", settings=settings) as run:
-        b, w = build_basis(settings), build_waterfall(settings)
-        run.log_metrics({"basis_rows": len(b), "waterfall_rows": len(w)})
-    typer.echo(f"basis {len(b)} rows, waterfall {len(w)} rows")
+    with RunContext(phase="P13", purpose="build the price chain", slug="chain", settings=settings) as run:
+        n = {
+            f.__name__.removeprefix("build_") + "_rows": len(f(settings))
+            for f in (
+                build_basis,
+                build_layer1,
+                build_waterfall,
+                build_fairnav,
+            )  # basis first: it feeds the waterfall
+        }
+        run.log_metrics(n)
+    typer.echo(n)
+
+
+@build_app.command("targets")
+def build_targets_cmd() -> None:
+    """P14: reversion, Layer-1, basis and composite targets, and trade outcomes (development period)."""
+    from esw.labels.build_v2 import build_targets_v2
+    from esw.trading.labels import build_trade_outcomes
+
+    settings = get_settings()
+    with RunContext(phase="P14", purpose="build targets v2", slug="targets_v2", settings=settings) as run:
+        n = {f"{k}_rows": len(x) for k, x in build_targets_v2(settings).items()}
+        n["trade_outcome_rows"] = len(build_trade_outcomes(settings))
+        run.log_metrics(n)
+    typer.echo(n)
 
 
 @build_app.command("labels")
@@ -489,6 +512,64 @@ def build_features_cmd(
             }
         run.log_metrics(metrics)
     typer.echo(metrics)
+
+
+report_app = typer.Typer(no_args_is_help=True, help="Reports on development data.")
+app.add_typer(report_app, name="report")
+
+
+@report_app.command("chain")
+def report_chain_cmd() -> None:
+    """P13: waterfall, basis and fair-NAV reports (needs `esw build chain` and `esw build labels`)."""
+    from esw.basis.report import basis_report
+    from esw.waterfall.fairnav import fairnav_report
+    from esw.waterfall.report import waterfall_report
+
+    settings = get_settings()
+    with RunContext(
+        phase="P13", purpose="price chain reports", slug="report_chain", settings=settings
+    ) as run:
+        facts = [waterfall_report(settings), basis_report(settings)]
+        fairnav_report(settings)
+        run.log_metrics(
+            {"known_facts": sum(len(f) for f in facts), "met": int(sum(f["ok"].sum() for f in facts))}
+        )
+    for f in facts:
+        typer.echo(f.round(1).to_string(index=False))
+
+
+@report_app.command("targets")
+def report_targets_cmd() -> None:
+    """P14: gates and target card (needs `esw build targets`)."""
+    from esw.labels.card_v2 import target_card
+
+    settings = get_settings()
+    with RunContext(phase="P14", purpose="target card v2", slug="target_card", settings=settings) as run:
+        g = target_card(settings)["gates"]
+        run.log_metrics({"gates": len(g), "gates_passed": int(g["passed"].sum())})
+    typer.echo(g.to_string(index=False))
+
+
+@app.command("monitors")
+def monitors_cmd(
+    asof: str = typer.Option("", "--asof", help="One day (YYYY-MM-DD); empty = every day not logged yet."),
+    update: bool = typer.Option(True, "--update/--no-update", help="Download the newest data first."),
+    rerun: bool = typer.Option(
+        False, "--rerun", help="Also re-check logged days; changes are added as revisions."
+    ),
+) -> None:
+    """P13: update the live store and append the rule-based monitors to the forward log. Commit the log afterwards."""
+    from esw.monitors.live import update_live
+    from esw.monitors.log import run_all, run_monitors
+
+    settings = get_settings()
+    with RunContext(phase="P13", purpose="monitors", slug="monitors", settings=settings) as run:
+        info = update_live(settings, run.run_id) if update else {}
+        res = run_monitors(asof, settings, rerun) if asof else run_all(settings, rerun)
+        run.log_metrics(
+            {"failed_sources": str(info.get("failed", "")), **{k: str(v) for k, v in res.items()}}
+        )
+    typer.echo({**{k: info[k] for k in ("failed", "split_candidates") if k in info}, **res})
 
 
 evaluate_app = typer.Typer(no_args_is_help=True, help="Evaluation harness (P11 baselines; P14/P15 later).")

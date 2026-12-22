@@ -17,10 +17,12 @@ data/manual_drop/
 data/staged/
 data/curated/
 data/derived/
+data/live/
 
 # Outputs (samples are committed)
 outputs/*
 !outputs/samples/
+!outputs/forward_log/
 
 # Models and heavy run artefacts
 models/

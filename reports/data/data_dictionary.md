@@ -219,7 +219,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## duty
 
-- Primary key: `metal, effective_from`; source: reference (Budget documents); `known_at`: known at all times; unverified rows unused; rows: 21
+- Primary key: `metal, effective_from`; source: reference (Budget documents); `known_at`: known at all times; unverified rows unused; rows: 25
 
 | Column | Type | Description |
 |---|---|---|
@@ -231,6 +231,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 | `sws_pct` | float64 |  |
 | `other_pct` | float64 |  |
 | `total_pct` | float64 | effective import duty % |
+| `specific_inr` | float64 |  |
 | `verified` | str |  |
 | `source_url` | str |  |
 | `notes` | str |  |
@@ -259,7 +260,7 @@ Every table carries `source`; time-stamped tables carry `known_at` (UTC) per Sys
 
 ## nav_clock
 
-- Primary key: `instrument_id, effective_from`; source: reference; `known_at`: known at all times; rows: 161
+- Primary key: `instrument_id, effective_from`; source: reference; `known_at`: known at all times; rows: 162
 
 | Column | Type | Description |
 |---|---|---|

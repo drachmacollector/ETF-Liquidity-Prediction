@@ -321,3 +321,17 @@ def test_capacity_and_lots(costs):
     td = make("T-RICH", "US", d, np.full(n, 100.0), 100.0, 100.0, traded_value=5e6)
     assert np.isnan(tr.capacity(td, 0.1)[18]) and tr.capacity(td, 0.1)[19] == pytest.approx(5e5)
     np.testing.assert_allclose(tr.lot_rounded([1e7, 9e5], 4e6), [8e6, 0])
+
+
+def test_cached_charges_equal_the_itemised_ones():
+    from esw.config import get_settings
+
+    st = get_settings()
+    cm = CostModel.from_settings(pd.read_csv(st.path("reference") / "cost_schedule.csv", dtype=str), st)
+    d = pd.date_range("2008-01-01", "2026-12-01", freq="13D")
+    for kind, itype in (("etf", "etf_commodity"), ("future", "commodity_future")):
+        for side in ("buy", "sell"):
+            slow = cm.turnover_breakdown("IN", kind, itype, side, d).sum(axis=1).to_numpy()
+            assert cm.turnover_bps("IN", kind, itype, side, d[::-1]).tolist() == pytest.approx(
+                slow[::-1].tolist()
+            )

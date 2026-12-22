@@ -1,0 +1,81 @@
+group,trade,order,days_held_max,gap_at_least_bps,trades,before_costs,costs,after_costs,low,high,won
+Indian gold,T-BUYER,any,5,0,326,36.7,0.0,36.7,0.7,69.8,0.6
+Indian gold,T-BUYER,any,5,200,186,42.3,0.0,42.3,-15.8,98.3,0.6
+Indian gold,T-BUYER,any,20,0,215,80.5,0.0,80.5,35.5,128.4,0.7
+Indian gold,T-BUYER,any,20,200,112,101.2,0.0,101.2,26.3,170.5,0.7
+Indian gold,T-CARRY,central_10L,5,0,124,2.1,54.5,-52.5,-72.2,-31.1,0.3
+Indian gold,T-CARRY,central_10L,5,200,36,15.8,56.3,-40.5,-84.3,1.8,0.4
+Indian gold,T-CARRY,central_10L,20,0,116,2.3,54.9,-52.6,-74.9,-31.2,0.3
+Indian gold,T-CARRY,central_10L,20,200,34,6.4,57.4,-51.0,-93.4,-1.9,0.4
+Indian gold,T-CARRY,small_1L,5,0,124,2.1,44.0,-41.9,-62.0,-20.9,0.3
+Indian gold,T-CARRY,small_1L,5,200,36,15.8,44.1,-28.2,-72.8,14.4,0.4
+Indian gold,T-CARRY,small_1L,20,0,116,2.3,44.4,-42.1,-64.5,-20.9,0.3
+Indian gold,T-CARRY,small_1L,20,200,34,6.4,44.9,-38.5,-81.0,11.1,0.4
+Indian gold,T-CHEAP,central_10L,5,0,196,58.8,134.5,-75.7,-114.5,-27.3,0.3
+Indian gold,T-CHEAP,central_10L,5,200,114,97.8,148.4,-50.6,-112.5,31.8,0.4
+Indian gold,T-CHEAP,central_10L,20,0,118,96.8,149.0,-52.2,-87.7,-22.5,0.4
+Indian gold,T-CHEAP,central_10L,20,200,70,157.0,168.7,-11.7,-62.4,27.9,0.5
+Indian gold,T-CHEAP,small_1L,5,0,196,58.8,79.2,-20.4,-58.2,29.7,0.4
+Indian gold,T-CHEAP,small_1L,5,200,114,97.8,84.5,13.3,-44.4,94.4,0.5
+Indian gold,T-CHEAP,small_1L,20,0,118,96.8,94.0,2.7,-41.4,38.2,0.5
+Indian gold,T-CHEAP,small_1L,20,200,70,157.0,104.5,52.5,1.2,92.8,0.6
+Indian gold,T-PEER,central_10L,5,0,4122,13.4,210.9,-197.5,-214.7,-181.7,0.0
+Indian gold,T-PEER,central_10L,5,200,740,39.3,210.5,-171.3,-200.8,-143.3,0.1
+Indian gold,T-PEER,central_10L,20,0,2972,20.9,222.6,-201.7,-220.1,-182.7,0.0
+Indian gold,T-PEER,central_10L,20,200,485,64.8,226.4,-161.6,-194.7,-128.5,0.2
+Indian gold,T-PEER,small_1L,5,0,4122,13.4,94.8,-81.4,-88.0,-74.6,0.1
+Indian gold,T-PEER,small_1L,5,200,740,39.3,95.8,-56.5,-76.3,-35.5,0.3
+Indian gold,T-PEER,small_1L,20,0,2972,20.9,98.6,-77.7,-85.0,-70.2,0.1
+Indian gold,T-PEER,small_1L,20,200,485,64.8,101.7,-36.9,-60.5,-13.8,0.3
+Indian gold,T-RICH,central_10L,5,0,214,38.4,105.6,-67.2,-91.5,-40.7,0.4
+Indian gold,T-RICH,central_10L,5,200,140,56.5,119.0,-62.5,-91.6,-30.8,0.4
+Indian gold,T-RICH,central_10L,20,0,160,63.5,106.4,-42.9,-69.3,-14.4,0.4
+Indian gold,T-RICH,central_10L,20,200,91,100.4,126.4,-26.1,-70.7,18.8,0.4
+Indian gold,T-RICH,small_1L,5,0,214,38.4,60.4,-22.0,-43.1,0.6,0.5
+Indian gold,T-RICH,small_1L,5,200,140,56.5,65.1,-8.6,-37.8,21.2,0.5
+Indian gold,T-RICH,small_1L,20,0,160,63.5,61.5,2.0,-24.6,29.3,0.5
+Indian gold,T-RICH,small_1L,20,200,91,100.4,69.1,31.3,-13.2,71.9,0.5
+Indian silver,T-CARRY,central_10L,5,0,31,43.9,74.2,-30.4,-72.4,15.2,0.4
+Indian silver,T-CARRY,central_10L,5,200,29,46.0,74.8,-28.8,-67.1,14.3,0.4
+Indian silver,T-CARRY,central_10L,20,0,30,44.9,75.3,-30.4,-69.8,17.9,0.4
+Indian silver,T-CARRY,central_10L,20,200,28,47.2,75.9,-28.7,-70.0,20.0,0.4
+Indian silver,T-CARRY,small_1L,5,0,31,43.9,49.7,-5.8,-45.8,37.4,0.4
+Indian silver,T-CARRY,small_1L,5,200,29,46.0,50.0,-4.0,-41.9,36.9,0.4
+Indian silver,T-CARRY,small_1L,20,0,30,44.9,50.0,-5.1,-43.4,38.9,0.4
+Indian silver,T-CARRY,small_1L,20,200,28,47.2,50.3,-3.1,-42.1,43.6,0.4
+Indian silver,T-CHEAP,central_10L,5,0,22,-7.2,118.6,-125.7,-154.7,-97.1,0.1
+Indian silver,T-CHEAP,central_10L,5,200,20,10.8,120.6,-109.7,-154.7,-74.8,0.2
+Indian silver,T-CHEAP,small_1L,5,0,22,-7.2,73.0,-80.1,-110.7,-53.9,0.1
+Indian silver,T-CHEAP,small_1L,5,200,20,10.8,73.3,-62.4,-110.7,-30.0,0.2
+Indian silver,T-PEER,central_10L,5,0,286,5.9,224.2,-218.3,-243.5,-194.7,0.0
+Indian silver,T-PEER,central_10L,5,200,64,15.4,207.1,-191.7,-216.0,-170.3,0.0
+Indian silver,T-PEER,central_10L,20,0,187,10.7,222.4,-211.7,-239.0,-187.0,0.0
+Indian silver,T-PEER,central_10L,20,200,45,17.8,198.9,-181.1,-210.4,-157.2,0.0
+Indian silver,T-PEER,small_1L,5,0,286,5.9,106.4,-100.6,-112.6,-89.3,0.0
+Indian silver,T-PEER,small_1L,5,200,64,15.4,99.2,-83.8,-99.8,-68.7,0.0
+Indian silver,T-PEER,small_1L,20,0,187,10.7,105.6,-94.9,-109.4,-81.5,0.0
+Indian silver,T-PEER,small_1L,20,200,45,17.8,96.0,-78.1,-100.4,-58.7,0.1
+US futures funds,T-BUYER,any,5,0,380,-4.7,0.0,-4.7,-15.2,6.3,0.5
+US futures funds,T-BUYER,any,5,200,49,-7.0,0.0,-7.0,-60.1,46.1,0.6
+US futures funds,T-BUYER,any,20,0,242,4.3,0.0,4.3,-13.5,25.3,0.5
+US futures funds,T-BUYER,any,20,200,38,-26.4,0.0,-26.4,-91.4,30.3,0.5
+US futures funds,T-CHEAP,floor,5,0,461,-11.4,8.6,-20.0,-29.0,-11.3,0.4
+US futures funds,T-CHEAP,floor,5,200,21,-24.9,8.6,-33.5,-118.0,44.9,0.4
+US futures funds,T-CHEAP,floor,20,0,460,-11.1,8.6,-19.6,-28.9,-11.1,0.4
+US futures funds,T-CHEAP,floor,20,200,21,-19.4,8.6,-28.0,-111.0,48.0,0.4
+US futures funds,T-RICH,floor,5,0,459,-2.7,8.5,-11.2,-24.2,1.0,0.4
+US futures funds,T-RICH,floor,5,200,60,-28.2,8.5,-36.7,-98.7,40.2,0.4
+US futures funds,T-RICH,floor,20,0,455,-0.6,8.5,-9.1,-21.7,3.2,0.4
+US futures funds,T-RICH,floor,20,200,58,-37.4,8.5,-45.9,-116.9,35.8,0.4
+US gold and silver,T-BUYER,any,5,0,282,-9.9,0.0,-9.9,-35.4,15.0,0.5
+US gold and silver,T-BUYER,any,5,200,128,-23.9,0.0,-23.9,-64.1,20.3,0.5
+US gold and silver,T-BUYER,any,20,0,186,-8.1,0.0,-8.1,-44.0,24.5,0.5
+US gold and silver,T-BUYER,any,20,200,95,-1.1,0.0,-1.1,-69.8,54.9,0.6
+US gold and silver,T-CHEAP,floor,5,0,298,-9.9,8.8,-18.7,-36.9,0.6,0.5
+US gold and silver,T-CHEAP,floor,5,200,136,-32.1,8.7,-40.8,-69.2,-9.2,0.5
+US gold and silver,T-CHEAP,floor,20,0,297,-10.0,8.8,-18.8,-36.8,0.9,0.5
+US gold and silver,T-CHEAP,floor,20,200,135,-32.4,8.7,-41.2,-74.5,-9.0,0.5
+US gold and silver,T-RICH,floor,5,0,333,-18.9,8.5,-27.4,-61.2,4.0,0.4
+US gold and silver,T-RICH,floor,5,200,142,-33.7,8.4,-42.1,-109.2,20.4,0.5
+US gold and silver,T-RICH,floor,20,0,333,-18.9,8.5,-27.4,-61.2,4.0,0.4
+US gold and silver,T-RICH,floor,20,200,142,-33.7,8.4,-42.1,-109.2,20.4,0.5

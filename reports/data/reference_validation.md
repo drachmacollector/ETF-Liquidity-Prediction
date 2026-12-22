@@ -9,7 +9,7 @@
 ## Warnings
 
 - amfi_code_history: 3 link(s) verified = n (check on the laptop against NSE prices)
-- duty_india: 2 row(s) verified = n (listed in MI-09)
+- duty_india: 0 row(s) verified = n (listed in MI-09)
 - band_regimes_india: 7 row(s) verified = n (listed in MI-09)
 
 ## Checks run
@@ -17,9 +17,9 @@
 - instruments_us: schema OK (50 rows)
 - instruments_in: schema OK (101 rows)
 - symbol_history: schema OK (294 rows)
-- nav_clock: schema OK (161 rows)
+- nav_clock: schema OK (162 rows)
 - corporate_actions_manual: schema OK (60 rows)
-- duty_india: schema OK (21 rows)
+- duty_india: schema OK (25 rows)
 - band_regimes_india: schema OK (21 rows)
 - series_catalogue: schema OK (61 rows)
 - calendar_overrides_in: schema OK (29 rows)
