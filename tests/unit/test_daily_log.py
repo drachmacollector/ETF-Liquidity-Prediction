@@ -1,0 +1,69 @@
+"""The unattended daily run: reads the result, tells it in plain words, and commits only the log."""
+
+import importlib.util
+import subprocess
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("daily_log", Path("scripts/daily_log.py"))
+dl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(dl)
+
+HEAD = "asof_date,market,monitor,id,name,direction,text\n"
+
+
+def _git(root, *a):
+    return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, check=True).stdout
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root, far = tmp_path / "work", tmp_path / "far.git"
+    (root / "outputs/forward_log").mkdir(parents=True)
+    (root / "runs/x_monitors").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(far)], check=True)
+    _git(root, "init", "-q", "-b", "main")
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        _git(root, "config", k, v)
+    _git(root, "remote", "add", "origin", str(far))
+    (root / dl.LOG).write_text(HEAD, encoding="utf-8")
+    (root / "work.py").write_text("a = 1\n", encoding="utf-8")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "start")
+    _git(root, "push", "-q", "origin", "main")
+    return root
+
+
+def test_only_the_log_is_committed_and_pushed(repo):
+    (repo / dl.LOG).write_text(HEAD + "2026-12-24,IN,run_summary,IN:ALL,All,,x\n", encoding="utf-8")
+    (repo / "runs/x_monitors/README.md").write_text("run", encoding="utf-8")
+    (repo / "work.py").write_text("a = 2\n", encoding="utf-8")
+    _git(repo, "add", "work.py")  # somebody is in the middle of other work
+    assert dl.save("2026-12-24", repo) == ""
+    files = _git(repo, "show", "--name-only", "--format=%s", "origin/main").split("\n")
+    assert files[0] == "Forward log: 2026-12-24"
+    assert set(files[2:]) - {""} == {"outputs/forward_log/monitors.csv", "runs/x_monitors/README.md"}
+    assert "work.py" in _git(repo, "diff", "--cached", "--name-only")  # still waiting, untouched
+
+
+def test_nothing_is_saved_on_another_branch(repo):
+    _git(repo, "checkout", "-qb", "other")
+    (repo / dl.LOG).write_text(HEAD + "x\n", encoding="utf-8")
+    assert "not on branch main" in dl.save("2026-12-24", repo)
+    assert _git(repo, "log", "--oneline").count("\n") == 1
+
+
+def test_a_failed_push_is_reported(repo):
+    _git(repo, "remote", "set-url", "origin", str(repo / "nowhere"))
+    (repo / dl.LOG).write_text(HEAD + "x\n", encoding="utf-8")
+    assert "push" in dl.save("2026-12-24", repo)
+
+
+def test_result_and_summary(repo):
+    assert dl.result_of("noise\n{'failed': {}, 'lines_written': 3}\n")["lines_written"] == 3
+    assert dl.result_of("no result") == {}
+    rows = ["2026-12-24,IN,market_alarm,gold,G,calm,x", "2026-12-24,IN,market_alarm,silver,S,calm,x", "2026-12-24,IN,market_alarm,silver,S,PRESSURE,x",
+            "2026-12-24,IN,premium_call,a,SILVERAG,dear,x", "2026-12-24,IN,premium_call,b,TATSILV,dear,Withdrawn: x", "2026-12-23,IN,premium_call,c,OLD,dear,x"]  # fmt: skip
+    (repo / dl.LOG).write_text(HEAD + "\n".join(rows) + "\n", encoding="utf-8")
+    assert dl.summary(*dl.last_day(repo)) == "2026-12-24: gold calm, silver PRESSURE. Dear funds: SILVERAG."

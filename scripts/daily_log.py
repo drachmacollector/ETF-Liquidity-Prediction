@@ -1,0 +1,156 @@
+"""Unattended daily run of the forward log, started by the Windows task "ESW forward log" (see docs/operations/DAILY_LOG.md).
+
+1. `esw monitors --refresh`: newest data, new lines in `outputs/forward_log/monitors.csv`.
+2. Between 05:00 and 08:00 the last Indian day is checked again, because some NAVs come out after the evening run.
+3. If lines were written: commit the log and its run records (nothing else) and push. Only on branch main, never by force.
+4. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+"""
+
+from __future__ import annotations
+
+import ast
+import csv
+import datetime as dt
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOG = Path("outputs") / "forward_log" / "monitors.csv"
+SAVED = ("outputs/forward_log", "data/manifests/ingest_log.jsonl", "runs/registry.csv")
+HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+QUIET_GIT = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}  # never wait for a password window
+TOAST = """
+[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
+$x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent('ToastText02')
+$t = $x.GetElementsByTagName('text')
+$t.Item(0).AppendChild($x.CreateTextNode($env:ESW_TITLE)) > $null
+$t.Item(1).AppendChild($x.CreateTextNode($env:ESW_TEXT)) > $null
+$id = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe'
+[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id).Show([Windows.UI.Notifications.ToastNotification]::new($x))
+"""
+
+
+def call(args: list[str], root: Path = ROOT, timeout: int = 900, env: dict | None = None):
+    return subprocess.run(
+        args, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+        creationflags=HIDDEN, env=os.environ | {"PYTHONIOENCODING": "utf-8"} | (env or {}),
+    )  # fmt: skip
+
+
+def note(text: str, root: Path = ROOT) -> None:
+    p = root / "logs" / "daily_log.txt"
+    p.parent.mkdir(exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} {text}\n")
+
+
+def wait_for_network(minutes: float = 5) -> bool:
+    """After waking up the laptop needs a moment."""
+    end = time.monotonic() + 60 * minutes
+    while time.monotonic() < end:
+        try:
+            socket.create_connection(("github.com", 443), timeout=5).close()
+            return True
+        except OSError:
+            time.sleep(10)
+    return False
+
+
+def result_of(output: str) -> dict:
+    """`esw monitors` prints its result as a dictionary on the last line."""
+    for line in reversed(output.strip().splitlines()):
+        if line.startswith("{"):
+            return ast.literal_eval(line)
+    return {}
+
+
+def monitors(*options: str) -> dict:
+    r = call([sys.executable.replace("pythonw", "python"), "-W", "ignore", "-m", "esw", "monitors", *options])
+    if r.returncode:
+        note(f"esw monitors {' '.join(options)} failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+        raise RuntimeError("the run failed, see logs/daily_log.txt")
+    return result_of(r.stdout)
+
+
+def last_day(root: Path = ROOT, market: str = "IN") -> tuple[str, list[dict]]:
+    """Last logged day of a market and its lines, newest revision of each."""
+    with open(root / LOG, encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["market"] == market]
+    day = max(r["asof_date"] for r in rows)
+    newest = {(r["monitor"], r["id"]): r for r in rows if r["asof_date"] == day}
+    return day, [r for r in newest.values() if not r["text"].startswith("Withdrawn")]
+
+
+def summary(day: str, rows: list[dict]) -> str:
+    """One or two sentences for the notification."""
+    stage = {r["id"]: r["direction"] for r in rows if r["monitor"] == "market_alarm"}
+    dear = sorted(r["name"] for r in rows if r["monitor"] == "premium_call")
+    parts = [f"{day}: gold {stage.get('gold', 'missing')}, silver {stage.get('silver', 'missing')}."]
+    parts.append("Dear funds: " + ", ".join(dear) + "." if dear else "No dear fund.")
+    parts += [f"{r['name']} is 2% dear, candidate instead: {r['direction']}." for r in rows if r["monitor"] == "buy_other_fund"]  # fmt: skip
+    return " ".join(parts)
+
+
+def save(day: str, root: Path = ROOT) -> str:
+    """Commit the log and its run records, nothing else, and push. Returns a problem, or an empty string."""
+    git = lambda *a: call(["git", *a], root, 180, QUIET_GIT)  # noqa: E731
+    if git("branch", "--show-current").stdout.strip() != "main":
+        return "not saved to GitHub: the project is not on branch main"
+    paths = [p for p in SAVED if (root / p).exists()]
+    paths += [f"runs/{p.name}" for p in (root / "runs").glob("*_monitors") if p.is_dir() and any(p.iterdir())]
+    git("add", "--", *paths)
+    r = git("commit", "-m", f"Forward log: {day}", "--", *paths)
+    if r.returncode:
+        note(f"commit: {r.stdout[-500:]} {r.stderr[-500:]}", root)
+        return "commit failed"
+    r = git("push", "origin", "main")
+    if r.returncode:
+        note(f"push: {r.stderr[-500:]}", root)
+        return "saved here, but the push to GitHub failed"
+    return ""
+
+
+def tell(title: str, text: str) -> None:
+    note(f"{title} | {text}")
+    try:
+        call(
+            ["powershell", "-NoProfile", "-Command", TOAST],
+            timeout=60,
+            env={"ESW_TITLE": title, "ESW_TEXT": text},
+        )
+    except (OSError, subprocess.SubprocessError) as e:
+        note(f"no notification: {e}")
+
+
+def main() -> int:
+    note("start")
+    try:
+        if not wait_for_network():
+            raise RuntimeError("no internet connection")
+        res = monitors("--refresh")
+        lines = res.get("lines_written", 0)
+        if 5 <= dt.datetime.now().hour < 8:
+            lines += monitors("--no-update", "--rerun", "--asof", last_day()[0]).get("lines_written", 0)
+        day, rows = last_day()
+        problems = [f"source failed: {k}" for k in res.get("failed", {})]
+        if str(res.get("value_signals", "")).startswith("NOT LOGGED"):
+            problems.append("the three signals were not logged, next run tries again")
+        if lines and (p := save(day)):
+            problems.append(p)
+    except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
+        tell("Forward log FAILED", f"{type(e).__name__}: {e}")
+        return 1
+    text = f"{lines} new lines. " + summary(day, rows) if lines else f"Nothing new, last day {day}."
+    tell(
+        "Forward log" if not problems else "Forward log: please check",
+        text + (" Problem: " + "; ".join(problems) + "." if problems else ""),
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -626,6 +626,9 @@ def monitors_cmd(
     rerun: bool = typer.Option(
         False, "--rerun", help="Also re-check logged days; changes are added as revisions."
     ),
+    refresh: bool = typer.Option(
+        False, "--refresh", help="Download again even if there are files of today already."
+    ),
 ) -> None:
     """P13: update the live store and append the rule-based monitors to the forward log. Commit the log afterwards."""
     from esw.monitors.live import update_live
@@ -633,7 +636,7 @@ def monitors_cmd(
 
     settings = get_settings()
     with RunContext(phase="P13", purpose="monitors", slug="monitors", settings=settings) as run:
-        info = update_live(settings, run.run_id) if update else {}
+        info = update_live(settings, run.run_id, refresh) if update else {}
         res = run_monitors(asof, settings, rerun) if asof else run_all(settings, rerun)
         run.log_metrics(
             {"failed_sources": str(info.get("failed", "")), **{k: str(v) for k, v in res.items()}}
