@@ -178,5 +178,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Cause tags: rule fixed and committed before the comparison; 5 of 10 incidents, no better than luck. The planned points rule got 0 of 10 (D-058, F41).
 - Warnings: useful in India, close to empty in the US (F42).
 - OQ-40 worked out (D-060, F44); opening India in two parts proposed (D-061); MI-11 request written.
-- Evidence: runs `20261223-061538_explain_dev`, `20261223-062059_explain_dev`.
+- An independent review found six errors in the texts, among them a gold record that knew a result one or two days early; all fixed with a test each (I-014).
+- Evidence: run `20261223-063714_explain_dev`. Not to be used: `20261223-061538_explain_dev`, `20261223-062059_explain_dev` (before the fixes).
 - Waiting for the user: D-060, D-061, then the freeze and MI-11. P18 is IMPLEMENTED, not VERIFIED.

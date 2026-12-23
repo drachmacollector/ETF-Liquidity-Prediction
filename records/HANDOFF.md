@@ -7,7 +7,7 @@ Paste the block below into a new chat. Update this file at the end of every phas
 ```
 Continue the ETF Arbitrage-Stress project in this repository. P00 to P17 are verified; P18 is implemented and waits for its freeze.
 
-Read first, in this order: CLAUDE.md, records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, records/walkthroughs/P18_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-054 and D-058 to D-061 in records/DECISIONS.md, records/acceptance/MI-11_lockbox_request.md, config/pre_registration.md, config/pre_registration_appendix_draft.md, reports/explain/explain_dev_report_v2.md. Then tell me in a few plain lines what you understand and how you will start.
+Read first, in this order: CLAUDE.md, records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, records/walkthroughs/P18_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-054 and D-058 to D-061 in records/DECISIONS.md, open items in records/ISSUES.md (I-014 to I-016 are new), records/acceptance/MI-11_lockbox_request.md, config/pre_registration.md, config/pre_registration_appendix_draft.md, reports/explain/explain_dev_report_v2.md. Then tell me in a few plain lines what you understand and how you will start.
 
 Goal of this chat:
 1. If I have not answered yet: ask me the two open questions in plain words with rupee examples (terms of "trade every 2% gap"; open India in one step or two).

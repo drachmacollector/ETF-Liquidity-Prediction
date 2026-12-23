@@ -81,6 +81,22 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Fix: a fresh manual export of the MCX spot prices (guide MI-05) replaces the inferred days automatically.
 - Update 2026-12-22: the user exported 17 Nov to 22 Dec. All inferred days are replaced; the forward log did not change, because no monitor had fired on them. Against the real prices the estimate was typically 21 bps off in gold and 38 in silver, at worst 149 and 196, more than the spread between funds had suggested. Later days now come from IBJA automatically (D-051), typically 16 bps (gold) and 20 bps (silver) from MCX. No regular export is needed.
 
+### I-014 — Six errors in the first version of the explanations [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by an independent review · Phase: P18 · Severity: medium (texts only; no rule, model or result of an earlier phase used this code)
+- (1) Raw code names in texts when a figure was missing. (2) Gold records counted a contract one day after its end, but its result is measured until two trading days after. (3) Texts of 2015 quoted results of 2021 to 2023. (4) Incidents still running were called "past". (5) "No comparable case" on days without a 5-day outcome yet; it would have hit every live day. (6) Silver trade cost up to 27 bps too high in the text.
+- Fix: all six in `esw.explain`; tests at the end of `tests/unit/test_explain.py`. Runs `20261223-061538_explain_dev` and `20261223-062059_explain_dev` hold the errors: do not use them.
+- Lesson: a value averaged over days *around* an event is known only when the last of those days is over. Check this in P19 to P21 too.
+
+### I-015 — US breakdown warnings carry almost no information [OPEN]
+- Found: 2026-12-23 · Phase: P18 · Severity: medium
+- A breakdown followed within 5 days on 0.8% of HIGH days in US funds, against 17% in India (F42). The levels are frozen and stay as they are.
+- To do in P21: show US warnings as background, not as signals. In P19: report US and India separately, as Part A already asks.
+
+### I-016 — Cause tags are no better than luck [OPEN]
+- Found: 2026-12-23 · Phase: P18 · Severity: low
+- 5 of 10 incidents, against 4 of 10 by always naming the same cause (F41, D-058). Not tuned afterwards, because ten incidents would only teach the rule those ten.
+- To do in P21: word it as a hint ("likely cause"), never as a finding.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.

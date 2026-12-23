@@ -27,6 +27,7 @@ F40 to F44 in `records/FINDINGS.md`. Tags agree with 5 of 10 incidents (4 by alw
 - Later data never change an earlier tag, record or past case (tests).
 - Every text scanned for banned words; no advice words in reasons.
 - Example texts in the report are the last signal of each kind, not hand-picked.
+- An independent review recomputed records, cases and tags and found six errors, now fixed (I-014).
 
 ## 4. Decisions
 

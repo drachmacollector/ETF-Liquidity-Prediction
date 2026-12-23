@@ -458,4 +458,4 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 ### D-061 — Open the Indian held-out years in two parts (D-054) (PROPOSED, waiting for the user)
 - Date: 2026-12-23 · Phase: P18
 - Proposal: January 2024 to June 2025 first, July 2025 to 16 November 2026 later, on the user's written go-ahead. The frozen rules are judged on all months in any case. A rule changed after part 1 is judged on part 2 alone.
-- Chance to confirm a true 2% a year for the gold rule: about 70 of 100 with all months, about 35 to 40 with part 1 or part 2 alone.
+- Chance to confirm a true 2% a year for the gold rule: about 70 of 100 with all months, about 1 in 3 with part 1 or part 2 alone (`notebooks/p18_exploration/two_part_odds.py`).

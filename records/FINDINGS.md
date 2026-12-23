@@ -110,6 +110,7 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 - **Refit slightly and look again.** A real effect survives a small change; two excellent trade results did not.
 - **Use a contract the order can buy.** The 1 kg gold contract costs over Rs 60 lakh; a Rs 1 lakh order needs the 8 g one.
 - **Judge a rule by the middle of all settings, not by the best one.**
+- **Let somebody else check.** A fresh reviewer found six errors in the explanations that all our own tests had passed, one of them a look into the future by a day or two (I-014).
 - **An explanation can only name what the model looks at.** The cards never look at blocked units, so their points could never name them.
 - **Fix the simple rule before looking at results.** The rule-based score the models must beat was written first (D-039, `config/b_rule_annex.md`).
 
