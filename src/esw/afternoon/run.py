@@ -17,7 +17,11 @@ from esw.runlog import RunContext, sha256_file
 RULE_FILE = "config/afternoon_rule.md"
 RULE_HASH = "8248287e03ce60e953a814943db7fc0369c66f48a5ab7e29f717b2744af716b4"  # D-086
 OLD, NEW = ("2010-01-01", "2023-12-31"), ("2024-01-01", "2026-11-16")
-PARTS = [(k, m) for k in ("E1", "E1 opening price", "E1 Rs 1 crore", "E1 first look", "hours", "hours first look") for m in ("gold", "silver")]  # fmt: skip
+LAST_HALF_HOUR = {
+    "E1 less 20% at the close": 0.2,
+    "E1 less 35% at the close": 0.35,
+}  # added after the result (D-087)
+PARTS = [(k, m) for k in (*LAST_HALF_HOUR, "E1", "E1 opening price", "E1 Rs 1 crore", "E1 first look", "hours", "hours first look") for m in ("gold", "silver")]  # fmt: skip
 
 
 def _limit() -> None:
@@ -39,6 +43,11 @@ def part(what: str, metal: str) -> pd.DataFrame:
     m = S.Market(p, metal, load_model(s), replace(FROZEN, floor=floor))
     if old:
         price, buy = (m.open if "opening" in what else m.avg), m.close
+        if (
+            what in LAST_HALF_HOUR
+        ):  # the average price without the closing half hour, if that was this share of the money
+            share = LAST_HALF_HOUR[what]
+            price = (m.avg - share * m.close) / (1 - share)
     else:
         price, buy = S.hour_prices(pd.read_parquet(S_hours(s)), metal)
     span = OLD if old else NEW

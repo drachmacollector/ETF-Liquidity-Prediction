@@ -61,7 +61,7 @@ def _bars(ticker: str, interval: str, start: str | None) -> pd.DataFrame | None:
         tries = [{"period": "60d"}]
     else:
         tries = [{"start": s} for s in ([start] if start else STARTS)]
-    for k in tries:
+    for k in tries * (1 if start is None else 2):  # a short range that fails is asked once more
         try:
             d = yf.Ticker(ticker).history(interval=interval, auto_adjust=False, **k)
         except Exception:  # noqa: BLE001, S112 - Yahoo raises many kinds of errors for a range it does not hold

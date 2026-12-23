@@ -20,7 +20,7 @@ SIGNAL, OLDEST, IN_TIME = "14:15", "13:15", dt.time(14, 45)
 OPEN = dt.time(14, 15)
 MIRAE = {"gold": "GOLDETF", "silver": "SILVERAG"}
 COLUMNS = ["date", "written_at", "in_time", "metal", "kind", "fund", "dearer_pct", "other", "less_dear_pct", "price", "price_other", "price_at", "price_source",
-           "mirae_fund", "mirae_dearer_pct", "mirae_price", "mirae_inav", "mirae_value_est", "funds", "text", "code", "disclaimer"]  # fmt: skip
+           "mirae_fund", "mirae_dearer_pct", "mirae_price", "mirae_price_nse", "mirae_inav", "mirae_value_est", "funds", "text", "code", "disclaimer"]  # fmt: skip
 
 
 def log_file(settings: Settings) -> Path:
@@ -109,7 +109,7 @@ def lines(store: Store, price: dict[str, float], at: str, source: str, day: pd.T
     for metal, m in MIRAE.items():
         g = store.gaps(metal, price)
         base = {"date": str(day.date()), "written_at": now.strftime("%Y-%m-%d %I:%M:%S %p"), "in_time": now.time() < IN_TIME, "metal": metal, "price_at": at, "price_source": source,
-                "mirae_fund": m, "mirae_price": price.get(m, np.nan), "mirae_inav": extra.get(m, {}).get("inav", np.nan), "mirae_value_est": extra.get(m, {}).get("value_est", np.nan), "code": code, "disclaimer": DISCLAIMER}  # fmt: skip
+                "mirae_fund": m, "mirae_price": price.get(m, np.nan), "mirae_price_nse": extra.get(m, {}).get("last", np.nan), "mirae_inav": extra.get(m, {}).get("inav", np.nan), "mirae_value_est": extra.get(m, {}).get("value_est", np.nan), "code": code, "disclaimer": DISCLAIMER}  # fmt: skip
         if g is None:
             rows.append(base | {"kind": "not possible", "funds": 0, "text": f"No answer for {metal}: fewer than {FROZEN.funds} funds with a price."})  # fmt: skip
             continue
@@ -167,6 +167,15 @@ def write(settings: Settings, rows: pd.DataFrame) -> int:
     return len(rows)
 
 
+def typical_error(settings: Settings | None) -> dict[str, str]:
+    """How far the value estimate was off in 2024 to 2026 (T23.5)."""
+    f = settings.path("derived") / "afternoon" / "value_now.csv" if settings else None
+    if f is None or not f.exists():
+        return {}
+    e = pd.read_csv(f).set_index(["metal", "period"])["err_nav middle"] / 100
+    return {m: f" (usually off by {e[m, 'all']:.1f}%, in the storms {e[m, 'three storm months']:.1f}%)" for m in MIRAE}  # fmt: skip
+
+
 def write_page(settings: Settings, last: pd.DataFrame, now_prices: pd.DataFrame | None = None) -> Path:
     """`outputs/forward_log/afternoon.md`: the last afternoon, for the phone."""
     d, at = last["date"].iloc[0], pd.Timestamp(last["written_at"].iloc[0])
@@ -174,13 +183,16 @@ def write_page(settings: Settings, last: pd.DataFrame, now_prices: pd.DataFrame 
     said = "In time" if str(last["in_time"].iloc[0]) == "True" else "LATE, does not count"
     rows = [f"# Afternoon signal of {d}", "", f"Written {clock}. {said} (limit 2:45 PM). Prices of {last['price_at'].iloc[0] or 'no hour'}.", ""]  # fmt: skip
     rows += [f"- **{r.metal.capitalize()}:** {r.text}" for r in last.itertuples()]
+    off = typical_error(settings)
     for r in last.drop_duplicates("metal").itertuples():
-        p, i, e = (
-            pd.to_numeric(v, errors="coerce") for v in (r.mirae_price, r.mirae_inav, r.mirae_value_est)
-        )
-        if pd.notna(p) and (pd.notna(i) or pd.notna(e)):
-            t = [f"{100 * (p / v - 1):+.1f}% against {n}" for v, n in ((i, "NSE's live fund value"), (e, "our estimate of its value")) if pd.notna(v)]  # fmt: skip
-            rows.append(f"- {r.mirae_fund} at Rs {p:,.2f}: {', '.join(t)}.")
+        p, n, i, e = (pd.to_numeric(v, errors="coerce") for v in (r.mirae_price, r.mirae_price_nse, r.mirae_inav, r.mirae_value_est))  # fmt: skip
+        t = []
+        if n > 0 and i > 0:
+            t.append(f"{100 * (n / i - 1):+.1f}% against NSE's live fund value when this was written")
+        if p > 0 and e > 0:
+            t.append(f"{100 * (p / e - 1):+.1f}% against our estimate of its value at 2:15 PM{off.get(r.metal, '')}")  # fmt: skip
+        if t:
+            rows.append(f"- {r.mirae_fund}: {'; '.join(t)}.")
     rows += ["", DISCLAIMER, ""]
     text = "\n".join(rows)
     assert_output_ok(text)

@@ -34,7 +34,17 @@ def table(o: pd.DataFrame, seed: int) -> pd.DataFrame:
             for g, i in groups.items():
                 z = y[k & i].copy()
                 z["faster_20"] = z["now_20"] - z["next_20"]
-                for col in ("now_20", "next_20", "faster_20", "holder_20", "now_1", "now_5", "big_20"):
+                z["double_costs_20"] = 2 * z["now_20"] - z["gross_20"]
+                for col in (
+                    "now_20",
+                    "next_20",
+                    "faster_20",
+                    "holder_20",
+                    "double_costs_20",
+                    "now_1",
+                    "now_5",
+                    "big_20",
+                ):
                     if col in z and z[col].notna().any():
                         rows.append({"test": test, "metal": metal, "cases": g, "result": col} | S.summary(z, col, seed))  # fmt: skip
     return pd.DataFrame(rows)
