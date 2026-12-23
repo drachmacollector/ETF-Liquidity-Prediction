@@ -10,7 +10,7 @@
 
 1. Open the sample briefs in `outputs/samples/` (HTML in a browser).
 2. Read them as a Mirae ETF product, sales or compliance reader would. Since D-029, directional signal wording ("sell/hedge candidate", "buy candidate") is allowed for internal use; check that every signal shows its track record, horizon and risks, that nothing promises returns ("guaranteed", "risk-free"), and that the Mirae products box is correct. Anything meant for clients needs Mirae compliance review.
-3. Start the dashboard (`.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`) and click through the ten pages. Check the lines under "What to do": is this what a buyer, a holder, Mirae product and Mirae sales should read?
+3. Start the dashboard (double-click `scripts\start_dashboard.bat`) and click through the ten pages. Check the lines under "What to do": is this what a buyer, a holder, Mirae product and Mirae sales should read?
 4. Decide whether to show Mirae branding (logo files are archived in `archive/v0_early_drafts/old docs/`). Default: plain text only. Using the logo in anything shared outside Mirae is not advisable without permission.
 5. Reply with "Wording approved" or a list of edits.
 

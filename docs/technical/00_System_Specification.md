@@ -716,11 +716,11 @@ The v1.2 columns below, plus: `p_brk_h1`, `p_brk_h3`, `p_brk_h5`; `elevated`, `p
 
 ### 10.2 Daily brief and signal sheet
 
-`outputs/briefs/brief_<market>_<asof>.{html,md}` and `outputs/signals/signals_<market>_<asof>.csv`, rendered from templates (P21): Mirae box, signals with track records, waterfall, basis panel, breakdown watchlist, regulatory monitors, data notes, disclaimer.
+`outputs/briefs/brief_<market>_<asof>.{html,md}` and `outputs/signals/signals_<market>_<asof>.csv`, rendered from templates (P21): Mirae box, signals with track records, waterfall, basis panel, breakdown watchlist, regulatory monitors, data notes, disclaimer. **As built (D-075):** India only; one page with Mirae's two funds on top, reasons and points in `sheet_IN_<day>.html`; tables behind it in `data/desk/` (`esw desk`).
 
 ### 10.3 Dashboard
 
-`streamlit run app/streamlit_app.py`: Watchlist; ETF risk screen (pitch slide 14 + waterfall + basis + signal); Waterfall explorer (period attribution; distributor-education view, B03); Basis monitor (term structure, carry spread); Signals and track record; Opportunity heat map (India same-metal); Incident replay; Model evidence; Mirae page; US commodity page.
+`streamlit run app/streamlit_app.py`: Watchlist; ETF risk screen (pitch slide 14 + waterfall + basis + signal); Waterfall explorer (period attribution; distributor-education view, B03); Basis monitor (term structure, carry spread); Signals and track record; Opportunity heat map (India same-metal); Incident replay; Model evidence; Mirae page; US commodity page. **As built (D-075):** ten pages; every page of an evening can be shown for any evening since 2024, which replaces the incident replay.
 
 ### 10.4 Audiences
 
@@ -728,7 +728,7 @@ Mirae product, sales and risk teams (India gold/silver first); Mirae's global bu
 
 ### 10.5 Forward log
 
-Deterministic monitors are logged daily from P13 (`outputs/forward_log/monitors.csv`), model signals from P21 (`forward_log.csv`), committed to git so timestamps prove predictions preceded outcomes.
+Deterministic monitors are logged daily from P13 (`outputs/forward_log/monitors.csv`), model signals in the same file since 23 December 2026 (D-072), judged by `esw report forward` (D-075), committed to git so timestamps prove predictions preceded outcomes.
 
 ---
 

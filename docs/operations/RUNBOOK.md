@@ -10,7 +10,7 @@ Nothing. The Windows task **ESW forward log** (23:30 and 07:15) downloads the da
 | Reasons, points, record, past case | `outputs/briefs/sheet_IN_<day>.html` |
 | The signals as a table | `outputs/signals/signals_IN_<day>.csv` |
 | How the live lines did | `reports/forward/scorecard.md` |
-| The dashboard | `.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`, then http://localhost:8501 |
+| The dashboard | Double-click `scripts\start_dashboard.bat`; it opens http://localhost:8501. Close its window to stop it |
 
 ## By hand
 

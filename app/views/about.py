@@ -63,6 +63,6 @@ def page() -> None:
 <li><b>Hours differ.</b> World price: New York close of the evening before. Metal in India: afternoon. MCX future: night.</li>
 <li><b>Indian metal price since 23 December 2026:</b> from the jewellers' association (IBJA), moved to MCX's level, because MCX does not allow downloads. Typical difference to MCX 0.1 to 0.2%.</li></ul>""")  # fmt: skip
     st.header("Sources")
-    st.write("NSE daily files, AMFI NAVs, MCX and IBJA metal prices, MCX futures files, COMEX gold and silver, USD/INR, RBI T-bill auctions, customs notifications, NSE impact cost, US issuers' NAV files.")  # fmt: skip
+    st.write("NSE daily files, AMFI NAVs, MCX and IBJA metal prices, MCX futures files, COMEX gold and silver, USD/INR, RBI T-bill auctions, customs notifications, NSE impact cost, US issuers' NAV files. Some of these prices are free for research only: for use beyond this prototype Mirae needs its own data licences.")  # fmt: skip
     ui.quiet(f"Last evening {ev.date(m['last_evening'])}. Research data to {ev.date(m['research_end'])}. Exam run {m['exam_run']}, value run {m['value_run']}.")  # fmt: skip
     ui.footer(star=False)

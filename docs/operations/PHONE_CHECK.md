@@ -42,6 +42,8 @@ Only read this page. Do not change anything, do not write to anyone, and do not 
 
 **Replacement if Duet cannot read the page:** a scheduled task of Claude Code in the cloud, which can read GitHub projects. Go to `claude.ai/code`, create a scheduled task, choose the project `ETF-Liquidity-Prediction`, daily at 07:30, and use the same prompt with step 1 changed to: "Read the file outputs/forward_log/latest.md of this project. Do not run any program and do not commit anything." This feature is still a preview.
 
+**The whole brief on the phone:** `https://github.com/drachmacollector/ETF-Liquidity-Prediction/blob/main/outputs/forward_log/brief.md`, renewed after every run (since P21).
+
 ## B. Claude Android app: start the run from the phone
 
 Remote Control shows a Claude Code session of the laptop on the phone. It works only while the laptop is on, online, and Claude Code is open. It cannot wake the laptop.

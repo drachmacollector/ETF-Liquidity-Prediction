@@ -13,6 +13,7 @@
 | 3b | [Findings](../records/FINDINGS.md) | The story so far in plain language: results, data found, lessons, presentation points | Everyone, first for new sessions |
 | 4 | [Documentation, Logging and Phase-Gate Protocol](process/Documentation_Logging_and_Phase_Gates.md) (PR-01) | How progress, decisions, issues, runs and verification are recorded; walkthrough standard; session ritual | Builders, orchestrator |
 | 5 | [Manual interventions](manual/MI-00_Index.md) | Step-by-step guides for everything the user must do | The user |
+| 5b | [Runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
 | — | [Source proposals](source/) | The two PDFs that define the revised direction | Context |
 
 ## 2. Phase documents

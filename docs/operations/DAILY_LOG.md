@@ -1,6 +1,6 @@
 # The daily run of the forward log
 
-The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop. It downloads the newest prices, writes the signals of the day into `outputs/forward_log/monitors.csv`, commits that file with its run records (nothing else) and pushes to `origin main`. A Windows notification says what happened.
+The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop. It downloads the newest prices, writes the signals of the day into `outputs/forward_log/monitors.csv`, commits that file with its run records (nothing else) and pushes to `origin main`. After that it makes the daily brief, the dashboard tables and the scorecard (20 seconds) and commits the text version of the brief. If that part fails, the log is already saved. A Windows notification says what happened.
 
 | When | Why |
 |---|---|
@@ -18,6 +18,7 @@ A line counts as evidence only if it was written before 08:00 on the next tradin
 | See what happened | `logs/daily_log.txt` |
 | Start it now | PowerShell: `Start-ScheduledTask 'ESW forward log'` |
 | Pause / continue | `Disable-ScheduledTask 'ESW forward log'` / `Enable-ScheduledTask 'ESW forward log'` |
+| Read the brief | `outputs/briefs/`, on the phone `outputs/forward_log/brief.md`; everything else: [RUNBOOK.md](RUNBOOK.md) |
 | Remove | `Unregister-ScheduledTask 'ESW forward log'` |
 | Create again, or after moving the project folder | `powershell -ExecutionPolicy Bypass -File scripts\install_daily_task.ps1` |
 
