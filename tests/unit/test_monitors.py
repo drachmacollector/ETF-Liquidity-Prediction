@@ -89,7 +89,7 @@ def test_rows_never_use_later_days():
 
 def _rows(value, day="2026-12-01", ids=("x",), name="n"):
     d = pd.DataFrame({"asof_date": day, "monitor": "m", "id": list(ids), "market": "IN", "name": name})
-    return d.assign(value=value, text="t", logged_at_utc="now")
+    return d.assign(value=value, text="t", direction="", logged_at_utc="now")
 
 
 def test_log_is_append_only_with_revisions(tmp_path):
@@ -195,3 +195,22 @@ def test_ibja_charts_of_the_current_page():
         ("gold", "2026-12-21", 124890.0),
         ("silver", "2026-12-22", 143500.0),
     ]
+
+
+def _line(monitor, value, direction, text="x", name="N", id_="i"):
+    return {"asof_date": "2026-12-23", "market": "IN", "monitor": monitor, "id": id_, "name": name, "direction": direction, "value": value, "text": text}  # fmt: skip
+
+
+def test_a_changed_stage_fund_or_forecast_is_logged_although_the_number_is_the_same():
+    """I-027: the evening run says calm, the morning run PRESSURE, both with 0% of the funds at HIGH."""
+    call = "A is 1.8% dearer than usual. Expected to be gone: {} points in 1 day, 1.4 in 3, 1.6 in 5 trading days. Of the last 200 such calls {} came down within 5 days."
+    old = pd.DataFrame([_line("market_alarm", 0.0, "calm"), _line("buy_other_fund", 90.0, "GOLD1"), _line("premium_call", 160.0, "dear", call.format("1.1", 190)), _line("run_summary", 0.0, "")]).assign(revision=0)  # fmt: skip
+    new = pd.DataFrame([_line("market_alarm", 0.0, "PRESSURE"), _line("buy_other_fund", 90.0, "GOLDIETF"), _line("premium_call", 160.0, "dear", call.format("0.9", 190)), _line("run_summary", 0.0, "")])  # fmt: skip
+    r = L.new_lines(old, new)
+    assert (
+        set(r["monitor"]) == {"market_alarm", "buy_other_fund", "premium_call"} and (r["revision"] == 1).all()
+    )
+    assert r.set_index("monitor").at["market_alarm", "direction"] == "PRESSURE"
+    again = old.drop(columns="revision")
+    again.loc[2, "text"] = call.format("1.1", 189)  # only the record sentence differs: no new line
+    assert L.new_lines(old, again).empty

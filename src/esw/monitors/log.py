@@ -53,6 +53,11 @@ def decision_time(asof: pd.Timestamp, days: pd.DatetimeIndex, tz: str) -> pd.Tim
     return (day + pd.Timedelta(hours=8)).tz_localize(tz).tz_convert("UTC")
 
 
+def _forecast(text: pd.Series) -> np.ndarray:
+    """The three figures of a premium call ("1.1 points in 1 day, 1.4 in 3, 1.6 in 5"); empty for every other line."""
+    return text.fillna("").astype(str).str.extract(r"([\d.]+ points in 1 day, [\d.]+ in 3, [\d.]+ in 5)")[0].fillna("").to_numpy()  # fmt: skip
+
+
 def new_lines(old: pd.DataFrame, rows: pd.DataFrame, not_run: tuple = ()) -> pd.DataFrame:
     """The lines to append: unseen keys, changed values (next revision), and withdrawn firings of the same days. Lines of
     monitors that could not run today (`not_run`) are neither confirmed nor withdrawn."""
@@ -66,6 +71,9 @@ def new_lines(old: pd.DataFrame, rows: pd.DataFrame, not_run: tuple = ()) -> pd.
     before = pd.to_numeric(prev["value"]).to_numpy(float)
     same = seen & np.isclose(before, rows["value"].to_numpy(float), atol=0.005, equal_nan=False)
     same &= prev["name"].eq(rows["name"].to_numpy()).to_numpy()
+    # a stage, a signal or the fund to take instead can change while the number stays the same (I-027)
+    same &= prev["direction"].fillna("").astype(str).eq(rows["direction"].fillna("").astype(str).to_numpy()).to_numpy()  # fmt: skip
+    same &= _forecast(prev["text"]) == _forecast(rows["text"])
     rev = np.where(seen, pd.to_numeric(prev["revision"]).fillna(0).to_numpy(float) + 1, 0).astype(int)
     out = [rows.assign(revision=rev)[~same]]
     gone = last[last.index.get_level_values(0).isin(set(rows["asof_date"])) & ~last.index.isin(ix)]

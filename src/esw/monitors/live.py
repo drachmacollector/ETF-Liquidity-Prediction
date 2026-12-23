@@ -147,12 +147,18 @@ def _us(s: Settings, base: Settings, run_id: str) -> int:
 
 
 def _series(s: Settings, run_id: str) -> int:
-    from esw.ingest import market, rates_in
+    from esw.ingest import market
 
     st = market.fetch_series(SERIES, s, run_id)
-    rates_in.fetch_and_stage(s, run_id)
     market.stage_series(s, SERIES)
-    return sum(v != "failed" for v in st.values()) + 1
+    return sum(v != "failed" for v in st.values())
+
+
+def _tbill(s: Settings, base: Settings, run_id: str) -> int:
+    """T-bill yields up to the last auction. A job of its own, so that a silent RBI page is reported by name."""
+    from esw.ingest import rates_in
+
+    return rates_in.fetch_and_stage(s, run_id, recent=live_settings(base).path("raw") / "in_tbill_rbi")
 
 
 def _mcx(s: Settings, base: Settings, run_id: str, now: dt.datetime) -> int:
@@ -361,6 +367,7 @@ def update_live(settings: Settings | None = None, run_id: str = "", refresh: boo
         "series_files": lambda: _series(s, run_id),
         "mcx_months": lambda: _mcx(s, base, run_id, now),
         "ibja_days": lambda: _ibja(s, run_id),
+        "tbill_auctions": lambda: _tbill(s, base, run_id),
     }
     info: dict = {"stamp": stamp, "failed": {}}
     with ThreadPoolExecutor(len(jobs)) as ex:

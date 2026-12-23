@@ -133,3 +133,23 @@ def test_street_corrections_are_well_formed():
 
     c = pd.read_csv(get_settings().path("reference") / "street_corrections.csv", parse_dates=["date"])
     assert not c.duplicated(["metal", "purity", "session", "date"]).any() and c["reason"].notna().all()
+
+
+def _release(price: str, ytm: str) -> bytes:
+    return (
+        "<html><td>( 1 kb )</td><b>Date : Oct 14, 2026</b><h2>91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off</h2><tr><td>T-Bill</td><td>91-Day*</td>"
+        "<td>182-Day</td><td>364-Day</td></tr><tr><td>I. Total Face Value Notified</td><td>8,000 Crore</td></tr><tr><td>II. Cut-off Price and Implicit Yield at Cut-Off Price</td>"
+        f"<td>{price}<br>(YTM: {ytm}%)</td><td>97.1</td></tr></html>"
+    ).encode()
+
+
+def test_rbi_auction_release_gives_date_and_yield_of_the_91_day_bill():
+    import pandas as pd
+    import pytest
+
+    from esw.ingest.rates_in import parse_release
+
+    assert parse_release(_release("98.5921", "5.7281")) == (pd.Timestamp("2026-10-14"), 5.7281)
+    assert parse_release(_release("NA", "NA")) is None  # nothing accepted
+    with pytest.raises(ValueError):
+        parse_release(_release("98.5921", "6.7281"))
