@@ -22,6 +22,7 @@ from esw.value import report
 NEW, OLD = "2024 to 2026", "2014 to 2023"
 EVE, RISK_EVE = pd.Timestamp("2026-01-21"), pd.Timestamp("2025-10-14")  # the two evenings shown
 US_RUN = "20261223-084731_lockbox_us"
+NAV_FILE = "data/held_out/in_all/curated/nav_daily.parquet"
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,7 @@ def build(settings: Settings | None = None, d: dict | None = None) -> Ledger:
     d = d or desk.load(settings)
     led = Ledger()
     _rules(led, settings)
-    _value(led, d)
+    _value(led, d, settings)
     _exam(led, d, settings)
     _evenings(led, d, settings)
     _live(led, d, settings)
@@ -250,7 +251,7 @@ def _rules(led: Ledger, settings: Settings) -> None:
     led.add("first_episodes", lim["buy_other_fund"][0], whole(lim["buy_other_fund"][0]), S, "LIMITS buy_other_fund")  # fmt: skip
 
 
-def _value(led: Ledger, d: dict) -> None:
+def _value(led: Ledger, d: dict, settings: Settings) -> None:
     t, f, run = d["value"], report.facts(d["value"]), f"runs/{d['meta']['value_run']}"
 
     def a(name: str, value, text: str, file: str, place: str, note: str = "") -> None:
@@ -273,6 +274,7 @@ def _value(led: Ledger, d: dict) -> None:
         a(f"said_{word}", c.loc[h, "said"], f"{c.loc[h, 'said'] / 100:.1f}", k, f"row {h}, said")
         a(f"went_{word}", c.loc[h, "fell by"], f"{c.loc[h, 'fell by'] / 100:.1f}", k, f"row {h}, fell by")
         a(f"cases_{word}", c.loc[h, "cases"], whole(c.loc[h, "cases"]), k, f"row {h}, cases")
+    a("half_five", c.loc[5, "half gone"], share(c.loc[5, "half gone"]), k, "row 5, half gone")
     a("right_low", f["range"][0], share(f["range"][0]), "call_range", "came down, low")
     a("right_high", f["range"][1], share(f["range"][1]), "call_range", "came down, high")
     m = round(f["mirae_right"] * f["mirae_calls"])
@@ -373,6 +375,38 @@ def _value(led: Ledger, d: dict) -> None:
         "no_result_diwali", together, whole(together), "data/desk/calls.parquet", "of these on 14 Oct 2025"
     )
 
+    c_ = records.dear_calls(d["calls"])
+    c_ = c_[c_["fell"].notna() & c_["date"].between("2024-01-01", pd.Timestamp(d["meta"]["research_end"]))]
+    m = int(exam.storm(c_["date"]).sum())
+    led.add(
+        "calls_storms",
+        m,
+        whole(m),
+        "data/desk/calls.parquet",
+        "5 days, 1% or more, with result, October 2025, January and February 2026",
+    )
+    led.add(
+        "calls_storms_share",
+        m / len(c_),
+        share(m / len(c_)),
+        "data/desk/calls.parquet",
+        "the same over all calls",
+    )
+    nav = pd.read_parquet(settings.root / NAV_FILE, columns=["instrument_id", "date", "known_at"])
+    m = c_.merge(nav, on=["instrument_id", "date"], how="left")
+    days = pd.DatetimeIndex(d["days"]["date"])
+    limit = pd.DatetimeIndex([days[days.searchsorted(x) + 1] for x in m["date"]]).tz_localize(
+        "Asia/Kolkata"
+    ) + pd.Timedelta(hours=8)
+    late = int((m["known_at"].dt.tz_convert("Asia/Kolkata") > limit).sum())
+    led.add(
+        "calls_late_nav",
+        late,
+        whole(late),
+        NAV_FILE,
+        "calls whose NAV came after 8:00 AM of the next trading day, known_at",
+    )
+
     # G2, the market alarm
     o, old, simple = f["ours"], f["ours_old"], f["simple"]
     row = "pressure or alarm, 2024 to 2026"
@@ -457,6 +491,20 @@ def _value(led: Ledger, d: dict) -> None:
     )
     n = int(f["new_alarm"]["outcome"].eq("false").sum())
     a("new_alarm_false", n, whole(n), "new_alarm", "rows with outcome false")
+    x = t["alarm_spells"]
+    for metal in ev.METALS:
+        z = x[x["metal"].eq(metal)]["outcome"].value_counts()
+        for key, names in (
+            ("on", list(z.index)),
+            ("right", ["right"]),
+            ("false", ["false"]),
+            ("with", ["same day", "after a break"]),
+        ):
+            k_ = int(sum(z.get(j, 0) for j in names))
+            a(f"alarm_{metal}_{key}", k_, whole(k_), "alarm_spells", f"rows of {metal}, {key}")
+    z = t["alarm_score"].set_index(["signal", "years"]).loc[("pressure or alarm", OLD)]
+    for key, col in (("on", "times on"), ("right", "right"), ("false", "false"), ("warned", "warned")):
+        a(f"both_old_{key}", z[col], whole(z[col]), "alarm_score", f"pressure or alarm, 2014 to 2023, {col}")
     lim = t["alarm_limits"]
     a(
         "limits_kept",
@@ -545,6 +593,27 @@ def _value(led: Ledger, d: dict) -> None:
             "data/desk/funds.parquet",
             f"different funds of {metal}, 2024 to 16 Nov 2026",
         )
+    k_ = t["money_other_yardstick"]["overpaid"].iloc[0]
+    a(
+        "overpaid_other",
+        k_,
+        f"Rs {k_:,.0f} crore",
+        "money_other_yardstick",
+        "overpaid",
+        "against the middle fund of the same metal and day",
+    )
+    k_ = (
+        w.loc["all", "behind metal 20 days later"]
+        - w.loc["without 20 and 21 January 2026", "behind metal 20 days later"]
+    )
+    a(
+        "behind_two_days",
+        k_,
+        f"Rs {tens(k_)} crore",
+        "money_without_storms",
+        "all minus without 20 and 21 January 2026, behind metal 20 days later",
+        "rounded to tens",
+    )
     y = t["money_funds"].set_index("fund")["per_100_rupees"]
     for fund in ("GOLDETF", "GOLDBEES", "TATAGOLD", "SILVERAG", "SILVERBEES", "TATSILV"):
         a(
@@ -601,10 +670,59 @@ def _value(led: Ledger, d: dict) -> None:
         "other_fund",
         "gold, 2024 to 2026, buyer, fund-days",
     )
+    o_ = t["other_fund_rows"]
+    o_ = o_[
+        o_["metal"].eq("gold")
+        & o_["buyer"].notna()
+        & o_["date"].between("2024-01-01", pd.Timestamp(d["meta"]["research_end"]))
+    ]
+    k_ = int(o_["event"].value_counts().head(2).sum())
+    P = "data/desk/other.parquet"
+    led.add(
+        "other_last",
+        o_["date"].max(),
+        day(o_["date"].max()),
+        P,
+        "gold, 2024 to 16 Nov 2026, last date with a result",
+    )
+    led.add("other_two", k_, whole(k_), P, "gold, purchases in the two largest episodes")
+    o_ = o_.merge(d["funds"][["date", "fund", "nav_old"]], on=["date", "fund"], how="left", validate="m:1")
+    fresh = o_[~o_["nav_old"].fillna(False).astype(bool)]
+    e_ = fresh.groupby("event")["buyer"].mean()
+    place = "gold, buyer, only days with a new NAV"
+    led.add(
+        "other_old_nav",
+        len(o_) - len(fresh),
+        whole(len(o_) - len(fresh)),
+        P,
+        "gold, purchases on days with an old NAV (funds.nav_old)",
+    )
+    led.add("other_fresh_events", len(e_), whole(len(e_)), P, f"{place}, episodes")
+    led.add("other_fresh_better", int((e_ > 0).sum()), whole((e_ > 0).sum()), P, f"{place}, episodes above 0")
+    led.add(
+        "other_fresh_rs",
+        10 * e_.mean(),
+        f"Rs {tens(10 * e_.mean())}",
+        P,
+        f"{place}, average per episode x 10",
+        "rounded to tens",
+    )
     q = t["other_fund"].set_index(["metal", "years", "who"]).loc[("silver", NEW, "buyer")]
     a("silver_better", q["better"], whole(q["better"]), "other_fund", "silver, 2024 to 2026, buyer, better")
     a("silver_events", q["events"], whole(q["events"]), "other_fund", "silver, 2024 to 2026, buyer, events")
     v = f["against"]
+    a(
+        "own_dear_GOLDBEES",
+        v.loc["GOLDBEES", "Mirae dear: middle"],
+        f"Rs {tens(v.loc['GOLDBEES', 'Mirae dear: middle'])}",
+        "money_mirae_against",
+        "GOLDBEES, Mirae dear: middle",
+        "rounded to tens; below 0: Mirae dearer",
+    )
+    k_ = v["all days: middle"].abs().max()
+    if k_ >= 100:
+        raise ValueError("on all days a rival differs by Rs 100 or more: rewrite the text")
+    a("against_all_days", k_, "Rs 100", "money_mirae_against", "largest of all days: middle, below this")
     for rival in ("TATAGOLD", "SILVERBEES"):
         a(
             f"against_{rival}",
@@ -796,15 +914,52 @@ def _exam(led: Ledger, d: dict, settings: Settings) -> None:
     )
 
     # the breakdown card per metal, exam years, 5 days ahead
-    v2, y = settings.params_v2, d["exam_risk"]
-    y = y[y["date"].ge("2024-01-01") & y["p"].ge(v2.THR_HIGH["IN"][5])]
-    for metal, group in records.GROUP.items():
-        r = y[y["group"].eq(group)]
-        R, W2 = "data/desk/exam_risk.parquet", f"{group}, from 2024, p at or above the limit of HIGH"
-        led.add(f"high_{metal}_n", len(r), whole(len(r)), R, f"{W2}, rows")
-        led.add(f"high_{metal}_hits", int(r["y"].sum()), whole(r["y"].sum()), R, f"{W2}, sum of y")
-        led.add(f"high_{metal}_said", r["p"].mean(), share(r["p"].mean()), R, f"{W2}, mean of p")
-        led.add(f"high_{metal}_came", r["y"].mean(), share(r["y"].mean()), R, f"{W2}, mean of y")
+    h = exam.high_evenings(d, settings.params_v2.THR_HIGH["IN"][5])
+    R = "data/desk/exam_risk.parquet"
+    for metal in ev.METALS:
+        for days, tail in (("all", ""), ("storms", "_storms"), ("outside", "_outside")):
+            r, place = h.loc[(metal, days)], f"{metal}, 2024 to 2026, at HIGH, {days}"
+            led.add(f"high_{metal}{tail}_n", r["evenings"], whole(r["evenings"]), R, f"{place}, evenings")
+            led.add(f"high_{metal}{tail}_hits", r["followed"], whole(r["followed"]), R, f"{place}, followed")
+        r = h.loc[(metal, "all")]
+        led.add(f"high_{metal}_said", r["said"], share(r["said"]), R, f"{metal}, at HIGH, mean of p")
+        led.add(
+            f"high_{metal}_came",
+            r["followed"] / r["evenings"],
+            share(r["followed"] / r["evenings"]),
+            R,
+            f"{metal}, at HIGH, mean of y",
+        )
+    q = pd.read_csv(settings.path("runs") / d["meta"]["exam_run"] / "slices.csv")
+    q = q[q["target"].eq("y") & q["horizon"].eq(5) & q["market"].eq("IN")].set_index("slice")
+    for name, at in (("all", "all"), ("gold", "fund group IN_GOLD"), ("silver", "fund group IN_SILVER")):
+        for col, who in (("pr_auc_final", "ours"), ("pr_auc_B3", "simple"), ("pr_auc_B1", "gap")):
+            led.add(
+                f"score_{name}_{who}",
+                q.at[at, col],
+                f"{q.at[at, col]:.3f}",
+                f"{run}/slices.csv",
+                f"y, IN, 5 days, {at}, {col}",
+            )
+    u = (
+        pd.read_csv(settings.path("runs") / US_RUN / "warnings.csv")
+        .query("horizon == 5 and method == 'final' and level == 'HIGH'")
+        .iloc[0]
+    )
+    led.add(
+        "us_breakdowns",
+        u["breakdowns"],
+        whole(u["breakdowns"]),
+        f"runs/{US_RUN}/warnings.csv",
+        "US, 5 days, final, HIGH, breakdowns",
+    )
+    led.add(
+        "us_warned",
+        u["warned"],
+        whole(u["warned"]),
+        f"runs/{US_RUN}/warnings.csv",
+        "US, 5 days, final, HIGH, warned",
+    )
 
     # the daily gold signal at every contract change since 2024
     b = d["gold_book"]
@@ -828,6 +983,8 @@ def _exam(led: Ledger, d: dict, settings: Settings) -> None:
         "data/desk/gold_book.parquet",
         "of these: future below 0 when it said metal, above 0 when it said futures",
     )
+    k_ = int((b["future"] < 0).sum())
+    led.add("book_always_metal", k_, whole(k_), "data/desk/gold_book.parquet", "of these: future below 0")
     led.table("gold_book", b.assign(right=ok), "data/desk/gold_book.parquet", "since 2024, result known")
 
 

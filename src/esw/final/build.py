@@ -234,7 +234,7 @@ def write(settings: Settings | None = None, take_pictures: bool = True, make_pdf
     texts = fill(led, pics)
     check(texts)
     files = {}
-    keep = lambda t: re.sub(r"\bRs (?=\d)", "Rs\u00a0", t)  # noqa: E731  an amount is not torn apart at the end of a line
+    keep = lambda t: re.sub(r"\bRs (?=\d)", "Rs\u00a0", t.replace("-Rs ", "\u2011Rs "))  # noqa: E731  an amount is not torn apart at the end of a line
     for k, t in texts.items():
         files[k] = out / k
         files[k].write_text(

@@ -94,5 +94,5 @@ def page() -> None:
         st.header("Signals for this fund")
         for i, s in enumerate(own):
             ui.signal_card(s, f"risk{i}")
-    ui.quiet("Lasting breakdown: the price stays 2% or more, and at least three usual swings, away from its usual level for three days or longer. WATCH and HIGH were set on the years to 2023, so that a fund shows about one false HIGH a quarter at most.")  # fmt: skip
+    ui.quiet("Lasting breakdown: the price stays 2% or more, and at least three usual swings, away from its usual level for three days or longer. WATCH and HIGH were set on the years to 2023, so that a fund stands at HIGH on about one evening a quarter at most, on average over all Indian funds.")  # fmt: skip
     ui.footer()

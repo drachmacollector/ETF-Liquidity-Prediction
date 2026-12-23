@@ -2,16 +2,17 @@
 
 *For the quant and product teams of Mirae Asset. Results on January 2024 to 16 November 2026; live log up to 22 Dec 2026. Model estimate for internal research. Not investment advice.*
 
-An asterisk (\*) marks every rule that was found after 2024 to 2026 had been looked at. Its proof can only be the live log that began on 23 December 2026. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the 60 trading days before.
+An asterisk (\*) marks the two signals that were found after 2024 to 2026 had been looked at: the market alarm and "another gold ETF". Their proof can only be the live log that began on 23 December 2026. Later changes to the premium call carry no asterisk; they stand in section 3. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the 60 trading days before.
 
 ## 1. The answers
 
 1. **Will a high premium come down?** Yes. 347 of 368 called premiums were lower five trading days later, from 2.7% above usual to 0.2%. Mirae's two funds: 18 of 18. The ETF's own price was lower in only 43% of cases.
-2. **Could October 2025 and January 2026 be seen coming?** The silver alarm\* had been on for 10 trading days when silver ETFs broke away on 8 October 2025, and on 10 of the 15 evenings before 20 January 2026. It is young: 6 of its 12 alarms were false.
+2. **Could October 2025 and January 2026 be seen coming?** The silver alarm\* had been on for 10 trading days when silver ETFs broke away on 8 October 2025, and on 10 of the 15 evenings before 20 January 2026. In October only its younger part gave warning, two signs picked after both storms; the part fixed beforehand came on the day of the break itself. Over both metals the alarm came on 12 times since 2024: 3 right, 6 false, 3 with or after a break.
 3. **What did it cost?** Buyers paid Rs 2,855 crore too much, 64% of it in two storms.
-4. **Can money be made?** By a buyer of gold who takes another fund\*: +Rs 1,060 on Rs 1 lakh per episode. Not with the contra trade against futures.
+4. **Can money be made?** Saved rather than earned: a buyer who takes another gold ETF\* instead of the dear one had Rs 1,060 more on Rs 1 lakh per episode. The contra trade against futures did not hold.
 5. **Why does India move differently?** The price chain splits any move of any fund into world price, rupee, duty, price in India, NAV and ETF premium. The parts add up exactly.
 6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven.
+7. **And the tests fixed beforehand?** 5 of 16 are met, none of the 3 main ones (section 7). The answers above rest on other questions, the ones asked in December.
 
 ## 2. Every claim, its source and its limits
 
@@ -21,37 +22,40 @@ Files are named from the root of the project; `V/` stands for `runs/20261223-122
 |---|---|---|---|---|
 | C1 | A called premium is lower five trading days later | 347 of 368, 94% (range by months 89% to 98%) | `V/call_days_ahead.csv` | 39 events, 65% of the calls in three months. Every day a fund was 1% dear, without our filter: 87% of 702 |
 | C2 | The same for Mirae's funds | 18 of 18 | `V/call_mirae.csv` | GOLDETF 7 calls in 3 events, SILVERAG 11 in 8 |
-| C3 | We say how much goes | said 2.1 points, went 2.5; average miss 1.3 points | `V/call_days_ahead.csv`, `V/call_size_error.csv` | "All of it goes" missed by only 1.1 in these years, but by far more in 2014 to 2023 |
+| C3 | We say how much goes | said 2.1 points, went 2.5; average miss 1.3 points | `V/call_days_ahead.csv`, `V/call_size_error.csv` | The plainest rule, "all of it goes", missed by only 1.1 in these years, but by far more in 2014 to 2023 |
 | C4 | Less dear is not a lower price | NAV +5.0%, ETF +2.4%, price lower in 43% | `V/call_price.csv` | |
-| C5 | The alarm\* came before both storms | 10 trading days before 8 October 2025; 10 of 15 evenings before 20 January 2026 | `V/alarm_breaks.csv`, `V/alarm_spells.csv` | Its two signs were picked after both storms. 2014 to 2023: on 8 times, warned of none of 20 breaks |
-| C6 | How often the alarm\* is right | 12 times on: 3 right, 6 false, 3 with or after a break | `V/alarm_score.csv` | Two of the right ones are the same storm. 3 of 6 breaks missed. 17 November to 22 December 2026: 2 more, both false |
-| C7 | The risk screen warned of the only lasting breakdown of Mirae's funds | SILVERAG at HIGH on 10, 13 and 14 October 2025 (28%), breakdown from 16 October | `data/desk/risk.parquet` | One case. WATCH (12%) on the last evening before. At HIGH on 32 evenings in all, 8 of them around this breakdown |
-| C8 | At HIGH the chance is about right in silver | said 22%, came 20% (50 of 247) | `data/desk/exam_risk.parquet` | In gold far too high: said 22%, came 4% (9 of 236) |
-| C9 | Buyers paid too much | Rs 2,855 crore on Rs 10.3 lakh crore traded; sellers gave away Rs 6,767 crore | `V/money_total.csv` | Rs 920 crore of it on 20 and 21 January 2026 alone. Rs 290 crore since 1 April 2026 |
-| C10 | It was a real loss | Rs 3,950 crore behind metal in India 20 trading days later | `V/money_without_storms.csv` | What buyers overpaid, sellers received |
-| C11 | Another gold ETF\* is the better buy | +Rs 1,060 on Rs 1 lakh (Rs 540 to Rs 1,740), 11 of 11 episodes, 65 of 76 purchases | `V/other_fund.csv` | Smallest episode +Rs 5. A day later +Rs 460. The other fund is often small. Silver: 8 of 13, no recommendation |
+| C5 | The alarm\* came before both storms | 10 trading days before 8 October 2025; 10 of 15 evenings before 20 January 2026 | `V/alarm_breaks.csv`, `V/alarm_spells.csv` | Its two signs (PRESSURE) were picked after both storms. In October 2025 all warning came from them. In 2014 to 2023 they were on 8 times and warned of none of 20 breaks |
+| C6 | How often the alarm\* is right, gold and silver together | 12 times on: 3 right, 6 false, 3 with or after a break | `V/alarm_score.csv` | Silver alone: 7 on, 2 right, 3 false. Two of the right ones are the same storm. 3 of 6 breaks missed. 17 November to 22 December 2026: 2 more, both false |
+| C7 | The risk screen warned of the only lasting breakdown of Mirae's funds since 2024 | SILVERAG at HIGH on 10, 13 and 14 October 2025 (28%), breakdown from 16 October | `data/desk/risk.parquet` | One case. WATCH (12%) on the last evening before. At HIGH on 32 evenings in all, 8 of them around this breakdown |
+| C8 | At HIGH the chance is right in silver, but only on average | said 22%, came 20% (50 of 247) | `data/desk/exam_risk.parquet` | **In the two storms 47 of 123, outside them 3 of 124.** In gold far too high: said 22%, came 4% (9 of 236) |
+| C9 | Buyers paid too much | Rs 2,855 crore on Rs 10.3 lakh crore traded; sellers gave away Rs 6,767 crore | `V/money_total.csv` | Measured against the middle fund of the same day only Rs 841 crore: the rest was market-wide. Rs 920 crore on 20 and 21 January 2026 alone. Rs 290 crore since 1 April 2026 |
+| C10 | It was a real loss | Rs 3,950 crore behind metal in India 20 trading days later | `V/money_without_storms.csv` | Rs 2,060 crore of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received |
+| C11 | Another gold ETF\* is the better buy when yours is dear | +Rs 1,060 on Rs 1 lakh (Rs 540 to Rs 1,740), 11 of 11 episodes, 65 of 76 purchases | `V/other_fund.csv` | A smaller loss, not a profit. 62 of the purchases lie in two episodes, the last one was on 16 Feb 2026. Smallest episode +Rs 5; bought a day later +Rs 460. 6 purchases stand on an old NAV; without them 8 of 8 episodes, +Rs 1,240. The other fund is often small. Silver: 8 of 13, no recommendation |
 | C12 | Holders can switch\* | +Rs 820, 9 of 11 episodes | `V/other_fund.csv` | Before tax: only for those who pay little or none |
 | C13 | The price chain explains the gap to the world | GOLDETF -20.9% against -24.0%, 29 January to 30 October 2026 | `V/chain_GOLDETF.csv` | World price: New York close of the evening before. The size of a link depends on its place in the chain |
-| C14 | The gold signal names the better side | 13 of 17 contract changes since 2024 | `data/desk/gold_book.parquet` | Before the cost of changing. As a profit not proven: +0.9% a year (-0.1 to +2.1) over 34 months |
-| C15 | Our forecast of the size of a change is better than a simple method | error 20% smaller | `reports/evaluation/lockbox_verdicts.csv` | All unusual gaps of gold and silver ETFs, dear and cheap |
-| C16 | US commodity ETFs need no warning | 99% of 1,974 unusual gaps since 2020 at least half gone within five days | `data/desk/us_exam.parquet` | Every fund and day counted. Part of such a gap is only the different closing hour |
+| C14 | The gold signal names the better side | 13 of 17 contract changes since 2024 | `data/desk/gold_book.parquet` | Before the cost of changing. "Always metal" would have been right 9 times. As a profit not proven: +0.9% a year (-0.1 to +2.1) over 34 months |
+| C15 | Our forecast of the size of a change is better than a simple method | error 20% smaller | `reports/evaluation/lockbox_verdicts.csv` | All unusual gaps of gold and silver ETFs, dear and cheap. On the dear ones "all of it goes" was better still (C3) |
+| C16 | In US commodity ETFs a daily warning adds little | 99% of 1,974 unusual gaps since 2020 at least half gone within five days | `data/desk/us_exam.parquet` | Every fund and day counted. Part of such a gap is only the different closing hour. All US funds together still had 29 lasting breakdowns, most of them in spring 2020 |
 
 ## 3. What was fixed when
 
-This table matters more than any result. The held-out years were opened on 23 December 2026, each part once.
+This table matters more than any result. The held-out years were opened on 23 December 2026: the US once, India in two parts. January 2024 to June 2025 was then computed again together with the rest, with the same result.
 
 | Rule | Fixed | Before 2024 to 2026 were opened? |
 |---|---|---|
 | What counts as an unusual premium (twice its usual swing, outside its one-year range) and as a lasting breakdown | Specification, frozen with the pre-registration | **Yes** |
 | Points cards for the closing, the size of the change and the breakdown; levels WATCH (5.6%) and HIGH (14.7%) | P17, `config/pre_registration.md` | **Yes**, on India to 2023 and the US to 2019 |
-| Daily gold signal, contra trades, pass marks of all tests | P17, the same file | **Yes** |
+| Daily gold signal, contra trades, pass marks of all tests | P17, the same file | **Yes.** That only whole months count was settled after January 2024 to June 2025 had been seen |
 | Calm gold rule and gold-only trade | `config/pre_registration_added_rules.md` | After January 2024 to June 2025, before July 2025 to November 2026 |
 | Limit of 1% for a premium call; repair of the size with the last 200 known cases | D-072 | **No.** The 200 was chosen on 2014 to 2023. With limits of 0.75% or 1.5% the share is about the same (`reports/value/value_annex.md`, section 1) |
 | Days with an old NAV do not count | D-073 | **No**, found by the reviewer. It lowers the share |
-| Two signs of pressure for the alarm\* | D-072 | **No**, after both storms had been looked at |
+| What counts as right: "lower than on the evening of the call" | D-070, D-072 | **No.** The measure fixed beforehand is "at least half gone": 85% |
+| Two signs of pressure for the alarm\*; what counts as a break and as a warning | D-072 | **No**, after both storms had been looked at |
+| How the rupees are counted | D-072, D-073, D-076 | **No.** It is a measurement, no forecast |
+| Counting on which side the gold signal stood at each contract change | P21 | **No** |
 | Buy another gold ETF\* | D-068, D-073 | **No**, found last |
 
-**What had been seen before.** Some Indian values of 2024 to 2026 were known from early data checks (D-033), and both storms were in the news. The assistant (AI) that wrote the code knows public news about all these years too. The cards were fitted on older years only.
+**What had been seen before.** Some Indian values of 2024 to 2026 were known from early data checks (D-033), and both storms were in the news. The assistant (AI) that wrote the code knows public news about all these years too. The signs and settings of the cards were chosen on older years only; the points are fitted again each January on all years before.
 
 ## 4. Data
 
@@ -60,22 +64,22 @@ This table matters more than any result. The held-out years were opened on 23 De
 | ETF prices, units traded, average price | NSE daily files from 2007 | One file for every trading day |
 | NAV | AMFI, older scheme codes joined | Agrees with a mirror of AMFI. GOLDBEES from March 2007, no jump at the hand-overs |
 | Metal in India | MCX spot price; since 23 December 2026 the jewellers' association (IBJA), moved to MCX's level | Typical difference 0.1 to 0.2% (D-051) |
-| Futures | MCX daily files as republished by a broker; COMEX | Gold equal to an official MCX export on all shared days of 2023 |
-| World price, rupee, duty | COMEX and London metal, USD/INR, customs notifications | Duty rows verified in official papers |
-| T-bills | RBI auctions | Two sources agree |
+| Futures | MCX daily files as republished by a broker; COMEX | Volumes of four gold contracts equal an official MCX export on all shared days of 2023. Silver was not compared with one |
+| World price, rupee, duty | COMEX and London metal, USD/INR, customs notifications | Duty rows verified in official papers. A surcharge of 2018 to 2021 is missing in the table the cards were fitted with; the price chain has it (I-029) |
+| T-bills | RBI auctions | Two auctions in both sources agree. The test used an old yield from 1 October 2026 on; no signal changes (I-028) |
 | Trading costs | NSE impact cost, 2010 to 2023; since then estimated from each fund's trading | Predicts unseen months within about a fifth |
 
-23 gold and 16 silver ETFs since 2024. Days on which the NAV was not renewed are left out, because such a gap closes by itself. Every figure is used only from the moment it was published. **Licences:** IBJA prices and the republished MCX files are free for research only.
+23 gold and 16 silver ETFs since 2024. Days on which the NAV was not renewed are left out of calls, breaks and rupees, because such a gap closes by itself; "another gold ETF" keeps them (C11). The models use every figure only from the moment it was published. For 9 of the 368 calls the NAV itself came out after 8:00 AM of the next trading day; all of them were right. **Licences:** IBJA prices and the republished MCX files are free for research only, US prices from Tiingo and Yahoo for personal use.
 
 ## 5. Method in short
 
 - **Points cards.** Each signal falls into a group, each group has points, the sum gives a chance. Anyone can add them up by hand; the dashboard shows every card. Decision trees were tried and never did clearly better.
 - **Premium call.** The card on the size of the change says what share of the gap goes; the middle error of the last 200 finished cases is added, so that recent years count more. Its signals: how long the gap has lasted, how fast gaps of the fund closed before, what is new today, how many other funds are off, how dear metal is in India.
 - **Breakdown card.** Its signals: how near the gap is to the limit today, in the last week and the last quarter, trading cost of the fund, expected swings of gold, US credit, metal in India, the last days' price.
-- **Alarm\*.** PRESSURE: ETF trading and the price of metal in India against import cost are both in the top 10% of all evenings since 2010. ALARM: half of the funds are at HIGH. Break: the middle fund is 2% or more off its usual premium. Right: a break follows while the alarm is on or within 10 trading days.
+- **Alarm\*.** PRESSURE: ETF trading, measured against its own last weeks, and the price of metal in India against import cost are both in the top 10% of all earlier evenings since 2010. ALARM: half of the funds are at HIGH. Break: the middle fund is 2% or more off its usual premium. Right: a break follows while the alarm is on or within 10 trading days.
 - **Rupees.** At the average price of the day, from 0.5% off usual on, counted on the metal in the units bought: Rs 1 lakh at a premium of a tenth buys metal worth Rs 90,909.
-- **Another fund\*.** Wanted fund 2% dearer than usual, other fund at least 0.5% cheaper after costs and trading Rs 1 crore a day; both at the next close; compared after 20 trading days.
-- **Test.** Each year is forecast with a card fitted on the years before it. Ranges come from drawing whole months again and again.
+- **Another fund\*.** Wanted fund 2% dearer than usual and above its NAV, other fund at least 0.5% cheaper after costs ; both trade Rs 1 crore a day; both bought at the next close; compared after 20 trading days.
+- **Test.** Each year is forecast with a card fitted on the years before it. Ranges come from drawing whole months again and again; for the gold signal blocks of three months, for another fund whole episodes.
 
 ## 6. Results
 
@@ -133,14 +137,18 @@ A plain alarm on the gap itself came on 17 times since 2024 and was right 1 time
 
 ### 6.3 The risk screen
 
-| India, five days ahead | Breakdowns warned | Evenings at this level followed by one |
+| All Indian funds, five days ahead | Breakdowns warned | Evenings at this level followed by one |
 |---|--:|--:|
 | Our card, HIGH | 26 of 65 | 12% |
 | Our card, WATCH or HIGH | 45 of 65 | 8% |
 | Simple method, HIGH | 23 of 65 | 9% |
 | Simple method, WATCH or HIGH | 30 of 65 | 5% |
 
-On any evening a breakdown followed in about 1% of cases. The levels were set to one false HIGH per fund and quarter at most, on the years to 2023. The 15% and 30% shown in December were examples.
+On any evening a breakdown followed in about 1% of cases. The simple method is a small model on ten common signs. The levels were set on the years to 2023, so that a fund stands at HIGH on about one evening a quarter at most, on average over all Indian funds.
+
+**For gold and silver alone the lead over the simple method is not proven.** On a score from zero to one, higher is better: all Indian funds 0.077 against 0.042; gold 0.033 against 0.025; silver 0.151 against 0.150. "Today's gap is already big" scores 0.037, 0.022 and 0.089. And in silver nearly all hits fall into the two storms: 47 of 123 HIGH evenings there, 3 of 124 outside them.
+
+ The 15% and 30% shown in December were examples.
 
 ![Risk screen of SILVERAG on 14 October 2025](pictures/risk_2025-10-14.png)
 
@@ -161,7 +169,7 @@ On any evening a breakdown followed in about 1% of cases. The levels were set to
 
 ![Which fund cost its buyers how much](pictures/money_funds.png)
 
-On every Rs 1 lakh traded buyers of GOLDETF paid Rs 100 too much (GOLDBEES Rs 120, TATAGOLD Rs 560), buyers of SILVERAG Rs 290 (SILVERBEES Rs 280, TATSILV Rs 680). SILVERAG is not cheaper than SILVERBEES. After a rival closed 1% dear, Rs 1 lakh typically bought Rs 1,030 more metal in GOLDETF than in TATAGOLD, but Rs 60 less in SILVERAG than in SILVERBEES.
+On every Rs 1 lakh traded buyers of GOLDETF paid Rs 100 too much (GOLDBEES Rs 120, TATAGOLD Rs 560), buyers of SILVERAG Rs 290 (SILVERBEES Rs 280, TATSILV Rs 680). SILVERAG is not cheaper than SILVERBEES. After a rival closed 1% dear, Rs 1 lakh typically bought Rs 1,030 more metal in GOLDETF than in TATAGOLD, but Rs 60 less in SILVERAG than in SILVERBEES. After GOLDETF itself was dear, it bought Rs 50 less than GOLDBEES. On ordinary days all these funds differ by under Rs 100.
 
 | Another fund\*, on Rs 1 lakh | Years | Episodes better | Average | Range | Bought a day later |
 |---|---|--:|--:|--:|--:|
@@ -228,7 +236,7 @@ As a rule for a gold fund, all costs in: +0.9% a year against metal over 34 mont
 
 ## 7. The tests that were fixed beforehand
 
-5 of 16 are met, and none of the 3 main ones. The figures of the ranking tests lie between zero and one, higher is better.
+5 of 16 are met, and none of the 3 main ones. The figures of the ranking tests lie between zero and one, higher is better. With so many tests one can be met by luck; the ranges are not widened for that.
 
 | Test | Question | Result (range) | Met |
 |---|---|---|---|
@@ -258,6 +266,8 @@ Runs: `20261223-084731_lockbox_us`, `20261223-092953_lockbox_in_all`. Full table
 - **Trading every 2% gap.** +Rs 610 a trade, so the test is met. Without two wild months +Rs 490, range -Rs 120 to +Rs 710, and larger orders do not pass either: not used.
 - **Gold always through the future.** Paid until the middle of 2025, then the future became dear. -2.1% a year since January 2024.
 - **The daily gold signal as a profit.** +0.9% a year, not clear of zero; with a dearer metal trade it loses. The calmer version earned +0.3% a year, also not clear of zero.
+- **Trading MCX mispricing.** Which gaps close the next day can be told a little (H-BASIS), but the trade lost money after costs.
+- **The risk screen for gold and silver alone.** Met over all Indian funds, but no proven lead over a simple method in the two metals this report is about (section 6.3).
 - **Telling which gaps close.** In 2024 to 2026 nearly all of them closed. The card is no better than a simple table of size and age.
 - **Forecasting the price in India against import cost.** Not better than guessing in a way that could be trusted.
 - **Gold and silver easier to forecast than other Indian funds.** The panel expected it; the opposite came out. Bond and index funds close their gaps almost always.
@@ -273,17 +283,18 @@ Runs: `20261223-084731_lockbox_us`, `20261223-092953_lockbox_in_all`. Full table
 | Shown | Now |
 |---|---|
 | Chance of a breakdown in 1, 3 and 5 days, levels, reasons, closest incident on one screen | Built, for every Indian gold and silver ETF, any evening since 2024 |
-| WATCH from 15%, HIGH from 30% | Changed: WATCH from 5.6% and HIGH from 14.7% for five days, set by the number of false alarms a desk can bear |
+| WATCH from 15%, HIGH from 30% | Changed: WATCH from 5.6% and HIGH from 14.7% for five days, set by the number of alerts we assumed a desk can bear. Mirae was not asked yet |
 | "Or creations suspended" as part of a breakdown | Built as a second version of the label and reported beside the main one |
-| NAV rolled forward to the closing time | Built for US gold and silver funds. In India it changes nothing: Indian gaps are real |
+| NAV rolled forward to the closing time | Built for US gold and silver funds. In India it changes little: Indian gaps are real. For US oil and grain funds it is not possible |
 | SIVR, PPLT, PALL, EGPT, ASHR, VOO | Not covered: no free daily NAV history. Corn, wheat and soybean funds were added |
 | LightGBM as the model | Changed at the panel's wish: points cards. Trees were tried and never did clearly better |
-| Must beat "alarm when today's gap is already big" | Shown beside every result. The alarm\* is better since 2024, the simple one was better in 2014 to 2023 |
-| Festivals, Budget weeks, rebalancing | Built, with verified dates |
+| Must beat "alarm when today's gap is already big" | Compared for alarm and risk screen. The alarm\* is better since 2024, the simple one was better in 2014 to 2023; the risk screen scores higher (section 6.3) |
+| India tested with the US model, unchanged | Changed: India got its own cards, fitted on Indian years |
+| Festivals, Budget weeks, rebalancing | Built with verified dates (wedding season by a rule of thumb) and tested, but no card uses them. The brief names the dates |
 
 ## 10. Limits
 
-- **Few storms.** Two of them hold 64% of the money and most of the calls. 12 alarms are few.
+- **Few storms.** Two of them hold 64% of the money and 47% of the calls. 12 alarms are few.
 - **The market changed.** Since 1 April 2026 NAVs follow the Indian price; 5 calls came after that day in the research years, and 15 more on 3 evenings of November 2026, all of them less dear five days later.
 - **Trading costs are estimates.** The last NSE figures we have are of December 2023. Large orders are not tested.
 - **Closing prices and daily averages.** Nobody trades exactly at them. The hours of world price, metal, ETF and future differ.
@@ -304,14 +315,15 @@ The live test begins with the evening of 23 December 2026. The last complete eve
 | Another silver ETF\* | 0 | 0 | 0 | 0 |
 | Metal or future | 0 | 0 | 0 | 0 |
 
-These are counts, not results. First judgement after 20 calls in 5 events, 5 alarms and 10 episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us.
+These are counts, not results. First judgement after 20 calls in 5 events, 5 alarms and 10 episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us. The project there is private, so the list can be shown on a screen, not looked up.
 
 ## 12. How it was checked
 
-- **One opening.** Rules, limits and pass marks were written down and sealed with a checksum before the held-out years were opened; the code refuses to open them twice.
-- **Independent reviews** before each of the last phases was called done. They recomputed the figures from the raw tables and found, among others: gaps that were only an old NAV, rupees counted on the money instead of the metal, a comparison that favoured Mirae. All corrected before this report.
+- **One opening.** Rules, limits and pass marks were written down and sealed with a checksum before the held-out years were opened; the code opens them a second time only with a logged reason.
+- **Reviews by separate AI assistants**, not the one that wrote the code, before each of the last phases was called done. **No person has recomputed the figures yet**; Mirae's quant would be the first. The reviewers worked from the raw tables and found, among others: gaps that were only an old NAV, rupees counted on the money instead of the metal, a comparison that favoured Mirae. All corrected before this report.
 - **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
-- **For this report** another reviewer recomputed figures of summary and report from the raw tables with own code: `records/acceptance/P22_acceptance.md`.
+- **For this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
+- **From scratch:** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All results came out the same.
 
 To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `20261223-122552_value`, `20261223-092953_lockbox_in_all`, `20261223-084731_lockbox_us`.
 

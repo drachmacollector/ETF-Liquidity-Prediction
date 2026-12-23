@@ -65,6 +65,25 @@ def own_breakdowns(d: dict, days: pd.DatetimeIndex, before: int = 5) -> list[dic
     return out
 
 
+def storm(date: pd.Series) -> pd.Series:
+    """October 2025, January and February 2026: the two storms of the exam years."""
+    return date.between("2025-10-01", "2025-10-31") | date.between("2026-01-01", "2026-02-28")
+
+
+def high_evenings(d: dict, high: float) -> pd.DataFrame:
+    """Evenings at HIGH in the exam years per metal, in the storms and outside them: how many, how many were followed by a lasting
+    breakdown within five days, and the average chance that was given."""
+    x = d["exam_risk"]
+    x = x[x["date"].ge("2024-01-01") & x["p"].ge(high)]
+    rows = []
+    for metal, group in (("gold", "IN_GOLD"), ("silver", "IN_SILVER")):
+        y = x[x["group"].eq(group)]
+        for name, on in (("all", y["date"].notna()), ("storms", storm(y["date"])), ("outside", ~storm(y["date"]))):  # fmt: skip
+            z = y[on]
+            rows.append({"metal": metal, "days": name, "evenings": len(z), "followed": int(z["y"].sum()), "said": z["p"].mean()})  # fmt: skip
+    return pd.DataFrame(rows).set_index(["metal", "days"])
+
+
 def calls_without_result(calls: pd.DataFrame, end: pd.Timestamp) -> tuple[int, int, pd.Timestamp]:
     """Premium calls of the exam years whose outcome after five days does not exist: how many, and how many of them fell on the busiest day."""
     x = calls[calls["horizon"].eq(5) & calls["dev_bps"].ge(100) & calls["fell"].isna() & calls["date"].between("2024-01-01", end)]  # fmt: skip
@@ -72,4 +91,12 @@ def calls_without_result(calls: pd.DataFrame, end: pd.Timestamp) -> tuple[int, i
     return len(x), int(n.iloc[0]) if len(n) else 0, n.index[0] if len(n) else pd.NaT
 
 
-__all__ = ["calls_without_result", "failed_trades", "gold_rule", "own_breakdowns", "warnings"]
+__all__ = [
+    "calls_without_result",
+    "failed_trades",
+    "gold_rule",
+    "high_evenings",
+    "own_breakdowns",
+    "storm",
+    "warnings",
+]

@@ -24,7 +24,7 @@
 
 - Raw files are never changed. Each one has a checksum in `data/manifests/ingest_log.jsonl`; all 8,383 were compared on 23 December 2026 and are unchanged.
 - Raw data are not in the project on GitHub (`.gitignore`), and the project is private.
-- Every value carries the moment it became known. Forecasts use only what was known that evening.
+- Every value carries the moment it became known, and the signs of the forecasts use only what was known that evening. The NAV of the day itself sometimes comes after 8:00 AM of the next trading day (9 of the 368 premium calls of the test years; all 9 were right).
 - Research data end on 16 November 2026 and stay as they are. Everything later comes from the live store.
 
 ## Known gaps

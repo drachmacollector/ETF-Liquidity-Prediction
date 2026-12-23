@@ -818,3 +818,33 @@ A phase is `VERIFIED` only when **all** of these hold:
 | 2.1 | 2026-12-22 | §4.4, §4.15, §4.16: spot at the ETF close with street fallback, per-unit duty, COMEX basis in bps | D-047 |
 | 2.2 | 2026-12-22 | §4.19, §4.23, §8.3, §9.4: exit one close later, 20-day main trade, known cost, B-BIG and B-EDGE, H-CARRY | D-052 |
 | 2.0 | 2026-12-17 | Revised direction after the Mirae Asset review: commodity-first tiers (§5), gap waterfall and fair NAV (§4.15), basis (§4.16), reversion/Layer-1/basis/composite targets (§4.17–§4.18), trades and costs (§4.19), multi-horizon levels (§4.20), signal states and language (§4.21, §12), four-way splits (§4.22), v2 parameters (§4.23), new tables and PIT rules (§6–§7), scorecard-first modelling (§8), evaluation incl. trading metrics and H-WHERE (§9), outputs (§10), phase map P12–P22 (§13) | D-027–D-034 |
+
+---
+
+## 15. State at the end of P22: what the live system does, and where the build differs from this text
+
+Added on 23 December 2026 after a comparison of documents and code (AC-22.2). Nothing was changed in the code; where the two differ, the code and the decision named here count.
+
+### 15.1 Signals added after sections 4.17 to 4.21 were written
+
+| Signal | Definition | Code | Decision |
+|---|---|---|---|
+| Premium call | Gold or silver ETF in the elevated state of section 4.17.1, at least 100 bps above its usual level, NAV renewed that day. Said: share of the gap from the frozen card plus the middle error of the last 200 cases with a known outcome, between nothing and all; a longer horizon never says less than a shorter one. Right: premium lower 5 trading days later | `esw.value.premium_call` | D-072, D-073 |
+| Old NAV | London closed while the NAV was struck there (until 31 March 2026), or the NAV of most funds of the metal unchanged. Such days count in no call, no break and no rupee sum | `esw.value.metals.nav_not_renewed` | D-073 |
+| Market alarm | PRESSURE: ETF trading (5-day average against the middle of the 60 days that ended 5 days before) and the price of metal in India against import cost (in units of its usual swing) both in the top tenth of all earlier evenings of both metals since 2010. ALARM: at least half of the funds at HIGH. Break: middle fund 200 bps or more off usual. Right: a break comes after the first evening, while the signal is on or within 10 trading days after its last evening | `esw.value.market_alarm` | D-072 |
+| Another fund | Wanted fund at least 200 bps above usual and above NAV; other fund of the same metal at least 50 bps cheaper with trading costs; both trade Rs 1 crore a day; both bought at the next close, compared after 20 trading days. Days with an old NAV are **not** left out here (I-035) | `esw.value.overpaid.other_fund` | D-068, D-073 |
+| Rupees | Money traded at the day's average price, from 50 bps off usual on, counted on the NAV of the units bought | `esw.value.overpaid.sums` | D-076 |
+| Metal or future | Ten-day average of the MCX gold future against metal plus T-bill interest | `esw.trading.gold_switch` | D-055, pre-registration B2 |
+
+### 15.2 Differences
+
+| Section | Text says | Build |
+|---|---|---|
+| 4.5, 4.9 | Episode rows are left out of the usual range | All valid rows count (`esw.pricing.band`, header) |
+| 4.12, 4.20 | Chances are calibrated on a later block | No extra calibration: it did not help on the development years (pre-registration B1) |
+| 4.19.1 | Trades of Rs 1 crore | Rs 1 lakh and Rs 10 lakh (4.19.2a, D-052) |
+| 4.21 | States such as PREMIUM_RICH, thresholds THR_SIG | Replaced by the signals of 15.1 (D-072, D-075); THR_SIG is not used |
+| 9.6 | Value of internal data | Not measured (requirement B02) |
+| 10.1 | `outputs/predictions/` | Desk tables `data/desk/` and the live log (D-075) |
+| 10.4 | Management deck in P22 | Postponed by the user (D-078) |
+| 4.14 | 131 features | 129 in the code and dictionary; two are marked OMITTED (no source) |

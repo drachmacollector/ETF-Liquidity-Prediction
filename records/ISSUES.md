@@ -59,7 +59,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Fix: those instruments are excluded from the cross-section (`nav_late`). Features rebuilt (run `20261203-*_features`, latest). US feature panel unchanged cell for cell, so the P11 baseline run and the Part A hash are unaffected; only Indian values moved.
 - The test now draws dates with at least the median cross-section and 5 Indian dates (>= 105 pairs).
 
-### I-009 — Pitch to Mirae differs from the build in several places [OPEN]
+### I-009 — Pitch to Mirae differs from the build in several places [RESOLVED 2026-12-23]
 - Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
 - Symptom: the 16 Dec 2026 deck promised probabilities for 1, 3 and 5 days, WATCH 15% / HIGH 30% levels, "or creations suspended" in the breakdown label, NAV roll-forward for stale NAVs, and SIVR/PPLT/PALL/EGPT/ASHR/VOO in the universe. The build has H = 5 only, an onset base rate (0.11%) at which 15–30% probabilities essentially never occur, op events only as secondary labels, a gold-only post-strike adjustment, and those six ETFs excluded.
 - Resolution plan: every item is mapped in `docs/stakeholder/Pitch_Deck_Summary.md` §2 and `Requirements_Traceability.md` (P01–P08) to a phase and acceptance criterion; P22 audits them. Closed when P22 AC-22.4 passes.
@@ -205,6 +205,24 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-033 — Private project: public link and "public archive" no longer true [RESOLVED 2026-12-23]
 - Found: 2026-12-23 when the user made the project private (D-077) · Severity: medium (one untrue sentence for Mirae, one dead phone check).
 - Changed: Track record page ("sent to GitHub, which notes the time of arrival itself"), phone guide, records. Data sources on GitHub that the code reads belong to others and stay public; the daily run does not read this project's own links.
+
+### I-034 — Two columns of the test-year store are older than a later fix [ACCEPTED 2026-12-23]
+- Found: 2026-12-23 by building everything again in a clean copy · Phase: P22 · Severity: low
+- `data/held_out/in_all` was built before I-018 was fixed (reports of US futures traders published at the same moment). In the new build `f13_cot_mm_net_z` differs on 8,440 fund-days from 31 December 2025 on, by up to 4 usual swings, and `f13_cot_mm_net_chg` on 234. I-018 had said that only shortened tables can differ: this is one.
+- Effect: none on any forecast, trade, call, alarm or rupee; no card and no rule uses the two signs, and the repeated exam gives the same figures. They are one of two marks of the cause tag "a rush of buying or selling", which is not shown anywhere.
+- Left as it is, so that the store stays the one the exam was run on. The normal store and the live store are right.
+
+### I-035 — "Another gold ETF" counts days with an old NAV [ACCEPTED 2026-12-23]
+- Found: 2026-12-23 by the claims reviewer of P22 · Severity: medium (a statement in the report was not true for this rule)
+- Since D-073 such days are left out of calls, breaks and rupees, but `esw.value.overpaid.other_fund` still uses the distance that includes them. 6 of 76 purchases and 3 of 11 episodes stand on such a day.
+- Without them: 8 of 8 episodes better, on average Rs 1,240 instead of Rs 1,060 on Rs 1 lakh. So the fault makes the result smaller, not larger.
+- The rule is not changed, because the live log runs with it. The report shows both. In the live system such days are rare since NAVs follow the Indian price (1 April 2026).
+
+### I-036 — The first draft of report and summary said more than the figures [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the claims reviewer of P22 · Severity: high (wording; all printed figures were right)
+- 15 must-fix points, see D-080. The worst: "most of the calls" for 47%; a hit rate in silver that comes almost only from two storms; ten days of warning before October 2025 without saying that they come from the part found afterwards.
+- Also corrected: the sentence on the levels WATCH and HIGH on the risk screen (it is one evening at HIGH per fund and quarter on average over all Indian funds, not one false alarm), and "public log" on the page "How it works" (rest of I-033).
+- Lesson: right figures do not make a true sentence. An average over storm and calm hides both.
 
 ## State at the end of P22
 

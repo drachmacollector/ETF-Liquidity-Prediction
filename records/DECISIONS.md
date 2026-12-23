@@ -599,3 +599,18 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **One list of figures** (`esw.final.ledger`): each with printed text, exact value, file and place. The texts are templates that ask for a figure by its name. A number that is neither in the list nor a date, a unit or a code name stops the build. `reports/final/traceability.csv` says where each figure stands. `esw report final` makes everything again, also after later changes of the project (25 seconds with pictures).
 - **Pictures** of the dashboard and PDF files are made by the Chrome or Edge of the computer through a small Node script (`scripts/page_shots.mjs`): no new Python package, the Playwright plugin stays off.
 - Rejected: figures typed into the text and checked by a sample of 20 only (finds one wrong number in many); publishing the report as a web page (the user sends files, D-077).
+
+### D-080 — Final state of the requirements, and what the claims review changed (P22)
+- Date: 2026-12-23 · Phase: P22 · Decided by: agent on the user's standing permission (D-066, D-070).
+- **Requirement table** closed: every row DELIVERED, CHANGED, NOT DELIVERED or POSTPONED with its reason (`docs/stakeholder/Requirements_Traceability.md` section 4). Written down here because no decision held it yet: the forecast of oil and gas mispricing was dropped in P16, since the official prices appear about ten days late (F27).
+- **A second reviewer checked every sentence** of summary and report. All 15 must-fix points were checked against the tables and accepted. The most important:
+  - the risk screen in silver is right only on average: 47 of 123 in the two storms, 3 of 124 outside them (F82);
+  - before October 2025 only the younger part of the alarm gave warning; the part fixed beforehand came on the day of the break;
+  - for gold and silver alone the breakdown card has no proven lead over a simple method;
+  - "most of the calls in two storms" was false: 47%;
+  - "make money" became "saved": another gold ETF is a smaller loss, not a profit;
+  - the summary now names the result of the tests: 5 of 16 met, none of the 3 main ones;
+  - the reviewers are AI assistants; no person has recomputed the figures yet. The report says so.
+- **Not changed:** the rule "another gold ETF" keeps days with an old NAV, because the live log runs with it since 23 December 2026. The report shows the result with and without them (I-035).
+- The specification got a section 15: signals added since P20, and where the build differs.
+

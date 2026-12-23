@@ -54,7 +54,7 @@ The date on the left shows any evening since January 2024 as it was known then. 
 "HIGH, 28%" on the risk screen means: in about 28 of 100 such situations the price should stay far from its usual level for three days or longer. In 72 it should not.
 
 - It says nothing about the direction, up or down.
-- **Silver:** at HIGH the chance has been about right.
+- **Silver:** at HIGH the chance has been right on average, but nearly all breakdowns came in the two storms. In a calm market HIGH was nearly always followed by nothing.
 - **Gold:** at HIGH the chance has been far too high. Read it as "restless market", not as a forecast. The page says so each time.
 
 ## Five mistakes to avoid

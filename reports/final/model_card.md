@@ -21,7 +21,7 @@ A points card is a logistic regression on grouped signs: each group has its poin
 
 - Signs and settings were chosen on India 2014 to 2023 and the US to 2019, and frozen before later years were opened (`config/pre_registration.md`).
 - The cards are fitted again each January on all earlier years, with the same signs and settings. In 2026 they stand on data to the end of 2025; the first new fit comes in January 2027.
-- The test years were opened on 23 December 2026, each part once. No unseen year is left. New proof comes only from the live log.
+- The test years were opened on 23 December 2026, the US once, India in two parts. No unseen year is left. New proof comes only from the live log.
 
 ## Meant for
 
@@ -37,8 +37,9 @@ Internal use at Mirae: product desk, sales, risk, research. Indian gold and silv
 
 ## Known weaknesses
 
-- The breakdown chance is far too high for gold ETFs.
+- The breakdown chance is far too high for gold ETFs. In silver it is right only on average: in the two storms a breakdown followed on 47 of 123 evenings at HIGH, outside them on 3 of 124. For gold and silver alone a lead over a simple method is not proven.
 - The size forecast said too little in the storms of 2025 and 2026.
+- In 2024 to 2026 the plainest rule, "all of the premium goes", was a little closer than our size forecast. In 2014 to 2023 it was much worse.
 - The premium call is weakest while PRESSURE is on.
 - Changes of the import duty and other one-day events come without warning.
 - Since 1 April 2026 NAVs follow the Indian price and unusual gaps have become rare, so the cards rest mostly on an older kind of market.
