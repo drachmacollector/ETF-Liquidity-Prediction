@@ -8,7 +8,7 @@ import pandas as pd
 
 from esw.config import Settings
 from esw.contra.clock import World, factor, hm
-from esw.contra.trade import CLOSING_SHARE, SIGNAL_HOURS
+from esw.contra.trade import CLOSING_SHARE, SIGNAL_HOURS, early_signal, fund_value_move
 from esw.trading.dear_etf import _fee
 from esw.trading.labels import _costs
 from esw.trading.spread import load_model
@@ -101,7 +101,35 @@ def day_table(settings: Settings, tables: dict, fut: pd.DataFrame) -> pd.DataFra
             p[f"edge_{k}_{name}"] = p["edge_gross"] - cost
             p[f"edge_next_{k}_{name}"] = p["edge_next_gross"] - cost - p["future_turn"]
     p["no_proof"] = p["metal"].eq("silver") & p["date"].between(*NO_PROOF)
-    return p
+    return add_dearer(p, tables, fut)
+
+
+def add_dearer(p: pd.DataFrame, tables: dict, fut: pd.DataFrame) -> pd.DataFrame:
+    """Added after the result of the rule was seen (D-090): a unit costs the dearer of NAV and Indian metal value, not the metal alone,
+    because the fund takes only bars of the London standard and Indian metal was often cheaper than import. `signal_top` needs 1% above
+    both; `top_small` = sold in orders of Rs 1 lakh, `top_rule` = sold in one order, both with metal at 0.28%."""
+    q = pd.concat(
+        [
+            early_signal(p[p["metal"].eq(m)].assign(b_bps=0.0), fund_value_move(fut, *tables[m], m))
+            for m in tables
+        ],
+        ignore_index=True,
+    )
+    price = (q["avg"] - CLOSING_SHARE * q["close"]) / (1 - CLOSING_SHARE)
+    q["signal_top"] = np.minimum(q["signal"], 1e4 * (price / q["value_early"] - 1))
+    top = q[["nav", "value"]].max(axis=1).where(q["value"].notna() & q["nav"].notna())
+    q["top_gross"] = (1e4 * (q["close"] / top - 1)).where(~q["nav_old"] & q["edge_gross"].notna())
+    fixed = METAL_COST["high"] + HANDLING + q["etf_fee"]
+    q["top_small"] = q["top_gross"] - fixed - q["cost_1L"]
+    q["top_rule"] = q["top_gross"] - (q["edge_gross"] - q["edge_10_high"])
+    return q.drop(columns=["b_bps", "gap_early"])
+
+
+def dearer_days(p: pd.DataFrame, start: str = "2015-05-01") -> pd.DataFrame:
+    x = p[
+        p["signal_top"].ge(SIGNAL_BPS) & p["top_small"].notna() & p["blocks_10"].ge(1) & p["date"].ge(start)
+    ].copy()
+    return x.assign(event=event_id(x["date"], x["metal"], pd.DatetimeIndex(np.sort(p["date"].unique()))))
 
 
 def signal_days(p: pd.DataFrame, limit: float = SIGNAL_BPS, start: str = "2015-05-01") -> pd.DataFrame:

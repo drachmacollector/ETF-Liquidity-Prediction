@@ -113,6 +113,35 @@ def verdict(t: pd.DataFrame) -> dict:
     return out
 
 
+def unit_table(p: pd.DataFrame, seed: int) -> pd.DataFrame:
+    """Part B: signal days by years and metal; days without proof are never in the other rows."""
+    from esw.contra import units as U
+
+    rows = []
+    kinds = {
+        "rule": (U.signal_days(p), {"before costs": "edge_gross", "after costs": "edge_10_high", "after costs, metal at 0.10%": "edge_10_low",
+                                    "5% of the trading": "edge_5_high", "metal a day later, hedged": "edge_next_10_high"}),
+        "rule, limit 0.5%": (U.signal_days(p, 50.0), {"after costs": "edge_10_high"}),
+        "rule, limit 2%": (U.signal_days(p, 200.0), {"after costs": "edge_10_high"}),
+        "dearer of NAV and metal": (U.dearer_days(p), {"before costs": "top_gross", "after costs": "top_rule", "after costs, sold in small orders": "top_small"}),
+    }  # fmt: skip
+    for kind, (x, cols) in kinds.items():
+        x = x.assign(storm=storm(x))
+        ok = ~x["no_proof"]
+        old = x["date"].dt.year.le(2023)
+        groups = {"2015 to 2023": ok & old, "2024 to 2026": ok & ~old, "2024 to 2026 without the three storm months": ok & ~old & ~x["storm"],
+                  "three storm months, days with units": ok & x["storm"], "since 1 April 2026": ok & x["date"].ge(APRIL), "silver, 9 to 27 October 2025, no proof": ~ok}  # fmt: skip
+        for g, on in groups.items():
+            for metal in ("both", "gold", "silver"):
+                y = x[on] if metal == "both" else x[on & x["metal"].eq(metal)]
+                for name, c in cols.items():
+                    if len(y):
+                        share = "rupees_5" if "_5_" in c else "rupees_10"
+                        crore = None if "gross" in c else (y[share] * y[c] / 1e4).sum() / 1e7
+                        rows.append({"kind": kind, "years": g, "metal": metal, "result": name} | summary(y, c, seed) | {"Rs crore": crore})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
 def load_cases() -> pd.DataFrame:
     d = get_settings().path("derived") / "contra"
     return pd.concat([pd.read_parquet(p) for p in sorted(d.glob("cases_*.parquet"))], ignore_index=True)
@@ -129,6 +158,9 @@ def main() -> None:
     print(t.round(0).to_string())
     print(p.round(0).to_string())
     print(verdict(t))
+    u = unit_table(pd.read_parquet(d / "units_days.parquet"), s.params.SEED)
+    u.to_csv(d / "unit_table.csv", index=False)
+    print(u.round(1).to_string())
 
 
 if __name__ == "__main__":
