@@ -993,5 +993,17 @@ def report_forward_cmd() -> None:
     typer.echo(path)
 
 
+@report_app.command("final")
+def report_final_cmd(
+    pictures: bool = typer.Option(True, "--pictures/--no-pictures", help="Take the pictures of the dashboard again (25 s; needs Node and Chrome or Edge)."),
+    pdf: bool = typer.Option(True, "--pdf/--no-pdf", help="Also print the PDF files."),
+) -> None:  # fmt: skip
+    """P22: two-page summary and final report with the figures of today -> `reports/final/`."""
+    from esw.final import build
+
+    for p in build.write(get_settings(), pictures, pdf).values():
+        typer.echo(p)
+
+
 if __name__ == "__main__":
     app()

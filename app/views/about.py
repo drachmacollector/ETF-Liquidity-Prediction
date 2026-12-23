@@ -33,7 +33,7 @@ def page() -> None:
 <li><b>Every evening</b> the day's prices, NAVs, metal, currency and futures are collected, about 40 Indian gold and silver ETFs among them.</li>
 <li><b>Points cards</b> turn a few plain facts into points: how fast the fund's gaps usually close, how much of the gap is new, how many other funds are dear, how dear metal is in India. Every signal shows its card.</li>
 <li><b>The cards were fixed</b> before the years 2024 to 2026 were opened, and each year is judged with a card fitted on the years before it.</li>
-<li><b>The signals are written into a public log</b> before the next trading day opens, so that nobody has to believe us.</li></ol>""")  # fmt: skip
+<li><b>The signals are written into a log</b> before the next trading day opens and sent to GitHub, which notes the time of arrival itself.</li></ol>""")  # fmt: skip
     st.header("What did not work")
     t, g = exam.failed_trades(), exam.gold_rule()
 

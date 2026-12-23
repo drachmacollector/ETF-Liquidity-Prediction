@@ -1,0 +1,16 @@
+@font-face{font-family:"Hanken Grotesk";src:url(FONT) format("woff2");font-weight:400 800}
+@page{size:A4;margin:16mm 16mm 17mm;@bottom-center{content:counter(page);font:8.5pt "Hanken Grotesk",sans-serif;color:#575751}}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111110;font:10.4pt/1.46 "Hanken Grotesk",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:900px;margin:0 auto}
+@media screen{main{padding:36px 24px 80px;font-size:16px}}
+h1{font-size:2.1em;line-height:1.1;font-weight:800;margin:0 0 .5em}h2{font-size:1.45em;line-height:1.2;font-weight:800;margin:1.7em 0 .5em;break-after:avoid}h3{font-size:1.12em;font-weight:700;margin:1.3em 0 .35em;break-after:avoid}
+p{margin:0 0 .75em}ul,ol{margin:0 0 .9em;padding-left:1.3em}li{margin:0 0 .3em}
+.wide{overflow-x:auto;margin:.4em 0 1.1em}
+table{border-collapse:collapse;width:100%;font-size:.88em;line-height:1.36}th{text-align:left;color:#575751;font-weight:600;border-bottom:1.4px solid #111110;padding:.2em .9em .35em 0;vertical-align:bottom}td{vertical-align:top;border-bottom:1px solid #dededa;padding:.42em .9em .42em 0}th:last-child,td:last-child{padding-right:0}tr{break-inside:avoid}
+th[style*=right],td[style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}
+img{max-width:100%;border:1px solid #d9d9d4;border-radius:6px;padding:6px 8px;display:block;margin:.5em 0 .3em;break-inside:avoid}
+code{font:.86em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#f1f1ee;border-radius:6px;padding:.7em .9em;overflow-x:auto}
+em{color:#575751}

@@ -18,8 +18,8 @@ SHADE = {"PRESSURE": "rgba(251,179,21,.30)", "ALARM": "rgba(220,60,61,.28)"}
 def _look(fig: go.Figure, height: int, y: str = "", x: str = "", legend: bool = False, **more) -> go.Figure:
     fig.update_layout(
         height=height, template="none", paper_bgcolor="#fff", plot_bgcolor="#fff", font={"family": FONT, "size": 13, "color": INK},
-        margin={"l": 8, "r": 12, "t": 30 if legend else 10, "b": 8}, showlegend=legend, hoverlabel={"bgcolor": "#fff", "bordercolor": GRID, "font": {"family": FONT, "color": INK}},
-        legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0, "font": {"color": INK}}, bargap=0.35, **more,
+        margin={"l": 8, "r": 12, "t": 40 if legend else 10, "b": 8}, showlegend=legend, hoverlabel={"bgcolor": "#fff", "bordercolor": GRID, "font": {"family": FONT, "color": INK}},
+        legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0, "font": {"color": INK}, "bgcolor": "rgba(0,0,0,0)"}, bargap=0.35, **more,
     )  # fmt: skip
     axis = {"gridcolor": GRID, "zeroline": False, "tickfont": {"color": MUTED}, "automargin": True, "ticks": ""}  # fmt: skip
     fig.update_xaxes(**axis, showgrid=False, linecolor="#c2c2c2", showline=True)
@@ -132,7 +132,7 @@ def index_lines(d: pd.DataFrame, a, b, fund: str, metal: str, height: int = 330)
     f = _look(
         f, height, f"First day = 100 ({x['date'].iloc[0]:%d %b %Y})", legend=True, hovermode="x unified"
     )
-    f.update_layout(margin={"l": 8, "r": 40, "t": 30, "b": 8})
+    f.update_layout(margin={"l": 8, "r": 40, "t": 40, "b": 8})
     if len(x) <= 12:  # daily prices: no hours on the axis
         f.update_xaxes(tickvals=x["date"], tickformat="%d %b")
     return f
@@ -164,6 +164,7 @@ def alarm(stages: pd.DataFrame, metal: str, start, end, height: int = 270) -> go
     f.add_scatter(x=d["date"], y=d["gap"] / 100, line={"color": BLUE, "width": 2}, name=f"Gap of the middle {metal} ETF", customdata=d["stage"], hovertemplate="%{x|%d %b %Y}: %{y:.1f}% off usual, %{customdata}<extra></extra>")  # fmt: skip
     f.add_hline(y=ma.BREAK_BPS / 100, line_color=MUTED, line_width=1.5, line_dash="dash", annotation_text="break: 2%", annotation_position="top left", annotation_font_color=MUTED)  # fmt: skip
     f = _look(f, height, "Distance from usual, %", legend=True)
+    f.update_layout(margin_t=56)  # the legend stands above the coloured evenings, not on them
     f.update_yaxes(rangemode="tozero")
     return f
 

@@ -1,0 +1,280 @@
+{% macro src(name) %}`{{ source(name) }}`{% endmacro %}
+# Gold and silver ETFs in India: final report
+
+*For the quant and product teams of Mirae Asset. Results on January 2024 to 16 November 2026; live log up to {{ n("live_last") }}. {{ disclaimer }}*
+
+An asterisk (\*) marks every rule that was found after 2024 to 2026 had been looked at. Its proof can only be the live log that began on 23 December 2026. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the {{ n("rule_usual") }} trading days before.
+
+## 1. The answers
+
+1. **Will a high premium come down?** Yes. {{ n("calls_right") }} of {{ n("calls") }} called premiums were lower five trading days later, from {{ n("before") }} above usual to {{ n("after") }}. Mirae's two funds: {{ n("mirae_right") }} of {{ n("mirae_calls") }}. The ETF's own price was lower in only {{ n("price_lower") }} of cases.
+2. **Could October 2025 and January 2026 be seen coming?** The silver alarm\* had been on for {{ n("alarm_october") }} trading days when silver ETFs broke away on 8 October 2025, and on {{ n("alarm_january") }} of the {{ n("alarm_january_of") }} evenings before 20 January 2026. It is young: {{ n("alarm_false") }} of its {{ n("alarm_on") }} alarms were false.
+3. **What did it cost?** Buyers paid {{ n("overpaid_exact") }} too much, {{ n("storm_share") }} of it in two storms.
+4. **Can money be made?** By a buyer of gold who takes another fund\*: +{{ n("buyer_rs") }} on Rs 1 lakh per episode. Not with the contra trade against futures.
+5. **Why does India move differently?** The price chain splits any move of any fund into world price, rupee, duty, price in India, NAV and ETF premium. The parts add up exactly.
+6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven.
+
+## 2. Every claim, its source and its limits
+
+Files are named from the root of the project; `V/` stands for `runs/{{ n("value_run") }}/` and `X/` for `runs/{{ n("exam_run") }}/`. The exact value behind every figure of summary and report is in `reports/final/traceability.csv`.
+
+| | Claim | Figure | Source | Limit |
+|---|---|---|---|---|
+| C1 | A called premium is lower five trading days later | {{ n("calls_right") }} of {{ n("calls") }}, {{ n("right_five") }} (range by months {{ n("right_low") }} to {{ n("right_high") }}) | {{ src("calls") }} | {{ n("events") }} events, {{ n("three_months") }} of the calls in three months. Every day a fund was {{ n("rule_call") }} dear, without our filter: {{ n("plain_share") }} of {{ n("plain_cases") }} |
+| C2 | The same for Mirae's funds | {{ n("mirae_right") }} of {{ n("mirae_calls") }} | {{ src("mirae_calls") }} | GOLDETF {{ n("calls_GOLDETF") }} calls in {{ n("events_GOLDETF") }} events, SILVERAG {{ n("calls_SILVERAG") }} in {{ n("events_SILVERAG") }} |
+| C3 | We say how much goes | said {{ n("said_five") }} points, went {{ n("went_five") }}; average miss {{ n("error_ours") }} points | {{ src("said_five") }}, {{ src("error_ours") }} | "All of it goes" missed by only {{ n("error_all") }} in these years, but by far more in 2014 to 2023 |
+| C4 | Less dear is not a lower price | NAV +{{ n("nav_rose") }}, ETF +{{ n("etf_rose") }}, price lower in {{ n("price_lower") }} | {{ src("price_lower") }} | |
+| C5 | The alarm\* came before both storms | {{ n("alarm_october") }} trading days before 8 October 2025; {{ n("alarm_january") }} of {{ n("alarm_january_of") }} evenings before 20 January 2026 | {{ src("alarm_october") }}, {{ src("alarm_january") }} | Its two signs were picked after both storms. 2014 to 2023: on {{ n("old_on") }} times, warned of {{ n("old_warned") }} of {{ n("old_breaks") }} breaks |
+| C6 | How often the alarm\* is right | {{ n("alarm_on") }} times on: {{ n("alarm_right") }} right, {{ n("alarm_false") }} false, {{ n("alarm_with") }} with or after a break | {{ src("alarm_on") }} | Two of the right ones are the same storm. {{ n("breaks_missed") }} of {{ n("breaks") }} breaks missed. 17 November to 22 December 2026: {{ n("new_alarm_false") }} more, both false |
+| C7 | The risk screen warned of the only lasting breakdown of Mirae's funds | SILVERAG at HIGH on 10, 13 and 14 October 2025 ({{ n("path_14") }}), breakdown from 16 October | {{ src("path_14") }} | One case. WATCH ({{ n("path_15") }}) on the last evening before. At HIGH on {{ n("own_high") }} evenings in all, {{ n("own_high_near") }} of them around this breakdown |
+| C8 | At HIGH the chance is about right in silver | said {{ n("high_silver_said") }}, came {{ n("high_silver_came") }} ({{ n("high_silver_hits") }} of {{ n("high_silver_n") }}) | {{ src("high_silver_n") }} | In gold far too high: said {{ n("high_gold_said") }}, came {{ n("high_gold_came") }} ({{ n("high_gold_hits") }} of {{ n("high_gold_n") }}) |
+| C9 | Buyers paid too much | {{ n("overpaid_exact") }} on {{ n("traded") }} traded; sellers gave away {{ n("given_exact") }} | {{ src("overpaid_exact") }} | {{ n("two_days") }} of it on 20 and 21 January 2026 alone. {{ n("since_april") }} since 1 April 2026 |
+| C10 | It was a real loss | {{ n("behind") }} behind metal in India {{ n("behind_days") }} trading days later | {{ src("behind") }} | What buyers overpaid, sellers received |
+| C11 | Another gold ETF\* is the better buy | +{{ n("buyer_rs") }} on Rs 1 lakh ({{ n("buyer_low") }} to {{ n("buyer_high") }}), {{ n("buyer_better") }} of {{ n("buyer_events") }} episodes, {{ n("buyer_single") }} of {{ n("buyer_purchases") }} purchases | {{ src("buyer_rs") }} | Smallest episode +{{ n("buyer_worst") }}. A day later +{{ n("buyer_later") }}. The other fund is often small. Silver: {{ n("silver_better") }} of {{ n("silver_events") }}, no recommendation |
+| C12 | Holders can switch\* | +{{ n("holder_rs") }}, {{ n("holder_better") }} of {{ n("holder_events") }} episodes | {{ src("holder_rs") }} | Before tax: only for those who pay little or none |
+| C13 | The price chain explains the gap to the world | GOLDETF -{{ n("gold_etf_1") }} against -{{ n("gold_world_1") }}, 29 January to 30 October 2026 | {{ src("gold_etf_1") }} | World price: New York close of the evening before. The size of a link depends on its place in the chain |
+| C14 | The gold signal names the better side | {{ n("book_right") }} of {{ n("book_n") }} contract changes since 2024 | {{ src("book_n") }} | Before the cost of changing. As a profit not proven: {{ n("gold_rule") }} a year ({{ n("gold_low") }} to {{ n("gold_high") }}) over {{ n("gold_months") }} months |
+| C15 | Our forecast of the size of a change is better than a simple method | error {{ n("change_gain") }} smaller | {{ src("change_gain") }} | All unusual gaps of gold and silver ETFs, dear and cheap |
+| C16 | US commodity ETFs need no warning | {{ n("us_closed") }} of {{ n("us_gaps") }} unusual gaps since 2020 at least half gone within five days | {{ src("us_gaps") }} | Every fund and day counted. Part of such a gap is only the different closing hour |
+
+## 3. What was fixed when
+
+This table matters more than any result. The held-out years were opened on 23 December 2026, each part once.
+
+| Rule | Fixed | Before 2024 to 2026 were opened? |
+|---|---|---|
+| What counts as an unusual premium (twice its usual swing, outside its one-year range) and as a lasting breakdown | Specification, frozen with the pre-registration | **Yes** |
+| Points cards for the closing, the size of the change and the breakdown; levels WATCH ({{ n("rule_watch") }}) and HIGH ({{ n("rule_high") }}) | P17, `config/pre_registration.md` | **Yes**, on India to 2023 and the US to 2019 |
+| Daily gold signal, contra trades, pass marks of all tests | P17, the same file | **Yes** |
+| Calm gold rule and gold-only trade | `config/pre_registration_added_rules.md` | After January 2024 to June 2025, before July 2025 to November 2026 |
+| Limit of {{ n("rule_call") }} for a premium call; repair of the size with the last {{ n("rule_known_cases") }} known cases | D-072 | **No.** The {{ n("rule_known_cases") }} was chosen on 2014 to 2023. With limits of {{ n("limit_low") }} or {{ n("limit_high") }} the share is about the same (`reports/value/value_annex.md`, section 1) |
+| Days with an old NAV do not count | D-073 | **No**, found by the reviewer. It lowers the share |
+| Two signs of pressure for the alarm\* | D-072 | **No**, after both storms had been looked at |
+| Buy another gold ETF\* | D-068, D-073 | **No**, found last |
+
+**What had been seen before.** Some Indian values of 2024 to 2026 were known from early data checks (D-033), and both storms were in the news. The assistant (AI) that wrote the code knows public news about all these years too. The cards were fitted on older years only.
+
+## 4. Data
+
+| Data | Source | Check |
+|---|---|---|
+| ETF prices, units traded, average price | NSE daily files from 2007 | One file for every trading day |
+| NAV | AMFI, older scheme codes joined | Agrees with a mirror of AMFI. GOLDBEES from March 2007, no jump at the hand-overs |
+| Metal in India | MCX spot price; since 23 December 2026 the jewellers' association (IBJA), moved to MCX's level | Typical difference {{ n("spot_diff") }} (D-051) |
+| Futures | MCX daily files as republished by a broker; COMEX | Gold equal to an official MCX export on all shared days of 2023 |
+| World price, rupee, duty | COMEX and London metal, USD/INR, customs notifications | Duty rows verified in official papers |
+| T-bills | RBI auctions | Two sources agree |
+| Trading costs | NSE impact cost, 2010 to 2023; since then estimated from each fund's trading | Predicts unseen months within about a fifth |
+
+{{ n("funds_gold") }} gold and {{ n("funds_silver") }} silver ETFs since 2024. Days on which the NAV was not renewed are left out, because such a gap closes by itself. Every figure is used only from the moment it was published. **Licences:** IBJA prices and the republished MCX files are free for research only.
+
+## 5. Method in short
+
+- **Points cards.** Each signal falls into a group, each group has points, the sum gives a chance. Anyone can add them up by hand; the dashboard shows every card. Decision trees were tried and never did clearly better.
+- **Premium call.** The card on the size of the change says what share of the gap goes; the middle error of the last {{ n("rule_known_cases") }} finished cases is added, so that recent years count more. Its signals: how long the gap has lasted, how fast gaps of the fund closed before, what is new today, how many other funds are off, how dear metal is in India.
+- **Breakdown card.** Its signals: how near the gap is to the limit today, in the last week and the last quarter, trading cost of the fund, expected swings of gold, US credit, metal in India, the last days' price.
+- **Alarm\*.** PRESSURE: ETF trading and the price of metal in India against import cost are both in the top {{ n("rule_top") }} of all evenings since 2010. ALARM: half of the funds are at HIGH. Break: the middle fund is {{ n("rule_break") }} or more off its usual premium. Right: a break follows while the alarm is on or within {{ n("rule_ahead") }} trading days.
+- **Rupees.** At the average price of the day, from {{ n("rule_from") }} off usual on, counted on the metal in the units bought: Rs 1 lakh at a premium of a tenth buys metal worth {{ n("example_worth") }}.
+- **Another fund\*.** Wanted fund {{ n("rule_switch") }} dearer than usual, other fund at least {{ n("rule_gain") }} cheaper after costs and trading {{ n("rule_liquid") }} a day; both at the next close; compared after {{ n("rule_hold") }} trading days.
+- **Test.** Each year is forecast with a card fitted on the years before it. Ranges come from drawing whole months again and again.
+
+## 6. Results
+
+### 6.1 The premium call
+
+{% call traced("call_days_ahead") %}
+| Trading days later | Calls | Less dear | Half gone | Dearer than usual, % | Said, points | Went, points | Average miss, points |
+|---|--:|--:|--:|--:|--:|--:|--:|
+{% for h, r in table("call_days_ahead").iterrows() %}
+| {{ h }} | {{ r["cases"]|whole }} | {{ r["came down"]|share }} | {{ r["half gone"]|share }} | {{ r["dearer by"]|bp }} | {{ r["said"]|bp }} | {{ r["fell by"]|bp }} | {{ r["error"]|bp }} |
+{% endfor %}
+{% endcall %}
+
+{% call traced("call_by_stage") %}
+| Market on that evening | Calls | Events | Less dear after five days | Went, points |
+|---|--:|--:|--:|--:|
+{% for k, r in table("call_by_stage").iterrows() %}
+| {{ {"calm": "Calm", "PRESSURE": "Pressure\\*", "ALARM": "Alarm\\*"}[k] }} | {{ r["cases"]|whole }} | {{ r["events"]|whole }} | {{ r["came down"]|share }} | {{ r["fell by"]|bp }} |
+{% endfor %}
+{% endcall %}
+
+While pressure builds, do not count on a quick fall. TATSILV makes most of the difference: without it {{ n("pressure_rest") }} of {{ n("pressure_rest_cases") }} calls came down. {{ n("calls_wrong") }} calls were wrong; all of them are listed in `reports/value/value_annex.md`. {{ n("no_result") }} more calls have no result, {{ n("no_result_diwali") }} of them from 14 October 2025, because five trading days later NSE held only its one-hour Diwali session and no NAV exists.
+
+![Mirae's page on the evening of 21 January 2026](pictures/mirae_2026-01-21.png)
+
+*Dashboard, evening of 21 January 2026, drawn up afterwards from what was known then.* GOLDETF stood {{ n("eve_GOLDETF") }} above usual. The page said {{ n("next_GOLDETF_said") }} points for the next day and {{ n("eve_GOLDETF_said") }} for five days; {{ n("next_GOLDETF_went") }} went on the next day (price {{ n("next_GOLDETF_price") }}, NAV {{ n("next_GOLDETF_nav") }}). Five trading days later the premium was {{ n("eve_GOLDETF_went") }} points lower, but the price had moved by {{ n("eve_GOLDETF_price") }}, because gold rose. The page also named {{ n("eve_other") }} as a buy candidate\*, {{ n("eve_other_rs") }} cheaper on metal worth Rs 1 lakh that evening. A buyer who acted at the next close gained only {{ n("eve_other_got") }}, because the premium was already gone.
+
+### 6.2 The market alarm\*
+
+{% call traced("alarm_spells") %}
+| Metal | On from | To | Evenings on | Largest gap of the middle fund, % | Outcome |
+|---|---|---|--:|--:|---|
+{% for _, r in table("alarm_spells").iterrows() %}
+| {{ r["metal"] }} | {{ day(r["first evening"]) }} | {{ day(r["last evening"]) }} | {{ r["evenings on"] }} | {{ r["largest middle gap"]|bp }} | {{ outcome(r) }} |
+{% endfor %}
+{% endcall %}
+
+Breaks since 2024 and the evenings with the alarm on among the {{ n("rule_ahead") }} before:
+
+{% call traced("alarm_breaks") %}
+| Metal | First day | Largest gap of the middle fund, % | Evenings on before |
+|---|---|--:|--:|
+{% for _, r in table("alarm_breaks").iterrows() %}
+| {{ r["metal"] }} | {{ day(r["first day"]) }} | {{ r["largest middle gap"]|bp }} | {{ r["evenings on before"] }} |
+{% endfor %}
+{% endcall %}
+
+A plain alarm on the gap itself came on {{ n("simple_on") }} times since 2024 and was right {{ n("simple_right") }} time. In 2014 to 2023 it was the better one: it warned of {{ n("simple_old_warned") }} of {{ n("old_breaks") }} breaks, with {{ n("simple_old_false") }} false alarms. With other limits for the two signs at least two of the three breaks stay warned in {{ n("limits_kept") }} of {{ n("limits_all") }} settings.
+
+![Alarm history](pictures/alarm_history.png)
+
+### 6.3 The risk screen
+
+| India, five days ahead | Breakdowns warned | Evenings at this level followed by one |
+|---|--:|--:|
+| Our card, HIGH | {{ n("brk_ours_HIGH") }} of {{ n("brk_all") }} | {{ n("brk_ours_HIGH_share") }} |
+| Our card, WATCH or HIGH | {{ n("brk_ours_WATCH") }} of {{ n("brk_all") }} | {{ n("brk_ours_WATCH_share") }} |
+| Simple method, HIGH | {{ n("brk_simple_HIGH") }} of {{ n("brk_all") }} | {{ n("brk_simple_HIGH_share") }} |
+| Simple method, WATCH or HIGH | {{ n("brk_simple_WATCH") }} of {{ n("brk_all") }} | {{ n("brk_simple_WATCH_share") }} |
+
+On any evening a breakdown followed in about {{ n("brk_any") }} of cases. The levels were set to one false HIGH per fund and quarter at most, on the years to 2023. The {{ n("pitch_watch") }} and {{ n("pitch_high") }} shown in December were examples.
+
+![Risk screen of SILVERAG on 14 October 2025](pictures/risk_2025-10-14.png)
+
+*SILVERAG, 14 October 2025.* 9 October {{ n("path_09") }} ({{ n("path_09_level") }}), 10 October {{ n("path_10") }} ({{ n("path_10_level") }}), 13 October {{ n("path_13") }} ({{ n("path_13_level") }}), 14 October {{ n("path_14") }} ({{ n("path_14_level") }}), 15 October {{ n("path_15") }} ({{ n("path_15_level") }}); breakdown 16 to 24 October, up to {{ n("own_peak") }} below usual. The card gives the chance, not the direction: the fund was {{ n("own_eve_gap") }} dear on the 14th and {{ n("own_two_later") }} below usual two trading days later. On that evening {{ n("then_hits") }} of the {{ n("then_n") }} earlier HIGH evenings of silver ETFs with a known outcome had been followed by a breakdown, and the page says so.
+
+![Reasons and points](pictures/risk_2025-10-14_points.png)
+
+### 6.4 Rupees
+
+{% call traced("money_without_storms") %}
+| Days | Traded, Rs crore | Overpaid | Given away | Behind metal 20 days later |
+|---|--:|--:|--:|--:|
+{% for _, r in table("money_without_storms").iterrows() %}
+| {{ r["days"] }} | {{ r["traded"]|whole }} | {{ r["overpaid"]|whole }} | {{ r["given away"]|whole }} | {{ r["behind metal 20 days later"]|whole }} |
+{% endfor %}
+{% endcall %}
+
+![Which fund cost its buyers how much](pictures/money_funds.png)
+
+On every Rs 1 lakh traded buyers of GOLDETF paid {{ n("lakh_GOLDETF") }} too much (GOLDBEES {{ n("lakh_GOLDBEES") }}, TATAGOLD {{ n("lakh_TATAGOLD") }}), buyers of SILVERAG {{ n("lakh_SILVERAG") }} (SILVERBEES {{ n("lakh_SILVERBEES") }}, TATSILV {{ n("lakh_TATSILV") }}). SILVERAG is not cheaper than SILVERBEES. After a rival closed {{ n("rule_call") }} dear, Rs 1 lakh typically bought {{ n("against_TATAGOLD") }} more metal in GOLDETF than in TATAGOLD, but {{ n("against_SILVERBEES") }} less in SILVERAG than in SILVERBEES.
+
+{% call traced("other_fund") %}
+| Another fund\*, on Rs 1 lakh | Years | Episodes better | Average | Range | Bought a day later |
+|---|---|--:|--:|--:|--:|
+{% for _, r in table("other_fund").iterrows() %}
+| {{ r["metal"]|capitalize }}, {{ r["who"] }} | {{ r["years"] }} | {{ r["better"] }} of {{ r["events"] }} | {{ r["rupees on 1 lakh"]|gain }} | {{ r["low"]|gain }} to {{ r["high"]|gain }} | {{ r["bought a day later"]|gain }} |
+{% endfor %}
+{% endcall %}
+
+### 6.5 The price chain
+
+![Price chain of GOLDETF, 29 January to 30 October 2026](pictures/chain_gold_2026.png)
+
+{% for fund in ("GOLDETF", "SILVERAG") %}
+{% call traced("chain_" ~ fund) %}
+| {{ fund }}, points | World | Rupee | Duty | Price in India | NAV | ETF premium | ETF price, % |
+|---|--:|--:|--:|--:|--:|--:|--:|
+{% for r in chain_rows(table("chain_" ~ fund)) %}
+| {{ r[0] }} | {{ r[1:]|join(" | ") }} |
+{% endfor %}
+{% endcall %}
+
+{% endfor %}
+The import duty went from {{ n("duty_before") }} to {{ n("duty_after") }} on 13 May 2026. The first day matters: on 30 January 2026 Indian prices fell while the New York close of the evening before, used here, was unchanged. In October 2025 SILVERBEES rose {{ n("oct_silver") }} from the 1st to the 15th; {{ n("oct_india") }} points of that were scarcity in India.
+
+### 6.6 Metal or future
+
+{% call traced("gold_book") %}
+| Contract change | Signal | Future against metal, Rs lakh on Rs 100 crore | Better side named |
+|---|---|--:|---|
+{% for r in table("gold_book").itertuples() %}
+| {{ day(r.start) }} | {{ r.signal }} | {{ r.future|signed(0) }} | {{ "yes" if r.right else "no" }} |
+{% endfor %}
+{% endcall %}
+
+As a rule for a gold fund, all costs in: {{ n("gold_rule") }} a year against metal over {{ n("gold_months") }} months, range {{ n("gold_low") }} to {{ n("gold_high") }}. Always holding the future: {{ n("gold_always") }} a year. The value is a loss avoided, and only for a fund that would have used futures.
+
+## 7. The tests that were fixed beforehand
+
+{{ n("tests_met") }} of {{ n("tests_all") }} are met, and {{ n("main_met") }} of the {{ n("main_tests") }} main ones. The figures of the ranking tests lie between zero and one, higher is better.
+
+{% call traced("verdicts") %}
+| Test | Question | Result (range) | Met |
+|---|---|---|---|
+{% for r in tests() %}
+| {{ r[0] }} | {{ r[1] }} | {{ r[2] }} | {{ r[3] }} |
+{% endfor %}
+{% endcall %}
+
+Runs: `{{ n("us_run") }}`, `{{ n("exam_run") }}`. Full tables: `reports/evaluation/lockbox_report_v2.md` and its annex.
+
+## 8. What did not work
+
+- **Contra trade: dear ETF against the future.** {{ n("trade_rs") }} a trade on Rs 1 lakh over {{ n("trade_n") }} trades, but {{ n("trade_calm_rs") }} without October 2025 and February 2026. In wild weeks the hours between the afternoon price of the ETF and the night price of the future swamp the gap.
+- **The same in gold only.** Added before the last months were opened, because silver had lost. It lost {{ n("trade2_rs") }} a trade over {{ n("trade2_n") }} trades, most of them in January 2026.
+- **Trading every {{ n("rule_switch") }} gap.** {{ n("every_rs") }} a trade, so the test is met. Without two wild months {{ n("every_calm_rs") }}, range {{ n("every_calm_low") }} to {{ n("every_calm_high") }}, and larger orders do not pass either: not used.
+- **Gold always through the future.** Paid until the middle of 2025, then the future became dear. {{ n("gold_always") }} a year since January 2024.
+- **The daily gold signal as a profit.** {{ n("gold_rule") }} a year, not clear of zero; with a dearer metal trade it loses. The calmer version earned {{ n("calm_rule") }} a year, also not clear of zero.
+- **Telling which gaps close.** In 2024 to 2026 nearly all of them closed. The card is no better than a simple table of size and age.
+- **Forecasting the price in India against import cost.** Not better than guessing in a way that could be trusted.
+- **Gold and silver easier to forecast than other Indian funds.** The panel expected it; the opposite came out. Bond and index funds close their gaps almost always.
+- **Warnings for US funds.** Just missed their mark, and nearly all breakdowns fell into spring 2020. Shown as background only.
+- **Naming the cause of a gap.** {{ n("cause_right") }} of {{ n("cause_all") }} right, no better than luck. Not shown.
+- **Waiting until the premium is gone.** The premium went, but the metal rose more in more than half of the cases. No advice.
+- **Always moving from the dear to the cheap fund.** A few weeks decide the result. Not a product (D-071).
+- **Another silver ETF.** Better in {{ n("silver_better") }} of {{ n("silver_events") }} episodes. Shown as information only.
+- **What Mirae's own data would add.** Planned, not measured: no public data on new units exist for India, and the US card does not use them, so there was nothing to compare.
+
+## 9. What was shown on 16 December and what became of it
+
+| Shown | Now |
+|---|---|
+| Chance of a breakdown in 1, 3 and 5 days, levels, reasons, closest incident on one screen | Built, for every Indian gold and silver ETF, any evening since 2024 |
+| WATCH from {{ n("pitch_watch") }}, HIGH from {{ n("pitch_high") }} | Changed: WATCH from {{ n("rule_watch") }} and HIGH from {{ n("rule_high") }} for five days, set by the number of false alarms a desk can bear |
+| "Or creations suspended" as part of a breakdown | Built as a second version of the label and reported beside the main one |
+| NAV rolled forward to the closing time | Built for US gold and silver funds. In India it changes nothing: Indian gaps are real |
+| SIVR, PPLT, PALL, EGPT, ASHR, VOO | Not covered: no free daily NAV history. Corn, wheat and soybean funds were added |
+| LightGBM as the model | Changed at the panel's wish: points cards. Trees were tried and never did clearly better |
+| Must beat "alarm when today's gap is already big" | Shown beside every result. The alarm\* is better since 2024, the simple one was better in 2014 to 2023 |
+| Festivals, Budget weeks, rebalancing | Built, with verified dates |
+
+## 10. Limits
+
+- **Few storms.** Two of them hold {{ n("storm_share") }} of the money and most of the calls. {{ n("alarm_on") }} alarms are few.
+- **The market changed.** Since 1 April 2026 NAVs follow the Indian price; {{ n("calls_since_april") }} calls came after that day in the research years, and {{ n("new_calls") }} more on {{ n("new_evenings") }} evenings of November 2026, all of them less dear five days later.
+- **Trading costs are estimates.** The last NSE figures we have are of December 2023. Large orders are not tested.
+- **Closing prices and daily averages.** Nobody trades exactly at them. The hours of world price, metal, ETF and future differ.
+- **Tax is left out** of every result.
+- **Duty is kept by hand.** After every Budget and every notification the table must be checked the same evening, otherwise the price chain is wrong.
+- **The held-out years are used up.** Only live days can confirm anything found now.
+- **Licences and wording.** Research use only until Mirae holds its own data licences; nothing here is written for clients.
+
+## 11. The live log
+
+{% if led_live %}
+Up to {{ n("live_last") }}: {{ n("live_in_time") }} evenings written in time, {{ n("live_late") }} late, {{ n("live_missing") }} missing.
+{% else %}
+The live test begins with the evening of 23 December 2026. The last complete evening is {{ n("live_last") }}, so there is nothing to judge yet.
+{% endif %}
+
+{% call traced("live") %}
+| Written before the outcome | Said | Judged | Right | Still open |
+|---|--:|--:|--:|--:|
+{% for _, r in table("live").iterrows() %}
+| {{ r["signal"]|replace("*", "\\*") }} | {{ r["said"] }} | {{ r["judged"] }} | {{ r["right"] }} | {{ r["open"] }} |
+{% endfor %}
+{% endcall %}
+
+These are counts, not results. First judgement after {{ n("first_calls") }} calls in {{ n("first_events") }} events, {{ n("first_alarms") }} alarms and {{ n("first_episodes") }} episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us.
+
+## 12. How it was checked
+
+- **One opening.** Rules, limits and pass marks were written down and sealed with a checksum before the held-out years were opened; the code refuses to open them twice.
+- **Independent reviews** before each of the last phases was called done. They recomputed the figures from the raw tables and found, among others: gaps that were only an old NAV, rupees counted on the money instead of the metal, a comparison that favoured Mirae. All corrected before this report.
+- **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
+- **For this report** another reviewer recomputed figures of summary and report from the raw tables with own code: `records/acceptance/P22_acceptance.md`.
+
+To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `{{ n("value_run") }}`, `{{ n("exam_run") }}`, `{{ n("us_run") }}`.
+
+{{ disclaimer }}

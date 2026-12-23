@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold and silver ETFs in India: summary for Mirae Asset</title>
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url({{ font() }}) format("woff2");font-weight:400 800}
+@page{size:A4;margin:0}
+:root{color-scheme:light;--ink:#111110;--mute:#575751;--con2:#f1f1ee;--line:#d9d9d4;--yel:#ffe600}
+*{box-sizing:border-box}html,body{margin:0;background:#cfcfca}
+body{font:9.5pt/1.37 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 16mm 14mm;background:#fff;margin:0 auto;position:relative;break-after:page}
+h1{font-size:21pt;line-height:1.08;font-weight:800;margin:0 0 3mm}h2{font-size:12.5pt;line-height:1.2;font-weight:800;margin:5mm 0 1.6mm}
+p{margin:0 0 2.2mm}ul{margin:0;padding-left:1.1em}li{margin:0 0 1.5mm}
+.mute{color:var(--mute)}.small{font-size:8.5pt}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:8.5pt;color:var(--mute);font-weight:600;border-bottom:1.4px solid var(--ink);padding:0 4mm 1.2mm 0;vertical-align:bottom}td{vertical-align:top;border-bottom:1px solid var(--line);padding:1.45mm 4mm 1.45mm 0}td:last-child,th:last-child{padding-right:0}
+.q td:first-child{width:47mm;font-weight:700}
+.big{font-size:14pt;font-weight:800;line-height:1.1;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+figure{margin:0}figure img{width:100%;display:block;border:1px solid var(--line);border-radius:2mm;padding:1.5mm 2mm}figcaption{font-size:8.2pt;color:var(--mute);margin-top:1mm}
+footer{position:absolute;left:16mm;right:16mm;bottom:7mm;font-size:8pt;color:var(--mute);display:flex;justify-content:space-between}
+.box{background:var(--con2);border-radius:2.5mm;padding:4mm 5mm}
+@media screen{.page{margin:0 auto 8mm}}@media print{html,body{background:#fff}}
+</style>
+</head>
+<body>
+<section class="page">
+<h1>Gold and silver ETFs in India: when is the premium too high, and what then?</h1>
+<p>People buy gold and silver ETFs at a premium without knowing it, and nobody can tell them whether it will last. In October 2025 and January 2026 that went out of hand. This system measures every evening how dear each gold and silver ETF is, says how much of that should go within one, three and five trading days, warns when the whole market is about to break away, and explains why the Indian price moved differently from the world. Mirae's GOLDETF and SILVERAG come first.</p>
+<p class="mute small">All gold and silver ETFs on NSE with enough history, January 2024 to 16 November 2026. The forecasts were fixed on older years, before these were opened. * = rule found after these years had been looked at; its proof is the live log that began on 23 December 2026.</p>
+
+<h2>Your questions, our answers</h2>
+<table class="q">
+<tr><td>Will the premium come down?</td><td><span class="big">{{ n("calls_right") }} of {{ n("calls") }}</span> called premiums were lower five trading days later, on average {{ n("before") }} above usual before and {{ n("after") }} after. Mirae's two funds: {{ n("mirae_right") }} of {{ n("mirae_calls") }}. Without our filter, on every day a fund was {{ n("rule_call") }} dear: {{ n("plain_share") }}.</td></tr>
+<tr><td>Could October 2025 and January 2026 be seen coming?</td><td><span class="big">{{ n("alarm_october") }} trading days</span> the silver alarm* had been on when silver ETFs broke away on 8 October 2025, and on {{ n("alarm_january") }} of the {{ n("alarm_january_of") }} evenings before 20 January 2026. In all it came on {{ n("alarm_on") }} times: {{ n("alarm_right") }} right (two of them the same storm), {{ n("alarm_false") }} false, {{ n("alarm_with") }} with or after a break.</td></tr>
+<tr><td>What did it cost?</td><td><span class="big">About {{ n("overpaid") }}</span> paid too much by buyers, on {{ n("traded") }} traded; {{ n("storm_share") }} of it in two storms. Sellers gave away about {{ n("given") }} on days with a discount.</td></tr>
+<tr><td>Can I make money out of this?</td><td><span class="big">+{{ n("buyer_rs") }}</span> on Rs 1 lakh for the buyer who takes another gold ETF* when the wanted one is {{ n("rule_switch") }} dear, after costs, better in {{ n("buyer_better") }} of {{ n("buyer_events") }} episodes. The contra trade against futures did not hold: {{ n("trade_calm_rs") }} a trade without two wild months.</td></tr>
+<tr><td>Why does India move differently from the world?</td><td><span class="big">-{{ n("gold_world") }} became -{{ n("gold_etf") }}</span> for GOLDETF from 29 January to 30 October 2026: world {{ n("gold_global_price") }}, rupee {{ n("gold_rupee") }}, import duty {{ n("gold_duty") }}, price in India {{ n("gold_domestic_premium") }}, NAV {{ n("gold_nav_vs_spot") }}, ETF premium {{ n("gold_etf_premium") }}. For any fund and any two dates.</td></tr>
+<tr><td>Spot or futures?</td><td><span class="big">{{ n("book_right") }} of {{ n("book_n") }}</span> contract changes since 2024 with the better side named, before the cost of changing. Its use is to stay away from futures when they are dear. A gain over holding metal is not proven ({{ n("gold_rule") }} a year, it could also have been {{ n("gold_low") }} to {{ n("gold_high") }}).</td></tr>
+</table>
+
+<h2>What a desk does with it</h2>
+<table>
+<tr><th style="width:34mm">Who</th><th style="width:41mm">When</th><th>What</th></tr>
+<tr><td><b>Product desk</b></td><td>Every morning</td><td>Read the one-page brief: how dear GOLDETF and SILVERAG are, what should go, the alarm, the coming dates.</td></tr>
+<tr><td><b>Product desk</b></td><td>The alarm* is on</td><td>Tell investors today's fair price, ask market makers for more units, show orders above {{ n("direct_route") }} the direct route. {{ n("after_signal") }} of the overpayment came on days after such an evening, nearly all in the two storms.</td></tr>
+<tr><td><b>Sales</b></td><td>A client wants a dear ETF</td><td>Show what each gold ETF costs today, also when Mirae is not the cheapest. In silver no fund is recommended: another one was better in only {{ n("silver_better") }} of {{ n("silver_events") }} episodes.</td></tr>
+<tr><td><b>Holder of gold</b></td><td>The ETF is {{ n("rule_switch") }} dear</td><td>Switch candidate only for those who pay little or no tax on the sale: +{{ n("holder_rs") }} on Rs 1 lakh, {{ n("holder_better") }} of {{ n("holder_events") }} episodes.</td></tr>
+</table>
+<footer><span>{{ disclaimer }}</span><span>page 1 of 2</span></footer>
+</section>
+
+<section class="page">
+<h2 style="margin-top:0">Two evenings, drawn up only from what was known then</h2>
+<div class="two">
+<figure><img src="{{ pic("risk_2025-10-14") }}" alt="Risk screen of SILVERAG on 14 October 2025"><figcaption>SILVERAG, 14 October 2025, two trading days before its only lasting breakdown since 2024</figcaption></figure>
+<figure><img src="{{ pic("mirae_2026-01-21") }}" alt="Mirae's two funds on 21 January 2026" style="height:46mm;object-fit:cover;object-position:top"><figcaption>GOLDETF and SILVERAG, 21 January 2026, the gold rush</figcaption></figure>
+</div>
+<div class="two" style="margin-top:4mm">
+<div><p><b>October 2025.</b> The risk screen of the first presentation exists. For SILVERAG it said {{ n("path_09") }} on 9 October ({{ n("path_09_level") }}), {{ n("path_10") }}, {{ n("path_13") }} and {{ n("path_14") }} on the next three evenings (HIGH), and {{ n("path_15") }} on the 15th ({{ n("path_15_level") }}). The breakdown began on the 16th.</p>
+<p>It gives the chance, not the direction: on 14 October the fund was {{ n("own_eve_gap") }} dear, two trading days later {{ n("own_two_later") }} below its usual level. It stood at HIGH on {{ n("own_high") }} evenings since 2024, and most of them passed without a breakdown.</p></div>
+<div><p><b>January 2026.</b> On 21 January GOLDETF stood {{ n("eve_GOLDETF") }} above its usual premium. The page said that {{ n("eve_GOLDETF_said") }} points would go within five trading days. All of it went on the next day: price {{ n("next_GOLDETF_price") }}, NAV {{ n("next_GOLDETF_nav") }}.</p>
+<p>Five trading days later the price had changed by {{ n("eve_GOLDETF_price") }} since the 21st, because gold rose. The system forecasts the premium, not the metal.</p></div>
+</div>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li><b>Less dear is not a lower price.</b> In the five days after a call NAV rose {{ n("nav_rose") }} on average and the ETF {{ n("etf_rose") }}; its own price was lower in only {{ n("price_lower") }} of cases. So waiting did not pay.</li>
+<li><b>The alarm is young.</b> Its two signs, heavy ETF trading and metal dear in India, were picked after both storms. In 2014 to 2023 they warned of {{ n("old_warned") }} of {{ n("old_breaks") }} breaks. {{ n("breaks_missed") }} of the {{ n("breaks") }} breaks since 2024 came without warning.</li>
+<li><b>While pressure builds, do not count on a quick fall:</b> {{ n("pressure_share") }} of {{ n("pressure_cases") }} calls came down, against {{ n("calm_share") }} in a calm market.</li>
+<li><b>For gold the risk screen says too much.</b> At HIGH it said {{ n("high_gold_said") }}, and a breakdown followed on {{ n("high_gold_hits") }} of {{ n("high_gold_n") }} evenings ({{ n("high_gold_came") }}). In silver it said {{ n("high_silver_said") }}, and {{ n("high_silver_came") }} came.</li>
+<li><b>Few storms, and a calmer market.</b> The {{ n("calls") }} calls are {{ n("events") }} events. Since NAVs follow the Indian price (1 April 2026) buyers overpaid {{ n("since_april") }}, and only {{ n("calls_since_april") }} calls came.</li>
+<li><b>Did not work:</b> the contra trade with futures, trading every {{ n("rule_switch") }} gap, holding gold always through the future ({{ n("gold_always") }} a year against metal), and naming the cause of a gap (no better than luck).</li>
+</ul>
+
+<h2>What comes next</h2>
+<div class="two">
+<div class="box"><p><b>The live test decides.</b> Every evening the signals are written down before the next trading day opens. First judgement after {{ n("first_calls") }} premium calls in {{ n("first_events") }} events, {{ n("first_alarms") }} alarms and {{ n("first_episodes") }} episodes of another fund.</p>
+<p style="margin:0">{% if led_live %}Up to {{ n("live_last") }}: {{ n("live_in_time") }} evenings written in time, {{ n("live_late") }} late, {{ n("live_missing") }} missing; {{ n("live_call_said") }} premium calls, {{ n("live_call_judged") }} of them judged, {{ n("live_call_right") }} right; {{ n("live_alarm_said") }} alarms. Counts, not results.{% else %}It began with the evening of 23 December 2026. Nothing to judge yet.{% endif %}</p></div>
+<div class="box"><p><b>What Mirae's own data could add.</b> India publishes no daily number of ETF units. Mirae knows its own: units created and redeemed, and the quotes of its market makers. With them we can test whether pressure shows earlier.</p>
+<p style="margin:0"><b>Licences.</b> Some prices are free for research only (IBJA, republished MCX files). Use beyond this prototype needs Mirae's own licences, and wording for clients needs a check by compliance.</p></div>
+</div>
+<p class="small mute" style="margin-top:4mm">Every figure of this summary, with its file and place, is listed in <i>traceability.csv</i>; methods, all tests and all failures are in the final report.</p>
+<footer><span>{{ disclaimer }}</span><span>page 2 of 2</span></footer>
+</section>
+</body>
+</html>
