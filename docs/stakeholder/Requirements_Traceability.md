@@ -58,21 +58,23 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 
 ## 4. Status
 
-| REQ | State after P15 (2026-12-22) |
+| REQ | State after P20 (2026-12-23) |
 |---|---|
-| R01 | Targets built for 1, 3 and 5 days; forecasts in P17 |
+| R01 | DELIVERED: premium call for 1, 3 and 5 days, 94% of 368 calls since 2024 right after 5 days (P20) |
 | R04 | DELIVERED as monitor and tables (six markets); forecasts in P17. The useful signal is the futures curve against the T-bill yield |
-| R05 | DELIVERED: `reports/pricing/waterfall_report.md`, eight worked examples and every year since 2008; interactive version in P21 |
+| R05 | DELIVERED: `reports/pricing/waterfall_report.md`, eight worked examples and every year since 2008; any fund and dates with picture: `esw value chain` (P20); interactive version in P21 |
 | R06, R15 | DELIVERED: supply and demand, macro and positioning features (D-049) |
-| R08, R16 | Trade outcomes with measured costs and capacity for every trade type; out-of-sample backtest in P20 |
-| R09, B05 | Cheapest-fund list runs daily in the forward log; owner's view (ETF or futures) added |
+| R08, R16 | DELIVERED with a negative answer: no contra trade passed after costs on unseen years (P19). What pays is buying another fund (P20) |
+| R09, B05 | DELIVERED: actions for buyer, holder and AMC with their record (P20); cheapest fund and other fund daily in the forward log |
 | R13 | First evidence report done; refreshed in P17 |
 | P01, P02 | Targets built (1, 3, 5 days; with creation stops) |
 | P03 | DELIVERED for US gold and silver; not possible for US futures funds, not needed in India |
 | P04 | CHANGED (D-041): CORN, WEAT, SOYB added; SIVR, PPLT and PALL stay out because no daily NAV history is published |
 | P07 | DELIVERED: Akshaya Tritiya, Dhanteras, wedding season, Budget, rebalancing |
-| B01 | Forward log started (`outputs/forward_log/monitors.csv`) |
-| R12, R17 | Points score tested as a yardstick; honest results of simple methods on development years (P16) |
+| B01 | RUNNING: rule monitors since 17 Nov 2026, premium call, market alarm and other fund since the data of 23 Dec 2026 |
+| R10 | Signals with record, horizon and risk in the forward log; signal sheet in P21 |
+| P06 | DELIVERED: the alarm against "the gap is already big" (P20 annex §2) |
+| R12, R17 | DELIVERED: results on unseen years (P19), numbers for management (P20) |
 | all others | Planned |
 
 Updated at the end of each phase from P12 onwards.

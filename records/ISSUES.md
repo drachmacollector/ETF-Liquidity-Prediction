@@ -126,6 +126,19 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - The full MCX file for that day is not in the Samco archive; the second source (nearest contract only) fills it, with the April gold future 8% below metal on a day gold fell about 10%. H-CARRY is -1.5% a year with it and about -2.3 if the contract is changed one trading day later. No verdict changes.
 - To do in P20: look for the official file; if found, report both figures. The held-out run is not repeated for this.
 
+### I-021 — Scratch tables with 2024+ rows in the folder for development years [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by an old guard test · Phase: P20 · Severity: low. `market_gauge.parquet` and two more tables of P20 lay in `data/derived/explain/`, which must end in 2023.
+- Fix: moved to `data/derived/value/`; scripts changed. The live module `esw.value.live` is now a named caller of `frozen=True` and refuses any store but `data/live*`.
+
+### I-022 — First version of the P20 figures said too much [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the independent review · Phase: P20 · Severity: high (wording and one data problem; no figure was computed wrongly)
+- Days with an old NAV counted as premiums (44 calls, the "20%" of 1 February 2026); 55% "visible the evening before" was one storm; Mirae compared with rivals only on days that favour Mirae; "15 of 15" were averages; nothing on tax; no word on 2014 to 2023.
+- Fix: D-073. Runs not to be quoted: every `_value` run before `20261223-104112_value`.
+- Also fixed: a failed signal could have been lost for good (`monitors/log.py`), and the record sentence of backfilled lines used later outcomes. The log compares values, not texts, so 13 backfilled lines of 25 to 27 November 2026 keep the old sentence ("196 of 200"); they are no evidence anyway.
+
+### I-023 — Breaks of a single day are not announced [OPEN]
+- Found: 2026-12-23 · Phase: P20 · Severity: medium. The alarm missed the duty cut of 23 July 2024 and 4 and 23 March 2026. A duty change cannot be seen in prices; Budget days are known, so the brief of P21 should name them. For the March days look at the speed of the world price overnight.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.

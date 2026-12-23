@@ -213,3 +213,13 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - First looks at what Mirae asked for, on unseen years with the frozen forecasts: premium call (F63), market alarm as it would run live (F64), Rs 3,100 crore overpaid (F65), price chain for 2026 (F66). Strong, not yet reviewed.
 - P20 is IN_PROGRESS. Next: check and build out F63 to F66 (`records/HANDOFF.md`).
 
+## 2026-12-23 — P20 — session 7
+- Monitors run: no new trading day.
+- G1: 412 exam calls are 47 events; all dear days 88%. Size forecast repaired with the last 200 known cases (chosen on 2014 to 2023).
+- G2: pressure signals found (heavy ETF trading, metal dear in India); on 10 trading days before October 2025. An alarm fitted on many signals was no better.
+- G3: with the day's average price the claim "SILVERAG cheaper than SILVERBEES" fell. Loss confirmed in later prices.
+- New package `esw.value`, commands `esw value build` and `esw value chain`, three new monitors. Live path equal to the exam forecasts (difference 0) and to a run on shortened data.
+- D-072 written before the first live evening. Independent review: figures all match, six must-fix points on meaning; corrected in D-073, among them days with an old NAV.
+- Newest days (17 Nov to 22 Dec 2026), used for no rule: 15 of 15 premium calls right, pressure signal wrong twice.
+- Two old guard tests found scratch tables in the wrong folder (I-021).
+- Tests: 555 unit, 223 acceptance, 14 integration. **P20 VERIFIED.** Next: P21 in a new chat.

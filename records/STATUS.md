@@ -2,10 +2,11 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-23 — **P19 VERIFIED, all held-out months are open.** No main test is met. The gold signal earned 0.9% a year (-0.1 to 2.1) and left futures before they became dear. New best lead for buyers: your gold ETF is dear, buy another one today (F60). Course changed in D-068.
-**Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**THE GOAL (D-070):** a genuinely positive, checked result for Mirae on G1 to G7 of `CLAUDE.md`. First looks are strong for G1 (premium call), G2 (alarm before October 2025 and January 2026), G3 (Rs 3,100 crore overpaid) and G4 (price chain): F63 to F66.
-**Current phase:** P20, started: check and build out F63 to F66, then the brief, dashboard and deck.
+**Last updated:** 2026-12-23 — **P20 VERIFIED.** G1 to G4 are delivered, checked by an independent reviewer and corrected: premium call 94% of 368 (Mirae 18 of 18), alarm 10 trading days before October 2025 and before January 2026 (young, 6 false alarms), about Rs 2,900 crore overpaid (64% in two storms), another gold ETF better in 11 of 11 episodes, price chain for any two dates.
+**Read next:** [`value_one_page.md`](../reports/value/value_one_page.md), then [`FINDINGS.md`](FINDINGS.md) F67 to F73.
+**THE GOAL (D-070):** G1 to G4 done, G5 (metal or future) runs in the live log, G6 (reasons, cards, past cases) exists from P18. Open: G7, dashboard, brief and deck.
+**Current phase:** P21, not started: dashboard and daily brief with G1 to G6, Mirae's own funds on top.
+**Every trading day before 08:00:** `python -m esw monitors`, then commit `outputs/forward_log`. The first live evening of the new signals is the data of 23 December 2026.
 **Waiting on user:** nothing now. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
@@ -34,7 +35,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | VERIFIED | 2026-12-22 | 2026-12-23 | 2026-12-23 | [P17](walkthroughs/P17_walkthrough.md) | [P17](acceptance/P17_acceptance.md) | | D-055 to D-057, D-P17-PREREG-B |
 | P18 | Explainability: reasons, tags, analogues, narratives | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P18](walkthroughs/P18_walkthrough.md) | [P18](acceptance/P18_acceptance.md) | | D-058 to D-062, D-P18-PREREG-EXPL |
 | P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | | D-064 to D-068; F45 to F61; opened in two parts |
-| P20 | Business value: premium call, market alarm, rupees overpaid, price chain (was: trading backtest) | IN_PROGRESS | 2026-12-23 | | | | | | D-069 to D-071; F62 to F66 are first looks |
+| P20 | Business value: premium call, market alarm, rupees overpaid, price chain (was: trading backtest) | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P20](walkthroughs/P20_walkthrough.md) | [P20](acceptance/P20_acceptance.md) | | D-069 to D-073; F62 to F73 |
 | P21 | Daily brief, signal sheet, dashboard, forward log | NOT_STARTED | | | | | | | MI-12 (wording) |
 | P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
 
@@ -54,5 +55,5 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 | MI-11 sign-off date | 2026-12-23, US and India part 1 only (D-063) | MANUAL_ACTIONS |
 | Lockbox run IDs (US; India part 1; India all months) | `20261223-084731_lockbox_us`; `20261223-085302_lockbox_in_part1`; `20261223-092953_lockbox_in_all` | P19 |
 | Added rules hash | `d5543e1a830c21054a6d0aa7528a97aa63798ef189cccecc4341d0e57717b249` | D-067 |
-| Trading backtest run IDs | — | P20 |
+| Business value run | `20261223-104112_value` | P20 |
 | Production model IDs | — | P21 |
