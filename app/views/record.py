@@ -1,0 +1,62 @@
+"""Track record: the exam years, the days after, and the live log, kept apart (G6, B01)."""
+
+import pandas as pd
+import streamlit as st
+import ui
+
+from esw.brief import evening as ev
+from esw.brief import exam, figures, scorecard
+
+
+def _live(d: dict) -> None:
+    st.header("Live log: written before the outcome")
+    r = scorecard.build(d)
+    v = r["evenings"]["log"].value_counts()
+    if not len(r["evenings"]):
+        st.write(f"The live test begins with the evening of {ev.date(scorecard.START)}. The last complete evening is {ev.date(r['last'])}, so there is nothing to judge yet.")  # fmt: skip
+    else:
+        st.write(f"Since {ev.date(scorecard.START)}: {v.get('in time', 0)} evenings written in time, {v.get('late', 0)} late, {v.get('missing', 0)} missing.")  # fmt: skip
+    _summary(scorecard.summary(r, True))
+    ui.quiet("Every evening the signals are written into a file and sent to a public archive before 08:00 of the next trading day. Only such lines count here. First judgement after 20 calls in 5 events, 5 alarms, 10 episodes; until then these are counts.")  # fmt: skip
+    st.header("17 November to 22 December 2026: written late")
+    st.write("The rules were not chosen on these days, but the lines were written when the outcome could have been known. They are no proof.")  # fmt: skip
+    _summary(scorecard.summary(r, False))
+
+
+def _summary(t: pd.DataFrame) -> None:
+    ui.table([[x["signal"], x["said"], x["judged"], x["right"], x["open"], x["result"], "yes" if x["enough"] else "too early"] for _, x in t.iterrows()],
+             ["Signal", "Said", "Judged", "Right", "Open", "Result", "Enough to judge"], right=(1, 2, 3, 4))  # fmt: skip
+
+
+def page() -> None:
+    d, f, t = ui.data(), ui.facts(), ui.data()["value"]
+    ui.title("Track record", f"{round(f['right'] * f['calls'])} of {f['calls']} premium calls came down within five trading days, Mirae's two funds {round(f['mirae_right'] * f['mirae_calls'])} of {f['mirae_calls']}.")  # fmt: skip
+    ui.quiet("Exam years: January 2024 to 16 November 2026. The forecasts come from cards that were fixed before these years were opened; the size forecast and the 1% limit were set later.")  # fmt: skip
+
+    st.header("Premium calls in the exam years")
+    ui.chart(figures.path(t["path"].loc[-5:10], int(t["path"].loc[0, "cases"])), "path")
+    c = t["call_days_ahead"]
+    ui.table([[f"{h} trading day{'s' if h > 1 else ''} later", f"{int(c.loc[h, 'cases'])}", f"{100 * c.loc[h, 'came down']:.0f}%", f"{c.loc[h, 'dearer by'] / 100:.1f}%", f"{c.loc[h, 'said'] / 100:.1f}", f"{c.loc[h, 'fell by'] / 100:.1f}"] for h in (1, 3, 5)],
+             ["", "Calls", "Came down", "Dearer than usual", "Said, points", "Went, points"], right=(1, 2, 3, 4, 5))  # fmt: skip
+    p = f["price"]
+    st.write(f"**Less dear is not cheaper.** In the five days after a call NAV rose {p['NAV, %']:.1f}% on average and the ETF {p['ETF price, %']:.1f}%. The ETF price itself was lower in only {100 * p['ETF price lower after 5 days']:.0f}% of cases.")  # fmt: skip
+    st.write(f"**Without our filter**, on every day a fund was 1% dear: {100 * f['plain']['came down']:.0f}% came down.")  # fmt: skip
+    s = t["call_by_stage"]
+    rows = [[n, f"{int(s.loc[k, 'cases'])}", f"{100 * s.loc[k, 'came down']:.0f}%", f"{s.loc[k, 'dearer by'] / 100:.1f}%", f"{s.loc[k, 'fell by'] / 100:.1f}"] for k, n in (("calm", "Calm market"), ("PRESSURE", "Pressure was on"), ("ALARM", "Alarm was on"))]  # fmt: skip
+    ui.table(rows, ["State of the market", "Calls", "Came down", "Dearer than usual", "Went in 5 days, points"], right=(1, 2, 3, 4))  # fmt: skip
+    ui.quiet("While pressure builds, do not count on a quick fall. TATSILV in early October 2025 makes most of the difference.")  # fmt: skip
+    with st.expander("By fund"):
+        x = t["call_by_fund"].reset_index(names="fund")
+        ui.table([[r["fund"] + (" (Mirae)" if r["mirae"] else ""), int(r["cases"]), f"{100 * r['came down']:.0f}%", f"{r['dearer by'] / 100:.1f}%", f"{r['said'] / 100:.1f}", f"{r['fell by'] / 100:.1f}"] for _, r in x.iterrows()],
+                 ["Fund", "Calls", "Came down", "Dearer than usual", "Said, points", "Went, points"], right=(1, 2, 3, 4, 5), own=tuple(i for i, m in enumerate(x["mirae"]) if m))  # fmt: skip
+    with st.expander(f"Every call that was wrong ({len(t['call_wrong'])})"):
+        ui.table([[ev.date(r["date"]), r["fund"], f"{r['size'] / 100:.1f}%", f"{r['said'] / 100:.1f}", f"{-r['fell'] / 100:+.1f}", r["stage"]] for _, r in t["call_wrong"].iterrows()],
+                 ["Evening", "Fund", "Dearer than usual", "Should go, points", "Premium after 5 days, points", "Market"], right=(2, 3, 4))  # fmt: skip
+
+    st.header("Warnings of lasting breakdowns in the exam years")
+    w = exam.warnings()
+    name = {"final": "Our card", "B3": "Simple method"}
+    ui.table([[name[r["method"]], r["level"], f"{int(r['warned'])} of {int(r['breakdowns'])}", f"{100 * r['followed']:.0f}%", f"{100 * r['all_days']:.1f}%"] for _, r in w.iterrows()],
+             ["Method", "Level", "Breakdowns warned", "Evenings at this level followed by one", "Any evening"], right=(2, 3, 4))  # fmt: skip
+    _live(d)
+    ui.footer()

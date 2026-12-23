@@ -10,7 +10,7 @@
 | `gold`, `gold_book`, `basis` | day, contract | metal or future, what followed, mispricing of the futures (G5) |
 | `risk`, `closing` | fund and day since 2024 | points, chances, reasons, past case (G6) |
 | `exam_risk` | fund and day since 2014 | forecast and outcome, for the records |
-| `us` | US commodity fund and day since 2024 | background |
+| `us`, `us_exam` | US commodity fund and day since 2024; unusual gaps of 2020 to 2026 | background |
 
 Two parts: the research store up to 16 November 2026 (`base_*.parquet`, built once) and the live store after it (built
 every day). Every row holds only what was known that evening. The brief and the dashboard read these tables and compute no signal of their own."""
@@ -35,11 +35,24 @@ from esw.value.metals import CRORE, KEY, event_id, fund_days
 from esw.value.study import STORE
 
 FOLDER = "data/desk"
-EXAM_RUN = "20261223-092953_lockbox_in_all"
+EXAM_RUN, US_RUN = "20261223-092953_lockbox_in_all", "20261223-084731_lockbox_us"
 FIRST = pd.Timestamp("2024-01-01")
 GROUPS = ("IN_GOLD", "IN_SILVER", "IN_INTL")
 WORKERS = 3
-TABLES = ("funds", "calls", "stages", "other", "chain", "gold", "basis", "risk", "closing", "exam_risk", "us")
+TABLES = (
+    "funds",
+    "calls",
+    "stages",
+    "other",
+    "chain",
+    "gold",
+    "basis",
+    "risk",
+    "closing",
+    "exam_risk",
+    "us",
+    "us_exam",
+)
 ORDER_INR = 1e5  # the order size behind `cost_bps`
 FUND_COLUMNS = [
     *KEY, "metal", "fund", "mirae", "close", "avg", "nav", "prem_bps", "b_bps", "dev_bps", "gap_bps", "dev_avg", "z",
@@ -188,6 +201,8 @@ def build_base(settings: Settings) -> None:
     t["other_fund_rows"].to_parquet(out / "base_other.parquet", index=False)
     shutil.copyfile(value / "stages.parquet", out / "base_stages.parquet")
     cards.exam_outcomes(settings.path("runs") / EXAM_RUN, "y_h5_IN_all").to_parquet(out / "base_exam_risk.parquet", index=False)  # fmt: skip
+    us = pd.read_parquet(settings.path("runs") / US_RUN / "oof" / "rev_h5_US_core.parquet", columns=[*KEY, "group", "y"])  # fmt: skip
+    us.to_parquet(out / "base_us_exam.parquet", index=False)
     with ProcessPoolExecutor(WORKERS, initializer=_limit) as pool:
         for f in [pool.submit(j, out) for j in (_base_risk, _base_calls, _base_prices, _base_gold)]:
             f.result()

@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f7f9"
+textColor = "#191919"
+font = "'Segoe UI', system-ui, -apple-system, Arial, sans-serif"
+headingFont = "'Segoe UI', system-ui, -apple-system, Arial, sans-serif"
+baseFontSize = 16
+baseRadius = "6px"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+address = "localhost"

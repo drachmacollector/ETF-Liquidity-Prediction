@@ -230,8 +230,8 @@ def other_card(r: pd.Series, rec: dict, end: pd.Timestamp, own: str) -> dict:
     gold = r["metal"] == "gold"
     return {
         "kind": "buy_other_fund", "fund": r["fund"], "metal": r["metal"], "mirae": r["fund"] == own, "level": r["other"], "star": True,
-        "title": f"{r['fund']} is {pct(r['dear'])} dearer than usual: buy candidate instead: {r['other']}", "horizon": f"{op.SWITCH_HOLD} trading days",
-        "text": f"{r['other']} is {pct(r['cheaper by'])} cheaper after trading costs, {rupees(r['cheaper by'])} on Rs 1 lakh." + ("" if gold else " In silver this has not paid reliably."),
+        "title": f"{r['fund']} is {pct(r['dear'])} dearer than usual" + (f": buy candidate instead: {r['other']}" if gold else f", {r['other']} costs less tonight"), "horizon": f"{op.SWITCH_HOLD} trading days",
+        "text": f"{r['other']} is {pct(r['cheaper by'])} cheaper after trading costs, {rupees(r['cheaper by'])} on Rs 1 lakh." + ("" if gold else " In silver taking the other fund has not paid reliably, so this is information only."),
         "care": "", "value": r["cheaper by"], "said": None, "chance": None, "points": [],
         "reasons": [f"{r['fund']} stands {pct(r['dear'])} above its usual premium.", f"Premium and trading costs of {r['other']} are together {pct(r['cheaper by'])} lower.", "Both hold the same metal, so this is no bet on its price."],
         "record": record_other(rec, end), "case": "",
