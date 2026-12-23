@@ -127,3 +127,20 @@ def test_ac_18_5_appendix_drafted_or_frozen_with_its_hash():
             whole.split("## Part B")[1].split("## Appendix")[0]
             == text.split("## Part B")[1].split("## Appendix")[0]
         )
+
+
+def test_only_the_signature_was_added_after_the_freeze():
+    import hashlib
+
+    dec = (ROOT / "records" / "DECISIONS.md").read_text(encoding="utf-8")
+    if "MI-11: signed" not in dec:
+        pytest.skip("not signed yet")
+    frozen = re.search(r"### D-P18-PREREG-EXPL[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec).group(1)
+    text = (ROOT / "config" / "pre_registration.md").read_text(encoding="utf-8")
+    head = text.split("## Sign-off (MI-11)\n\n")[0]
+    unsigned = (
+        '- User: ⟨name⟩, ⟨date⟩: "I have read this pre-registration (hash ⟨first 12 characters⟩) and authorise opening the US and '
+        'India lockboxes."\n'
+    )
+    before = f"{head}## Sign-off (MI-11)\n\n{unsigned}"
+    assert hashlib.sha256(before.encode()).hexdigest() == frozen

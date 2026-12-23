@@ -116,7 +116,8 @@ def test_ac_16_5_part_a_complete_and_hashed():
     dec = (ROOT / "records" / "DECISIONS.md").read_text(encoding="utf-8")
     frozen = dict(re.findall(r"### D-P\d+-(PREREG-\w+)[^\n]*\n[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec))
     newest = next(frozen[k] for k in ("PREREG-EXPL", "PREREG-B", "PREREG-A") if k in frozen)
-    assert newest == sha256(PREREG)
+    signed = re.search(r"MI-11: signed[\s\S]*?SHA-256 after sign-off: ([0-9a-f]{64})", dec)
+    assert (signed.group(1) if signed else newest) == sha256(PREREG)
 
 
 def test_ac_16_5_inputs_pinned_and_first_version_archived():
