@@ -139,6 +139,10 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-023 — Breaks of a single day are not announced [OPEN]
 - Found: 2026-12-23 · Phase: P20 · Severity: medium. The alarm missed the duty cut of 23 July 2024 and 4 and 23 March 2026. A duty change cannot be seen in prices; Budget days are known, so the brief of P21 should name them. For the March days look at the speed of the world price overnight.
 
+### I-024 — The automatic run could not read the IBJA price sheet [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by starting the new Windows task once for real (D-074) · Severity: medium. The PDF reader `pdftotext` comes with Git and is on the PATH only in a Git window. In the task the Indian street price was missing; the spot price would have come from the NAVs instead (D-051).
+- Fix: `esw.ingest.ibja` also looks beside Git; tested. Lesson: test an unattended run the way it will run, not from the usual window.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.
