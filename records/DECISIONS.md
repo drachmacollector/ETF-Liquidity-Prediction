@@ -489,12 +489,18 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Rejected: an end date as a function argument (too easy to forget in one place; outcomes near the end would hold later prices).
 - Reviewed independently before the opening: three must-fix points, all fixed (commit c03a67d).
 
-### D-065 — PROPOSED: two more rules, written down before part 2 is opened
-- Date: 2026-12-23 · Phase: P19 · Proposed by: agent · **Needs the user's decision**
+### D-065 — Two more rules, written down before part 2 is opened (APPROVED)
+- Date: 2026-12-23 · Phase: P19 · Proposed by: agent · **Decided by: user**, word for word in D-066
 - Evidence: F53. The frozen rules stay and are judged on all months. The new ones have their own names and are judged on part 2 alone (A3, A9).
 - **H-FUND-2, calm gold rule:** as B2, but back to metal only when the 10-day gap is below minus the entry limit (one change in and one out). Judged with metal at 0.10% and, beside it, at 0.28%. Pass: lower end above 0 against metal. "Always futures" is shown beside it: if both are equal, we may only claim "hold the future". In part 1 they were equal.
 - **H-TRADE-2, dear ETF, gold only:** B3 unchanged but without silver, Rs 1 lakh. Pass: lower end above 0, at least 20 trades from at least 6 different months, and still positive without its best episode. Chosen after seeing silver lose; stated openly.
 - The range corrected for two new tests is shown beside both.
 - What the choice costs: nothing for the frozen rules. Part 2 has 17 months, so a good rule may still stay "not proven".
 - Disclosure: the AI knows public news about part 2, among it the silver squeeze of October 2025 and the crash of early 2026.
+
+### D-066 — Both rules added, India part 2 authorised once they are fixed
+- Date: 2026-12-23 · Phase: P19 · **Decided by: user**, word for word: "yes add both rules and take any other decisions recommended. but also remember that you're always allowed to pivot back and change your decisions if it turns out that they arent working or the results arent good. (also i hope everything is being recorded and documented in the suitable .md files)"
+- This answers the two questions put to the user: "Do you want me to add both rules, only the calm gold rule, or none? And do you authorise opening India from 1 July 2025 to 16 November 2026 once the rules are fixed?" The advice given was yes to both, with the rules written down and tested first.
+- Order: rules and pass marks written with a hash, code tested on years already open, independent review, then one opening.
+- The freedom to change course stays (D-054). After part 2 no unseen Indian month is left: a rule changed later can be judged only on new live data (forward log since 17 Nov 2026).
 

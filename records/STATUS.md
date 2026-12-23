@@ -5,7 +5,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Last updated:** 2026-12-23 — **P19 VERIFIED for the US years and India part 1 (to June 2025).** Opened once with the frozen rules. The gold rule earned 1.7% a year (-0.1 to 3.8): positive, not proven. India from July 2025 on is still closed.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
 **Current phase:** between P19 part 1 and part 2. P20 can start on the results of part 1.
-**Waiting on user:** (1) D-065: add two more rules before part 2 is opened, or keep only the frozen ones; (2) a written go-ahead for India part 2 (July 2025 to November 2026). Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Waiting on user:** nothing. Both added rules and the opening of India part 2 are approved (D-066); the rules are fixed and reviewed first. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
