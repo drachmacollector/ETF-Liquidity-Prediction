@@ -108,11 +108,11 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Until this is fixed and tested: no call with `frozen=True`.
 - Fixed 2026-12-23 (`esw.evaluation.held_out`): the curated tables are cut at 30 June 2025 and all derived tables are built again from the cut copy (`data/held_out/in_part1/`), so an outcome that needs a later price does not exist there. `frozen=True` is no longer used for the evaluation. The normal store now refuses every Indian row after that day, with any flag or setting. A rebuild cut at 30 June 2023 gave the same values as the normal store in 508,130 trade outcomes, 78,138 target rows and all prices; only I-018 differs. Tests: `tests/unit/test_held_out.py`.
 
-### I-018 — Futures positions reported together are taken in chance order [OPEN]
+### I-018 — Futures positions reported together are taken in chance order [RESOLVED 2026-12-23]
 - Found: 2026-12-23 by comparing the capped copy with the normal store · Phase: P19 · Severity: low
 - After a US government shutdown several weekly CFTC reports are published at the same moment. `esw.features.pit.asof_series` sorts by publication time only, so which of them counts as the latest depends on the length of the table. Found in Indian fund-days from March 2019 to March 2020: `f13_cot_mm_net_z` differs on 2,957 fund-days, mostly by less than 0.01, at most 0.25.
 - Effect: no card and no money rule uses it. It is one of two indicators of the cause tag "a rush of buying or selling".
-- Not fixed before the opening, because the tags are frozen. To do in P21: sort by publication time and report date.
+- Not fixed before the opening, because the tags are frozen. Fixed in P21 (`esw.features.pit.asof_series`): sorted by publication time, then by report date. A rebuild gives the 331,597 stored fund-days unchanged; only shortened tables could differ. Test: `tests/unit/test_pit_rules.py`.
 
 ### I-019 — The US rehearsal would have crashed; found before the opening [RESOLVED 2026-12-23]
 - Found: 2026-12-23 by the independent review · Phase: P19 · Severity: high
@@ -121,10 +121,11 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Accepted: the US cause evidence for the India fund INDA uses the Nifty index after June 2025. No Indian fund, premium or result is involved.
 - Runs that are rehearsals only: `20261223-083639_rehearsal_store_us`, `20261223-083945_rehearsal_store_in`.
 
-### I-020 — MCX file of 30 January 2026 missing on a day of a contract change [OPEN]
+### I-020 — MCX file of 30 January 2026 missing on a day of a contract change [RESOLVED 2026-12-23]
 - Found: 2026-12-23 by the independent review · Phase: P19 · Severity: low
 - The full MCX file for that day is not in the Samco archive; the second source (nearest contract only) fills it, with the April gold future 8% below metal on a day gold fell about 10%. H-CARRY is -1.5% a year with it and about -2.3 if the contract is changed one trading day later. No verdict changes.
 - To do in P20: look for the official file; if found, report both figures. The held-out run is not repeated for this.
+- Settled in P21 from the data: the second source gives the April gold future a settlement of 152,345, and the next session (1 February) opened at 151,610, 0.5% lower. The 8% below metal is real: gold fell during the night, after the metal price of the afternoon. The figures of H-CARRY stay as reported. For silver the second source has no price of that day; the brief then shows the price of the day before and says so.
 
 ### I-021 — Scratch tables with 2024+ rows in the folder for development years [RESOLVED 2026-12-23]
 - Found: 2026-12-23 by an old guard test · Phase: P20 · Severity: low. `market_gauge.parquet` and two more tables of P20 lay in `data/derived/explain/`, which must end in 2023.
@@ -136,12 +137,25 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Fix: D-073. Runs not to be quoted: every `_value` run before `20261223-104112_value`.
 - Also fixed: a failed signal could have been lost for good (`monitors/log.py`), and the record sentence of backfilled lines used later outcomes. The log compares values, not texts, so 13 backfilled lines of 25 to 27 November 2026 keep the old sentence ("196 of 200"); they are no evidence anyway.
 
-### I-023 — Breaks of a single day are not announced [OPEN]
+### I-023 — Breaks of a single day are not announced [RESOLVED 2026-12-23, as far as it can be]
 - Found: 2026-12-23 · Phase: P20 · Severity: medium. The alarm missed the duty cut of 23 July 2024 and 4 and 23 March 2026. A duty change cannot be seen in prices; Budget days are known, so the brief of P21 should name them. For the March days look at the speed of the world price overnight.
+- P21: brief and dashboard name Budget days (also those only expected), contract ends and holidays, and how often the duty changed without a Budget (5 of 10 times since 2012). After a Budget, and when gold and silver both jump 4% against import cost, the daily run asks whether the duty changed.
+- Overnight world price checked (`notebooks/p21_exploration/overnight_world_price.py`): no help. Since 2024 silver moved 5% or more in 55 nights, one of them brought a new break (4 March 2026); gold none. Single-day breaks stay unannounced, and every page says so.
 
 ### I-024 — The automatic run could not read the IBJA price sheet [RESOLVED 2026-12-23]
 - Found: 2026-12-23 by starting the new Windows task once for real (D-074) · Severity: medium. The PDF reader `pdftotext` comes with Git and is on the PATH only in a Git window. In the task the Indian street price was missing; the spot price would have come from the NAVs instead (D-051).
 - Fix: `esw.ingest.ibja` also looks beside Git; tested. Lesson: test an unattended run the way it will run, not from the usual window.
+
+### I-025 — The Indian calendar ended on 31 December 2026 [RESOLVED 2026-12-23]
+- Found: 2026-12-23 while building the tables of P21 · Phase: P21 · Severity: **high**. The calendar library knows Indian trading days only to the end of 2026.
+- Effect 1, about to happen: from 1 January 2027 the live log would have written nothing for India, without any error. Shown by moving the live store 14 days ahead: before the fix the log stopped at 31 December.
+- Effect 2, already there: `metal_or_future` had been missing since 14 December, because the February contract seemed to have fewer than 12 trading days left. Nobody noticed. From 24 December the MCX basis would have moved to the wrong contract too.
+- Fix: later days are weekdays without the holidays of the NSE circular 173/2026 of 22 December 2026 (`reference/calendar_holidays_in.csv`, same list at BSE); the live store looks 400 days ahead. The frozen store is unchanged (same 7,290 days). The log fills a missing gold signal by itself, the daily run reports a missing daily signal. The 7 gold lines of 14 to 22 December were added as late lines. Tests: `tests/unit/test_calendar_live.py`.
+- To do every December: add the new holiday list (runbook).
+- Lesson: check every table that ends on a fixed date, and let a daily run complain about what is missing, not only about what failed.
+
+### I-026 — The annex named the wrong city for the world price [RESOLVED 2026-12-23]
+- Found: 2026-12-23 · Phase: P21 · Severity: low (one sentence). `value_annex.md` §4 spoke of "the London price used here"; the price chain uses the New York close of the evening before. Corrected; no figure changes. The hour matters: on a single wild day moves after that close appear under "price in India". Brief and dashboard say so.
 
 ## Resolved
 

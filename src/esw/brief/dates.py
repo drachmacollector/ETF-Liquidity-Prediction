@@ -16,9 +16,7 @@ NAMES = {
     "holiday": "NSE closed", "expiry_gold": "MCX gold contract ends", "expiry_silver": "MCX silver contract ends",
 }  # fmt: skip
 LOOK = 50  # calendar days
-DUTY_MOVE = (
-    4.0  # percent in one day, both metals the same way: 13 evenings from 2024 to 2026, one of them a new duty
-)
+DUTY_MOVE = 4.0  # percent in one day, both metals the same way: 11 of 733 evenings since 2024, two of them at the Budget of July 2024
 SAME_BUDGET = 1  # a Budget change is in force the day after the speech
 
 

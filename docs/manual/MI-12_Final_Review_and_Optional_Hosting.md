@@ -6,11 +6,11 @@
 | Required or optional | Review: required. Hosting: optional |
 | Estimated user time | 45–90 minutes (review); 20 minutes (hosting) |
 
-## Part A — Brief wording review (P16)
+## Part A — Brief wording review (P21)
 
 1. Open the sample briefs in `outputs/samples/` (HTML in a browser).
 2. Read them as a Mirae ETF product, sales or compliance reader would. Since D-029, directional signal wording ("sell/hedge candidate", "buy candidate") is allowed for internal use; check that every signal shows its track record, horizon and risks, that nothing promises returns ("guaranteed", "risk-free"), and that the Mirae products box is correct. Anything meant for clients needs Mirae compliance review.
-3. Open `config/routing.yaml` and check the "who acts" texts.
+3. Start the dashboard (`.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`) and click through the ten pages. Check the lines under "What to do": is this what a buyer, a holder, Mirae product and Mirae sales should read?
 4. Decide whether to show Mirae branding (logo files are archived in `archive/v0_early_drafts/old docs/`). Default: plain text only. Using the logo in anything shared outside Mirae is not advisable without permission.
 5. Reply with "Wording approved" or a list of edits.
 
@@ -23,7 +23,7 @@ Hosting makes the dashboard viewable by link. It requires the repository on GitH
 3. Under advanced settings, set Python version 3.11 and keep the app **private** if the option is available for your account; otherwise do not share the link widely.
 4. Deploy; share the URL with the agent so it can be added to the report.
 
-## Part C — Final report and summary sign-off (P17)
+## Part C — Final report and summary sign-off (P22)
 
 1. Read `reports/final/Summary_2page.md` and the management deck, and skim `reports/final/Technical_Report.md`.
 2. Check that the summary's claims match the report, that negative results are stated plainly, and that the tone suits the Mirae Asset audience.
@@ -31,4 +31,4 @@ Hosting makes the dashboard viewable by link. It requires the repository on GitH
 
 ## What the agent does next
 
-Applies edits, re-runs the banned-word scan and traceability check, records approvals in `records/DECISIONS.md`, marks MI-12 VERIFIED, and completes the P17 readiness checklist.
+Applies edits, re-runs the banned-word scan and traceability check, records approvals in `records/DECISIONS.md`, marks MI-12 VERIFIED, and completes the P22 readiness checklist.

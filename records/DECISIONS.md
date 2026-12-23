@@ -563,3 +563,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Why twice: 91% of the Indian metal NAVs are out by 23:30, 95% by 08:00; US funds only in the morning. The morning run checks the last Indian day again.
 - Phone: Claude Duet checks at 07:30 whether the log arrived, Remote Control can start the run from the Android app (`docs/operations/PHONE_CHECK.md`, user's wish).
 - Rejected: a cloud job (the data store and its history exist only on this laptop), changing the laptop's power settings (it is not woken on battery).
+
+### D-075 — How brief, dashboard and scorecard work (P21)
+- Date: 2026-12-23 · Phase: P21 · Decided by: agent on the user's standing permission (D-066, D-070) and the task of this chat. Written before the first live evening.
+- **One set of tables, computed once** (`data/desk/`, `esw desk`): brief, signal sheet, dashboard and scorecard read them and compute no signal of their own. Headline figures come from `esw.value.report.facts`, other exam figures from the stored exam tables; fixed text holds no figure of a result.
+- **Any evening since 2024 can be shown as it was.** Records count only outcomes known that evening. Test: the brief must stay the same letter for letter when all later rows and outcomes are removed. Exam years and later days are never added up.
+- **Every evening gets a breakdown chance.** The exam leaves out evenings on which a breakdown turned out to be running, which nobody knew then. The brief says "running" only from what was visible: beyond the limit on 3 of the last 4 days (Spec §4.12).
+- **Scorecard of the live log:** counts only the last line of each evening, signal and fund written before 08:00 of the next trading day. Later changes are ignored, a signal withdrawn in time is no signal, late lines stand in a table of their own, missing evenings are listed. Judged as in D-072 and D-068; metal or future once per contract. First judgement after 20 calls in 5 events, 5 alarms, 10 episodes; before that only counts.
+- **Changed against the phase plan:** no US brief and no US signal sheet (99% of US gaps close by themselves; the US is one background page); no separate `forward_log.csv` (the model signals are in `monitors.csv` since D-072); cause tags are not shown at all (no better than luck, I-016); in silver the cheaper fund is shown as information, not as a candidate (F72); the breakdown card stays, with the remark that for gold it adds nothing over the size of the gap.
+- **The text version of the brief is committed every evening** (`outputs/forward_log/brief.md`), after the log. The repository is public.
+- Rejected: automatic detection of a new import duty (it looks like any wild day; the system asks instead); one record over exam and live days together; showing the 5-day forecast for funds below the 1% limit.
+

@@ -58,21 +58,25 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 
 ## 4. Status
 
-| REQ | State after P20 (2026-12-23) |
+| REQ | State after P21 (2026-12-23) |
 |---|---|
 | R01 | DELIVERED: premium call for 1, 3 and 5 days, 94% of 368 calls since 2024 right after 5 days (P20) |
 | R04 | DELIVERED as monitor and tables (six markets); forecasts in P17. The useful signal is the futures curve against the T-bill yield |
-| R05 | DELIVERED: `reports/pricing/waterfall_report.md`, eight worked examples and every year since 2008; any fund and dates with picture: `esw value chain` (P20); interactive version in P21 |
+| R05 | DELIVERED: `reports/pricing/waterfall_report.md`, eight worked examples and every year since 2008; any fund and dates with picture: `esw value chain` (P20); interactive for any fund and dates in the dashboard (P21), with a page to save and send |
 | R06, R15 | DELIVERED: supply and demand, macro and positioning features (D-049) |
 | R08, R16 | DELIVERED with a negative answer: no contra trade passed after costs on unseen years (P19). What pays is buying another fund (P20) |
-| R09, B05 | DELIVERED: actions for buyer, holder and AMC with their record (P20); cheapest fund and other fund daily in the forward log |
+| R09, B05 | DELIVERED: actions for buyer, holder and AMC with their record (P20); map of all funds over 30 evenings and cheapest fund after costs in the dashboard (P21) |
 | R13 | First evidence report done; refreshed in P17 |
 | P01, P02 | Targets built (1, 3, 5 days; with creation stops) |
 | P03 | DELIVERED for US gold and silver; not possible for US futures funds, not needed in India |
 | P04 | CHANGED (D-041): CORN, WEAT, SOYB added; SIVR, PPLT and PALL stay out because no daily NAV history is published |
 | P07 | DELIVERED: Akshaya Tritiya, Dhanteras, wedding season, Budget, rebalancing |
-| B01 | RUNNING: rule monitors since 17 Nov 2026, premium call, market alarm and other fund since the data of 23 Dec 2026 |
-| R10 | Signals with record, horizon and risk in the forward log; signal sheet in P21 |
+| B01 | RUNNING: rule monitors since 17 Nov 2026, premium call, market alarm and other fund since the data of 23 Dec 2026; scorecard `esw report forward` (P21) |
+| R10 | DELIVERED: signal sheet and table with reasons, points, record, horizon, past case and risk (P21) |
+| R11 | DELIVERED: brief and dashboard with GOLDETF and SILVERAG on top (P21); deck in P22 |
+| R18 | CHANGED (D-075): one background page on US commodity ETFs; no US signals, because 99% of US gaps close by themselves |
+| P01, P05, P08 | DELIVERED: risk screen with chances for 1, 3 and 5 days, levels, 60-day premium with usual range, reasons with points, closest incident (P21) |
+| B03 | DELIVERED: page "Why did the price move?", readable without the rest (P21) |
 | P06 | DELIVERED: the alarm against "the gap is already big" (P20 annex §2) |
 | R12, R17 | DELIVERED: results on unseen years (P19), numbers for management (P20) |
 | all others | Planned |
