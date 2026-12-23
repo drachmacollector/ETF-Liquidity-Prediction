@@ -8,6 +8,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **THE GOAL (D-070):** G1 to G7 delivered; the deck part of G7 is made when the user asks.
 **Do not quote:** Rs 1,980 or Rs 2,183 for the afternoon signal, or "twice as much as a day later" (D-087); Rs 3,950 crore (D-081).
 **Runs by itself:** Windows task "ESW forward log", 11:30 PM and 7:15 AM (D-074, D-075), and new "ESW afternoon", 2:32 PM Monday to Friday, first run 24 December 2026. Protocol of both `logs/daily_log.txt`. Evening log: 1 evening written in time (23 December 2026), none missing.
+**P24 is half done (24 December 2026, usage limit reached):** prices by the minute are here and the price of the future at 3:15 PM is good enough (F102). No rule is written and **no trade result has been looked at**. Go on with [`HANDOFF.md`](HANDOFF.md).
 **Next:** P24 in a new chat (contra trade with prices of the same hour; creating units), prompt in [`HANDOFF.md`](HANDOFF.md). That chat first reads the live afternoons and sets P23 to VERIFIED when five in a row were written in time (AC-23.4; earliest 31 December 2026). Only the ETFs named in the meeting (D-083). Nothing is made for Mirae until the user asks.
 **Waiting on user:** nothing that blocks. Two open questions (OQ-42, OQ-43): is the laptop awake at 2:30 PM, and can Mirae's people buy another house's ETF? Advice: a backup of `data/raw` on another disk. Cloud move only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
@@ -41,7 +42,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P21 | Daily brief, signal sheet, dashboard, forward log | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P21](walkthroughs/P21_walkthrough.md) | [P21](acceptance/P21_acceptance.md) | | D-075, D-076; F74 to F79; MI-12 part A done |
 | P22 | Final validation, summary, report (deck postponed) | IMPLEMENTED | 2026-12-23 | 2026-12-23 | | [P22](walkthroughs/P22_walkthrough.md) | [P22](acceptance/P22_acceptance.md) | | D-078 to D-082; sign-off rests until the user calls the project finished |
 | P23 | Afternoon signal | IMPLEMENTED | 2026-12-23 | 2026-12-24 | | [P23](walkthroughs/P23_walkthrough.md) | [P23](acceptance/P23_acceptance.md) | five live afternoons (AC-23.4) | D-085 to D-087; F95 to F101 |
-| P24 | Contra trade with prices of the same hour; creating units | NOT_STARTED | | | | | | | F57, F90 |
+| P24 | Contra trade with prices of the same hour; creating units | IN_PROGRESS | 2026-12-24 | | | | | | F57, F90 |
 | P25 | Risk screen and alarm, second version | NOT_STARTED | | | | | | | F74, F82 |
 | P26 | US oil and gas ETFs: spot against future | NOT_STARTED | | | | | | user's word on USL, UNL | Not looked at yet |
 | P27 | Put together, reviewed, closed | NOT_STARTED | | | | | | | Closes MI-12 and P22 |

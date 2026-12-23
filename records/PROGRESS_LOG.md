@@ -269,3 +269,9 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Runs: `20261223-183615_afternoon` final. Not to be quoted: `20261223-182055_afternoon`, `20261223-183428_afternoon`, `20261223-183515_afternoon`; `20261223-183403_afternoon` failed.
 - Tests on the final code: 636 unit (1 skipped), 266 acceptance, 21 integration, none failed; the rebuild of the data store gives the 18 tables exactly as before; lint clean.
 - **P23 IMPLEMENTED.** VERIFIED after five afternoons in time. Next: P24 in a new chat.
+
+## 2026-12-24 — P24 — session 11 (stopped by the usage limit)
+- Logs at 12:50 AM: evening of 23 December in time, none missing. No afternoon yet, the first run is on 24 December at 2:32 PM; AC-23.4 stays open and NSE's fund value cannot be compared yet.
+- T24.1 to T24.3: minute prices (HistData 2014 to November 2026, Dukascopy as check), future at 3:15 PM, error measured (D-088, F102, I-044, I-045). The two world sources differ by 0.03% (gold) and 0.08% (silver) in the middle.
+- T24.6 begun: scheme documents of GOLDETF and SILVERAG downloaded to `data/raw/in_sid/` (not yet in the ingest log); `reference/creation_rules_in.csv` not written.
+- Not done: rule file, all trade results, part B, unit tests, review, acceptance, walkthrough.

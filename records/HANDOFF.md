@@ -2,6 +2,19 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase.
 
+**P24 is half done. Paste the block below, with this first line added: "P24 was begun on 24 December 2026; go on from 'State of P24' in records/HANDOFF.md."**
+
+## State of P24
+
+Done: T24.1 to T24.3 (D-088, F102, I-044, I-045). Code: `esw.ingest.histdata`, `esw.ingest.dukascopy`, `esw.contra.clock`, `esw.contra.check`. No trade result has been looked at.
+
+Next, in this order:
+1. Finish I-045 (two commands), log the files of `data/raw/in_sid/` with checksums, unit tests for the new code.
+2. Write and commit `config/contra_rule.md` before any result. Draft: (a) H-TRADE with both prices of 3:00 to 3:30 PM, entry the day after; (b) entry on the day itself, signal from the day's average price less the closing half hour (35% taken off, F96) against yesterday's NAV moved with the future, ratio of the opening only; (c) as (b), out the day after half the gap is gone, at most 20 days. Judged per episode at Rs 1 lakh on 2015 to 2023, whole 95% range above 0 for (a), 98% for (b) and (c) because they are extra tries; then 2024 to 2026 once, same sign without the storms. Beside it: doubled costs, future 0.3% dearer, days with 50 trades, Rs 10 lakh, night prices on the same cases, another big ETF instead of the future.
+3. Copy `dear_etf.py` to `esw.contra`; with night prices the copy must give the old trades exactly. Development years with the normal store, later years with `held_out.settings_for("in_all")`.
+4. Part B. Read so far: GOLDETF 1,10,000 units = 1 kg (SID May 2025, p. 8 and 52); SILVERAG 30,000 units = 30 kg (SID November 2024, p. 10 and 39). Direct deals at the price at which the metal is really bought, no cut-off time (SILVERAG p. 56); others above Rs 25 crore; charges borne by the market maker, amount not stated; GOLDETF p. 27 and 28: units may be suspended when gold is short. SILVERAG's newest SID is of 30 November 2026 (AMFI).
+5. When it was impossible: a blog (Cofacto, 16 October 2026) says six fund houses stopped direct gold ETF purchases above Rs 25 crore in June 2026, and Kotak, UTI and HDFC in October 2026. Second-hand; look for the fund houses' notices and whether market makers were exempt.
+
 **P23 (afternoon signal) is built, tested and reviewed and runs at 2:32 PM; five live afternoons are missing before it is VERIFIED. Next is P24. Plan: [`P23_to_P28_Better_Results_Plan.md`](../docs/technical/phases/P23_to_P28_Better_Results_Plan.md).**
 
 ```

@@ -669,3 +669,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **The live message warns** when less than Rs 10 lakh of the named fund changed hands in the hour before. The rule itself is unchanged.
 - **NAV hour for the value estimate:** from April 2026 4:00 PM, the best of twelve clock times for both metals (the official hour is not known). Middle error 0.2% in gold and 0.4% in silver, but 1.4% in silver in the three storm months. It passes the mark of the rule file (below 0.5%), is shown with its error, and never decides a signal.
 - Rejected: changing the frozen rule to take the biggest fund, or to buy at the next opening (F97), because both were seen only after the result.
+
+### D-088 — P24: where the minute prices come from, and how the future at 3:15 PM is estimated
+- Date: 2026-12-24 · Phase: P24 · Decided by: agent on the user's standing permission (D-066, D-070).
+- **HistData instead of Dukascopy as the main source:** one file per year, about half an hour instead of ten. Dukascopy (one request every 6 seconds) checks 40 days drawn by chance and fills the hours HistData lacks from March to July 2023.
+- **Future at 3:15 PM = world metal of 3:00 to 3:30 PM times the ratio future / world metal, on the line between MCX's true opening price (9:00 AM) and its true settlement at night** (`esw.contra.clock`). Better than the plan's first way, which uses the night only.
+- MCX settles at the average of the last half hour: read in circulars on delivery days and fitting our prices; MCX's own text on the daily settlement was not found.
+- The accuracy mark (below 0.3%) is met, see F102. Trade rules are not written yet.

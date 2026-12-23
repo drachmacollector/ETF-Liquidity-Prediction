@@ -266,3 +266,9 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 - Found: 2026-12-24 by the P21 tests on the evening of 23 December 2026 · Severity: low
 - The small chart wrote "-0.0%" instead of "+0.0%" (`esw.brief.look`): fixed. The test expected at least one signal on the last evening; when nothing is dear and the MCX file comes in the morning, there is none: test corrected for the last evening only. Signals and log unchanged.
 
+### I-044 — HistData's clock is not what HistData says [RESOLVED 2026-12-24]
+- It says New York winter time all year. The files show New York's wall clock until 2018 and London's wall clock minus 5 hours from 2019 (hour at which the week ends; COMEX month by month from August 2024). Unnoticed, summer prices would have been one hour off. Corrected in `esw.ingest.histdata.read_zip`.
+- Lesson: test the clock of every source against a second one, by month.
+
+### I-045 — Many evening hours are missing in HistData, March to July 2023 [OPEN]
+- Dukascopy fills them; the download was still running when the chat ended (`logs/dukascopy.log`). Run `python -m esw.ingest.dukascopy` again (files already here are skipped; it then writes `world_filled.parquet`), afterwards `python -m esw.contra.check`. Until then the figures of F102 are provisional.
