@@ -536,3 +536,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 ### D-071 — Premium rotation is not a product
 - Date: 2026-12-23 · Phase: P20 · Decided by: agent. The rule of D-069 on 2024 to 2026: gold +3.0% a year (-2.9 to 11.8), silver -0.2 (-3.7 to 4.3), carried by a few weeks. Not recommended as a standing rule. F60 (a single choice for a buyer on a dear day) stays.
 
+
+### D-072 — Rules of the premium call, the market alarm and "another fund", fixed for the live log
+- Date: 2026-12-23 · Phase: P20 · Decided by: agent on the user's standing permission (D-066, D-070). Written before the first live evening (data of 23 December 2026).
+- **Premium call (G1):** a gold or silver ETF whose premium is unusual (definition E of the specification: twice its usual swing and outside its one-year range) and at least 1% above its usual level. Forecast for 1, 3 and 5 trading days = frozen points card of P17, fitted on all earlier years, plus the middle error of the last 200 cases whose outcome is known; between nothing and all of the gap. The number 200 was chosen on 2014 to 2023.
+- **Market alarm (G2):** per metal. PRESSURE = ETF trading (5-day average against the middle of the 60 days that ended 5 days before) and the price of the metal in India against import cost (distance from usual in units of its swing) both in the top tenth of all earlier evenings of both metals since 2010. ALARM = at least half of the funds at HIGH on the frozen breakdown card. Break = middle fund 2% or more from its usual premium. Judged as: right if a break day comes after the first evening, while the signal is on or within 10 trading days after its last evening.
+- **Said openly:** the two pressure signals were picked after October 2025 and January 2026 had been looked at. Their limits come from earlier evenings, but there is no exam behind them. In 2014 to 2023 the pressure stage warned of none of 22 breaks (those came from import rules, tax changes and spring 2020).
+- **On pressure evenings the premium call carries a warning** ("the premium can rise first"): 71% right against 96% on calm evenings.
+- **Another fund (F60):** as in D-068. In silver the line says that it has not paid reliably.
+- Live proof starts with the data of 23 December 2026. First judgement after 20 calls in at least 5 events, and after 5 spells of the alarm. Until then: counts only.
+- Rejected: an alarm on the gap alone (since 2024 one warning, one day ahead, 12 false alarms); alarms fitted with more signals (no better on 2014 to 2023); COMEX and MCX futures against spot, flows into US silver funds and fund-of-funds stops as signals for October 2025 (they moved together with the premium or after it).
+- Money (G3) is measured with the day's average traded price, not the close.
