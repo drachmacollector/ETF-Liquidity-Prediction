@@ -1,20 +1,20 @@
 # ETF Arbitrage-Stress Early Warning System
 
-A research prototype for **commodity ETFs**: US gold, silver, oil, gas and broad-commodity ETFs, and every Indian gold and silver ETF, with Mirae Asset's products highlighted. Every trading day it answers five questions:
+A research prototype for **gold and silver ETFs in India**, with Mirae Asset's GOLDETF and SILVERAG first and US commodity ETFs as background. Every evening it answers:
 
-1. **Where is the gap?** A *gap waterfall* breaks the ETF's price into the links of its price chain: the London/New York price, the rupee, import duty, the domestic premium, futures vs spot, NAV, and the ETF's own premium. It also explains why Indian prices moved differently from global ones.
-2. **Is today's premium or discount sustainable?** The probability that an elevated gap closes within 1, 3 or 5 trading days, and by how much.
-3. **Is the spot–futures basis out of line?** Fair value from cost of carry, mispricing, implied financing rate vs T-bill/MIBOR.
-4. **Is the arbitrage mechanism about to break?** The probability that a large, persistent price–NAV dislocation starts within 1, 3 or 5 days, with the strained mechanism and the closest past incident.
-5. **What can be done, and what is it worth?** Explicit internal signals (e.g. "Premium rich: sell/hedge candidate", "Switch to a cheaper same-metal ETF") with their out-of-sample, cost-adjusted track record.
+1. **How dear is each ETF, and how much of that should go** within 1, 3 and 5 trading days?
+2. **Is the whole market about to break away?** Market alarm for gold and silver, and a risk screen for each fund.
+3. **What did premiums cost buyers, in rupees**, and which fund costs least tonight?
+4. **Why did the Indian price move differently from the world?** World price, rupee, import duty, price in India, NAV, ETF premium: the parts add up exactly.
+5. **Should a gold fund hold metal or the MCX future?**
 
-Models are interpretable first (points-based scorecards with reasons). Stronger models are used only where they clearly win. Everything is validated once on held-out data: US from 2020, India from 2024.
+Every signal shows its reasons, its record, a past case and its risk. The forecasts are points cards that can be added up by hand. Their rules were frozen before the test years (US from 2020, India from 2024) were opened; the market alarm and "buy another gold ETF" were found later and must prove themselves in the live log. What did not work is told as plainly as what did.
 
 > Model estimate for internal research. Not investment advice.
 
 ## Status
 
-The foundations (P00–P11) are built and verified: data for 38 US and 68 Indian ETFs, a point-in-time store, the pricing layer, labels, 93 features, and an evaluation harness with baselines. On 17 Dec 2026 the plan was revised after a review with Mirae Asset ([summary](docs/stakeholder/Meeting_2026-12-16_Summary.md)). Next is P12 (new futures, spot, rates and cost data). See [`records/STATUS.md`](records/STATUS.md).
+Built and checked (P00 to P22, December 2026). Every evening a Windows task downloads the day's data, writes the signals into a log before the outcome is known, and makes a one-page brief, a dashboard and a scorecard. What was asked, what came out, every source and every failure: [final report](reports/final/Technical_Report.md), [two-page summary](reports/final/Summary_2page.pdf). Where things stand today: [`records/STATUS.md`](records/STATUS.md).
 
 ## Where to start
 
@@ -23,7 +23,10 @@ The foundations (P00–P11) are built and verified: data for 38 US and 68 Indian
 | See what Mirae asked for and how each ask is delivered | [`docs/stakeholder/`](docs/stakeholder/) |
 | Understand the problem, the evidence and the approach | [`docs/research/ETF_Stress_Research_Document.md`](docs/research/ETF_Stress_Research_Document.md) (v2.0) |
 | Know the exact definitions, architecture and conventions | [`docs/technical/00_System_Specification.md`](docs/technical/00_System_Specification.md) (v2.0) |
-| Build the next phase | [`docs/technical/phases/`](docs/technical/phases/) (P12 → P22) |
+| Read the brief and use the dashboard | [`docs/operations/USER_GUIDE.md`](docs/operations/USER_GUIDE.md) |
+| Run, repair and keep it going | [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md) |
+| Go on with the project later | [`records/PROJECT_STATE.md`](records/PROJECT_STATE.md) |
+| See how each phase was planned | [`docs/technical/phases/`](docs/technical/phases/) (P00 → P22) |
 | See what has actually been done | [`records/`](records/) |
 | Do something only you can do (downloads, reviews, sign-offs) | [`docs/manual/MI-00_Index.md`](docs/manual/MI-00_Index.md) |
 | Run a Claude Code session on this repo | [`CLAUDE.md`](CLAUDE.md) |

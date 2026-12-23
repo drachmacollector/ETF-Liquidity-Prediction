@@ -47,3 +47,13 @@ Status: `OPEN` · `RESOLVED` (answered with evidence) · `DEFAULTED` (default ad
 | OQ-39 | Should an Indian ETF close at the band limit that is also the day's low/high count as `confirmed_locked` (no circuit indicator in bhavcopy)? On 1 Feb 2026, 14 of 16 silver ETFs closed exactly at the verified lower limit but are `near_band` under Spec §4.11 because they traded higher earlier | P14 | OPEN | Affects only a few India-lockbox rows; decide (logged) before P16 freezes Part A v2 | 2026-12-17 |
 | OQ-40 | H-SIMPLE is measured "As H-TRADE", but H-TRADE changed in P17. Does H-SIMPLE keep the P16 costs (1 kg contract, no interest) or take those of B3? | P18, before MI-11 | RESOLVED | Proposal: report both, judge by the B3 costs, as H-SELECT does. Approved: terms of B3 (D-060), frozen in D-P18-PREREG-EXPL | 2026-12-23 |
 | OQ-41 | Should the daily run move from the user's laptop to the cloud (GitHub's computers)? | after P22 | RESOLVED (yes, after the project is finished) | User, D-077. Still to be tested then, first of all: do NSE, AMFI, IBJA, RBI and the others answer a computer of GitHub? Steps in `docs/operations/CLOUD_MOVE.md` | 2026-12-23 |
+
+## State at the end of P22 (2026-12-23)
+
+| Questions | State |
+|---|---|
+| OQ-22, OQ-32, OQ-33, OQ-34 | Only Mirae can answer them, after the second presentation (D-043, MI-14): useful lead time and number of alerts, short selling of ETFs, cost and time of creating units, wording |
+| OQ-05, OQ-10, OQ-11, OQ-12, OQ-17, OQ-18, OQ-21, OQ-24, OQ-25, OQ-28, OQ-39 | Not answered; no figure of the final report depends on them. The defaults written beside each stay in force |
+| OQ-19 | Answered in P07: 37 splits confirmed (I-004) |
+| OQ-26 | Not needed any more: the rupees of P20 replaced this measure (D-070, D-076) |
+| OQ-37 | Answered as far as we use it: tax is left out of every result, and the switch is a candidate only for those who pay little or none (D-073) |

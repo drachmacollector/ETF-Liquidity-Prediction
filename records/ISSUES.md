@@ -4,17 +4,19 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 
 ## Open
 
-### I-001 — USCF NAV download has no shares outstanding [OPEN]
+### I-001 — USCF NAV download has no shares outstanding [ACCEPTED 2026-12-23]
 - Found: 2026-11-17 · Phase: P01 · Severity: medium
 - Symptom: USCF's "Download Historical NAV Performance" CSV contains only Date and NAV.
 - Impact: Creation-activity features (F2) are missing for USO and UNG, the anchor capacity incidents (2009, 2020). Capacity headroom (F3, from SEC filings) is unaffected.
 - Options: shares outstanding from 10-Q/10-K (quarterly, too coarse); CRSP (MI-06); accept missing-aware features for these funds and state it. Decide in P04/P10.
 - Update 2026-11-17 (P02): CRSP not available (D-011). Remaining options: P04 tries the USCF page data feed automatically (D-010) for daily shares; otherwise missing-aware features. GREK's Global X file also lacks shares outstanding.
+- End of the project (P22): The sign "new units" stays missing for these funds; no card uses it, and the US is background only (D-075).
 
-### I-002 — Tiingo free-tier rate limit (~50 requests/hour) [OPEN]
+### I-002 — Tiingo free-tier rate limit (~50 requests/hour) [RESOLVED 2026-12-23]
 - Found: 2026-11-17 · Phase: P01 · Severity: low
 - Symptom: HTTP 429 for DIA, IVV, IWM, QQQ and VOO metadata during probing.
 - Plan: P04 paces Tiingo at ≤ 45 requests/hour (`sources.us_prices.tiingo_requests_per_hour`); yfinance fallback exists for all five.
+- End of the project (P22): Downloads are paced; the daily run stays far below the limit.
 
 ### I-003 — Nippon "BeES" ETFs have NAV history only from 2016-11-07 under current AMFI codes [RESOLVED 2026-12-22]
 - Found: 2026-11-17 · Phase: P01 · Severity: low
@@ -25,27 +27,31 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Update 2026-12-18: predecessor AMFI codes found in AMFI's daily NAV history report (GOLDBEES 105085 → 115744 → 140088; IDBI Gold 115939 → LIC MF 151961; the other BeES likewise). `reference/amfi_code_history.csv` and `esw ingest-in-nav-history` join them (D-037). Closes when the laptop rebuild confirms the curated NAV coverage.
 - Resolved 2026-12-22: curated and priced on the laptop. GOLDBEES premium from 2007-03-19, LIC/IDBI gold from 2011-11-17. Premium around each hand-over checked: gold funds and BANKBEES are continuous. NIFTYBEES (-49 bps), JUNIORBEES (-91 bps) and HNGSNGBEES (+200 bps) change level in Aug 2011, so those three old links stay `verified = n` (control and monitor funds only).
 
-### I-004 — Unit splits in Indian gold ETFs [OPEN]
+### I-004 — Unit splits in Indian gold ETFs [RESOLVED 2026-11-18]
 - Found: 2026-11-17 · Phase: P01 · Severity: medium
 - Symptom: e.g., Kotak Gold ETF NAV ≈ ₹1,657 (Jan 2010) vs low hundreds now.
 - Plan: P02 seeds corporate actions; P07 detects and reconciles (OQ-19).
+- End of the project (P22): P07 confirmed 37 splits with price and NAV dates; no candidate is left (`records/acceptance/P07_acceptance.md`).
 
-### I-005 — RSX, EGPT and ERUS NAV history unavailable from free sources [OPEN]
+### I-005 — RSX, EGPT and ERUS NAV history unavailable from free sources [ACCEPTED 2026-12-23]
 - Found: 2026-11-17 · Phase: P01 · Severity: medium
 - Impact: The Russia 2022 and Egypt 2011 incidents become catalogue-only (no model data) unless CRSP is available (MI-06). Prices exist on Tiingo.
 - Update 2026-11-17 (P02): MI-06 declined (no WRDS access, D-011). The three funds are `include = false` in `reference/instruments_us.csv`; incidents stay catalogue-only in P03.
+- End of the project (P22): No free source was found. The incidents stay in the catalogue without prices.
 
-### I-006 — Bhavcopy lists only traded securities: listing dates of thin ETFs are approximate [OPEN]
+### I-006 — Bhavcopy lists only traded securities: listing dates of thin ETFs are approximate [RESOLVED 2026-11-18]
 - Found: 2026-11-17 · Phase: P02 · Severity: low
 - Symptom: monthly samples miss ETFs with no trades on the sample day (e.g., ICICI's Sensex ETF appears first in Aug 2014 under SPICE although it listed in 2003). `listing_date` is the first appearance found by bisection, so for thin ETFs it can be late.
 - Plan: P05 scans every bhavcopy and replaces `listing_date` with the first appearance in the full history; the inception date (first NAV) is the fallback for NAV-clock coverage.
+- End of the project (P22): Listing dates come from the full set of daily files since P05 (first day in a file, or the first NAV).
 
-### I-007 — Few episode onsets in the 2010–2019 development test folds [OPEN]
+### I-007 — Few episode onsets in the 2010–2019 development test folds [ACCEPTED 2026-12-23]
 - Found: 2026-12-03 · Phase: P11 · Severity: medium
 - Symptom: 72 US development onsets pass the P09 gate, but most lie in 2006–2009 (2008 bond crisis), which are training-only years. The 2010–2019 test folds hold 91 positive rows (about 20 onsets with a scored pre-onset row).
 - Impact: development-period event metrics and model-vs-baseline comparisons have wide intervals; P12 tuning on PR-AUC is noisy. The lockbox (30 onsets) carries most of the evidence.
 - Options: accept and report (CIs and onset counts beside every metric; done in P11 and stated in pre-registration A2); widening the universe would need new data (P01/P04) and a logged decision before P11 freezes. Decision for the user at MI-11.
 - Update 2026-12-17 (v2.0): mitigated by the revised direction. The new headline targets (premium, basis and Layer-1 reversion; trade outcomes) have far higher base rates, India now has its own development period (D-028), and breakdown onset remains a secondary, rare-event module. Power is re-checked by the P14 gates.
+- End of the project (P22): Reported beside every result; the lasting breakdown of US funds missed its mark in P19 for the same reason.
 
 ### I-008 — Cross-sectional z features used peers' late NAV [RESOLVED 2026-12-03]
 
@@ -58,23 +64,26 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Symptom: the 16 Dec 2026 deck promised probabilities for 1, 3 and 5 days, WATCH 15% / HIGH 30% levels, "or creations suspended" in the breakdown label, NAV roll-forward for stale NAVs, and SIVR/PPLT/PALL/EGPT/ASHR/VOO in the universe. The build has H = 5 only, an onset base rate (0.11%) at which 15–30% probabilities essentially never occur, op events only as secondary labels, a gold-only post-strike adjustment, and those six ETFs excluded.
 - Resolution plan: every item is mapped in `docs/stakeholder/Pitch_Deck_Summary.md` §2 and `Requirements_Traceability.md` (P01–P08) to a phase and acceptance criterion; P22 audits them. Closed when P22 AC-22.4 passes.
 
-### I-010 — Indian 2024+ data were partly examined before the India lockbox was defined [OPEN]
+### I-010 — Indian 2024+ data were partly examined before the India lockbox was defined [RESOLVED 2026-12-23]
 - Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
 - Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
 - Update 2026-12-23 (P19): while building the replays, a helper printed the texts of `reference/incidents.csv`, among them the listed Indian incidents after June 2025 with their peak sizes (Oct 2025, Nov 2025, Feb 2026). No price, forecast or result of those months was shown.
 - Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Reported in P19: verdicts are shown with and without October 2025 and February 2026.
+- End of the project (P22): Disclosed in the pre-registration (A8, N5), in the exam report and in section 3 of the final report.
 
-### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN, narrowed 2026-12-22]
+### I-011 — Bid-ask spreads of Indian ETFs are not measured [ACCEPTED 2026-12-23]
 - Found: 2026-12-22 · Phase: P12 · Severity: high
 - Symptom: the only spread estimate comes from daily open/high/low/close (EDGE). It gives about 50 bps for SLV and 294 bps for GOLDBEES in 2021, which is far too high for busy funds.
 - Impact: early after-cost studies change sign between the 5 bps floor and this estimate, so whether the trades earn money cannot be settled from the data in hand.
 - Update 2026-12-22: measured for Rs 1 lakh orders from NSE's monthly impact-cost files (41 months, 2010-2023; `esw.trading.spread`, walk-forward error about 18%). Still open: larger orders (extrapolated), days with a large premium (the published figure is a six-month average), and months with no file (Jun 2016 to Feb 2019, Jul 2021 to Apr 2023).
 - Options to narrow it further, none needed for P12: record live order books through a free broker API the user opens; NSE historical order data (paid).
+- End of the project (P22): Stated as a limit in summary, report and dashboard: costs of large orders are not tested. Only a broker's order book or Mirae's own data can narrow it further.
 
-### I-012 — Label build and rebuild times [OPEN]
+### I-012 — Label build and rebuild times [ACCEPTED 2026-12-23]
 - Found: 2026-12-22 · Severity: low
 - `esw build labels` took 52 minutes; the 27 variants now run in 6 processes. The primary labels and the feature build still run in one process.
 - Update 2026-12-22 (P15): the feature build takes about a minute for both markets (peer features rewritten, same results). The 27 label variants remain the slow part (27 minutes on a busy machine); from now on a variant is only recomputed when its rows, parameters or code change.
+- End of the project (P22): The primary labels take under half a minute, all 27 variants about half an hour; a variant is only computed again when its data or code change.
 
 ### I-013 — MCX spot in the live store is inferred after 17 Nov 2026 [RESOLVED 2026-12-22]
 - Found: 2026-12-22 · Phase: P13 · Severity: low
@@ -88,17 +97,19 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Fix: all six in `esw.explain`; tests at the end of `tests/unit/test_explain.py`. Runs `20261223-061538_explain_dev` and `20261223-062059_explain_dev` hold the errors: do not use them.
 - Lesson: a value averaged over days *around* an event is known only when the last of those days is over. Check this in P19 to P21 too.
 
-### I-015 — US breakdown warnings carry almost no information [OPEN]
+### I-015 — US breakdown warnings carry almost no information [RESOLVED 2026-12-23]
 - Found: 2026-12-23 · Phase: P18 · Severity: medium
 - A breakdown followed within 5 days on 0.8% of HIGH days in US funds, against 17% in India (F42). The levels are frozen and stay as they are.
 - Update P19: on 2020 to 2026 a breakdown followed on 6.7% of HIGH days, but 24 of 29 breakdowns lie between February and July 2020 (F51). The plan for P21 stays.
 - To do in P21: show US warnings as background, not as signals. In P19: report US and India separately, as Part A already asks.
+- End of the project (P22): Done in P21: US as one background page without warnings.
 
-### I-016 — Cause tags are no better than luck [OPEN]
+### I-016 — Cause tags are no better than luck [RESOLVED 2026-12-23]
 - Found: 2026-12-23 · Phase: P18 · Severity: low
 - 5 of 10 incidents, against 4 of 10 by always naming the same cause (F41, D-058). Not tuned afterwards, because ten incidents would only teach the rule those ten.
 - Update P19: 3 of 8 on the held-out years, still luck.
 - To do in P21: word it as a hint ("likely cause"), never as a finding.
+- End of the project (P22): Done in P21: cause tags are not shown anywhere (4 of 11 right on all incidents of the test years).
 
 ### I-017 — The code could not open India only to June 2025 [RESOLVED 2026-12-23]
 - Found: 2026-12-23 while recording MI-11 · Phase: P19 · Severity: **high**
@@ -195,6 +206,6 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Found: 2026-12-23 when the user made the project private (D-077) · Severity: medium (one untrue sentence for Mirae, one dead phone check).
 - Changed: Track record page ("sent to GitHub, which notes the time of arrival itself"), phone guide, records. Data sources on GitHub that the code reads belong to others and stay public; the daily run does not read this project's own links.
 
-## Resolved
+## State at the end of P22
 
-I-003 and I-008 are resolved and kept above in order.
+Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). All others are resolved or accepted, each with its reason.

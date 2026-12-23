@@ -1,6 +1,6 @@
 # Documentation Index — ETF Arbitrage-Stress Early Warning System
 
-**Documentation set version:** 2.0 · **As-of:** 17 December 2026 · **Status:** active, single source of truth (revised direction after the Mirae Asset review, D-027–D-034)
+**Documentation set version:** 2.1 · **As-of:** 23 December 2026 · **Status:** active, single source of truth (revised direction after the Mirae Asset review, D-027–D-034)
 
 ## 1. Reading order
 
@@ -13,12 +13,13 @@
 | 3b | [Findings](../records/FINDINGS.md) | The story so far in plain language: results, data found, lessons, presentation points | Everyone, first for new sessions |
 | 4 | [Documentation, Logging and Phase-Gate Protocol](process/Documentation_Logging_and_Phase_Gates.md) (PR-01) | How progress, decisions, issues, runs and verification are recorded; walkthrough standard; session ritual | Builders, orchestrator |
 | 5 | [Manual interventions](manual/MI-00_Index.md) | Step-by-step guides for everything the user must do | The user |
-| 5b | [Runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
+| 5a | [Final report](../reports/final/Technical_Report.md), [two-page summary](../reports/final/Summary_2page.pdf), [model card](../reports/final/model_card.md), [data card](../reports/final/data_card.md) | What came out: every claim with source and limits | Everyone at Mirae |
+| 5b | [User guide](operations/USER_GUIDE.md), [runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
 | — | [Source proposals](source/) | The two PDFs that define the revised direction | Context |
 
 ## 2. Phase documents
 
-P00–P11 (v1.2 plan) are VERIFIED and reused. P12–P22 are the v2.0 plan (D-031); the old P12–P17 are in [`archive/v2_breakdown_only_phases/`](../archive/v2_breakdown_only_phases/).
+P00–P11 (v1.2 plan) were reused. P12–P22 are the v2.0 plan (D-031), all built; the old P12–P17 are in [`archive/v2_breakdown_only_phases/`](../archive/v2_breakdown_only_phases/).
 
 | Phase | Document | Depends on |
 |---|---|---|
@@ -66,4 +67,5 @@ Logged decision amending a section → frozen pre-registration → System Specif
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-17 | First full documentation set for the revised direction; v0/v1 material archived |
+| 2.1 | 2026-12-23 | End of P22: final report, user guide, cards and project state added |
 | 2.0 | 2026-12-17 | Commodity-first revision after the Mirae Asset review: stakeholder documents, Research Document v2.0, System Specification v2.0, phases P12–P22 (old P12–P17 archived), MI-13, MI-14, process rules (D-027–D-034) |

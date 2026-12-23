@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Needed by phase | P21 (brief, signal sheet and routing wording); P22 (final report, summary and management deck sign-off) |
+| Needed by phase | P21 (brief, signal sheet and routing wording, done); P22 (final report and summary sign-off) |
 | Required or optional | Review: required. Hosting: optional |
 | Estimated user time | 45–90 minutes (review); 20 minutes (hosting) |
 
@@ -27,9 +27,11 @@ Hosting makes the dashboard viewable by link. It requires the repository on GitH
 
 ## Part C — Final report and summary sign-off (P22)
 
-1. Read `reports/final/Summary_2page.md` and the management deck, and skim `reports/final/Technical_Report.md`.
-2. Check that the summary's claims match the report, that negative results are stated plainly, and that the tone suits the Mirae Asset audience.
-3. Reply "Final report approved" or list edits.
+The management deck is not part of this any more: it is made when the second presentation comes near (D-078).
+
+1. Open `reports/final/Summary_2page.pdf` (2 pages) and read it. Would you say every sentence in it to Mirae yourself?
+2. Skim `reports/final/Technical_Report.pdf` (14 pages): section 2 (claims, sources, limits), section 3 (what was fixed when), section 8 (what did not work).
+3. Reply "Report approved" or say what to change. Both can be made again at any time, also after later changes: `esw report final`.
 
 ## What the agent does next
 

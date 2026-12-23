@@ -23,7 +23,7 @@ What must be delivered (sources: `docs/stakeholder/`, transcript 23:00 to 46:00,
 | G4 | "Globally gold fell 50%, in India 38%, people don't understand" (33:12, 34:07) | **Price-chain explainer:** world price, rupee, duty, India premium, NAV, ETF gap; adds up exactly |
 | G5 | Spot against futures (32:36, 34:44) | **Metal or future?** daily signal and mispricing monitor |
 | G6 | How did you get there? (25:15, 36:49) | Points cards, reasons, record, past case with every signal |
-| G7 | Fit for senior management (41:04) | One dashboard or brief and a short deck, numbers first |
+| G7 | Fit for senior management (41:04) | One dashboard or brief, numbers first; the short deck later, **only when the user asks** (D-078) |
 
 How to work towards it:
 - **Lead with what works.** Judge the system by all of G1 to G7, not only by trades after costs. A finding that fails as a trade can be worth a lot as a warning, a price call or an explanation.

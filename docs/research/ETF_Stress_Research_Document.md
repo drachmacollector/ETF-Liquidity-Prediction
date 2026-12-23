@@ -436,7 +436,7 @@ This section is the factual basis for the incident catalogue (built in phase P03
 - Mirae Asset Investment Managers (India) runs a broad ETF range, including gold (`GOLDETF`), silver (`SILVERAG`, formerly `SILVRETF`, ISIN INF769K01KG6), international ETFs (NYSE FANG+ `MAFANG`, S&P 500 Top 50, Hang Seng TECH) and many domestic equity ETFs, plus fund-of-funds that invest in its ETFs (Silver ETF FoF launched March 2026; Gold ETF FoF). [V/R via v1 research]
 - Two of the incident types in §5 hit Mirae's products directly: the October 2025 silver premium (I4) and the structural premium on its international ETFs (I3), about which it has issued investor cautions. [R]
 - Gold and silver ETFs were reported as 54% of all Indian ETF flows in February 2026, which makes them a mass-retail, distributor-facing product. [R]
-- The brief was prepared for Umesh Daila of the Mirae Asset ETF team, who raised the point about NAV construction that §4 now verifies. [Source: the brief]
+- The brief was prepared for a member of the Mirae Asset ETF team, who raised the point about NAV construction that §4 now verifies. [Source: the brief]
 
 ### 7.2 Who acts, and on what
 

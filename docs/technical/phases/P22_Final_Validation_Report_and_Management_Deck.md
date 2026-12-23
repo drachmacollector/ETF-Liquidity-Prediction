@@ -10,6 +10,8 @@
 | Canonical references | All documents; archived P17 (reproducibility, traceability, consistency audits reused); [Requirements traceability](../../stakeholder/Requirements_Traceability.md) |
 | Requirements served | R03, R11, R17, B04; audits every requirement |
 
+> **Scope changed on 23 December 2026 by the user (D-078).** No management deck, no speaker notes, no presentation material now: the second presentation is weeks to months away and the project may still change. The deck is postponed, not dropped; it is made when the user asks. AC-22.3 is judged on the two-page summary and the report. How summary and report are made: D-079. The trading backtests named below were replaced by the value study of P20 (D-068, D-070).
+
 ## 1. Purpose
 
 Prove the project is complete, correct, reproducible and honestly reported, and package it for its audiences: the Mirae ETF product, sales and risk teams (two-page summary), Mirae senior management (a short deck with the action statement and the evidence), technical reviewers (full report), and future maintainers (project state).

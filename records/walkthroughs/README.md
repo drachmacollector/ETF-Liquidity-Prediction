@@ -4,4 +4,4 @@ One file per phase, `PXX_walkthrough.md`, written from [`docs/process/templates/
 
 A walkthrough records what **actually** happened: what was completed, decisions, deviations from the plan, findings, issues, unresolved problems, the exact current state, how to reproduce, and the handoff to the next phase. A fresh agent should be able to continue the project from the latest walkthrough plus `records/STATUS.md` without reading the code.
 
-_No walkthroughs yet: the build has not started._
+All phases P00 to P22 have one.

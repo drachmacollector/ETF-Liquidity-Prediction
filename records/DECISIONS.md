@@ -587,3 +587,15 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Daily run in the cloud: yes, but after P22.** Until then the Windows task does it. Everything needed is in `docs/operations/CLOUD_MOVE.md` (MI-16): files measured, steps, draft of the workflow, GitHub's rules, way back. The first step then is to test whether NSE and the other sources answer a computer of GitHub. No data are uploaded before.
 - **Times** are written with AM and PM wherever a person reads them (dashboard, brief, guides, notification, log protocol, chat). Columns for machines (`logged_at_utc`) and older records stay as they are.
 - Rejected for now: making the switch at once; adding Mirae's people to the private project (they could download data that are free for research only).
+
+### D-078 — No deck, no speaker notes, no presentation now
+- Date: 2026-12-23 · Phase: P22 · **Decided by: user** ("no decks or speaker notes or presentations to be made right now ... there's no point in making it now as there are many weeks possibly months before we present the project. remove them. Just verify and validate and do the other finishing steps that are listed for this phase").
+- A deck of 13 slides and speaker notes had been drafted in this chat. Both were removed before anything was committed, with their templates and pictures. Nothing of them is left in the project.
+- **What P22 is now:** checks (clean copy, figures by an independent reviewer, documents against code, requirements), two-page summary, final report, user guide, model and data card, records, sign-off. AC-22.3 without the deck; B04 and the deck part of R11 are postponed, not dropped.
+- **When the presentation comes near:** the user asks for the deck in a new chat. The figures are ready in `src/esw/final/ledger.py`, each with its file and place; the pictures of the dashboard come from `src/esw/final/pictures.py`. The points to make and the questions to expect are in `records/FINDINGS.md` section 5.
+
+### D-079 — How summary and report are made (P22)
+- Date: 2026-12-23 · Phase: P22 · Decided by: agent on the user's standing permission (D-066, D-070).
+- **One list of figures** (`esw.final.ledger`): each with printed text, exact value, file and place. The texts are templates that ask for a figure by its name. A number that is neither in the list nor a date, a unit or a code name stops the build. `reports/final/traceability.csv` says where each figure stands. `esw report final` makes everything again, also after later changes of the project (25 seconds with pictures).
+- **Pictures** of the dashboard and PDF files are made by the Chrome or Edge of the computer through a small Node script (`scripts/page_shots.mjs`): no new Python package, the Playwright plugin stays off.
+- Rejected: figures typed into the text and checked by a sample of 20 only (finds one wrong number in many); publishing the report as a web page (the user sends files, D-077).
