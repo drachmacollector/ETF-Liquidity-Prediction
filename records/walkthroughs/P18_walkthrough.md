@@ -15,7 +15,7 @@
 | T18.2 Cause tags, past cases | Done, rule changed | Rare evidence in place of card points (D-058); closest past day, trade, contract or incident |
 | T18.3 Price-chain texts | Done | 45,004 Indian fund-days; the parts of the weekly move add up |
 | T18.4 Check on development years | Done | `reports/explain/explain_dev_report_v2.md` |
-| T18.5 Freeze and MI-11 | Draft | `config/pre_registration_appendix_draft.md`, `records/acceptance/MI-11_lockbox_request.md`; waiting for the user |
+| T18.5 Freeze and MI-11 | Done | Frozen (D-P18-PREREG-EXPL); request: `records/acceptance/MI-11_lockbox_request.md` |
 
 ## 2. Findings
 
@@ -31,7 +31,7 @@ F40 to F44 in `records/FINDINGS.md`. Tags agree with 5 of 10 incidents (4 by alw
 
 ## 4. Decisions
 
-D-058 and D-059 made; D-060 (H-SIMPLE) and D-061 (two parts) proposed.
+D-058 to D-061 and D-P18-PREREG-EXPL.
 
 ## 5. Deviations and limits
 
@@ -57,8 +57,8 @@ R05, R12, R14 (explanations), P08.
 
 ## 8. How to reproduce
 
-`esw explain dev` (about 7 minutes; `--reuse-points` about 2), `esw prereg-expl` (draft).
+`esw explain dev` (about 7 minutes; `--reuse-points` about 2), `esw prereg-expl`.
 
 ## 9. Handoff
 
-After the user's answers: freeze with `esw prereg-expl --approval "..."`, record the hash, then MI-11. P19 waits for MI-11; P21 can start on development data.
+P19 waits for MI-11; P21 can start on development data.

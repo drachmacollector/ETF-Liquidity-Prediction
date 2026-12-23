@@ -14,14 +14,14 @@ We built everything on older years (US to 2019, India to 2023). The later years 
 | **H-TRADE** (main) | You hold a gold or silver ETF that is 2% dear: does changing to the future for 20 days pay? | Rs 730 on Rs 1 lakh per trade, 71 trades; Rs 180 on the 23 trades from 2021 | Open, few trades |
 | **H-REV** (main) | Do we know better than a simple table which gaps will close? | Yes up to 2020, a little from 2021 | Open |
 | **H-FUND** | Does a gold fund save money by the daily rule "metal or future"? | 2.2% a year from 2015, 1.5% from 2021. Careful figures: 1.8% and 1.0%. On Rs 500 crore, 1.0% is about Rs 5 crore a year | Our best lead |
-| **H-SIMPLE** | Does trading every 2% gap pay, without choosing? | On the terms we propose: Rs 180 on Rs 1 lakh per trade, not clear of zero. On the old terms: Rs 430, clear of zero | We expect it to fail |
+| **H-SIMPLE** | Does trading every 2% gap pay, without choosing? | Rs 180 on Rs 1 lakh per trade, not clear of zero. On the old terms: Rs 430, clear of zero | We expect it to fail |
 | **H-SELECT** | Does our rule choose better trades than "every 2% gap"? | Rs 730 against Rs 180 | Open |
 | **H-EXPL** | Do our cause tags match the incident list? | 5 of 10, about luck | We expect it to fail |
 | H-DPREM, H-BRK, H-WHERE, H-L1, H-BASIS | Size of the change, breakdown warnings, where it works, two side questions | See `config/pre_registration.md`, A6 | Mixed; H-WHERE should fail |
 
 Every result will be reported, good or bad.
 
-## 3. One step or two?
+## 3. One step or two? (decided: two)
 
 India has 34 locked months. You can open them all at once or in two parts: January 2024 to June 2025 first, July 2025 to November 2026 later.
 
@@ -45,16 +45,17 @@ The US years are opened once. No money rule depends on them.
 
 | Item | Value |
 |---|---|
-| Part A and B | Frozen, `3f6ba5581f1b…` (D-P17-PREREG-B) |
-| Appendix P18, terms of H-SIMPLE, opening | Draft: `config/pre_registration_appendix_draft.md`; frozen after your answer |
-| Final hash | Added here after the freeze |
+| Everything (Part A, Part B, appendix P18) | Frozen on 23 Dec 2026 (D-P18-PREREG-EXPL) |
+| "Trade every 2% gap" | Same terms as the main trade (D-060) |
+| India | Two parts (D-061) |
+| Final hash | `135bb4c8a7b3b2852f6737b5cf579736879056de9ef5d2283757d509aabb99aa` |
 
 ## 6. How to sign
 
-First answer the two open questions (terms of H-SIMPLE, one step or two). Then we freeze the text, put the final number here, and you reply:
+If you agree, reply with this line:
 
 ```
-MI-11: I have read the pre-registration (hash <first 12 characters>) and authorise opening the held-out years: US, and India <part 1 / all>.
+MI-11: I have read the pre-registration (hash 135bb4c8a7b3) and authorise opening the held-out years: US, and India part 1 (January 2024 to June 2025).
 ```
 
 There is no hurry. Part of the work that follows (daily brief and dashboard, P21) can start without the sign-off.

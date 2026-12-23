@@ -450,12 +450,25 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - For the gap forecast, the dear-ETF trade and the gold rule, the closest past case is an earlier day, trade or contract with a known outcome, not a catalogue incident: it answers "what happened last time?". Warnings keep the closest incident.
 - Reversible: yes
 
-### D-060 — Terms of H-SIMPLE (OQ-40) (PROPOSED, waiting for the user)
-- Date: 2026-12-23 · Phase: P18
-- Proposal: same terms as the main trade (B3): small contracts, interest on the sale money, 20 trading days, both sides, no limit on the trade cost. The P16 terms are shown beside it. Development: +18 bps at Rs 1 lakh (-51 to 74) against +43 (10 to 75) on the old terms.
+### D-060 — Terms of H-SIMPLE (OQ-40) (APPROVED)
+- Date: 2026-12-23 · Phase: P18 · **Decided by: user** ("yes looks good. go ahead with it.")
+- Same terms as the main trade (B3): small contracts, interest on the sale money, 20 trading days, both sides, no limit on the trade cost. The P16 terms are shown beside it. Development: +18 bps at Rs 1 lakh (-51 to 74) against +43 (10 to 75) on the old terms.
 - Why: the comparison with our rule is fair only on equal terms. It makes this test harder to pass.
 
-### D-061 — Open the Indian held-out years in two parts (D-054) (PROPOSED, waiting for the user)
-- Date: 2026-12-23 · Phase: P18
-- Proposal: January 2024 to June 2025 first, July 2025 to 16 November 2026 later, on the user's written go-ahead. The frozen rules are judged on all months in any case. A rule changed after part 1 is judged on part 2 alone.
+### D-061 — Open the Indian held-out years in two parts (D-054) (APPROVED)
+- Date: 2026-12-23 · Phase: P18 · Decided by: agent; the user left the choice to the agent
+- Why two: a failed rule can then be improved and still be tested on unseen months. The frozen rules lose nothing, they are judged on all months in any case. Trying both ways is impossible: opening everything at once leaves nothing unseen.
+- Rejected: one step. Faster, but after a failure only new live data could test a better rule.
+- January 2024 to June 2025 first, July 2025 to 16 November 2026 later, on the user's written go-ahead. The frozen rules are judged on all months in any case. A rule changed after part 1 is judged on part 2 alone.
 - Chance to confirm a true 2% a year for the gold rule: about 70 of 100 with all months, about 1 in 3 with part 1 or part 2 alone (`notebooks/p18_exploration/two_part_odds.py`).
+
+### D-P18-PREREG-EXPL — Appendix P18 frozen; pre-registration complete (APPROVED)
+- Date: 2026-12-23 · Phase: P18 · **Decided by: user** in the project chat, after a plain-words explanation. This is not the sign-off MI-11: the held-out years stay closed.
+- File: `config/pre_registration.md`, written by `esw prereg-expl --two-parts --approval "..."`. The draft was removed; it stays in git history.
+- SHA-256: 135bb4c8a7b3b2852f6737b5cf579736879056de9ef5d2283757d509aabb99aa
+- Replaces the hash of D-P17-PREREG-B. New: the appendix (reasons, tags, closest cases, H-EXPL), the terms of H-SIMPLE (D-060), the opening in two parts (D-061, lines in A3 and A9). Part B is unchanged.
+- From here on the code listed in E5 changes only with a logged reason, a new hash and the user's approval. A test compares it with the frozen text.
+- Reversible: until MI-11
+
+### D-062 — Records are part of the work (user rule)
+- Date: 2026-12-23 · **Decided by: user**: status, decisions, issues and findings must be updated after every chat and phase, by every agent, "as that is the best way to transfer context". Written into `CLAUDE.md`, section "Recording work".

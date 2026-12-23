@@ -180,4 +180,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - OQ-40 worked out (D-060, F44); opening India in two parts proposed (D-061); MI-11 request written.
 - An independent review found six errors in the texts, among them a gold record that knew a result one or two days early; all fixed with a test each (I-014).
 - Evidence: run `20261223-063714_explain_dev`. Not to be used: `20261223-061538_explain_dev`, `20261223-062059_explain_dev` (before the fixes).
-- Waiting for the user: D-060, D-061, then the freeze and MI-11. P18 is IMPLEMENTED, not VERIFIED.
+- The user approved the freeze and left the choice of one or two steps to the agent: two (D-061). Appendix frozen, hash in D-P18-PREREG-EXPL. **P18 VERIFIED.** The user made record keeping a fixed rule (D-062, `CLAUDE.md`).
+- Tests: 489 unit, 205 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed).
+- Next: MI-11 from the user, then P19; without it P21 on development data.
