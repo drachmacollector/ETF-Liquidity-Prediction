@@ -10,6 +10,30 @@
 | Canonical references | System Specification v2.0 §4.19, §4.21, §9.2, §9.5–§9.6; Part A v2 (H-TRADE); Research Document §19–§20 |
 | Requirements served | R08, R09, R16, R17, B02, B05 |
 
+> **Scope changed on 23 December 2026 (D-068, D-070).** The trading backtests of T20.1 to T20.3 were computed with the held-out exam in P19 (`reports/evaluation/lockbox_report_v2.md`; F55 to F57) and did not pass after costs. P20 now answers what Mirae asked in the meeting: premium call (G1), market alarm (G2), rupees (G3), price chain (G4). The tasks and criteria that count are in section 1a; sections 1 to 6 are kept as the original plan.
+
+## 1a. Revised tasks and acceptance criteria
+
+| Task | Content | Code |
+|---|---|---|
+| T20.G1 | Premium call: cases, events, by size, fund (Mirae first), market state; against simple rules; repaired size forecast | `esw.value.premium_call` |
+| T20.G2 | Market alarm per metal: pressure and alarm stage, every time it was on, every break, false alarms, simple alarms beside it | `esw.value.market_alarm` |
+| T20.G3 | Rupees overpaid and given away at the day's average price, checked in later prices, per fund; another fund for buyer and holder; actions | `esw.value.overpaid` |
+| T20.G4 | Price chain for any two dates and any fund, with picture | `esw.value.price_chain` |
+| T20.LOG | The signals in the forward log (`esw monitors`) | `esw.value.live` |
+| T20.REV | Independent review of all of it, then one page and annex | `reports/value/` |
+
+| ID | Criterion |
+|---|---|
+| AC-20.1 | G1 from the frozen exam forecasts, counted in cases and events, per fund, with every wrong call listed and a simple rule beside it |
+| AC-20.2 | G2 with every spell and every break listed, false alarms counted, simple alarms beside it, and what was chosen after looking said openly |
+| AC-20.3 | G3 with average prices, checked in later prices, per fund; actions for buyer, holder and Mirae with their average result |
+| AC-20.4 | G4 adds up exactly for any fund and dates |
+| AC-20.5 | Signals logged daily before the outcome is known |
+| AC-20.6 | One page and annex; banned-word scan and disclaimer; independent review done and its must-fix points solved |
+
+Not done from the original plan: T20.5 (value of internal data), because the US card holds no signal on new units, so there is nothing to compare (P19 walkthrough §5). Capacity (T20.3) is answered for the trades in P16 and P19; for G3 the money traded is shown per fund.
+
 ## 1. Purpose
 
 Answer the Head of ETF Products' closing question with out-of-sample numbers: when the system said a premium (or a basis) was out of line and a contra position was available, **what did that position earn, on average, after every cost**, how often did it work, how much money could it absorb, and who benefits (the ETF holder, the would-be buyer, the AMC). This is the project's "action statement".
