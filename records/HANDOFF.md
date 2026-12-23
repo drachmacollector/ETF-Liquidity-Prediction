@@ -18,7 +18,7 @@ Goal of this chat: complete P18, so that every signal explains itself.
 
 What to know:
 - Results to plan with (F29 to F38): gold rule about 1.8% a year from 2015 and 1.0% from 2021; dear-ETF trade +76 bps at Rs 10 lakh on 21 trades, not proven; the forecasts beat simple methods clearly up to 2020 and a little from 2021.
-- The biggest open question is what trading really costs (F35). If I can get a broker's order book for the MCX gold spread in a contract-change week, or bullion dealer quotes, use them.
+- The biggest open question is what trading really costs (F35). I may collect screenshots of buy and sell prices (MI-15): look in data/manual_drop/trading_costs/.
 - Development data only: US to 2019, India to 2023, until I sign MI-11. Part B is frozen: rules, models, alert levels and the code listed in its section B6 do not change without a logged reason, a new hash and my approval.
 - Explain everything in plain words with rupee examples; no statistics terms in questions to me.
 - Run `esw monitors` at the start and commit outputs/forward_log. It now also logs the metal-or-future signal.

@@ -90,3 +90,7 @@ Rows with `verified = n` in `reference/cost_schedule.csv` (C1-C22, C25), `contra
 |---|---|---|
 | C1, C2 | Real brokerage per side: gold/silver ETFs (assumed 5 bps) and MCX futures (assumed 2 bps) | Public tariffs now; Mirae after the second presentation |
 | C3-C25 | Older exchange, SEBI and tax rates, stamp duty before July 2020, MCX margins, US fee assumptions. Each is worth well under 1 bp per trade except margins | Agent, as sources turn up |
+
+### MI-15 — Gold trading-cost screenshots (REQUESTED 2026-12-23; not blocking)
+
+Guide: `docs/manual/MI-15_Gold_Trading_Cost_Screenshots.md`. Files go to `data/manual_drop/trading_costs/`. Round 1 any day, round 2 from 28 Jan to 4 Feb 2027. Checked on 23 Dec 2026: the public pages of Rupeezy and Groww show no buy and sell prices without a login; Kite's depth screen is documented, but not whether MCX needs the commodity segment.

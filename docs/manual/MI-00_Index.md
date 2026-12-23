@@ -23,5 +23,6 @@ Most of the project runs autonomously. These are the steps that need **you**: cr
 | [MI-12](MI-12_Final_Review_and_Optional_Hosting.md) | Review the brief and signal wording and the final report and deck; optionally host the dashboard | P21/P22 | Review required; hosting optional | 45–90 min |
 | [MI-13](MI-13_Manual_Futures_and_Street_Spot_Downloads.md) | Download MCX futures history and/or IBJA rates by hand if automation cannot reach the full history | P12 | Conditional | 30–90 min |
 | [MI-14](MI-14_Mirae_Input_on_Trades_Costs_and_Signals.md) | Ask the Mirae team (Head of ETF Products, Quant Analyst) about feasible trades, costs, signal wording and alert budgets | Before the P16 freeze | Optional, recommended | 30–45 min conversation + notes |
+| [MI-15](MI-15_Gold_Trading_Cost_Screenshots.md) | Screenshots of the MCX gold buy and sell prices, and a bullion dealer's buy and sell price | P18, before MI-11 | Optional, recommended | 5 min per round |
 
 If the agent discovers a new manual step during the build, it writes a new guide from [`docs/process/templates/MANUAL_INTERVENTION_TEMPLATE.md`](../process/templates/MANUAL_INTERVENTION_TEMPLATE.md) and adds it here with the next free number.
