@@ -10,6 +10,8 @@
 | Canonical references | System Specification v2.0 §4.20–§4.21, §10; archived P16 (pipeline, monitors, tests reused) |
 | Requirements served | R05, R10, R11, R18, P08, B01, B03 |
 
+> **As built (D-075, 23 December 2026):** India only, Mirae's two funds on top; no US brief, no separate `forward_log.csv`, no replay page (every page can be shown for any evening since 2024). Results: [acceptance](../../../records/acceptance/P21_acceptance.md), [walkthrough](../../../records/walkthroughs/P21_walkthrough.md).
+
 ## 1. Purpose
 
 Deliver the system as Mirae's teams would use it each morning: a daily pipeline that scores every core ETF, a brief and a signal sheet, and a dashboard with a Mirae gold/silver page, a US commodity page, the pitched risk screen, the gap-waterfall explainer, the basis monitor and the signals with their track records; plus a forward log that proves, with commit timestamps, that signals preceded outcomes.

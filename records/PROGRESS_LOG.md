@@ -233,5 +233,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Open issues closed: I-018, I-020, I-023.
 - Two independent reviews. Figures: all core figures match, nine must-fix points (rupees on the metal bought D-076, stage changes in the log I-027, T-bill yield I-028, missing NAV, holidays, duty of 2018 I-029, records per metal). Reading: nine must-fix points (results on the first page, the crash evening, fund choice, overseas funds). All done.
 - Value figures rebuilt (run `20261223-122552_value`): overpaid 2,855 instead of 2,938 crore, given away 6,767 instead of 6,476; conclusions unchanged. Not to be quoted any more: `20261223-104112_value`, `20261223-114129_value`.
-- Tests: see the acceptance report. **P21 VERIFIED.** Next: P22 in a new chat.
+- The Windows task was started for real at 18:11: data, log check, brief, commit and push in 4 min 54 s.
+- Tests: 601 unit, 247 acceptance, 15 integration, the rebuild of the data store included (unchanged). **P21 VERIFIED.** Next: P22 in a new chat.
 

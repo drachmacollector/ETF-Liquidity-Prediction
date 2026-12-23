@@ -44,6 +44,7 @@ All commands start with `.venv\Scripts\python.exe -m esw`. Do not run the first 
 | "the brief was not made" | Error after the log was saved | Run `daily --no-update` and read the error |
 | The brief shows an older evening | Fewer than half of the funds have a NAV yet | Wait for the next run |
 | "price of <day>" beside a future | No MCX price for the evening | Nothing |
+| The dashboard shows an error after a change of the code | It still runs the old code | Close its window and start it again. New data need no restart |
 | The dashboard says the tables are missing | `data/desk/` is empty | `desk --base` |
 
 ## Once a year
