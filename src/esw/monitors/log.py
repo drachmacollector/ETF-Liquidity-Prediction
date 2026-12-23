@@ -31,7 +31,7 @@ LOG_COLUMNS = [
     "data_through", "decision_time_utc", "logged_at_utc", "backfilled", "revision", "git_commit", "disclaimer",
 ]  # fmt: skip
 MARKETS = {"US": ("XNYS", "America/New_York"), "IN": ("XNSE", "Asia/Kolkata")}
-EVERY_DAY = ("cheapest_fund", "metal_or_future")  # logged daily by design, not a firing
+EVERY_DAY = ("cheapest_fund", "metal_or_future", "market_alarm")  # logged daily by design, not a firing
 MIN_FUND_SHARE = 0.5  # a day is logged only when at least half of the market's usual funds have price and NAV
 
 
@@ -108,6 +108,16 @@ def _load(live: Settings) -> dict:
     }
 
 
+def _value_lines(live: Settings, base: Settings) -> tuple[pd.DataFrame | None, str]:
+    """The three signals of P20 (`esw.value.live`). A failure must not stop the other monitors, but it is reported."""
+    from esw.value.live import value_rows
+
+    try:
+        return value_rows(live, base), "ok"
+    except Exception as exc:  # noqa: BLE001
+        return None, f"NOT LOGGED, {type(exc).__name__}: {exc}"[:200]
+
+
 def _data_through(tab: dict, market: str, day: pd.Timestamp) -> str:
     """Last date, up to `day`, of each input the monitors of this market used."""
     p, b = tab["panel"], tab["basis"]
@@ -134,8 +144,8 @@ def rows_for(
     tab = tab or _load(live_settings(settings))
     panel = tab["panel"][tab["panel"]["group"].isin(ELEVATED_GROUPS)]
     trig = triggers(panel, tab["basis"], MonitorParams.from_settings(settings), tab["ticker"])
-    if tab.get("switch") is not None:
-        trig = pd.concat([trig, tab["switch"]], ignore_index=True)
+    more = [tab[k] for k in ("switch", "value") if tab.get(k) is not None and len(tab[k])]
+    trig = pd.concat([trig, *more], ignore_index=True)
     now, commit, out = pd.Timestamp.now(tz="UTC").floor("s"), git_commit(settings.root), []
     for market, dates in days.items():
         code, tz = MARKETS[market]
@@ -193,9 +203,14 @@ def _run(want, settings: Settings, rerun: bool, path: Path | None) -> dict:
         d = [x for x in d if want is None or x == want]
         incomplete[market] = [str(x.date()) for x in d if x not in full]
         days[market] = [x for x in d if x in full and (rerun or (market, f"{x:%Y-%m-%d}") not in done)]
+    value = "nothing to log"
+    if days["IN"]:
+        tab["value"], value = _value_lines(live_settings(settings), settings)
     rows = rows_for(days, settings, tab)
     n = append(path, rows) if len(rows) else 0
-    return {"days": {k: len(v) for k, v in days.items()}, "incomplete_days": incomplete, "lines_written": n}
+    return {
+        "days": {k: len(v) for k, v in days.items()}, "incomplete_days": incomplete, "lines_written": n, "value_signals": value,
+    }  # fmt: skip
 
 
 def run_monitors(

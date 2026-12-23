@@ -16,7 +16,7 @@ from esw.value.metals import KEY
 
 CALL_BPS = 100.0
 LAST, LEAST = 200, 50  # known cases used for the repair; below LEAST the card is used as it is
-SHARE_CAP = (0.0, 1.1)
+SHARE_CAP = (0.0, 1.0)  # at most all of it
 HORIZONS = (1, 3, 5)
 
 

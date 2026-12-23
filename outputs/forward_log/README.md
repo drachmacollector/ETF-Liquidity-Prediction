@@ -15,6 +15,9 @@
 | `peer_gap` | An Indian fund costs at least 50 bps more, against its NAV, than the cheapest liquid fund of the same metal |
 | `cheapest_fund` | Logged every day: the cheapest liquid gold and silver ETF to buy |
 | `metal_or_future` | Logged every day from the run of 23 December 2026 on, once the futures file of the day is out: should a gold fund hold metal or the MCX future? (`src/esw/trading/gold_switch.py`) |
+| `market_alarm` | Logged every day for gold and silver from the run of 23 December 2026 on: calm, PRESSURE (heavy ETF trading and metal dear in India) or ALARM (half of the funds at HIGH) (`src/esw/value/market_alarm.py`) |
+| `premium_call` | A gold or silver ETF is unusually dear, 1% or more: how much of it should be gone in 1, 3 and 5 trading days (`src/esw/value/premium_call.py`) |
+| `buy_other_fund` | A gold or silver ETF is 2% dearer than usual and another one at least 0.5% cheaper after costs: which one to take instead (`src/esw/value/overpaid.py`, D-068) |
 | `run_summary` | Logged every day: how many monitors fired. 0 means a quiet day, not a missing one |
 
 Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "Liquid" means at least Rs 10 lakh traded a day (20-day median). One bp is 0.01%. A scale unit is the robust day-to-day spread of the past year. Thresholds are in `MonitorParams` (`src/esw/monitors/rules.py`).

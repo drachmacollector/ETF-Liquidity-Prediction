@@ -888,5 +888,51 @@ def explain_dev_cmd(
     typer.echo(out)
 
 
+value_app = typer.Typer(no_args_is_help=True, help="What the system is worth to Mirae (P20).")
+app.add_typer(value_app, name="value")
+VALUE_RUNS = ("20261222-193050_models_dev", "20261223-092953_lockbox_in_all")
+
+
+@value_app.command("build")
+def value_build_cmd(
+    refit: bool = typer.Option(
+        True, "--refit/--no-refit", help="Fit the breakdown cards of all years again (about 20 s)."
+    ),
+) -> None:
+    """P20: premium call, market alarm, rupees overpaid and price chain: tables, pictures, one page and annex."""
+    from esw.value import report, study
+
+    settings = get_settings()
+    with RunContext(phase="P20", purpose="business value", slug="value", settings=settings) as r:
+        t = study.run(settings, [settings.path("runs") / n for n in VALUE_RUNS], refit)
+        out = report.write(t, settings, r.dir, r.run_id)
+        f = report.facts(t)
+        r.log_metrics(
+            {
+                k: f[k]
+                for k in ("calls", "events", "right", "overpaid", "given", "known", "alarm_money", "behind")
+            }
+            | {"alarm_false": int(f["ours"]["false"]), "same_as_exam": float(t["checks"]["value"].iloc[0])}
+        )
+    typer.echo(out)
+
+
+@value_app.command("chain")
+def value_chain_cmd(fund: str, start: str, end: str, picture: str = typer.Option("", "--picture")) -> None:
+    """Why did this ETF move differently from the world price between two dates? For example: GOLDBEES 2026-01-29 2026-10-30."""
+    from pathlib import Path
+
+    from esw.evaluation import held_out
+    from esw.value import price_chain as ch
+
+    c = ch.between(ch.load(held_out.settings_for("in_all", get_settings()), fund), start, end)
+    typer.echo(f"{fund}, {c['from']:%d %b %Y} to {c['to']:%d %b %Y}")
+    for n, v in c["points"].items():
+        typer.echo(f"{ch.NAMES[n].replace(chr(10), ' '):36s}{v:+8.2f}")
+    typer.echo(f"{'ETF price, %':36s}{c['etf']:+8.2f}")
+    if picture:
+        ch.picture(c, f"{fund}, {c['from']:%d %b %Y} to {c['to']:%d %b %Y}", Path(picture))
+
+
 if __name__ == "__main__":
     app()
