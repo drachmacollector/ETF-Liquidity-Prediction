@@ -66,7 +66,7 @@ def same_as_exam(chances: pd.DataFrame, runs: list[Path]) -> float:
 
 def calls(p: pd.DataFrame, runs: list[Path], days: pd.DatetimeIndex) -> pd.DataFrame:
     """Every unusual premium with its forecast, 1, 3 and 5 days."""
-    f = pc.read_forecasts(runs).merge(p[[*KEY, "metal", "fund", "mirae", "dev_bps", "prem_bps"]], on=KEY, how="left", validate="m:1")  # fmt: skip
+    f = pc.read_forecasts(runs).merge(p.loc[~p["nav_old"], [*KEY, "metal", "fund", "mirae", "dev_bps", "prem_bps"]], on=KEY, validate="m:1")  # fmt: skip
     return pc.forecast(pc.shares(f, f["dev_bps"]), days)
 
 
@@ -106,7 +106,7 @@ def _call_tables(
     t["call_range"] = pd.DataFrame([ci(b[:, j]) for j in range(3)], index=["came down", "fell by", "half gone"], columns=["low", "high"])  # fmt: skip
     # what a plain rule would have said: 1% dear is always a call, and the whole gap always goes
     q = ahead(p)
-    q = q[q["date"].ge(FIRST) & q["crore"].gt(0) & q["fell_5"].notna() & q["dev_bps"].notna()]
+    q = q[q["date"].ge(FIRST) & q["crore"].gt(0) & q["fell_5"].notna() & q["gap_bps"].notna()]
     rest = q["dev_bps"].ge(pc.CALL_BPS) & ~pd.MultiIndex.from_frame(q[KEY]).isin(
         pd.MultiIndex.from_frame(five[KEY])
     )
@@ -121,6 +121,16 @@ def _call_tables(
     cheap = x[x["dev_bps"].le(-pc.CALL_BPS) & x["date"].ge(FIRST) & x["horizon"].eq(5)]
     t["call_cheap"] = pd.DataFrame({"cheap by 1% or more": pc.summary(cheap.assign(event=event_id(cheap["date"], cheap["metal"], days)))}).T  # fmt: skip
     t["path"] = _path(p, five)
+    # the premium can fall because the ETF falls or because NAV rises
+    g = p.sort_values(KEY).groupby("instrument_id")
+    z = p.assign(
+        price=100 * (g["close"].shift(-5) / p["close"] - 1), nav5=100 * (g["nav"].shift(-5) / p["nav"] - 1)
+    )
+    z = five[KEY].merge(z[[*KEY, "price", "nav5"]], on=KEY)
+    t["call_price"] = pd.DataFrame([{"calls": len(z), "ETF price lower after 5 days": (z["price"] < 0).mean(), "ETF price, %": z["price"].mean(), "NAV, %": z["nav5"].mean()}])  # fmt: skip
+    share = five.assign(g=np.minimum(five["fell"], five["size"]))
+    t["call_spread"] = pd.DataFrame([{"evenings": five["date"].nunique(), "share in the three busiest months": five.groupby(five["date"].dt.to_period("M")).size().nlargest(3).sum() / len(five),
+                                      "fell by, at most the whole gap": share["g"].mean(), "within 0.5% of usual after 5 days": ((five["size"] - five["fell"]).abs() <= 50).mean(), "calls since April 2026": int(five["date"].ge("2026-04-01").sum())}])  # fmt: skip
     return t
 
 
@@ -151,8 +161,8 @@ def _alarm_tables(d: pd.DataFrame, p: pd.DataFrame) -> dict:
             r = ma.score(d, d["busy_place"].ge(a) & d["india_place"].ge(b), FIRST, LAST)
             rows.append({"heavy trading from": a, "dear in India from": b, **{k: r[k] for k in ("evenings on", "times on", "right", "false", "warned", "days before")}})  # fmt: skip
     t["alarm_limits"] = pd.DataFrame(rows)
-    q = p[p["crore"].gt(0) & p["dev_bps"].notna()].sort_values(KEY)
-    big = q["dev_bps"].abs().ge(ma.BREAK_BPS).astype(float)
+    q = p[p["crore"].gt(0) & p["gap_bps"].notna()].sort_values(KEY)
+    big = q["gap_bps"].abs().ge(ma.BREAK_BPS).astype(float)
     g = big.groupby(q["instrument_id"])
     q = q.assign(now=big, soon=np.fmax.reduce([g.shift(-k).to_numpy() for k in range(1, ma.AHEAD + 1)]))
     q = q.merge(d[["metal", "date", "pressure", "alarm"]], on=["metal", "date"])
@@ -176,49 +186,46 @@ def _money_tables(p: pd.DataFrame, d: pd.DataFrame, chain: pd.DataFrame, setting
          "money_mirae_against": op.mirae_against(z, RIVALS)}  # fmt: skip
     v = z["crore"] * z["over_mid"] / 1e4
     t["money_other_yardstick"] = pd.DataFrame([{"yardstick": "against the middle fund of the metal that day", "overpaid": v[z["over_mid"] >= op.FROM_BPS].sum(), "given away": -v[z["over_mid"] <= -op.FROM_BPS].sum()}])  # fmt: skip
+    lost = op.lost_to_metal(q, chain, 20)
+    day = z["date"]
+    oct25, jan26 = day.between("2025-10-01", "2025-10-31"), day.between("2026-01-01", "2026-02-28")
+    parts = {"all": day.notna(), "without 20 and 21 January 2026": ~day.isin(pd.to_datetime(["2026-01-20", "2026-01-21"])), "without October 2025": ~oct25,
+             "without January and February 2026": ~jan26, "without both storms": ~(oct25 | jan26), "since the NAV rule of 1 April 2026": day.ge("2026-04-01")}  # fmt: skip
+    t["money_without_storms"] = op.concentration(z, lost, parts)
     o = op.other_fund(p, settings, days)
+    late = op.other_fund(p, settings, days, delay=2)
     rows = []
     for name, lo, hi in (("2010 to 2023", "2010-01-01", "2023-12-31"), ("2024 to 2026", FIRST, LAST)):
         for m in ("gold", "silver"):
-            y = o[o["metal"].eq(m) & o["date"].between(lo, hi) & o["buyer"].notna()]
+            y, w = (a[a["metal"].eq(m) & a["date"].between(lo, hi) & a["buyer"].notna()] for a in (o, late))
+            if y.empty:
+                continue
             e = y.groupby("event")[["buyer", "holder"]].mean()
             b = mean_boot(e.to_numpy(), np.arange(len(e)).astype(str), 4000, settings.params.SEED)
             for j, who in enumerate(("buyer", "holder")):
                 lo2, hi2 = ci(b[:, j])
-                rows.append({"years": name, "metal": m, "who": who, "fund-days": len(y), "events": len(e), "better": int((e[who] > 0).sum()), "rupees on 1 lakh": 10 * e[who].mean(), "low": 10 * lo2, "high": 10 * hi2, "worst event": 10 * e[who].min()})  # fmt: skip
+                rows.append({"years": name, "metal": m, "who": who, "fund-days": len(y), "events": len(e), "better": int((e[who] > 0).sum()), "rupees on 1 lakh": 10 * e[who].mean(), "low": 10 * lo2, "high": 10 * hi2, "worst event": 10 * e[who].min(),
+                             "single purchases better": int((y[who] > 0).sum()), "average per purchase": 10 * y[who].mean(), "bought a day later": 10 * w.groupby("event")[who].mean().mean()})  # fmt: skip
     return t | {"other_fund": pd.DataFrame(rows), "other_fund_rows": o}
 
 
-def india_call(settings: Settings, least: float = 200.0, quiet: int = 10) -> pd.DataFrame:
+def india_call(settings: Settings, least: float = 200.0, quiet: int = 10, h: int = 20) -> pd.DataFrame:
     """Metal itself is dear in India: its price against import cost (5-day middle) is at least 2% above usual and twice its
-    usual swing. How much lower is that 5, 10 and 20 trading days later?"""
+    usual swing. One row per event, judged from its first evening: is the extra smaller `h` trading days later, and by how much did it rise
+    before? Beside it, how often that happens on all other evenings."""
     a = pd.read_parquet(settings.path("derived") / "waterfall" / "layer1_daily.parquet").sort_values("date")
     rows = []
-    for m, x in a.groupby("metal"):
+    for m, x in a[a["date"].ge("2010")].groupby("metal"):
         x = x.reset_index(drop=True)
-        x["dev"] = x["lp_bps_med5"] - x["lp_b"]
-        for h in (5, 10, 20):
-            x[f"fell_{h}"] = x["lp_bps_med5"] - x["lp_bps_med5"].shift(-h)
-        on = x["dev"].ge(least) & x["lp_z"].ge(2) & x["fell_20"].notna()
-        for name, lo, hi in (
-            ("2010 to 2013", "2010", "2013-12-31"),
-            ("2014 to 2023", "2014", "2023-12-31"),
-            ("2024 to 2026", FIRST, LAST),
-        ):
-            q = x[on & x["date"].between(lo, hi)]
-            if len(q):
-                e = q.groupby(np.cumsum(np.r_[True, np.diff(q.index.to_numpy()) > quiet]))["fell_20"].mean()
-                rows.append(
-                    {
-                        "metal": m,
-                        "years": name,
-                        "evenings": len(q),
-                        "events": len(e),
-                        "dearer by": q["dev"].mean(),
-                        **{f"fell by, {h} days": q[f"fell_{h}"].mean() for h in (5, 10, 20)},
-                        "events that came down": int((e > 0).sum()),
-                    }
-                )
+        v = x["lp_bps_med5"]
+        dev, fell = v - x["lp_b"], v - v.shift(-h)
+        top = v[::-1].rolling(h, min_periods=1).max()[::-1].shift(-1) - v  # highest level of the next h days
+        on = dev.ge(least) & x["lp_z"].ge(2) & fell.notna()
+        i = np.nonzero(on.to_numpy())[0]
+        first = i[np.r_[True, np.diff(i) > quiet]]
+        other = (fell[fell.notna() & ~on] > 0).mean()
+        for k in first:
+            rows.append({"metal": m, "first evening": x["date"][k], "dearer by": dev[k], f"fell by, {h} days": fell[k], "rose first by": max(top[k], 0.0), "smaller on other evenings": other})  # fmt: skip
     return pd.DataFrame(rows)
 
 

@@ -46,7 +46,7 @@ def events(d, quiet=5):
         u = np.sort(x["date"].unique())
         i = np.searchsorted(days, u)
         n = np.cumsum(np.r_[True, np.diff(i) > quiet])
-        out.loc[x.index] = m[3:] + x["date"].map(dict(zip(u, n))).astype(str).str.zfill(3)
+        out.loc[x.index] = m[3:] + x["date"].map(dict(zip(u, n, strict=True))).astype(str).str.zfill(3)
     return out
 
 

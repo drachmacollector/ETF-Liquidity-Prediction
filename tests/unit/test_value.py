@@ -133,7 +133,7 @@ def test_fold_of_a_year_after_the_calendar():
 def _funds():
     d = list(DAYS[:3])
     return pd.DataFrame(
-        {"instrument_id": ["a"] * 3 + ["b"] * 3, "date": d * 2, "metal": "gold", "crore": 100.0, "dev_bps": [150.0, 20, 0, 0, 0, 0],
+        {"instrument_id": ["a"] * 3 + ["b"] * 3, "date": d * 2, "metal": "gold", "crore": 100.0, "gap_bps": [150.0, 20, 0, 0, 0, 0],
          "dev_avg": [100.0, 200, 10, -100, 0, -40]}
     )  # fmt: skip
 
@@ -155,7 +155,7 @@ class _FreeTrading:
 
 def test_other_fund_buys_at_the_next_close_and_charges_the_holder_one_more_round_trip():
     n = 60
-    base = {"metal": "gold", "lock_class": "unconstrained", "traded_value": 1e8}
+    base = {"metal": "gold", "lock_class": "unconstrained", "traded_value": 2e7}
     a = pd.DataFrame(
         {"instrument_id": "a", "fund": "A", "date": DAYS[:n], "close": 100.0, "prem_bps": 0.0, "dev_bps": 0.0}
         | base
@@ -168,6 +168,69 @@ def test_other_fund_buys_at_the_next_close_and_charges_the_holder_one_more_round
     gain = 1e4 * (1 - 100 / 102)
     assert o.loc[0, "gross"] == pytest.approx(gain) and o.loc[0, "buyer"] == pytest.approx(gain)
     assert o.loc[0, "holder"] == pytest.approx(gain - 10)
+    late = op.other_fund(pd.concat([a, b], ignore_index=True), None, DAYS, model=_FreeTrading(), delay=2)
+    assert late.loc[0, "gross"] == pytest.approx(0)  # a day later the price is back
+    assert op.other_fund(
+        pd.concat([a, b], ignore_index=True), None, DAYS, model=_FreeTrading(), floor=5e7
+    ).empty
+
+
+def test_mirae_comparison_shows_both_sides():
+    n, d = 6, list(DAYS[:6])
+    own = pd.DataFrame(
+        {
+            "instrument_id": "m",
+            "fund": "M",
+            "mirae": True,
+            "date": d,
+            "avg": 100.0,
+            "nav": 100.0,
+            "gap_bps": 0.0,
+            "dev_avg": 0.0,
+        }
+    )
+    own.loc[3, "gap_bps"] = 150.0
+    rival = own.assign(
+        instrument_id="r",
+        fund="R",
+        mirae=False,
+        avg=[100.0, 100, 102, 100, 99, 100],
+        gap_bps=[0, 150.0, 0, 0, 0, 0],
+    )
+    r = op.mirae_against(
+        pd.concat([own, rival], ignore_index=True).assign(metal="gold"), {"gold": ["R"]}
+    ).iloc[0]
+    assert r["rival dear: days"] == 1 and r["rival dear: middle"] == pytest.approx(2000)
+    assert r["Mirae dear: days"] == 1 and r["Mirae dear: middle"] == pytest.approx(-1000)
+    assert r["all days: days"] == n
+
+
+# ---------------------------------------------------------------- old NAV
+def test_old_nav_days_are_found():
+    from esw.value.metals import nav_not_renewed
+
+    p = pd.DataFrame({"group": "IN_GOLD", "date": np.repeat(DAYS[:4], 3), "nav_basis": ["in_import_parity"] * 9 + ["in_domestic_spot"] * 3, "ret_nav": [0.01] * 6 + [0.0, 0.0, 0.01] + [0.01, np.nan, 0.0]})  # fmt: skip
+    old = nav_not_renewed(p, [DAYS[0], DAYS[2]])  # London closed on days 2 and 4
+    assert old.tolist() == [False] * 3 + [True] * 3 + [True] * 3 + [False] * 3
+
+
+def test_a_day_with_an_old_nav_is_no_break():
+    f = pd.DataFrame({"instrument_id": ["a", "b", "c"], "date": DAYS[0], "f6_lp_z": 1.0})
+    p = pd.DataFrame(
+        {
+            "instrument_id": ["a", "b", "c"],
+            "date": DAYS[0],
+            "metal": "gold",
+            "traded_value": 1e8,
+            "dev_bps": 900.0,
+            "gap_bps": np.nan,
+        }
+    )
+    d = ma.stages(
+        ma.pressure(ma.pressure_inputs(p, f)),
+        pd.DataFrame({"metal": ["gold"], "date": [DAYS[0]], "share_high": [0.2]}),
+    )
+    assert len(d) == 1 and not d["break_"].any()
 
 
 # ---------------------------------------------------------------- price chain
@@ -199,6 +262,35 @@ def test_a_failing_signal_is_reported_and_does_not_stop_the_log(monkeypatch):
     monkeypatch.setattr(live, "value_rows", boom)
     rows, note = log._value_lines(None, None)
     assert rows is None and note.startswith("NOT LOGGED") and "value build" in note
+
+
+def test_record_in_the_log_counts_only_outcomes_known_that_evening():
+    from esw.value.live import _record
+
+    done = pd.DataFrame({"known": DAYS[[5, 6, 7]], "fell": [10.0, -5.0, 20.0]})
+    assert _record(done, DAYS[6]) == "Of the last 2 such calls 1 came down within 5 days."
+
+
+def _line(monitor, value=1.0):
+    return {
+        "asof_date": "2026-11-26",
+        "market": "IN",
+        "monitor": monitor,
+        "id": "x",
+        "name": "X",
+        "value": value,
+        "text": "t",
+        "revision": 0,
+    }
+
+
+def test_lines_of_a_signal_that_could_not_run_are_not_withdrawn():
+    from esw.monitors.log import VALUE_MONITORS, new_lines
+
+    old = pd.DataFrame([_line("run_summary"), _line("premium_call"), _line("etf_elevated")])
+    rows = pd.DataFrame([_line("run_summary")])
+    assert set(new_lines(old, rows)["monitor"]) == {"premium_call", "etf_elevated"}
+    assert set(new_lines(old, rows, VALUE_MONITORS)["monitor"]) == {"etf_elevated"}
 
 
 def test_live_signals_refuse_any_store_but_the_live_one():

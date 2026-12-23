@@ -1,6 +1,6 @@
 # Annex: how the numbers of the one page were made
 
-Run `20261223-101912_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decision: D-072.
+Run `20261223-104112_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
 
 ## 1. Premium call (G1)
 
@@ -10,122 +10,132 @@ Run `20261223-101912_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%)
 
 |    | cases   | events   | dearer by   | said   | fell by   | error   | came down   | half gone   | events that came down   | worst   |
 |:---|:--------|:---------|:------------|:-------|:----------|:--------|:------------|:------------|:------------------------|:--------|
-| 1  | 426     | 48       | 265         | 117    | 133       | 171     | 77%         | 52%         | 48                      | -904    |
-| 3  | 425     | 48       | 265         | 176    | 225       | 145     | 91%         | 74%         | 48                      | -1,280  |
-| 5  | 412     | 47       | 263         | 208    | 247       | 122     | 95%         | 86%         | 47                      | -1,367  |
+| 1  | 382     | 40       | 273         | 108    | 127       | 179     | 75%         | 48%         | 40                      | -904    |
+| 3  | 381     | 39       | 273         | 170    | 230       | 158     | 90%         | 72%         | 39                      | -1,280  |
+| 5  | 368     | 39       | 271         | 209    | 254       | 134     | 94%         | 85%         | 39                      | -1,367  |
 
-*(rows: trading days ahead; 95% range over months for 5 days: came down 91 to 98%, fell by 162 to 299 bps)*
+*(rows: trading days ahead; 95% range over months for 5 days: came down 89 to 98%, fell by 149 to 311 bps)*
+
+The 368 calls fall on 90 evenings in 39 events, 65% of them in three months; 5 came after 1 April 2026. Counting at most the whole gap, 2.1% of 2.7% went; 47% of the calls were within 0.5% of the usual level after 5 days. The limit of 1% was set after 2024 to 2026 had been opened; from 0.75% or 1.5% the result is the same (93% and 96% in the review).
+
+**Days with an old NAV are left out.** Until 31 March 2026 the NAV was struck on the London price. When London was closed and NSE open, or when the NAV of most funds did not move, the gap says nothing about the ETF and closes by itself the next day. The exam of P19 had 412 calls with these days, 95% right.
 
 **Why the frozen forecast said too little.** It learns from all years since 2010. From 2015 to 2020 a third to two thirds of a gap had gone after 5 days, since 2021 two thirds to all of it. The repair lets recent cases speak louder:
 
 | years        | days ahead   | cases   | fell by   | said now   | said as frozen   | error, now   | error, card as frozen   | error, simple method   | error, all of it goes   |
 |:-------------|:-------------|:--------|:----------|:-----------|:-----------------|:-------------|:------------------------|:-----------------------|:------------------------|
-| 2014 to 2019 | 1            | 264     | 92        | 65         | 59               | 99           | 100                     | 117                    | 249                     |
-| 2014 to 2019 | 3            | 273     | 141       | 105        | 93               | 105          | 110                     | 139                    | 208                     |
-| 2014 to 2019 | 5            | 275     | 162       | 130        | 108              | 102          | 113                     | 146                    | 192                     |
-| 2020 to 2023 | 1            | 277     | 68        | 78         | 63               | 135          | 134                     | 138                    | 299                     |
-| 2020 to 2023 | 3            | 273     | 130       | 159        | 117              | 165          | 163                     | 169                    | 249                     |
-| 2020 to 2023 | 5            | 277     | 160       | 190        | 143              | 162          | 164                     | 173                    | 219                     |
-| 2024 to 2026 | 1            | 426     | 133       | 117        | 87               | 171          | 172                     | 184                    | 187                     |
-| 2024 to 2026 | 3            | 425     | 225       | 176        | 135              | 145          | 165                     | 189                    | 120                     |
-| 2024 to 2026 | 5            | 412     | 247       | 208        | 154              | 122          | 153                     | 184                    | 106                     |
+| 2014 to 2019 | 1            | 242     | 88        | 61         | 57               | 101          | 102                     | 118                    | 258                     |
+| 2014 to 2019 | 3            | 250     | 136       | 101        | 91               | 106          | 111                     | 138                    | 217                     |
+| 2014 to 2019 | 5            | 253     | 157       | 126        | 107              | 102          | 112                     | 145                    | 202                     |
+| 2020 to 2023 | 1            | 240     | 69        | 74         | 61               | 132          | 130                     | 137                    | 301                     |
+| 2020 to 2023 | 3            | 236     | 123       | 159        | 115              | 174          | 173                     | 178                    | 261                     |
+| 2020 to 2023 | 5            | 240     | 157       | 199        | 141              | 170          | 175                     | 183                    | 226                     |
+| 2024 to 2026 | 1            | 382     | 127       | 108        | 85               | 179          | 181                     | 188                    | 202                     |
+| 2024 to 2026 | 3            | 381     | 230       | 170        | 134              | 158          | 175                     | 195                    | 128                     |
+| 2024 to 2026 | 5            | 368     | 254       | 209        | 155              | 134          | 165                     | 193                    | 113                     |
 
-Read honestly: in today's market the plainest rule, "all of it goes", is about as good as our forecast (error 106 against 122). In 2014 to 2023 it was much worse. What the system adds today is to say which premiums to call, and when not to trust the rule:
+Read honestly: in today's market the plainest rule, "all of it goes", is a little better than our forecast (error 113 against 134). In 2014 to 2023 it was much worse, and nobody knows which kind of market comes next. What the system adds today is to say which premiums to call, and when not to trust the rule:
 
 |                       | cases   | dearer by   | fell by   | came down   |
 |:----------------------|:--------|:------------|:----------|:------------|
-| called                | 412     | 263         | 247       | 95%         |
-| 1% dear, not called   | 370     | 151         | 108       | 81%         |
-| any day, 0 to 1% dear | 10,685  | 27          | 16        | 68%         |
-| every 1% dear day     | 782     | 210         | 181       | 88%         |
+| called                | 368     | 271         | 254       | 94%         |
+| 1% dear, not called   | 334     | 151         | 102       | 79%         |
+| any day, 0 to 1% dear | 10,412  | 27          | 15        | 68%         |
+| every 1% dear day     | 702     | 214         | 182       | 87%         |
+
+Did the ETF fall or the NAV rise?
+
+| calls   | ETF price lower after 5 days   | ETF price, %   | NAV, %   |
+|:--------|:-------------------------------|:---------------|:---------|
+| 368     | 43%                            | 2.4            | 5.0      |
 
 By size:
 
 |            | cases   | events   | dearer by   | said   | fell by   | error   | came down   | half gone   | events that came down   | worst   |
 |:-----------|:--------|:---------|:------------|:-------|:----------|:--------|:------------|:------------|:------------------------|:--------|
-| 1 to 2%    | 216     | 36       | 141         | 121    | 121       | 83      | 93%         | 81%         | 35                      | -1,367  |
-| 2 to 3%    | 89      | 25       | 243         | 203    | 225       | 127     | 96%         | 90%         | 25                      | -1,281  |
-| 3 to 5%    | 69      | 13       | 390         | 312    | 386       | 134     | 100%        | 91%         | 13                      | 32      |
-| 5% or more | 38      | 8        | 770         | 527    | 758       | 307     | 97%         | 92%         | 8                       | -722    |
+| 1 to 2%    | 186     | 27       | 141         | 117    | 118       | 91      | 91%         | 80%         | 26                      | -1,367  |
+| 2 to 3%    | 80      | 20       | 242         | 199    | 223       | 138     | 95%         | 89%         | 20                      | -1,281  |
+| 3 to 5%    | 65      | 11       | 391         | 304    | 388       | 145     | 100%        | 91%         | 11                      | 32      |
+| 5% or more | 37      | 7        | 776         | 522    | 765       | 318     | 97%         | 92%         | 7                       | -722    |
 
 By state of the market on the evening of the call (section 2):
 
 |          | cases   | events   | dearer by   | said   | fell by   | error   | came down   | half gone   | events that came down   | worst   |
 |:---------|:--------|:---------|:------------|:-------|:----------|:--------|:------------|:------------|:------------------------|:--------|
-| ALARM    | 149     | 5        | 349         | 261    | 397       | 193     | 98%         | 91%         | 5                       | -722    |
-| PRESSURE | 31      | 6        | 201         | 146    | -19       | 257     | 71%         | 58%         | 5                       | -1,367  |
-| calm     | 230     | 45       | 215         | 181    | 184       | 58      | 96%         | 86%         | 45                      | -417    |
+| ALARM    | 146     | 5        | 350         | 256    | 400       | 199     | 98%         | 91%         | 5                       | -722    |
+| PRESSURE | 31      | 6        | 201         | 149    | -19       | 260     | 71%         | 58%         | 5                       | -1,367  |
+| calm     | 191     | 37       | 222         | 182    | 186       | 63      | 95%         | 85%         | 37                      | -417    |
 
 By fund, Mirae first:
 
 |            | cases   | events   | dearer by   | said   | fell by   | error   | came down   | half gone   | events that came down   | worst   |
 |:-----------|:--------|:---------|:------------|:-------|:----------|:--------|:------------|:------------|:------------------------|:--------|
-| SILVERAG   | 12      | 9        | 194         | 166    | 256       | 119     | 100%        | 92%         | 9                       | 56      |
-| GOLDETF    | 8       | 3        | 265         | 214    | 246       | 34      | 100%        | 100%        | 3                       | 88      |
-| LICMFGOLD  | 27      | 11       | 335         | 282    | 279       | 80      | 100%        | 85%         | 11                      | 12      |
-| SILVERBETA | 22      | 5        | 234         | 161    | 133       | 154     | 77%         | 41%         | 5                       | -436    |
-| GOLDBETA   | 20      | 7        | 263         | 203    | 199       | 63      | 95%         | 75%         | 7                       | -63     |
-| TATSILV    | 19      | 6        | 470         | 235    | 117       | 572     | 63%         | 53%         | 5                       | -1,367  |
-| HDFCGOLD   | 16      | 4        | 231         | 170    | 168       | 41      | 94%         | 81%         | 4                       | -36     |
-| GOLDAXIS   | 16      | 6        | 274         | 219    | 245       | 45      | 100%        | 100%        | 6                       | 73      |
-| GOLDBEES   | 15      | 8        | 221         | 171    | 212       | 45      | 100%        | 100%        | 8                       | 67      |
-| IVZINGOLD  | 15      | 9        | 297         | 252    | 243       | 106     | 87%         | 87%         | 9                       | -138    |
-| SILVERAXIS | 15      | 8        | 258         | 198    | 335       | 188     | 100%        | 87%         | 8                       | 70      |
-| SILVERBEES | 14      | 10       | 225         | 199    | 253       | 140     | 93%         | 93%         | 10                      | -417    |
-| BSLGOLDETF | 14      | 6        | 236         | 201    | 211       | 41      | 100%        | 93%         | 6                       | 5       |
-| ESILVER    | 14      | 8        | 196         | 155    | 244       | 154     | 93%         | 93%         | 8                       | -270    |
-| SILVERADD  | 13      | 8        | 168         | 139    | 273       | 142     | 100%        | 100%        | 8                       | 79      |
-| SILVERIETF | 12      | 8        | 163         | 149    | 241       | 117     | 100%        | 92%         | 8                       | 34      |
-| HDFCSILVER | 12      | 5        | 313         | 233    | 357       | 185     | 100%        | 83%         | 5                       | 23      |
-| BBNPPGOLD  | 12      | 6        | 278         | 255    | 219       | 67      | 92%         | 83%         | 6                       | -33     |
-| QGOLDHALF  | 11      | 5        | 220         | 165    | 227       | 63      | 100%        | 100%        | 5                       | 77      |
-| GOLDIETF   | 11      | 2        | 174         | 142    | 126       | 44      | 91%         | 82%         | 2                       | -51     |
-| SILVER1    | 11      | 7        | 171         | 155    | 287       | 144     | 100%        | 91%         | 7                       | 31      |
-| SBISILVER  | 11      | 5        | 194         | 150    | 291       | 169     | 100%        | 91%         | 5                       | 59      |
-| SILVER     | 11      | 6        | 232         | 204    | 285       | 121     | 100%        | 91%         | 6                       | 8       |
-| SBIGOLD    | 10      | 3        | 265         | 186    | 248       | 66      | 100%        | 100%        | 3                       | 95      |
-| TATAGOLD   | 9       | 4        | 392         | 318    | 355       | 76      | 100%        | 89%         | 4                       | 156     |
-| EGOLD      | 9       | 3        | 200         | 177    | 183       | 32      | 100%        | 89%         | 3                       | 75      |
-| GOLD360    | 8       | 3        | 390         | 357    | 366       | 68      | 100%        | 100%        | 3                       | 71      |
-| GOLDADD    | 8       | 4        | 211         | 177    | 185       | 30      | 100%        | 100%        | 4                       | 109     |
-| SILVERCASE | 7       | 3        | 312         | 253    | 419       | 209     | 100%        | 86%         | 3                       | 139     |
-| UNIONGOLD  | 7       | 4        | 196         | 185    | 103       | 93      | 86%         | 71%         | 4                       | -247    |
-| GOLD1      | 5       | 3        | 217         | 159    | 212       | 53      | 100%        | 100%        | 3                       | 111     |
-| SILVER360  | 4       | 2        | 728         | 642    | 1,029     | 387     | 100%        | 100%        | 2                       | 756     |
-| GROWWGOLD  | 4       | 1        | 222         | 173    | 183       | 67      | 100%        | 75%         | 1                       | 52      |
+| SILVERAG   | 11      | 8        | 200         | 168    | 261       | 125     | 100%        | 91%         | 8                       | 56      |
+| GOLDETF    | 7       | 3        | 262         | 198    | 241       | 43      | 100%        | 100%        | 3                       | 88      |
+| LICMFGOLD  | 23      | 9        | 365         | 307    | 298       | 83      | 100%        | 83%         | 9                       | 12      |
+| SILVERBETA | 20      | 3        | 241         | 167    | 141       | 167     | 75%         | 40%         | 3                       | -436    |
+| TATSILV    | 19      | 6        | 470         | 233    | 117       | 578     | 63%         | 53%         | 5                       | -1,367  |
+| GOLDBETA   | 17      | 6        | 288         | 212    | 216       | 72      | 94%         | 76%         | 6                       | -63     |
+| HDFCGOLD   | 14      | 3        | 241         | 171    | 176       | 47      | 93%         | 79%         | 3                       | -36     |
+| SILVERAXIS | 14      | 7        | 256         | 194    | 335       | 197     | 100%        | 86%         | 7                       | 70      |
+| GOLDAXIS   | 14      | 5        | 289         | 222    | 263       | 54      | 100%        | 100%        | 5                       | 73      |
+| BSLGOLDETF | 13      | 6        | 225         | 181    | 196       | 44      | 100%        | 92%         | 6                       | 5       |
+| ESILVER    | 13      | 7        | 201         | 155    | 250       | 165     | 92%         | 92%         | 7                       | -270    |
+| BBNPPGOLD  | 12      | 6        | 278         | 256    | 219       | 63      | 92%         | 83%         | 6                       | -33     |
+| SILVERADD  | 12      | 7        | 145         | 118    | 259       | 149     | 100%        | 100%        | 7                       | 79      |
+| GOLDIETF   | 11      | 2        | 174         | 137    | 126       | 46      | 91%         | 82%         | 2                       | -51     |
+| HDFCSILVER | 11      | 5        | 311         | 230    | 363       | 196     | 100%        | 82%         | 5                       | 23      |
+| SBISILVER  | 11      | 5        | 194         | 149    | 291       | 171     | 100%        | 91%         | 5                       | 59      |
+| GOLDBEES   | 11      | 4        | 240         | 168    | 223       | 55      | 100%        | 100%        | 4                       | 100     |
+| IVZINGOLD  | 11      | 5        | 337         | 278    | 266       | 126     | 82%         | 82%         | 5                       | -138    |
+| SILVER     | 11      | 6        | 232         | 203    | 285       | 122     | 100%        | 91%         | 6                       | 8       |
+| QGOLDHALF  | 10      | 4        | 223         | 156    | 221       | 65      | 100%        | 100%        | 4                       | 77      |
+| SILVERIETF | 10      | 7        | 163         | 147    | 256       | 135     | 100%        | 90%         | 7                       | 34      |
+| SBIGOLD    | 10      | 3        | 265         | 176    | 248       | 75      | 100%        | 100%        | 3                       | 95      |
+| SILVER1    | 9       | 5        | 173         | 153    | 306       | 168     | 100%        | 89%         | 5                       | 31      |
+| TATAGOLD   | 9       | 4        | 392         | 305    | 355       | 86      | 100%        | 89%         | 4                       | 156     |
+| GOLD360    | 8       | 3        | 390         | 357    | 366       | 69      | 100%        | 100%        | 3                       | 71      |
+| SILVERCASE | 7       | 3        | 312         | 248    | 419       | 214     | 100%        | 86%         | 3                       | 139     |
+| SILVERBEES | 7       | 4        | 231         | 200    | 291       | 246     | 86%         | 86%         | 3                       | -417    |
+| UNIONGOLD  | 7       | 4        | 196         | 184    | 103       | 93      | 86%         | 71%         | 4                       | -247    |
+| GOLDADD    | 7       | 3        | 220         | 179    | 191       | 34      | 100%        | 100%        | 3                       | 109     |
+| EGOLD      | 7       | 2        | 208         | 174    | 202       | 29      | 100%        | 100%        | 2                       | 118     |
+| GOLD1      | 5       | 3        | 217         | 152    | 212       | 60      | 100%        | 100%        | 3                       | 111     |
+| SILVER360  | 4       | 2        | 728         | 633    | 1,029     | 396     | 100%        | 100%        | 2                       | 756     |
+| GROWWGOLD  | 4       | 1        | 222         | 171    | 183       | 68      | 100%        | 75%         | 1                       | 52      |
 | MOGOLD     | 3       | 2        | 188         | 188    | 211       | 35      | 100%        | 100%        | 2                       | 189     |
-| GOLDCASE   | 2       | 1        | 395         | 267    | 374       | 107     | 100%        | 100%        | 1                       | 265     |
+| GOLDCASE   | 2       | 1        | 395         | 261    | 374       | 113     | 100%        | 100%        | 1                       | 265     |
 | MOSILVER   | 2       | 2        | 262         | 262    | 269       | 32      | 100%        | 100%        | 2                       | 246     |
-| GROWWSLVR  | 2       | 2        | 485         | 446    | 606       | 160     | 100%        | 100%        | 2                       | 278     |
 | AONEGOLD   | 1       | 1        | 382         | 382    | 391       | 9       | 100%        | 100%        | 1                       | 391     |
+| GROWWSLVR  | 1       | 1        | 616         | 616    | 935       | 319     | 100%        | 100%        | 1                       | 935     |
 
 Every call that was wrong after 5 days:
 
 | fund       | date        | dearer by   | said   | fell   | stage    |
 |:-----------|:------------|:------------|:-------|:-------|:---------|
-| TATSILV    | 01 Oct 2025 | 135         | 74     | -1,367 | PRESSURE |
-| TATSILV    | 06 Oct 2025 | 219         | 108    | -1,281 | PRESSURE |
+| TATSILV    | 01 Oct 2025 | 135         | 76     | -1,367 | PRESSURE |
+| TATSILV    | 06 Oct 2025 | 219         | 109    | -1,281 | PRESSURE |
 | TATSILV    | 07 Oct 2025 | 217         | 71     | -970   | PRESSURE |
-| TATSILV    | 03 Oct 2025 | 158         | 54     | -940   | PRESSURE |
-| TATSILV    | 08 Oct 2025 | 592         | 312    | -722   | ALARM    |
-| SILVERBETA | 01 Oct 2025 | 167         | 59     | -436   | PRESSURE |
+| TATSILV    | 03 Oct 2025 | 158         | 57     | -940   | PRESSURE |
+| TATSILV    | 08 Oct 2025 | 592         | 310    | -722   | ALARM    |
+| SILVERBETA | 01 Oct 2025 | 167         | 61     | -436   | PRESSURE |
 | SILVERBEES | 18 Dec 2025 | 120         | 105    | -417   | calm     |
 | ESILVER    | 08 Oct 2025 | 144         | 138    | -270   | ALARM    |
 | UNIONGOLD  | 13 Jan 2026 | 103         | 103    | -247   | calm     |
-| SILVERBETA | 30 Sep 2025 | 159         | 81     | -232   | PRESSURE |
+| SILVERBETA | 30 Sep 2025 | 159         | 86     | -232   | PRESSURE |
 | IVZINGOLD  | 21 Jan 2026 | 230         | 230    | -138   | ALARM    |
 | GOLDBETA   | 23 Jul 2024 | 149         | 149    | -63    | calm     |
-| SILVERBETA | 22 Sep 2025 | 134         | 80     | -56    | calm     |
-| GOLDIETF   | 19 Jul 2024 | 107         | 95     | -51    | calm     |
+| SILVERBETA | 22 Sep 2025 | 134         | 91     | -56    | calm     |
+| GOLDIETF   | 19 Jul 2024 | 107         | 91     | -51    | calm     |
 | IVZINGOLD  | 13 Jan 2026 | 198         | 198    | -41    | calm     |
-| SILVERBETA | 18 Sep 2025 | 122         | 88     | -41    | calm     |
+| SILVERBETA | 18 Sep 2025 | 122         | 94     | -41    | calm     |
 | HDFCGOLD   | 15 Apr 2024 | 108         | 85     | -36    | calm     |
 | BBNPPGOLD  | 19 Jul 2024 | 146         | 146    | -33    | calm     |
-| SILVERBETA | 24 Sep 2025 | 162         | 114    | -15    | PRESSURE |
-| TATSILV    | 29 Sep 2025 | 216         | 148    | -8     | PRESSURE |
-| TATSILV    | 24 Sep 2025 | 134         | 104    | -5     | PRESSURE |
+| SILVERBETA | 24 Sep 2025 | 162         | 123    | -15    | PRESSURE |
+| TATSILV    | 29 Sep 2025 | 216         | 156    | -8     | PRESSURE |
+| TATSILV    | 24 Sep 2025 | 134         | 115    | -5     | PRESSURE |
 
-The other side, funds that were cheap: 432 cases, the discount was smaller 5 days later in 88%.
+The other side, funds that were cheap: 407 cases, the discount was smaller 5 days later in 87%.
 
 Newest days, after all rules were made:
 
@@ -137,26 +147,45 @@ Newest days, after all rules were made:
 | 25 Nov 2026 | SILVER     | False   | 198         | 198    | 185    | calm     |
 | 25 Nov 2026 | SILVER360  | False   | 177         | 177    | 126    | calm     |
 | 26 Nov 2026 | ESILVER    | False   | 125         | 125    | 223    | calm     |
-| 26 Nov 2026 | HDFCSILVER | False   | 180         | 169    | 304    | calm     |
+| 26 Nov 2026 | HDFCSILVER | False   | 180         | 157    | 304    | calm     |
 | 26 Nov 2026 | SBISILVER  | False   | 161         | 161    | 280    | calm     |
 | 26 Nov 2026 | SILVER     | False   | 139         | 139    | 257    | calm     |
 | 26 Nov 2026 | SILVER1    | False   | 127         | 127    | 240    | calm     |
-| 26 Nov 2026 | SILVERAG   | True    | 265         | 265    | 380    | calm     |
+| 26 Nov 2026 | SILVERAG   | True    | 265         | 247    | 380    | calm     |
 | 26 Nov 2026 | SILVERAXIS | False   | 122         | 122    | 242    | calm     |
 | 26 Nov 2026 | SILVERIETF | False   | 133         | 133    | 261    | calm     |
 | 26 Nov 2026 | TATSILV    | False   | 121         | 121    | 240    | calm     |
 | 27 Nov 2026 | EGOLD      | False   | 118         | 118    | 154    | PRESSURE |
 
-**Metal itself dear in India** (5-day middle price against import cost at least 2% above usual). For silver the extra was smaller 20 days later in 18 of 18 events since 2010; for gold not in 2013, when imports were restricted:
+**Metal itself dear in India** (5-day middle price against import cost at least 2% above usual and twice its usual swing). Judged from the first evening of each event. For silver the extra was smaller 20 trading days later in 15 of 18 events since 2010, against 48% on all other evenings. In the storms it rose first, by up to 12 points:
 
-| metal   | years        | evenings   | events   | dearer by   | fell by, 5 days   | fell by, 10 days   | fell by, 20 days   | events that came down   |
-|:--------|:-------------|:-----------|:---------|:------------|:------------------|:-------------------|:-------------------|:------------------------|
-| gold    | 2010 to 2013 | 59         | 3        | 496         | -27               | -10                | -16                | 2                       |
-| gold    | 2014 to 2023 | 34         | 3        | 289         | 26                | 35                 | 64                 | 3                       |
-| gold    | 2024 to 2026 | 3          | 1        | 233         | 101               | 140                | 218                | 1                       |
-| silver  | 2010 to 2013 | 27         | 4        | 299         | 187               | 172                | 230                | 4                       |
-| silver  | 2014 to 2023 | 60         | 9        | 333         | 112               | 205                | 280                | 9                       |
-| silver  | 2024 to 2026 | 83         | 5        | 580         | 33                | 155                | 348                | 5                       |
+| metal   | first evening   | dearer by   | fell by, 20 days   | rose first by   |
+|:--------|:----------------|:------------|:-------------------|:----------------|
+| gold    | 29 Apr 2013     | 209         | 151                | 0               |
+| gold    | 31 Jul 2013     | 277         | 439                | 4               |
+| gold    | 09 Oct 2013     | 265         | -298               | 614             |
+| gold    | 22 Apr 2016     | 211         | 95                 | 32              |
+| gold    | 15 Nov 2016     | 346         | 261                | 0               |
+| gold    | 16 Oct 2019     | 296         | -53                | 56              |
+| gold    | 21 Jan 2026     | 234         | 288                | 0               |
+| silver  | 18 Nov 2010     | 211         | 128                | 0               |
+| silver  | 27 Apr 2011     | 201         | -12                | 252             |
+| silver  | 30 Sep 2011     | 386         | 346                | 54              |
+| silver  | 29 Apr 2013     | 288         | 164                | 0               |
+| silver  | 05 Oct 2016     | 243         | 117                | 117             |
+| silver  | 15 Nov 2016     | 266         | 241                | 0               |
+| silver  | 10 May 2017     | 238         | 281                | 0               |
+| silver  | 31 Oct 2019     | 220         | 89                 | 13              |
+| silver  | 19 Mar 2020     | 284         | 488                | 761             |
+| silver  | 06 May 2022     | 305         | 102                | 47              |
+| silver  | 06 Jul 2022     | 363         | 367                | 0               |
+| silver  | 06 Sep 2022     | 310         | 310                | 0               |
+| silver  | 04 Oct 2023     | 267         | 142                | 74              |
+| silver  | 29 Jul 2024     | 548         | 150                | 83              |
+| silver  | 09 Apr 2025     | 493         | 318                | 0               |
+| silver  | 03 Oct 2025     | 221         | 40                 | 1,246           |
+| silver  | 01 Jan 2026     | 365         | -284               | 285             |
+| silver  | 15 Jun 2026     | 320         | -222               | 612             |
 
 ## 2. Market alarm (G2)
 
@@ -164,20 +193,20 @@ Newest days, after all rules were made:
 
 **What was known when.** The card is frozen since before 2024 was opened. The two pressure signals were picked on 23 December 2026, after October 2025 and January 2026 had been looked at; October 2025 has been seen many times in this project. Only their limits are set by earlier evenings. They follow what the panel said drives premiums in India, supply and demand, but this is no exam.
 
-| signal                     | years        | evenings on   | of evenings   | times on   | right   | same day   | after a break   | false   | breaks   | warned   | days before                                                 | break within 10 days, on   | break within 10 days, off   |
-|:---------------------------|:-------------|:--------------|:--------------|:-----------|:--------|:-----------|:----------------|:--------|:---------|:---------|:------------------------------------------------------------|:---------------------------|:----------------------------|
-| pressure or alarm          | 2014 to 2023 | 174           | 2885          | 16         | 5       | 4          | 2               | 5       | 22       | 7        | 1, 1, 2, 10, 4, 7, 10                                       | 58%                        | 18%                         |
-| pressure or alarm          | 2024 to 2026 | 88            | 1418          | 12         | 3       | 2          | 1               | 6       | 6        | 3        | 2, 10, 10                                                   | 55%                        | 3%                          |
-| pressure                   | 2014 to 2023 | 26            | 2885          | 8          | 0       | 2          | 2               | 4       | 22       | 0        |                                                             | 23%                        | 20%                         |
-| pressure                   | 2024 to 2026 | 80            | 1418          | 8          | 3       | 0          | 1               | 4       | 6        | 3        | 2, 10, 10                                                   | 60%                        | 3%                          |
-| alarm (frozen card)        | 2014 to 2023 | 149           | 2885          | 9          | 5       | 3          | 0               | 1       | 22       | 7        | 1, 1, 2, 10, 4, 7, 10                                       | 64%                        | 18%                         |
-| alarm (frozen card)        | 2024 to 2026 | 41            | 1418          | 8          | 1       | 4          | 1               | 2       | 6        | 1        | 9                                                           | 66%                        | 5%                          |
-| simple: gap already 1%     | 2014 to 2023 | 682           | 2885          | 47         | 14      | 3          | 0               | 30      | 22       | 19       | 8, 10, 8, 10, 1, 9, 7, 3, 10, 2, 10, 7, 9, 7, 1, 4, 7, 8, 2 | 63%                        | 7%                          |
-| simple: gap already 1%     | 2024 to 2026 | 58            | 1418          | 18         | 1       | 5          | 0               | 12      | 6        | 1        | 1                                                           | 52%                        | 5%                          |
-| simple: heavy trading only | 2014 to 2023 | 266           | 2885          | 30         | 6       | 6          | 2               | 16      | 22       | 7        | 8, 2, 4, 6, 10, 7, 2                                        | 44%                        | 18%                         |
-| simple: heavy trading only | 2024 to 2026 | 204           | 1418          | 15         | 3       | 1          | 0               | 11      | 6        | 3        | 2, 10, 10                                                   | 27%                        | 3%                          |
-| simple: dear in India only | 2014 to 2023 | 125           | 2885          | 22         | 3       | 2          | 3               | 14      | 22       | 3        | 9, 1, 6                                                     | 21%                        | 20%                         |
-| simple: dear in India only | 2024 to 2026 | 169           | 1418          | 17         | 3       | 0          | 1               | 13      | 6        | 3        | 10, 10, 10                                                  | 33%                        | 3%                          |
+| signal                     | years        | evenings on   | of evenings   | times on   | right   | same day   | after a break   | false   | breaks   | warned   | days before                                           | break within 10 days, on   | break within 10 days, off   |
+|:---------------------------|:-------------|:--------------|:--------------|:-----------|:--------|:-----------|:----------------|:--------|:---------|:---------|:------------------------------------------------------|:---------------------------|:----------------------------|
+| pressure or alarm          | 2014 to 2023 | 174           | 2885          | 16         | 4       | 4          | 1               | 7       | 20       | 6        | 1, 1, 2, 10, 4, 7                                     | 57%                        | 17%                         |
+| pressure or alarm          | 2024 to 2026 | 88            | 1418          | 12         | 3       | 2          | 1               | 6       | 6        | 3        | 2, 10, 10                                             | 55%                        | 3%                          |
+| pressure                   | 2014 to 2023 | 26            | 2885          | 8          | 0       | 2          | 1               | 5       | 20       | 0        |                                                       | 23%                        | 19%                         |
+| pressure                   | 2024 to 2026 | 80            | 1418          | 8          | 3       | 0          | 1               | 4       | 6        | 3        | 2, 10, 10                                             | 60%                        | 3%                          |
+| alarm (frozen card)        | 2014 to 2023 | 149           | 2885          | 9          | 4       | 3          | 0               | 2       | 20       | 6        | 1, 1, 2, 10, 4, 7                                     | 64%                        | 17%                         |
+| alarm (frozen card)        | 2024 to 2026 | 41            | 1418          | 8          | 1       | 4          | 1               | 2       | 6        | 1        | 9                                                     | 66%                        | 5%                          |
+| simple: gap already 1%     | 2014 to 2023 | 654           | 2885          | 44         | 12      | 3          | 0               | 29      | 20       | 17       | 8, 10, 8, 10, 1, 9, 7, 3, 10, 2, 10, 7, 9, 7, 3, 8, 2 | 63%                        | 6%                          |
+| simple: gap already 1%     | 2024 to 2026 | 53            | 1418          | 17         | 1       | 5          | 0               | 11      | 6        | 1        | 1                                                     | 53%                        | 5%                          |
+| simple: heavy trading only | 2014 to 2023 | 266           | 2885          | 30         | 6       | 5          | 2               | 17      | 20       | 7        | 8, 2, 4, 6, 10, 7, 2                                  | 43%                        | 17%                         |
+| simple: heavy trading only | 2024 to 2026 | 204           | 1418          | 15         | 3       | 1          | 0               | 11      | 6        | 3        | 2, 10, 10                                             | 27%                        | 3%                          |
+| simple: dear in India only | 2014 to 2023 | 125           | 2885          | 22         | 2       | 2          | 2               | 16      | 20       | 2        | 1, 6                                                  | 20%                        | 19%                         |
+| simple: dear in India only | 2024 to 2026 | 169           | 1418          | 17         | 3       | 0          | 1               | 13      | 6        | 3        | 10, 10, 10                                            | 33%                        | 3%                          |
 
 "Right": a break came after the first evening, while the signal was on or within 10 trading days after its last evening. "Days before": first evening of the signal among the 10 before a break.
 
@@ -188,12 +217,12 @@ Every time the signal was on since 2024:
 | gold    | 29 Jul 2024     | 05 Aug 2024    | 6             |                     | 148                  | after a break |
 | gold    | 11 Apr 2025     | 15 Apr 2025    | 2             |                     | 48                   | false         |
 | gold    | 10 Oct 2025     | 24 Oct 2025    | 9             |                     | 138                  | false         |
-| gold    | 16 Jan 2026     | 10 Feb 2026    | 15            | 2                   | 835                  | right         |
+| gold    | 16 Jan 2026     | 10 Feb 2026    | 15            | 2                   | 483                  | right         |
 | gold    | 23 Mar 2026     | 23 Mar 2026    | 1             |                     | 168                  | false         |
 | silver  | 29 Jul 2024     | 30 Jul 2024    | 2             |                     | 82                   | false         |
 | silver  | 09 Apr 2025     | 11 Apr 2025    | 2             |                     | 51                   | false         |
 | silver  | 23 Sep 2025     | 28 Oct 2025    | 23            | 10                  | 349                  | right         |
-| silver  | 29 Dec 2025     | 09 Feb 2026    | 25            | 15                  | 1,999                | right         |
+| silver  | 29 Dec 2025     | 09 Feb 2026    | 25            | 15                  | 919                  | right         |
 | silver  | 04 Mar 2026     | 04 Mar 2026    | 1             |                     | 322                  | same day      |
 | silver  | 23 Mar 2026     | 23 Mar 2026    | 1             |                     | 328                  | same day      |
 | silver  | 15 May 2026     | 15 May 2026    | 1             |                     | 138                  | false         |
@@ -203,9 +232,9 @@ Every break since 2024:
 | metal   | first day   | last day    | days at 2% or more   | largest middle gap   | evenings on before   | warned days before   |
 |:--------|:------------|:------------|:---------------------|:---------------------|:---------------------|:---------------------|
 | gold    | 23 Jul 2024 | 26 Jul 2024 | 3                    | 339                  | 0                    | 0                    |
-| gold    | 20 Jan 2026 | 02 Feb 2026 | 5                    | 835                  | 2                    | 2                    |
+| gold    | 20 Jan 2026 | 02 Feb 2026 | 4                    | 483                  | 2                    | 2                    |
 | silver  | 08 Oct 2025 | 28 Oct 2025 | 10                   | 349                  | 10                   | 10                   |
-| silver  | 20 Jan 2026 | 02 Feb 2026 | 6                    | 1,999                | 6                    | 10                   |
+| silver  | 20 Jan 2026 | 02 Feb 2026 | 5                    | 919                  | 6                    | 10                   |
 | silver  | 04 Mar 2026 | 04 Mar 2026 | 1                    | 322                  | 0                    | 0                    |
 | silver  | 23 Mar 2026 | 23 Mar 2026 | 1                    | 328                  | 0                    | 0                    |
 
@@ -216,7 +245,9 @@ Newest days, after all rules were made:
 | gold    | 27 Nov 2026     | 30 Nov 2026    | 2             |                     | 98                   | false     |
 | silver  | 27 Nov 2026     | 30 Nov 2026    | 2             |                     | 122                  | false     |
 
-Other limits for the pressure stage, 2024 to 2026 (0.9 = top tenth). October 2025 was warned of in all 16:
+**What was fixed before 2024:** the card alone. It was on for silver on 29 and 31 December 2025, 6 and 19 January 2026, the first time 15 trading days before the break of 20 January, and only from the day of the break itself in October 2025.
+
+Other limits for the pressure stage, 2024 to 2026 (0.9 = top tenth). At least two of the three warned breaks are kept in 15 of 16:
 
 | heavy trading from   | dear in India from   | evenings on   | times on   | right   | false   | warned   | days before   |
 |:---------------------|:---------------------|:--------------|:-----------|:--------|:--------|:---------|:--------------|
@@ -241,18 +272,18 @@ Older years, single funds: chance that a fund is 2% off within 10 days, with and
 
 | date         | metal   | pressure   | fund_days   | evenings   | 2% off within 10 days   |
 |:-------------|:--------|:-----------|:------------|:-----------|:------------------------|
-| 2011 to 2013 | gold    | False      | 7618        | 671        | 18%                     |
-| 2011 to 2013 | gold    | True       | 347         | 32         | 31%                     |
-| 2014 to 2019 | gold    | False      | 14744       | 1447       | 29%                     |
+| 2011 to 2013 | gold    | False      | 7402        | 650        | 16%                     |
+| 2011 to 2013 | gold    | True       | 347         | 32         | 32%                     |
+| 2014 to 2019 | gold    | False      | 14288       | 1402       | 29%                     |
 | 2014 to 2019 | gold    | True       | 29          | 4          | 28%                     |
-| 2020 to 2023 | gold    | False      | 10607       | 975        | 8%                      |
+| 2020 to 2023 | gold    | False      | 10297       | 946        | 8%                      |
 | 2020 to 2023 | gold    | True       | 72          | 7          | 18%                     |
-| 2020 to 2023 | silver  | False      | 2191        | 408        | 22%                     |
+| 2020 to 2023 | silver  | False      | 2129        | 395        | 21%                     |
 | 2020 to 2023 | silver  | True       | 62          | 14         | 21%                     |
-| 2024 to 2026 | gold    | False      | 13029       | 677        | 5%                      |
-| 2024 to 2026 | gold    | True       | 559         | 30         | 42%                     |
-| 2024 to 2026 | silver  | False      | 8674        | 659        | 8%                      |
-| 2024 to 2026 | silver  | True       | 503         | 47         | 75%                     |
+| 2024 to 2026 | gold    | False      | 12738       | 660        | 5%                      |
+| 2024 to 2026 | gold    | True       | 554         | 29         | 39%                     |
+| 2024 to 2026 | silver  | False      | 8486        | 642        | 8%                      |
+| 2024 to 2026 | silver  | True       | 482         | 45         | 76%                     |
 
 Tested and left out: flows into US silver funds, positions of US futures traders, the MCX and COMEX futures against spot (they moved on 7 to 10 October 2025, together with the premium), and notices that funds of funds stop taking money (first on 10 October 2025, two days after the break).
 
@@ -262,131 +293,146 @@ Day's average price = money traded / units traded on NSE. "Overpaid": bought 0.5
 
 | inside   | traded    | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:---------|:----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| True     | 1,045,024 | 3,069.60   | 7,122.83     | 1,685.38                                    | 1,821                                           | 5,664.93                                          | 0.29                         |
+| True     | 1,026,847 | 2,938.50   | 6,476.08     | 1,561.78                                    | 1,818.95                                        | 5,022.62                                          | 0.29                         |
 
 | metal   | traded   | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:--------|:---------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| gold    | 395,453  | 686.58     | 1,274.65     | 475.30                                      | 495.08                                          | 954.23                                            | 0.17                         |
-| silver  | 649,571  | 2,383.03   | 5,848.18     | 1,210.08                                    | 1,325.93                                        | 4,710.70                                          | 0.37                         |
+| gold    | 385,523  | 668.40     | 773.09       | 471.50                                      | 495.08                                          | 453.93                                            | 0.17                         |
+| silver  | 641,323  | 2,270.09   | 5,702.99     | 1,090.29                                    | 1,323.87                                        | 4,568.68                                          | 0.35                         |
 
 |                  | traded     | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:-----------------|:-----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| (2024, 'gold')   | 24,004.62  | 37.00      | 10.13        | 20.77                                       | 1.03                                            | 0.08                                              | 0.15                         |
-| (2024, 'silver') | 18,258.75  | 21.34      | 20.90        | 2.81                                        | 0.10                                            | 0.00                                              | 0.12                         |
-| (2025, 'gold')   | 110,201.13 | 75.36      | 141.21       | 8.26                                        | 6.03                                            | 53.22                                             | 0.07                         |
-| (2025, 'silver') | 146,752.02 | 913.87     | 625.83       | 592.27                                      | 575.07                                          | 409.25                                            | 0.62                         |
-| (2026, 'gold')   | 261,246.77 | 574.22     | 1,123.31     | 446.27                                      | 488.02                                          | 900.93                                            | 0.22                         |
-| (2026, 'silver') | 484,560.67 | 1,447.82   | 5,201.45     | 615.00                                      | 750.75                                          | 4,301.46                                          | 0.30                         |
+| (2024, 'gold')   | 23,558.73  | 34.06      | 10.12        | 20.71                                       | 1.03                                            | 0.08                                              | 0.14                         |
+| (2024, 'silver') | 17,934.88  | 18.21      | 20.85        | 2.74                                        | 0.10                                            | 0.00                                              | 0.10                         |
+| (2025, 'gold')   | 106,901.12 | 63.82      | 140.43       | 5.38                                        | 6.03                                            | 53.22                                             | 0.06                         |
+| (2025, 'silver') | 142,233.25 | 824.88     | 622.70       | 472.55                                      | 575.07                                          | 409.25                                            | 0.58                         |
+| (2026, 'gold')   | 255,063.50 | 570.52     | 622.55       | 445.40                                      | 488.02                                          | 400.63                                            | 0.22                         |
+| (2026, 'silver') | 481,155.25 | 1,427.01   | 5,059.44     | 615.00                                      | 748.69                                          | 4,159.44                                          | 0.30                         |
 
 Months with the largest sums:
 
 | month   | traded     | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:--------|:-----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| 2026-01 | 223,516.55 | 1,162.56   | 2,180.55     | 1,004.11                                    | 1,154.87                                        | 1,993.88                                          | 0.52                         |
+| 2026-01 | 221,220.65 | 1,161.91   | 2,158.62     | 1,003.24                                    | 1,154.87                                        | 1,972.42                                          | 0.53                         |
 | 2025-10 | 66,486.77  | 552.68     | 405.44       | 449.50                                      | 549.47                                          | 373.44                                            | 0.83                         |
 | 2026-03 | 97,791.46  | 368.99     | 532.20       | 46.77                                       | 4.92                                            | 134.45                                            | 0.38                         |
-| 2025-12 | 73,957.77  | 304.64     | 220.77       | 132.33                                      | 0.00                                            | 80.09                                             | 0.41                         |
-| 2026-02 | 143,854.12 | 174.57     | 3,289.10     | 9.29                                        | 78.96                                           | 3,073.49                                          | 0.12                         |
-| 2026-05 | 47,486.33  | 116.69     | 125.01       | 0.06                                        | 0.03                                            | 0.57                                              | 0.25                         |
+| 2025-12 | 68,300.58  | 217.07     | 218.62       | 13.63                                       | 0.00                                            | 80.09                                             | 0.32                         |
+| 2026-02 | 138,084.30 | 172.50     | 2,668.25     | 9.29                                        | 76.90                                           | 2,452.63                                          | 0.12                         |
 | 2026-04 | 44,969.62  | 103.37     | 22.89        | 1.05                                        | 0.00                                            | 0.00                                              | 0.23                         |
+| 2026-05 | 46,524.11  | 97.95      | 125.01       | 0.06                                        | 0.03                                            | 0.57                                              | 0.21                         |
 | 2025-09 | 27,450.71  | 57.13      | 19.27        | 11.51                                       | 31.54                                           | 7.30                                              | 0.21                         |
+
+**How much hangs on the storms:**
+
+| days                               | traded    | overpaid   | fund 1% dear the evening before   | market signal on the evening before   | given away   | behind metal 20 days later   |
+|:-----------------------------------|:----------|:-----------|:----------------------------------|:--------------------------------------|:-------------|:-----------------------------|
+| all                                | 1,026,847 | 2,938      | 1,562                             | 1,819                                 | 6,476        | 3,954                        |
+| without 20 and 21 January 2026     | 989,957   | 1,986      | 636                               | 867                                   | 6,476        | 1,899                        |
+| without October 2025               | 960,360   | 2,386      | 1,112                             | 1,269                                 | 6,071        | 3,420                        |
+| without January and February 2026  | 667,542   | 1,604      | 549                               | 587                                   | 1,649        | 2,089                        |
+| without both storms                | 601,055   | 1,051      | 100                               | 38                                    | 1,244        | 1,554                        |
+| since the NAV rule of 1 April 2026 | 279,122   | 294        | 1                                 | 0                                     | 323          | 113                          |
+
+"The fund was already 1% dear the evening before" covers 53% of the overpayment, but only 9% outside the two storms.
+
+The reviewer measured the same sums with the NAV moved to the midday price of MCX: Rs 2,860 crore overpaid, Rs 6,240 crore given away.
 
 **Was it real?** What the same money had lost against metal in India later (minus = gained):
 
 | metal   | days   | trading days later   | money   | away from usual   | behind metal   | money with a later price   |
 |:--------|:-------|:---------------------|:--------|:------------------|:---------------|:---------------------------|
-| gold    | dear   | 5                    | 43,992  | 687               | 531            | 43,457                     |
-| silver  | dear   | 5                    | 143,855 | 2,383             | 4,413          | 135,876                    |
-| gold    | cheap  | 5                    | 66,173  | -1,275            | -522           | 62,907                     |
-| silver  | cheap  | 5                    | 269,986 | -5,848            | -1,359         | 263,197                    |
-| gold    | dear   | 20                   | 43,992  | 687               | 625            | 42,671                     |
-| silver  | dear   | 20                   | 143,855 | 2,383             | 3,494          | 130,709                    |
-| gold    | cheap  | 20                   | 66,173  | -1,275            | -686           | 61,779                     |
-| silver  | cheap  | 20                   | 269,986 | -5,848            | -6,555         | 260,039                    |
+| gold    | dear   | 5                    | 42,103  | 668               | 533            | 41,659                     |
+| silver  | dear   | 5                    | 139,879 | 2,270             | 4,388          | 131,982                    |
+| gold    | cheap  | 5                    | 61,116  | -773              | -452           | 57,853                     |
+| silver  | cheap  | 5                    | 267,405 | -5,703            | -1,376         | 260,657                    |
+| gold    | dear   | 20                   | 42,103  | 668               | 618            | 40,873                     |
+| silver  | dear   | 20                   | 139,879 | 2,270             | 3,336          | 126,815                    |
+| gold    | cheap  | 20                   | 61,116  | -773              | -556           | 56,725                     |
+| silver  | cheap  | 20                   | 267,405 | -5,703            | -6,609         | 257,499                    |
 
-Against the middle fund of the same metal on the same day, a measure that no old NAV can disturb, the sums are Rs 1,060 crore overpaid and Rs 1,451 crore given away. The rest was market-wide: all funds were dear or cheap together.
+Against the middle fund of the same metal on the same day, a measure that no old NAV can disturb, the sums are Rs 862 crore overpaid and Rs 1,337 crore given away. The rest was market-wide: all funds were dear or cheap together.
 
 By fund:
 
 | metal   | fund       | traded     | overpaid   | given away   | overpaid per Rs 100   | days   | usual distance from the middle fund, bps   | days 1% or more off   | mirae   |
 |:--------|:-----------|:-----------|:-----------|:-------------|:----------------------|:-------|:-------------------------------------------|:----------------------|:--------|
-| gold    | EGOLD      | 1,708.94   | 1.17       | 1.29         | 0.07                  | 701    | 21.21                                      | 0.02                  | False   |
-| gold    | GOLD1      | 14,560.41  | 12.13      | 45.21        | 0.08                  | 703    | 12.01                                      | 0.01                  | False   |
-| gold    | GOLDADD    | 4,456.60   | 3.74       | 7.86         | 0.08                  | 712    | 16.89                                      | 0.01                  | False   |
-| gold    | SBIGOLD    | 34,942.90  | 33.44      | 92.64        | 0.10                  | 699    | 8.09                                       | 0.00                  | False   |
-| gold    | GOLDETF    | 9,118.42   | 9.24       | 18.58        | 0.10                  | 708    | 16.58                                      | 0.02                  | True    |
-| gold    | QGOLDHALF  | 954.24     | 1.00       | 1.34         | 0.10                  | 709    | 22.80                                      | 0.02                  | False   |
-| gold    | HDFCGOLD   | 31,149.39  | 36.05      | 65.84        | 0.12                  | 708    | 18.79                                      | 0.02                  | False   |
-| gold    | GOLDBEES   | 189,235.02 | 248.86     | 773.93       | 0.13                  | 709    | 8.51                                       | 0.01                  | False   |
-| gold    | GOLDCASE   | 9,686.32   | 13.63      | 18.48        | 0.14                  | 626    | 12.06                                      | 0.00                  | False   |
-| gold    | BSLGOLDETF | 3,271.77   | 4.85       | 6.15         | 0.15                  | 708    | 20.16                                      | 0.01                  | False   |
-| gold    | GOLDIETF   | 38,710.85  | 65.70      | 124.86       | 0.17                  | 697    | 10.01                                      | 0.00                  | False   |
-| gold    | GOLDAXIS   | 10,452.52  | 18.17      | 39.86        | 0.17                  | 707    | 21.51                                      | 0.02                  | False   |
-| gold    | CHOICEGOLD | 135.29     | 0.30       | 0.60         | 0.22                  | 212    | 23.39                                      | 0.03                  | False   |
-| gold    | BBNPPGOLD  | 252.83     | 0.57       | 0.82         | 0.22                  | 674    | 23.83                                      | 0.02                  | False   |
-| gold    | MOGOLD     | 1,698.05   | 3.96       | 1.74         | 0.23                  | 278    | 19.59                                      | 0.02                  | False   |
-| gold    | GOLDBETA   | 4,634.40   | 11.52      | 13.34        | 0.25                  | 708    | 30.37                                      | 0.03                  | False   |
-| gold    | UNIONGOLD  | 171.80     | 0.47       | 0.35         | 0.27                  | 385    | 26.56                                      | 0.03                  | False   |
-| gold    | IVZINGOLD  | 709.12     | 1.95       | 1.78         | 0.27                  | 707    | 32.59                                      | 0.03                  | False   |
-| gold    | GROWWGOLD  | 2,269.54   | 6.34       | 9.69         | 0.28                  | 468    | 13.61                                      | 0.00                  | False   |
-| gold    | AONEGOLD   | 307.78     | 1.11       | 0.58         | 0.36                  | 251    | 18.32                                      | 0.02                  | False   |
-| gold    | LICMFGOLD  | 2,156.78   | 11.85      | 8.12         | 0.55                  | 707    | 51.03                                      | 0.11                  | False   |
-| gold    | TATAGOLD   | 34,500.81  | 197.65     | 38.74        | 0.57                  | 655    | 32.81                                      | 0.05                  | False   |
-| gold    | GOLD360    | 368.73     | 2.90       | 2.82         | 0.79                  | 371    | 28.76                                      | 0.04                  | False   |
-| silver  | SILVER1    | 10,530.54  | 18.61      | 92.10        | 0.18                  | 703    | 18.84                                      | 0.02                  | False   |
-| silver  | ESILVER    | 2,133.09   | 4.31       | 6.53         | 0.20                  | 692    | 31.29                                      | 0.03                  | False   |
-| silver  | SILVERADD  | 6,185.70   | 12.68      | 49.17        | 0.20                  | 712    | 23.18                                      | 0.02                  | False   |
-| silver  | SILVERIETF | 62,054.65  | 145.42     | 638.74       | 0.23                  | 697    | 13.62                                      | 0.01                  | False   |
-| silver  | SILVERAG   | 4,240.84   | 13.09      | 29.47        | 0.31                  | 708    | 23.07                                      | 0.02                  | True    |
-| silver  | SILVERBEES | 362,856.52 | 1,124.67   | 2,897.95     | 0.31                  | 709    | 12.76                                      | 0.01                  | False   |
-| silver  | SBISILVER  | 20,953.51  | 64.97      | 194.26       | 0.31                  | 537    | 14.45                                      | 0.01                  | False   |
-| silver  | SILVER     | 20,856.18  | 73.71      | 191.13       | 0.35                  | 708    | 16.11                                      | 0.01                  | False   |
-| silver  | SILVERAXIS | 7,802.85   | 27.86      | 52.23        | 0.36                  | 707    | 32.94                                      | 0.08                  | False   |
-| silver  | HDFCSILVER | 46,279.18  | 167.45     | 358.23       | 0.36                  | 708    | 39.15                                      | 0.11                  | False   |
-| silver  | SILVERCASE | 12,491.15  | 49.52      | 91.97        | 0.40                  | 364    | 20.76                                      | 0.02                  | False   |
-| silver  | MOSILVER   | 1,253.62   | 6.78       | 5.30         | 0.54                  | 267    | 28.11                                      | 0.04                  | False   |
-| silver  | SILVERBETA | 10,764.37  | 66.42      | 90.12        | 0.62                  | 708    | 52.16                                      | 0.16                  | False   |
-| silver  | TATSILV    | 75,647.61  | 540.98     | 1,108.42     | 0.72                  | 655    | 59.15                                      | 0.15                  | False   |
-| silver  | SILVER360  | 716.67     | 8.15       | 5.48         | 1.14                  | 358    | 42.29                                      | 0.08                  | False   |
-| silver  | GROWWSLVR  | 4,804.97   | 58.41      | 37.07        | 1.22                  | 327    | 25.23                                      | 0.04                  | False   |
+| gold    | EGOLD      | 1,632.99   | 1.16       | 1.29         | 0.07                  | 685    | 19.47                                      | 0.02                  | False   |
+| gold    | GOLD1      | 14,218.52  | 11.76      | 28.78        | 0.08                  | 687    | 11.51                                      | 0.01                  | False   |
+| gold    | GOLDADD    | 4,358.91   | 3.71       | 7.39         | 0.09                  | 691    | 15.43                                      | 0.01                  | False   |
+| gold    | SBIGOLD    | 34,054.55  | 32.96      | 53.51        | 0.10                  | 683    | 7.72                                       | 0.00                  | False   |
+| gold    | GOLDETF    | 8,929.21   | 9.11       | 17.15        | 0.10                  | 691    | 15.05                                      | 0.02                  | True    |
+| gold    | QGOLDHALF  | 932.45     | 0.97       | 0.85         | 0.10                  | 691    | 21.98                                      | 0.02                  | False   |
+| gold    | HDFCGOLD   | 30,395.06  | 35.64      | 58.46        | 0.12                  | 691    | 17.80                                      | 0.02                  | False   |
+| gold    | GOLDBEES   | 183,945.53 | 234.76     | 421.08       | 0.13                  | 691    | 7.22                                       | 0.00                  | False   |
+| gold    | GOLDCASE   | 9,381.89   | 13.50      | 17.04        | 0.14                  | 611    | 10.54                                      | 0.00                  | False   |
+| gold    | BSLGOLDETF | 3,198.78   | 4.85       | 6.14         | 0.15                  | 691    | 18.58                                      | 0.01                  | False   |
+| gold    | GOLDIETF   | 37,639.37  | 65.38      | 66.21        | 0.17                  | 682    | 9.79                                       | 0.00                  | False   |
+| gold    | GOLDAXIS   | 10,295.98  | 17.99      | 29.45        | 0.17                  | 691    | 21.00                                      | 0.02                  | False   |
+| gold    | CHOICEGOLD | 132.68     | 0.30       | 0.57         | 0.22                  | 210    | 19.72                                      | 0.02                  | False   |
+| gold    | BBNPPGOLD  | 248.04     | 0.57       | 0.54         | 0.23                  | 658    | 23.51                                      | 0.02                  | False   |
+| gold    | MOGOLD     | 1,677.65   | 3.96       | 0.91         | 0.24                  | 273    | 19.48                                      | 0.01                  | False   |
+| gold    | GOLDBETA   | 4,497.79   | 10.75      | 9.31         | 0.24                  | 691    | 29.66                                      | 0.03                  | False   |
+| gold    | IVZINGOLD  | 697.19     | 1.89       | 1.41         | 0.27                  | 690    | 31.72                                      | 0.03                  | False   |
+| gold    | UNIONGOLD  | 169.08     | 0.47       | 0.16         | 0.28                  | 377    | 26.65                                      | 0.03                  | False   |
+| gold    | GROWWGOLD  | 2,203.08   | 6.27       | 4.83         | 0.28                  | 456    | 12.82                                      | 0.00                  | False   |
+| gold    | AONEGOLD   | 299.05     | 1.10       | 0.58         | 0.37                  | 246    | 14.50                                      | 0.01                  | False   |
+| gold    | LICMFGOLD  | 2,101.74   | 11.27      | 6.91         | 0.54                  | 691    | 50.41                                      | 0.10                  | False   |
+| gold    | TATAGOLD   | 34,155.31  | 197.13     | 38.22        | 0.58                  | 640    | 32.64                                      | 0.05                  | False   |
+| gold    | GOLD360    | 358.51     | 2.90       | 2.29         | 0.81                  | 364    | 28.78                                      | 0.03                  | False   |
+| silver  | SILVER1    | 10,179.71  | 18.43      | 87.20        | 0.18                  | 686    | 18.62                                      | 0.02                  | False   |
+| silver  | ESILVER    | 2,106.89   | 4.09       | 6.53         | 0.19                  | 675    | 28.24                                      | 0.03                  | False   |
+| silver  | SILVERADD  | 6,120.42   | 12.39      | 49.08        | 0.20                  | 690    | 19.88                                      | 0.02                  | False   |
+| silver  | SILVERIETF | 61,047.11  | 143.54     | 621.42       | 0.24                  | 681    | 13.21                                      | 0.01                  | False   |
+| silver  | SILVERBEES | 358,557.25 | 1,028.01   | 2,802.89     | 0.29                  | 690    | 11.06                                      | 0.00                  | False   |
+| silver  | SILVERAG   | 4,186.42   | 12.55      | 29.40        | 0.30                  | 690    | 19.83                                      | 0.02                  | True    |
+| silver  | SBISILVER  | 20,641.67  | 64.36      | 180.72       | 0.31                  | 524    | 14.37                                      | 0.01                  | False   |
+| silver  | SILVER     | 20,570.92  | 72.77      | 190.49       | 0.35                  | 690    | 12.76                                      | 0.01                  | False   |
+| silver  | SILVERAXIS | 7,720.56   | 27.66      | 50.51        | 0.36                  | 690    | 32.88                                      | 0.08                  | False   |
+| silver  | HDFCSILVER | 45,648.07  | 165.12     | 356.95       | 0.36                  | 690    | 36.22                                      | 0.11                  | False   |
+| silver  | SILVERCASE | 12,285.48  | 48.34      | 91.79        | 0.39                  | 359    | 15.53                                      | 0.02                  | False   |
+| silver  | MOSILVER   | 1,239.29   | 6.77       | 4.65         | 0.55                  | 263    | 27.94                                      | 0.04                  | False   |
+| silver  | SILVERBETA | 10,618.29  | 65.23      | 87.13        | 0.61                  | 690    | 51.38                                      | 0.15                  | False   |
+| silver  | TATSILV    | 74,978.99  | 535.24     | 1,104.37     | 0.71                  | 639    | 58.59                                      | 0.14                  | False   |
+| silver  | SILVER360  | 700.90     | 8.14       | 5.02         | 1.16                  | 353    | 42.43                                      | 0.08                  | False   |
+| silver  | GROWWSLVR  | 4,721.41   | 57.47      | 34.82        | 1.22                  | 322    | 24.88                                      | 0.04                  | False   |
 
-Mirae's fund against a rival, on days after the rival closed 1% dear (difference of the premiums of the day's average prices, in Rs on Rs 1 lakh):
+Mirae's fund against a rival, in Rs on Rs 1 lakh (above 0: Mirae cheaper), day's average prices. "Rival dear": the day after the rival closed 1% dear, which favours Mirae. "Mirae dear": the day after Mirae's fund did, which favours the rival. Middle = the typical day; the averages are pulled by October 2025:
 
-| metal   | rival      | Mirae    | days   | Mirae cheaper on   | rupees on 1 lakh   |
-|:--------|:-----------|:---------|:-------|:-------------------|:-------------------|
-| gold    | GOLDBEES   | GOLDETF  | 15     | 60%                | 337                |
-| gold    | TATAGOLD   | GOLDETF  | 35     | 94%                | 1,380              |
-| gold    | HDFCGOLD   | GOLDETF  | 19     | 84%                | 642                |
-| gold    | GOLDIETF   | GOLDETF  | 11     | 64%                | 358                |
-| gold    | SBIGOLD    | GOLDETF  | 10     | 90%                | 613                |
-| gold    | LICMFGOLD  | GOLDETF  | 52     | 96%                | 1,207              |
-| gold    | GOLDBETA   | GOLDETF  | 29     | 86%                | 975                |
-| silver  | SILVERBEES | SILVERAG | 23     | 30%                | -214               |
-| silver  | TATSILV    | SILVERAG | 43     | 81%                | 2,223              |
-| silver  | SILVERIETF | SILVERAG | 15     | 33%                | -108               |
-| silver  | HDFCSILVER | SILVERAG | 63     | 86%                | 883                |
-| silver  | SBISILVER  | SILVERAG | 16     | 62%                | 286                |
-| silver  | SILVERBETA | SILVERAG | 93     | 80%                | 845                |
-| silver  | SILVER     | SILVERAG | 18     | 61%                | 455                |
+| metal   | Mirae    | rival      | rival dear: days   | rival dear: middle   | rival dear: average   | Mirae dear: days   | Mirae dear: middle   | Mirae dear: average   | all days: days   | all days: middle   | all days: average   |
+|:--------|:---------|:-----------|:-------------------|:---------------------|:----------------------|:-------------------|:---------------------|:----------------------|:-----------------|:-------------------|:--------------------|
+| gold    | GOLDETF  | GOLDBEES   | 11                 | 138                  | 366                   | 7                  | -51                  | 234                   | 691              | -9                 | -37                 |
+| gold    | GOLDETF  | TATAGOLD   | 34                 | 1,061                | 1,416                 | 7                  | 1,165                | 1,524                 | 640              | 58                 | 132                 |
+| gold    | GOLDETF  | HDFCGOLD   | 16                 | 578                  | 722                   | 7                  | 195                  | 511                   | 691              | -5                 | -49                 |
+| gold    | GOLDETF  | GOLDIETF   | 11                 | 370                  | 358                   | 7                  | 370                  | 209                   | 682              | 65                 | 47                  |
+| gold    | GOLDETF  | SBIGOLD    | 10                 | 244                  | 613                   | 7                  | 211                  | 403                   | 683              | 55                 | 30                  |
+| gold    | GOLDETF  | LICMFGOLD  | 42                 | 877                  | 1,445                 | 7                  | 1,920                | 2,342                 | 691              | 68                 | 56                  |
+| gold    | GOLDETF  | GOLDBETA   | 23                 | 1,012                | 1,149                 | 7                  | 1,012                | 1,297                 | 691              | -77                | -158                |
+| silver  | SILVERAG | SILVERBEES | 14                 | -59                  | -123                  | 14                 | -113                 | -220                  | 690              | -68                | -90                 |
+| silver  | SILVERAG | TATSILV    | 41                 | 596                  | 2,329                 | 14                 | 8                    | 2,393                 | 639              | -24                | -1                  |
+| silver  | SILVERAG | SILVERIETF | 12                 | -85                  | -98                   | 14                 | -139                 | -594                  | 681              | 10                 | -11                 |
+| silver  | SILVERAG | HDFCSILVER | 57                 | 848                  | 959                   | 14                 | 58                   | 410                   | 690              | -31                | -31                 |
+| silver  | SILVERAG | SBISILVER  | 15                 | 33                   | 318                   | 11                 | 7                    | 196                   | 524              | -10                | -15                 |
+| silver  | SILVERAG | SILVERBETA | 83                 | 957                  | 942                   | 14                 | 963                  | 799                   | 690              | -74                | -29                 |
+| silver  | SILVERAG | SILVER     | 17                 | 57                   | 494                   | 14                 | 49                   | 443                   | 690              | -4                 | -9                  |
 
-**Buy another fund / switch** (rule of D-068: own fund 2% dearer than usual and above NAV, other fund at least 0.5% cheaper after costs, trades at least Rs 10 lakh a day; next close, 20 trading days, order of Rs 1 lakh, measured costs). Average per event, in Rs on Rs 1 lakh, 95% range over events. Before tax. Good for gold, not proven for silver:
+**Buy another fund / switch** (rule of D-068: own fund 2% dearer than usual and above NAV, other fund at least 0.5% cheaper after costs, trades at least Rs 1 crore a day (D-073); next close, 20 trading days, order of Rs 1 lakh, measured costs). Average per event, in Rs on Rs 1 lakh, 95% range over events. "Better" counts episodes by their average; "single purchases better" counts every fund and day. Before tax: a sale at a gain costs 12.5% of the gain after 12 months, the slab rate before. Good for gold, not proven for silver:
 
-| years        | metal   | who    | fund-days   | events   | better   | rupees on 1 lakh   | low   | high   | worst event   |
-|:-------------|:--------|:-------|:------------|:---------|:---------|:-------------------|:------|:-------|:--------------|
-| 2010 to 2023 | gold    | buyer  | 803         | 55       | 48       | 985                | 748   | 1,234  | -1,391        |
-| 2010 to 2023 | gold    | holder | 803         | 55       | 42       | 645                | 403   | 892    | -1,768        |
-| 2010 to 2023 | silver  | buyer  | 112         | 9        | 5        | 114                | -97   | 364    | -406          |
-| 2010 to 2023 | silver  | holder | 112         | 9        | 1        | -315               | -539  | -60    | -962          |
-| 2024 to 2026 | gold    | buyer  | 115         | 15       | 15       | 979                | 565   | 1,509  | 5             |
-| 2024 to 2026 | gold    | holder | 115         | 15       | 11       | 612                | 208   | 1,147  | -240          |
-| 2024 to 2026 | silver  | buyer  | 116         | 15       | 9        | 356                | -45   | 802    | -920          |
-| 2024 to 2026 | silver  | holder | 116         | 15       | 6        | 67                 | -314  | 498    | -1,126        |
+| years        | metal   | who    | fund-days   | events   | better   | rupees on 1 lakh   | low   | high   | worst event   | single purchases better   | average per purchase   | bought a day later   |
+|:-------------|:--------|:-------|:------------|:---------|:---------|:-------------------|:------|:-------|:--------------|:--------------------------|:-----------------------|:---------------------|
+| 2010 to 2023 | gold    | buyer  | 144         | 19       | 16       | 702                | 395   | 1,016  | -555          | 103                       | 1,034                  | 615                  |
+| 2010 to 2023 | gold    | holder | 144         | 19       | 16       | 513                | 221   | 803    | -756          | 92                        | 810                    | 425                  |
+| 2010 to 2023 | silver  | buyer  | 22          | 8        | 4        | 69                 | -114  | 252    | -406          | 10                        | 175                    | 27                   |
+| 2010 to 2023 | silver  | holder | 22          | 8        | 2        | -174               | -358  | 10     | -650          | 9                         | -53                    | -215                 |
+| 2024 to 2026 | gold    | buyer  | 76          | 11       | 11       | 1,060              | 536   | 1,744  | 5             | 65                        | 1,498                  | 463                  |
+| 2024 to 2026 | gold    | holder | 76          | 11       | 9        | 817                | 287   | 1,511  | -237          | 60                        | 1,284                  | 229                  |
+| 2024 to 2026 | silver  | buyer  | 103         | 13       | 8        | 257                | -127  | 661    | -920          | 72                        | 898                    | 133                  |
+| 2024 to 2026 | silver  | holder | 103         | 13       | 5        | 12                 | -360  | 411    | -1,126        | 62                        | 680                    | -112                 |
 
 Rs 25 crore rule: SEBI circular of 23 May 2022 on passive funds, in force since 1 May 2023: orders placed directly with the fund house must exceed Rs 25 crore, market makers excepted. To be confirmed by Mirae's compliance.
 
 ## 4. Price chain (G4)
 
-What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
+What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the London price used here was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
 
 GOLDBEES:
 
@@ -450,6 +496,8 @@ SILVERAG (Mirae):
 ## 6. Limits
 
 - Six breaks since 2024 are few. Two storms carry most of the money: January and February 2026 and October 2025.
+- About 2% of the NAVs came out after 08:00 of the next trading day, mostly by minutes; 9 of the calls rest on one. The live log waits until half of the funds have a NAV.
+- Funds with less than a year of prices are left out (6 funds, about Rs 970 crore traded).
 - Closing prices and daily averages only. Nobody can trade the average price exactly, and large orders move small funds.
 - Sources: NSE daily files, AMFI NAVs, MCX spot prices, dollar gold and silver, duty notifications.
 

@@ -1,5 +1,5 @@
 """P20 G2: one row per metal and trading day with signals of pressure in the metal itself, all known that night (before 08:00).
-Output: data/derived/explain/pressure_inputs.parquet. No outcome is used, no fitting."""
+Output: data/derived/value/pressure_inputs.parquet. No outcome is used, no fitting."""
 
 import numpy as np
 import pandas as pd
@@ -56,5 +56,5 @@ for m, grp in (("gold", "IN_GOLD"), ("silver", "IN_SILVER")):
         d[c[3:].lstrip("_")] = ff[c].median()
     out.append(d.assign(metal=m).reset_index())
 z = pd.concat(out, ignore_index=True)
-z.to_parquet("data/derived/explain/pressure_inputs.parquet", index=False)
+z.to_parquet("data/derived/value/pressure_inputs.parquet", index=False)
 print(z.groupby("metal").agg(["count"]).T.to_string())

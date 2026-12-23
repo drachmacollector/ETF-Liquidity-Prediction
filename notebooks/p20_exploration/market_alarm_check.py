@@ -5,7 +5,7 @@ gap reaches 2%; a new event needs 10 quiet days before. A spell of alarm days co
 import numpy as np
 import pandas as pd
 
-g = pd.read_parquet("data/derived/explain/market_gauge.parquet").sort_values(
+g = pd.read_parquet("data/derived/value/market_gauge.parquet").sort_values(
     ["group", "date"], ignore_index=True
 )
 

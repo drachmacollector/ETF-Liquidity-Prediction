@@ -34,9 +34,9 @@ SHARE_HIGH = 0.5
 def pressure_inputs(p: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame:
     """One row per metal and day. `p`: `metals.fund_days`; `features`: instrument_id, date, f6_lp_z."""
     x = p[p["traded_value"].fillna(0).gt(0)].merge(features, on=KEY, how="left", validate="1:1")
-    x = x.assign(size=x["dev_bps"].abs())
+    x = x.assign(size=x["gap_bps"].abs())  # missing on days with an old NAV: such a day is no break
     g = x.groupby(["metal", "date"])
-    d = g.agg(funds=("dev_bps", "count"), gap=("size", "median"), side=("dev_bps", "median"), traded=("traded_value", "sum"), india_z=("f6_lp_z", "median"))  # fmt: skip
+    d = g.agg(funds=("dev_bps", "count"), gap=("size", "median"), side=("gap_bps", "median"), traded=("traded_value", "sum"), india_z=("f6_lp_z", "median"))  # fmt: skip
     out = []
     for _, y in d.reset_index().groupby("metal"):
         y = y.sort_values("date", ignore_index=True)

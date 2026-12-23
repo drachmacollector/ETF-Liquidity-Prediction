@@ -29,24 +29,34 @@ def panel() -> pd.DataFrame:
     return p[p["group"].isin(["IN_GOLD", "IN_SILVER"])]
 
 
+def _old_nav(panel) -> pd.Series:
+    """Fund-days without a new NAV: London closed (NAV on the London price until March 2026) or the NAV of most funds of the
+    metal unchanged."""
+    c = pd.read_parquet(held_out.settings_for("in_all", ST).path("curated") / "calendar.parquet")
+    london = set(c.loc[c["market"].eq("XLON") & c["is_trading"], "date"])
+    still = panel["ret_nav"].abs().lt(5e-5).astype(float).where(panel["ret_nav"].notna())
+    most = still.groupby([panel["group"], panel["date"]]).transform("mean") > 0.5
+    return most | (~panel["date"].isin(london) & panel["date"].lt("2026-04-01"))
+
+
 def test_ac_20_1_premium_call_is_the_frozen_exam(page, panel):
     """G1 straight from the exam file: no code of `esw.value` involved."""
-    d = pd.read_parquet(RUN / "dprem_e_h5_IN_core.parquet").merge(
-        panel[["instrument_id", "date", "dev_bps"]], on=["instrument_id", "date"]
-    )
+    new = panel.loc[~_old_nav(panel), ["instrument_id", "date", "dev_bps"]]
+    d = pd.read_parquet(RUN / "dprem_e_h5_IN_core.parquet").merge(new, on=["instrument_id", "date"])
     d = d[d["dev_bps"] >= 100]
-    assert f"**{100 * (d['d'] < 0).mean():.0f}% of {len(d)} calls**" in page
+    assert f"in {100 * (d['d'] < 0).mean():.0f}% of {len(d)} calls**" in page
     mirae = d[d["instrument_id"].isin(["IN:INF769K01JP9", "IN:INF769K01KG6"])]
     assert f"{(mirae['d'] < 0).sum()} of {len(mirae)}" in page
 
 
 def test_ac_20_3_rupees_from_the_price_table(page, panel):
     """G3 without `esw.value`: money traded times distance from NAV plus the usual premium, average price of the day."""
-    x = panel[panel["date"].ge("2024") & panel["volume"].gt(0) & panel["prem_bps"].notna()]
+    ok = panel["date"].ge("2024") & panel["volume"].gt(0) & panel["prem_bps"].notna() & ~_old_nav(panel)
+    x = panel[ok]
     dev = 1e4 * (x["traded_value"] / x["volume"] / x["nav"] - 1) - x["b_bps"]
     crore = x["traded_value"] / 1e7 * dev / 1e4
-    assert f"Rs {round(crore[dev >= 50].sum(), -1):,.0f} crore too much" in page
-    assert f"gave away Rs {round(-crore[dev <= -50].sum(), -1):,.0f} crore" in page
+    assert f"Rs {round(crore[dev >= 50].sum(), -2):,.0f} crore too much" in page
+    assert f"gave away about Rs {round(-crore[dev <= -50].sum(), -2):,.0f} crore" in page
 
 
 def test_ac_20_4_price_chain_adds_up():

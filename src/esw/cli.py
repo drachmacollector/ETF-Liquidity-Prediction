@@ -908,10 +908,7 @@ def value_build_cmd(
         out = report.write(t, settings, r.dir, r.run_id)
         f = report.facts(t)
         r.log_metrics(
-            {
-                k: f[k]
-                for k in ("calls", "events", "right", "overpaid", "given", "known", "alarm_money", "behind")
-            }
+            {k: f[k] for k in ("calls", "events", "right", "mirae_calls", "overpaid", "given")}
             | {"alarm_false": int(f["ours"]["false"]), "same_as_exam": float(t["checks"]["value"].iloc[0])}
         )
     typer.echo(out)

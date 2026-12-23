@@ -42,7 +42,7 @@ def picture_call(t: dict, path: Path) -> None:
     ax.set_xlabel("Trading days before and after the call")
     ax.set_ylabel("Dearer than usual, %")
     ax.set_title(
-        f"A dear gold or silver ETF is back to normal within a week ({int(x.loc[0, 'cases'])} calls, 2024 to 2026)"
+        f"On average a dear gold or silver ETF is back near normal within a week ({int(x.loc[0, 'cases'])} calls)"
     )
     save(fig, path)
 
@@ -137,80 +137,66 @@ def _share(x: pd.DataFrame, cols) -> pd.DataFrame:
 
 def facts(t: dict) -> dict:
     """The numbers of the one page, in one place, for the page, the dashboard and the tests."""
-    c, tot, chk = t["call_days_ahead"], t["money_total"].iloc[0], t["money_check"]
+    c, tot = t["call_days_ahead"], t["money_total"].iloc[0]
     s = t["alarm_score"].set_index(["signal", "years"])
-    ours, simple = (
-        s.loc[("pressure or alarm", "2024 to 2026")],
-        s.loc[("simple: gap already 1%", "2024 to 2026")],
-    )
     o = t["other_fund"].set_index(["metal", "years", "who"])
-    later = chk[chk["trading days later"].eq(20)].groupby("days")["behind metal"].sum()
-    b = t["alarm_breaks"]
-    india = t["india_call"][t["india_call"]["metal"].eq("silver")]
+    new, old = "2024 to 2026", "2014 to 2023"
     return {
-        "calls": int(c.loc[5, "cases"]), "events": int(c.loc[5, "events"]), "right": c.loc[5, "came down"], "events_right": int(c.loc[5, "events that came down"]),
-        "dear": c.loc[5, "dearer by"], "fell": {h: c.loc[h, "fell by"] for h in (1, 3, 5)}, "said": {h: c.loc[h, "said"] for h in (1, 3, 5)}, "right_h": {h: c.loc[h, "came down"] for h in (1, 3, 5)},
-        "range": t["call_range"].loc["came down"].tolist(), "mirae_calls": int(t["call_mirae"]["cases"].iloc[0]), "mirae_right": t["call_mirae"]["came down"].iloc[0], "stage": t["call_by_stage"],
-        "or_not": t["call_or_not"], "overpaid": tot["overpaid"], "given": tot["given_away"], "traded": tot["crore"], "known": tot["overpaid_known"], "alarm_money": tot["overpaid_alarm"],
-        "behind": later["dear"], "ahead": -later["cheap"], "ours": ours, "simple": simple, "breaks": b,
-        "buyer": o.loc[("gold", "2024 to 2026", "buyer")], "holder": o.loc[("gold", "2024 to 2026", "holder")], "buyer_old": o.loc[("gold", "2010 to 2023", "buyer")], "holder_old": o.loc[("gold", "2010 to 2023", "holder")],
-        "silver_buyer": o.loc[("silver", "2024 to 2026", "buyer")],
-        "india_events": int(india["events"].sum()), "india_right": int(india["events that came down"].sum()), "india_fell": (india["fell by, 20 days"] * india["evenings"]).sum() / india["evenings"].sum(),
-        "chain": t["chain_GOLDBEES"].iloc[0], "oct_up": t["chain_SILVERBEES"].iloc[4], "oct_down": t["chain_SILVERBEES"].iloc[5], "funds": t["money_funds"].set_index("fund"),
-        "against": t["money_mirae_against"].set_index("rival"), "new": t["new_calls"].dropna(subset=["fell"]), "new_alarm": t["new_alarm"], "new_days": t["new_days"].iloc[0],
+        "calls": int(c.loc[5, "cases"]), "events": int(c.loc[5, "events"]), "right": c.loc[5, "came down"], "dear": c.loc[5, "dearer by"], "fell": c.loc[5, "fell by"],
+        "range": t["call_range"].loc["came down"].tolist(), "mirae_calls": int(t["call_mirae"]["cases"].iloc[0]), "mirae_right": t["call_mirae"]["came down"].iloc[0],
+        "plain": t["call_or_not"].loc["every 1% dear day"], "price": t["call_price"].iloc[0], "stage": t["call_by_stage"],
+        "overpaid": tot["overpaid"], "given": tot["given_away"], "traded": tot["crore"], "storms": t["money_without_storms"].set_index("days"),
+        "ours": s.loc[("pressure or alarm", new)], "ours_old": s.loc[("pressure", old)], "simple": s.loc[("simple: gap already 1%", new)], "breaks": t["alarm_breaks"],
+        "buyer": o.loc[("gold", new, "buyer")], "holder": o.loc[("gold", new, "holder")], "buyer_old": o.loc[("gold", "2010 to 2023", "buyer")], "holder_old": o.loc[("gold", "2010 to 2023", "holder")],
+        "chain": t["chain_GOLDBEES"].iloc[0], "against": t["money_mirae_against"].set_index("rival"), "new": t["new_calls"].dropna(subset=["fell"]), "new_alarm": t["new_alarm"], "new_days": t["new_days"].iloc[0],
     }  # fmt: skip
 
 
 def one_page(t: dict) -> str:
     f = facts(t)
-    g, k, st = f["chain"], f["against"], f["stage"]
-    fund, br = f["funds"], f["breaks"].set_index(["metal", "first day"])
-    days = {
-        n: int(br.loc[(m, pd.Timestamp(d)), "warned days before"])
-        for n, m, d in (
-            ("oct", "silver", "2025-10-08"),
-            ("silver", "silver", "2026-01-20"),
-            ("gold", "gold", "2026-01-20"),
-        )
-    }
-    IN = "Price in India against import cost"
-    new, nd = f["new"], f["new_days"]
-    s = t["stages"]
-    s = s[s["metal"].eq("silver") & s["date"].between("2025-12-29", "2026-01-29")]
+    g, k, st, m = f["chain"], f["against"], f["stage"], f["storms"]
+    br, ours, b, h = f["breaks"].set_index(["metal", "first day"]), f["ours"], f["buyer"], f["holder"]
+    october = int(br.loc[("silver", pd.Timestamp("2025-10-08")), "warned days before"])
+    x = t["stages"]
+    x = x[x["metal"].eq("silver") & x["date"].between("2025-12-29", "2026-01-19")]
+    january = int(x["stage"].ne("calm").sum())
+    missed = f["breaks"][f["breaks"]["evenings on before"].eq(0)]
+    missed = ", ".join(
+        f"{r['metal']} {r['first day']:%d %b %Y}".replace(" 0", " ") for _, r in missed.iterrows()
+    )
+    storm = 1 - m.loc["without both storms", "overpaid"] / f["overpaid"]
+    IN, new, nd = "Price in India against import cost", f["new"], f["new_days"]
     return f"""# Gold and silver ETFs in India: what the system can do for Mirae
 
-*2024 to 16 November 2026, all gold and silver ETFs on NSE. Forecasts come from rules fixed on earlier years, except where marked with \\*.*
+*All gold and silver ETFs on NSE with enough history, January 2024 to 16 November 2026. \\* = rule found after these years had been looked at; its proof is the live log that started on 23 December 2026.*
 
 | Question from our meeting | Answer |
 |---|---|
-| **The premium is high. Will it come down?** | Yes: in **{100 * f["right"]:.0f}% of {f["calls"]} calls** the premium was lower 5 trading days later. On average {_pct(f["dear"])} too dear, {_pct(f["fell"][5])} of it gone. For Mirae's own two funds {round(f["mirae_right"] * f["mirae_calls"])} of {f["mirae_calls"]}. |
-| **Could October 2025 and January 2026 be seen coming?** | The alarm\\* was on **{days["oct"]} trading days before** the silver ETFs broke away in October 2025, and on {int(s["stage"].ne("calm").sum())} of the {len(s)} evenings from 29 December to the crash of 30 January 2026. In three years it gave {f["ours"]["false"]} false alarms. |
-| **What is it worth?** | Buyers paid **Rs {_n(f["overpaid"], -1)} crore too much** on dear days, sellers gave away Rs {_n(f["given"], -1)} crore on cheap days. {100 * f["known"] / f["overpaid"]:.0f}% of the overpayment fell on days when the fund was already 1% dear the evening before. |
-| **Can I make money out of it?** | You want a gold ETF and it is 2% dear: another gold ETF was the better buy in **{int(f["buyer"]["better"])} of {int(f["buyer"]["events"])} cases\\***, by Rs {_n(f["buyer"]["rupees on 1 lakh"], -1)} on Rs 1 lakh. |
-| **Gold fell 24% in the world. Why less in India?** | From 29 January to 30 October 2026 GOLDBEES fell {-g["ETF %"]:.1f}%: world {g["World price in dollars"]:+.1f}, rupee {g["Rupee against the dollar"]:+.1f}, import duty {g["Import duty"]:+.1f}, price in India {g[IN]:+.1f}, fund and ETF {g["NAV against metal in India"] + g["ETF price against NAV"]:+.1f}. |
-
-**Newest days, {nd["first day"]:%d %B} to {nd["last day"]:%d %B %Y}, not used for any rule:** {int((new["fell"] > 0).sum())} of {len(new)} premium calls came down within 5 days (all from {new["date"].min():%d} to {new["date"].max():%d %B}), Mirae's SILVERAG among them. The alarm showed pressure in {len(f["new_alarm"])} cases and {"no" if not nd["breaks"] else int(nd["breaks"])} break followed: {int(f["new_alarm"]["outcome"].eq("false").sum())} more false alarms.
+| **The premium is high. Will it come down?** | **Yes, in {100 * f["right"]:.0f}% of {f["calls"]} calls** it was lower 5 trading days later, on average {_pct(f["dear"])} before and {_pct(f["dear"] - f["fell"])} after. Mirae's own two funds: {round(f["mirae_right"] * f["mirae_calls"])} of {f["mirae_calls"]}. For comparison, every day a fund was 1% dear, without our filter: {100 * f["plain"]["came down"]:.0f}%. |
+| **Could October 2025 and January 2026 be seen coming?** | The alarm\\* came on **{october} trading days before** silver ETFs broke away on 8 October 2025, and was on {january} of the {len(x)} evenings before they broke away again on 20 January 2026, ahead of the crash of 30 January. |
+| **What is it worth?** | Buyers paid about **Rs {_n(f["overpaid"], -2)} crore too much** and sellers gave away about Rs {_n(f["given"], -2)} crore, on Rs {f["traded"] / 1e5:.1f} lakh crore traded. {100 * storm:.0f}% of the overpayment came in two storms: October 2025 and January to February 2026. |
+| **Can I make money out of it?** | The gold ETF you want is 2% dear: **buy another gold ETF\\***. On average Rs {_n(b["rupees on 1 lakh"], -1)} better on Rs 1 lakh after costs, in all {int(b["events"])} episodes, and in {int(b["single purchases better"])} of {int(b["fund-days"])} single purchases. |
+| **Gold fell {-g["world %"]:.0f}% in the world. Why less in India?** | 29 January to 30 October 2026, GOLDBEES {g["ETF %"]:+.1f}%: world {g["World price in dollars"]:+.1f}, rupee {g["Rupee against the dollar"]:+.1f}, import duty {g["Import duty"]:+.1f}, price in India {g[IN]:+.1f}, fund and ETF {g["NAV against metal in India"] + g["ETF price against NAV"]:+.1f}. |
 
 ## What to do
 
-| Who | When | Action | Average result |
+| Who | When | Action | Result so far |
 |---|---|---|---|
-| Buyer | The gold ETF you want is 2% dearer than usual | Buy the cheapest liquid gold ETF instead | +Rs {_n(f["buyer"]["rupees on 1 lakh"], -1)} on Rs 1 lakh after costs, {int(f["buyer"]["better"])} of {int(f["buyer"]["events"])} events (2010 to 2023: +Rs {_n(f["buyer_old"]["rupees on 1 lakh"], -1)}, {int(f["buyer_old"]["better"])} of {int(f["buyer_old"]["events"])}) |
-| Holder | Your gold ETF is 2% dearer than usual | Switch candidate: move to the cheapest liquid gold ETF | +Rs {_n(f["holder"]["rupees on 1 lakh"], -1)} on Rs 1 lakh after costs, before tax, {int(f["holder"]["better"])} of {int(f["holder"]["events"])} events (2010 to 2023: +Rs {_n(f["holder_old"]["rupees on 1 lakh"], -1)}, {int(f["holder_old"]["better"])} of {int(f["holder_old"]["events"])}) |
-| Everyone | Pressure is building | Do not count on a quick fall of the premium: it came down in only {100 * st.loc["PRESSURE", "came down"]:.0f}% of {int(st.loc["PRESSURE", "cases"])} calls, against {100 * st.loc["calm", "came down"]:.0f}% on calm evenings | Silver, 1 to 7 October 2025: TATSILV went from 1 to 2% dear to 11 to 15% |
-| Mirae, sales | A rival fund is 1% dear | Show what Mirae's fund costs today | On such days Rs 1 lakh bought Rs {_n(k.loc["TATAGOLD", "rupees on 1 lakh"], -1)} more gold in GOLDETF than in TATAGOLD, and Rs {_n(k.loc["TATSILV", "rupees on 1 lakh"], -1)} more silver in SILVERAG than in TATSILV. Not against SILVERBEES: there SILVERAG was Rs {_n(-k.loc["SILVERBEES", "rupees on 1 lakh"], -1)} dearer |
-| Mirae, product | Pressure or alarm is on | Warn investors, publish today's fair price, ask market makers for more units; offer orders above Rs 25 crore the direct route (SEBI rule) | {100 * f["alarm_money"] / f["overpaid"]:.0f}% of the overpayment came on the days after such evenings |
+| Buyer | The gold ETF you want is 2% dearer than usual | Buy the cheapest liquid gold ETF instead | See above. 2010 to 2023: +Rs {_n(f["buyer_old"]["rupees on 1 lakh"], -1)}, {int(f["buyer_old"]["better"])} of {int(f["buyer_old"]["events"])} episodes. Bought a day later: +Rs {_n(b["bought a day later"], -1)} |
+| Holder who pays little or no tax on the sale | Your gold ETF is 2% dearer than usual | Switch candidate: the cheapest liquid gold ETF | +Rs {_n(h["rupees on 1 lakh"], -1)} on Rs 1 lakh, {int(h["better"])} of {int(h["events"])} episodes (2010 to 2023: +Rs {_n(f["holder_old"]["rupees on 1 lakh"], -1)}, {int(f["holder_old"]["better"])} of {int(f["holder_old"]["events"])}). With a large gain in the ETF, tax can cost more than this |
+| Mirae, product | Pressure or alarm is on | Tell investors today's fair price, ask market makers for more units, show orders above Rs 25 crore the direct route | Rs {_n(m.loc["all", "market signal on the evening before"], -2)} of the Rs {_n(f["overpaid"], -2)} crore were paid on days after such an evening, nearly all in the two storms |
+| Mirae, sales | Markets are stressed | Show what each fund costs today, also when Mirae is not the cheapest | After a rival closed 1% dear, Rs 1 lakh typically bought Rs {_n(k.loc["TATAGOLD", "rival dear: middle"], -1)} more metal in GOLDETF than in TATAGOLD and Rs {_n(k.loc["TATSILV", "rival dear: middle"], -1)} more in SILVERAG than in TATSILV, but Rs {_n(-k.loc["SILVERBEES", "rival dear: middle"], -1)} less than in SILVERBEES. On ordinary days the funds differ by under Rs 100 |
 
-## What this is not
+## What to keep in mind
 
-- \\* The alarm's first stage (pressure) and the advice to buy another fund were found after these years had been seen. Their limits come from earlier data, but the real proof is the live log that starts now.
-- The alarm missed three breaks: the duty cut of 23 July 2024 and the single days 4 and 23 March 2026.
-- "Too much" is money that went from buyers to sellers. It is measured with the day's average price. Checked afterwards: 20 trading days later these buyers were Rs {_n(f["behind"], -1)} crore behind metal in India, so it was a real loss.
-- "The premium comes down" is not "gold gets cheaper". Waiting to buy did not pay, because gold itself rose.
-- Per rupee traded, buyers overpaid Rs {_n(1000 * fund.loc["GOLDETF", "per_100_rupees"])} on Rs 1 lakh in GOLDETF (GOLDBEES {_n(1000 * fund.loc["GOLDBEES", "per_100_rupees"])}, TATAGOLD {_n(1000 * fund.loc["TATAGOLD", "per_100_rupees"])}) and Rs {_n(1000 * fund.loc["SILVERAG", "per_100_rupees"])} in SILVERAG (SILVERBEES {_n(1000 * fund.loc["SILVERBEES", "per_100_rupees"])}, TATSILV {_n(1000 * fund.loc["TATSILV", "per_100_rupees"])}).
-- Since the new NAV rule of 1 April 2026 big gaps are rare, so there will be fewer calls.
+- **A premium that comes down does not mean a lower price.** In the 5 days after a call NAV rose {f["price"]["NAV, %"]:.1f}% on average and the ETF {f["price"]["ETF price, %"]:.1f}%: the dear ETF fell behind its metal. Its own price was lower in only {100 * f["price"]["ETF price lower after 5 days"]:.0f}% of cases, so waiting did not pay.
+- **The alarm is young.** Since 2024 it came on {ours["times on"]} times: {ours["right"]} times a break followed (two of them the same storm), {ours["false"]} were false, {ours["same day"] + ours["after a break"]} came with or after a break. It missed {missed}. In 2014 to 2023 the pressure signal came on {f["ours_old"]["times on"]} times and warned of none of {f["ours_old"]["breaks"]} breaks. A plain alarm on the gap itself: since 2024 {f["simple"]["times on"]} times on and {f["simple"]["right"]} right; in the older years it warned of more breaks, with many more false alarms.
+- **While pressure builds, do not count on a quick fall:** the premium came down in {100 * st.loc["PRESSURE", "came down"]:.0f}% of {int(st.loc["PRESSURE", "cases"])} calls, against {100 * st.loc["calm", "came down"]:.0f}% on calm evenings. TATSILV in early October 2025 makes most of the difference.
+- **The loss was real:** 20 trading days later these buyers were Rs {_n(m.loc["all", "behind metal 20 days later"], -1)} crore behind metal in India, half of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received.
+- **It is calmer now.** Since the NAV rule of 1 April 2026: Rs {_n(m.loc["since the NAV rule of 1 April 2026", "overpaid"], -1)} crore overpaid and few calls.
+- **Newest days, {nd["first day"]:%d %B} to {nd["last day"]:%d %B %Y}, used for no rule:** {int((new["fell"] > 0).sum())} of {len(new)} premium calls came down (all from {new["date"].min():%d} to {new["date"].max():%d %B}); the pressure signal was wrong {int(f["new_alarm"]["outcome"].eq("false").sum())} times.
 
-Pictures: `value_premium_call.png`, `value_alarm.png`, `value_funds.png`, `value_chain_gold.png`, `value_chain_silver_october.png`. All tables, methods and limits: `value_annex.md`.
+Pictures: `value_premium_call.png`, `value_alarm.png`, `value_funds.png`, `value_chain_gold.png`, `value_chain_silver_october.png`. Tables, methods, limits: `value_annex.md`.
 
 {DISCLAIMER}
 """
@@ -218,6 +204,7 @@ Pictures: `value_premium_call.png`, `value_alarm.png`, `value_funds.png`, `value
 
 def annex(t: dict, run_id: str) -> str:
     f = facts(t)
+    silver = t["india_call"][t["india_call"]["metal"].eq("silver")]
     A = [
         "cases",
         "events",
@@ -266,7 +253,7 @@ def annex(t: dict, run_id: str) -> str:
     wrong = t["call_wrong"].rename(columns={"size": "dearer by"})
     return f"""# Annex: how the numbers of the one page were made
 
-Run `{run_id}`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decision: D-072.
+Run `{run_id}`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
 
 ## 1. Premium call (G1)
 
@@ -278,13 +265,21 @@ Run `{run_id}`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.
 
 *(rows: trading days ahead; 95% range over months for 5 days: came down {100 * f["range"][0]:.0f} to {100 * f["range"][1]:.0f}%, fell by {t["call_range"].loc["fell by", "low"]:.0f} to {t["call_range"].loc["fell by", "high"]:.0f} bps)*
 
+The {f["calls"]} calls fall on {int(t["call_spread"]["evenings"].iloc[0])} evenings in {f["events"]} events, {100 * t["call_spread"]["share in the three busiest months"].iloc[0]:.0f}% of them in three months; {int(t["call_spread"]["calls since April 2026"].iloc[0])} came after 1 April 2026. Counting at most the whole gap, {_pct(t["call_spread"]["fell by, at most the whole gap"].iloc[0])} of {_pct(f["dear"])} went; {100 * t["call_spread"]["within 0.5% of usual after 5 days"].iloc[0]:.0f}% of the calls were within 0.5% of the usual level after 5 days. The limit of 1% was set after 2024 to 2026 had been opened; from 0.75% or 1.5% the result is the same (93% and 96% in the review).
+
+**Days with an old NAV are left out.** Until 31 March 2026 the NAV was struck on the London price. When London was closed and NSE open, or when the NAV of most funds did not move, the gap says nothing about the ETF and closes by itself the next day. The exam of P19 had 412 calls with these days, 95% right.
+
 **Why the frozen forecast said too little.** It learns from all years since 2010. From 2015 to 2020 a third to two thirds of a gap had gone after 5 days, since 2021 two thirds to all of it. The repair lets recent cases speak louder:
 
 {_md(t["call_size_error"].set_index("years"), 0)}
 
-Read honestly: in today's market the plainest rule, "all of it goes", is about as good as our forecast (error {t["call_size_error"].iloc[-1]["error, all of it goes"]:.0f} against {t["call_size_error"].iloc[-1]["error, now"]:.0f}). In 2014 to 2023 it was much worse. What the system adds today is to say which premiums to call, and when not to trust the rule:
+Read honestly: in today's market the plainest rule, "all of it goes", is a little better than our forecast (error {t["call_size_error"].iloc[-1]["error, all of it goes"]:.0f} against {t["call_size_error"].iloc[-1]["error, now"]:.0f}). In 2014 to 2023 it was much worse, and nobody knows which kind of market comes next. What the system adds today is to say which premiums to call, and when not to trust the rule:
 
 {_md(_share(t["call_or_not"], ["came down"]), 0)}
+
+Did the ETF fall or the NAV rise?
+
+{_md(_share(t["call_price"], ["ETF price lower after 5 days"]), 1, False)}
 
 By size:
 
@@ -308,9 +303,9 @@ Newest days, after all rules were made:
 
 {_md(t["new_calls"].rename(columns={"size": "dearer by"}), 0, False)}
 
-**Metal itself dear in India** (5-day middle price against import cost at least 2% above usual). For silver the extra was smaller 20 days later in {f["india_right"]} of {f["india_events"]} events since 2010; for gold not in 2013, when imports were restricted:
+**Metal itself dear in India** (5-day middle price against import cost at least 2% above usual and twice its usual swing). Judged from the first evening of each event. For silver the extra was smaller 20 trading days later in {int((silver["fell by, 20 days"] > 0).sum())} of {len(silver)} events since 2010, against {100 * silver["smaller on other evenings"].iloc[0]:.0f}% on all other evenings. In the storms it rose first, by up to {silver["rose first by"].max() / 100:.0f} points:
 
-{_md(t["india_call"], 0, False)}
+{_md(t["india_call"].drop(columns="smaller on other evenings"), 0, False)}
 
 ## 2. Market alarm (G2)
 
@@ -334,7 +329,9 @@ Newest days, after all rules were made:
 
 {_md(t["new_alarm"], 0, False)}
 
-Other limits for the pressure stage, 2024 to 2026 (0.9 = top tenth). October 2025 was warned of in all 16:
+**What was fixed before 2024:** the card alone. It was on for silver on 29 and 31 December 2025, 6 and 19 January 2026, the first time 15 trading days before the break of 20 January, and only from the day of the break itself in October 2025.
+
+Other limits for the pressure stage, 2024 to 2026 (0.9 = top tenth). At least two of the three warned breaks are kept in {int((t["alarm_limits"]["warned"] >= 2).sum())} of {len(t["alarm_limits"])}:
 
 {_md(lim, 2, False)}
 
@@ -358,6 +355,14 @@ Months with the largest sums:
 
 {money("money_by_month", 8)}
 
+**How much hangs on the storms:**
+
+{_md(t["money_without_storms"], 0, False)}
+
+"The fund was already 1% dear the evening before" covers {100 * f["storms"].loc["all", "fund 1% dear the evening before"] / f["overpaid"]:.0f}% of the overpayment, but only {100 * f["storms"].loc["without both storms", "fund 1% dear the evening before"] / f["storms"].loc["without both storms", "overpaid"]:.0f}% outside the two storms.
+
+The reviewer measured the same sums with the NAV moved to the midday price of MCX: Rs 2,860 crore overpaid, Rs 6,240 crore given away.
+
 **Was it real?** What the same money had lost against metal in India later (minus = gained):
 
 {_md(t["money_check"], 0, False)}
@@ -368,11 +373,11 @@ By fund:
 
 {_md(fund, 2, False)}
 
-Mirae's fund against a rival, on days after the rival closed 1% dear (difference of the premiums of the day's average prices, in Rs on Rs 1 lakh):
+Mirae's fund against a rival, in Rs on Rs 1 lakh (above 0: Mirae cheaper), day's average prices. "Rival dear": the day after the rival closed 1% dear, which favours Mirae. "Mirae dear": the day after Mirae's fund did, which favours the rival. Middle = the typical day; the averages are pulled by October 2025:
 
-{_md(_share(t["money_mirae_against"], ["Mirae cheaper on"]), 0, False)}
+{_md(t["money_mirae_against"], 0, False)}
 
-**Buy another fund / switch** (rule of D-068: own fund 2% dearer than usual and above NAV, other fund at least 0.5% cheaper after costs, trades at least Rs 10 lakh a day; next close, 20 trading days, order of Rs 1 lakh, measured costs). Average per event, in Rs on Rs 1 lakh, 95% range over events. Before tax. Good for gold, not proven for silver:
+**Buy another fund / switch** (rule of D-068: own fund 2% dearer than usual and above NAV, other fund at least 0.5% cheaper after costs, trades at least Rs 1 crore a day (D-073); next close, 20 trading days, order of Rs 1 lakh, measured costs). Average per event, in Rs on Rs 1 lakh, 95% range over events. "Better" counts episodes by their average; "single purchases better" counts every fund and day. Before tax: a sale at a gain costs 12.5% of the gain after 12 months, the slab rate before. Good for gold, not proven for silver:
 
 {_md(t["other_fund"], 0, False)}
 
@@ -380,7 +385,7 @@ Rs 25 crore rule: SEBI circular of 23 May 2022 on passive funds, in force since 
 
 ## 4. Price chain (G4)
 
-What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
+What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the London price used here was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
 
 GOLDBEES:
 
@@ -408,6 +413,8 @@ SILVERAG (Mirae):
 ## 6. Limits
 
 - Six breaks since 2024 are few. Two storms carry most of the money: January and February 2026 and October 2025.
+- About 2% of the NAVs came out after 08:00 of the next trading day, mostly by minutes; 9 of the calls rest on one. The live log waits until half of the funds have a NAV.
+- Funds with less than a year of prices are left out (6 funds, about Rs 970 crore traded).
 - Closing prices and daily averages only. Nobody can trade the average price exactly, and large orders move small funds.
 - Sources: NSE daily files, AMFI NAVs, MCX spot prices, dollar gold and silver, duty notifications.
 

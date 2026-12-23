@@ -32,6 +32,7 @@ LOG_COLUMNS = [
 ]  # fmt: skip
 MARKETS = {"US": ("XNYS", "America/New_York"), "IN": ("XNSE", "Asia/Kolkata")}
 EVERY_DAY = ("cheapest_fund", "metal_or_future", "market_alarm")  # logged daily by design, not a firing
+VALUE_MONITORS = ("market_alarm", "premium_call", "buy_other_fund")  # `esw.value.live`
 MIN_FUND_SHARE = 0.5  # a day is logged only when at least half of the market's usual funds have price and NAV
 
 
@@ -52,8 +53,9 @@ def decision_time(asof: pd.Timestamp, days: pd.DatetimeIndex, tz: str) -> pd.Tim
     return (day + pd.Timedelta(hours=8)).tz_localize(tz).tz_convert("UTC")
 
 
-def new_lines(old: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
-    """The lines to append: unseen keys, changed values (next revision), and withdrawn firings of the same days."""
+def new_lines(old: pd.DataFrame, rows: pd.DataFrame, not_run: tuple = ()) -> pd.DataFrame:
+    """The lines to append: unseen keys, changed values (next revision), and withdrawn firings of the same days. Lines of
+    monitors that could not run today (`not_run`) are neither confirmed nor withdrawn."""
     rows = rows.assign(value=rows["value"].astype(float).round(2))
     if old.empty:
         return rows.assign(revision=0)
@@ -68,7 +70,7 @@ def new_lines(old: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
     out = [rows.assign(revision=rev)[~same]]
     gone = last[last.index.get_level_values(0).isin(set(rows["asof_date"])) & ~last.index.isin(ix)]
     gone = gone[~gone["text"].astype(str).str.startswith("Withdrawn")].reset_index()
-    gone = gone[gone["market"].isin(set(rows["market"]))]
+    gone = gone[gone["market"].isin(set(rows["market"])) & ~gone["monitor"].isin(not_run)]
     if len(gone):
         g = gone[[c for c in rows.columns if c in gone and c != "revision"]].assign(
             value=np.nan, revision=pd.to_numeric(gone["revision"]) + 1,
@@ -81,9 +83,9 @@ def new_lines(old: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def append(path: Path, rows: pd.DataFrame) -> int:
+def append(path: Path, rows: pd.DataFrame, not_run: tuple = ()) -> int:
     """Append `rows` to the log; returns the number of lines written."""
-    add = new_lines(read_log(path), rows).reindex(columns=LOG_COLUMNS)
+    add = new_lines(read_log(path), rows, not_run).reindex(columns=LOG_COLUMNS)
     if add.empty:
         return 0
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -190,6 +192,9 @@ def _run(want, settings: Settings, rerun: bool, path: Path | None) -> dict:
     tab = _load(live_settings(settings))
     old = read_log(path)
     done = {(r.market, r.asof_date) for r in old[old["monitor"].eq("run_summary")].itertuples()}
+    # an Indian day counts as done only with its P20 signals, so that a failure is made up for at the next run
+    signals = set(old.loc[old["monitor"].eq("market_alarm"), "asof_date"])
+    done = {(m, d) for m, d in done if m != "IN" or d in signals}
     cut = pd.Timestamp(settings.params.DATA_CUTOFF)
     days, incomplete = {}, {}
     for market, (code, _) in MARKETS.items():
@@ -207,7 +212,8 @@ def _run(want, settings: Settings, rerun: bool, path: Path | None) -> dict:
     if days["IN"]:
         tab["value"], value = _value_lines(live_settings(settings), settings)
     rows = rows_for(days, settings, tab)
-    n = append(path, rows) if len(rows) else 0
+    failed = VALUE_MONITORS if value.startswith("NOT LOGGED") else ()
+    n = append(path, rows, failed) if len(rows) else 0
     return {
         "days": {k: len(v) for k, v in days.items()}, "incomplete_days": incomplete, "lines_written": n, "value_signals": value,
     }  # fmt: skip

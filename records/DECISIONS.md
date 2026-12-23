@@ -547,3 +547,12 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Live proof starts with the data of 23 December 2026. First judgement after 20 calls in at least 5 events, and after 5 spells of the alarm. Until then: counts only.
 - Rejected: an alarm on the gap alone (since 2024 one warning, one day ahead, 12 false alarms); alarms fitted with more signals (no better on 2014 to 2023); COMEX and MCX futures against spot, flows into US silver funds and fund-of-funds stops as signals for October 2025 (they moved together with the premium or after it).
 - Money (G3) is measured with the day's average traded price, not the close.
+
+### D-073 — Corrections after the independent review of P20 (amends D-072 and D-068)
+- Date: 2026-12-23 · Phase: P20 · Decided by: agent. The review recomputed every figure (all matched) and found no look into the future, but six statements that said more than the numbers. All of it was changed before the first live evening.
+- **Days with an old NAV do not count** in the premium call, the breaks and the rupees: London closed while the NAV was struck there (until 31 March 2026), or the NAV of most funds unchanged. Such a gap closes by itself. Calls 412 -> 368 (95% -> 94%), Mirae 20 -> 18 of 18, overpaid Rs 3,070 -> 2,940 crore, given away 7,120 -> 6,480 crore; the "20% gap" of 1 February 2026 was an old NAV, the largest real one is 9.2% on 30 January.
+- **Another fund:** the other fund must trade at least Rs 1 crore a day (before: Rs 10 lakh). 11 of 11 episodes, Rs 1,060 on Rs 1 lakh; also shown: single purchases (65 of 76) and purchase a day later (Rs 460).
+- **Holder:** recommended only to those who pay little or no tax on the sale.
+- **Wording:** ETF price and NAV after a call (ETF +2.4%, NAV +5.0%); share of the two storms in the money (64%); no success of the pressure signal in 2014 to 2023; Mirae against rivals from both sides, with middle values; "visible the evening before" taken off the page, because outside the two storms it is 9%.
+- **Log:** an Indian day counts as done only with its P20 signals, so a failure is made up for at the next run; the record in each line counts only outcomes known that evening.
+- Rejected: leaving out October 2025 or January 2026 from the headline (they are what Mirae asked about); instead the table without them is shown.

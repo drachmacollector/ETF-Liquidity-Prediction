@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 pd.set_option("display.width", 250)
-z = pd.read_parquet("data/derived/explain/pressure_table.parquet").sort_values(
+z = pd.read_parquet("data/derived/value/pressure_table.parquet").sort_values(
     ["date", "metal"], ignore_index=True
 )
 H, QUIET = 10, 10

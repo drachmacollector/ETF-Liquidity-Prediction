@@ -34,7 +34,7 @@ def with_last_day(live: Settings) -> Settings:
 
 def build_signals(live: Settings) -> pd.DataFrame:
     """Price chain and signals of the live store (about 7 seconds)."""
-    if live.paths.derived != "data/live/derived":
+    if not live.paths.derived.startswith("data/live"):  # also a shortened copy of it, for checks
         raise ValueError(f"only the live store may be read here, not {live.paths.derived}")
     from esw.features.build import build_features
     from esw.models import inputs
@@ -84,18 +84,27 @@ def live_calls(p: pd.DataFrame, signals: pd.DataFrame, cards: dict[int, dict], h
     )
 
 
-def _call_rows(calls: pd.DataFrame, stage: pd.DataFrame, after: pd.Timestamp) -> pd.DataFrame:
+def _record(done: pd.DataFrame, evening: pd.Timestamp) -> str:
+    """How such calls did, counting only outcomes known on that evening."""
+    x = done[done["known"] <= evening].tail(pc.LAST)
+    return f"Of the last {len(x)} such calls {int((x['fell'] > 0).sum())} came down within 5 days."
+
+
+def _call_rows(
+    calls: pd.DataFrame, stage: pd.DataFrame, after: pd.Timestamp, days: pd.DatetimeIndex
+) -> pd.DataFrame:
     w = calls.pivot_table(index=[*KEY, "metal", "fund", "dev_bps", "prem_bps"], columns="horizon", values="said").reset_index()  # fmt: skip
     w = w[(w["dev_bps"] >= pc.CALL_BPS) & (w["date"] > after)].merge(stage[["metal", "date", "stage"]], on=["metal", "date"], how="left")  # fmt: skip
     if w.empty:
         return pd.DataFrame(columns=COLUMNS)
-    done = calls[calls["horizon"].eq(5) & (calls["dev_bps"] >= pc.CALL_BPS) & calls["fell"].notna()].sort_values("date").tail(pc.LAST)  # fmt: skip
-    record = f"Of the last {len(done)} such calls {int((done['fell'] > 0).sum())} came down within 5 days."
+    done = calls[calls["horizon"].eq(5) & (calls["dev_bps"] >= pc.CALL_BPS) & calls["fell"].notna()].sort_values("date")  # fmt: skip
+    done = done.assign(known=days[np.minimum(days.searchsorted(done["date"]) + 5, len(days) - 1)])
+    record = [_record(done, d) for d in w["date"]]
     care = np.where(w["stage"].eq("PRESSURE"), " Careful: pressure is building in this market, the premium can rise first.", "")  # fmt: skip
     return _frame(
         w, market="IN", monitor="premium_call", id=w["instrument_id"], name=w["fund"], direction="dear", value=w[5], unit="bps", threshold=pc.CALL_BPS,
         text=_texts("{} is {:.1f}% dearer than usual. Expected to be gone: {:.1f} points in 1 day, {:.1f} in 3, {:.1f} in 5 trading days. {}{}",
-                    w["fund"], w["dev_bps"] / 100, w[1] / 100, w[3] / 100, w[5] / 100, [record] * len(w), care),
+                    w["fund"], w["dev_bps"] / 100, w[1] / 100, w[3] / 100, w[5] / 100, record, care),
     )  # fmt: skip
 
 
@@ -107,8 +116,8 @@ def _alarm_rows(d: pd.DataFrame, after: pd.Timestamp) -> pd.DataFrame:
     return _frame(
         d, market="IN", monitor="market_alarm", id=d["metal"], name="Indian " + d["metal"] + " ETFs", direction=d["stage"], value=100 * d["share_high"], unit="% of funds at HIGH",
         threshold=100 * ma.SHARE_HIGH,
-        text=_texts("Indian {} ETFs: {}. {} Trading is {:.1f} times normal (busier than on {} of all evenings), the metal in India is dearer against import cost than on {}, {:.0f}% of the funds are at HIGH, the middle fund is {:.1f}% off.",
-                    d["metal"], d["stage"], d["stage"].map(say), d["busy"], place(d["busy_place"]), place(d["india_place"]), 100 * d["share_high"].fillna(0), d["gap"] / 100),
+        text=_texts("Indian {} ETFs: {}. {} Trading is {:.1f} times normal (busier than on {} of all evenings), the metal in India is dearer against import cost than on {}, {} of the funds are at HIGH, {}.",
+                    d["metal"], d["stage"], d["stage"].map(say), d["busy"], place(d["busy_place"]), place(d["india_place"]), place(d["share_high"]), [f"the middle fund is {g / 100:.1f}% off" if np.isfinite(g) else "no new NAV today, so no gap" for g in d["gap"]]),
     )  # fmt: skip
 
 
@@ -149,7 +158,14 @@ def compute(live: Settings, base: Settings | None = None) -> dict:
     years = sorted(new["date"].dt.year.unique())
     past, history = (pd.read_parquet(folder / f"{n}.parquet") for n in ("stages", "calls"))
     if new.empty:
-        return {"after": after, "stages": past.iloc[:0], "calls": history, "other": pd.DataFrame(), "p": p}
+        return {
+            "after": after,
+            "stages": past.iloc[:0],
+            "calls": history,
+            "other": pd.DataFrame(),
+            "p": p,
+            "days": days,
+        }
     # market alarm: places among all evenings since 2010, history plus new days
     raw = ["metal", "date", "funds", "gap", "side", "traded", "india_z", "busy"]
     now = ma.pressure_inputs(p, signals[[*KEY, "f6_lp_z"]])
@@ -162,14 +178,14 @@ def compute(live: Settings, base: Settings | None = None) -> dict:
     if new["unusual"].any():
         calls = live_calls(p, signals, {y: change_cards(store, y) for y in years}, history, days)
     o = op.other_fund(p, live, days, model=_cost_model(store, live, after))
-    return {"after": after, "stages": d, "calls": calls, "other": o, "p": p}
+    return {"after": after, "stages": d, "calls": calls, "other": o, "p": p, "days": days}
 
 
 def value_rows(live: Settings, base: Settings | None = None) -> pd.DataFrame:
     """All lines of the three monitors for the days after DATA_CUTOFF."""
     x = compute(live, base)
     ids = x["p"].drop_duplicates("fund").set_index("fund")["instrument_id"].to_dict()
-    parts = [_alarm_rows(x["stages"], x["after"]), _call_rows(x["calls"], x["stages"], x["after"]), _other_rows(x["other"], ids, x["after"])]  # fmt: skip
+    parts = [_alarm_rows(x["stages"], x["after"]), _call_rows(x["calls"], x["stages"], x["after"], x["days"]), _other_rows(x["other"], ids, x["after"])]  # fmt: skip
     parts = [y for y in parts if len(y)]
     return (
         pd.concat(parts, ignore_index=True).reindex(columns=COLUMNS)

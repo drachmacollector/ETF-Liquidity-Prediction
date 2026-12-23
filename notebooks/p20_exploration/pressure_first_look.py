@@ -7,11 +7,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 pd.set_option("display.width", 250)
-z = pd.read_parquet("data/derived/explain/pressure_inputs.parquet").sort_values(
+z = pd.read_parquet("data/derived/value/pressure_inputs.parquet").sort_values(
     ["metal", "date"], ignore_index=True
 )
 z = z[z["funds"].ge(3)].reset_index(drop=True)
-c = pd.read_parquet("data/derived/explain/market_gauge.parquet")
+c = pd.read_parquet("data/derived/value/market_gauge.parquet")
 c["metal"] = c["group"].map({"IN_GOLD": "gold", "IN_SILVER": "silver"})
 z = z.merge(c[["metal", "date", "high", "p"]], on=["metal", "date"], how="left")
 H = 10
@@ -82,4 +82,4 @@ for name, q in (
         )
     )
 print(pd.concat(r, axis=1).round(2).to_string())
-z.to_parquet("data/derived/explain/pressure_table.parquet", index=False)
+z.to_parquet("data/derived/value/pressure_table.parquet", index=False)

@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.optimize import minimize
 
 pd.set_option("display.width", 250)
-z = pd.read_parquet("data/derived/explain/pressure_table.parquet")
+z = pd.read_parquet("data/derived/value/pressure_table.parquet")
 H, QUIET = 10, 10
 SETS = {
     "gap only": ["absgap"],
