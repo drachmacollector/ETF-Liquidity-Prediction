@@ -150,8 +150,9 @@ def trades(
             changes = 1 + f["rolls"][x - 1] - f["rolls"][e]
             cost = f["etf_fee"][t] + 2 * f["one_way"][t] + f["future_turn"][t] * changes + 2 * dearer_future
             move = 1e4 * (future - etf)
+            at_night = 1e4 * np.expm1(f["true_night"][x] - f["true_night"][e])
             rows.append({"fund": f["fund"], "metal": f["metal"], "date": f["date"][t], "entry": f["date"][e], "exit": f["date"][x], "gap": gap[t],
-                         "etf_move": 1e4 * etf, "future_move": 1e4 * future, "price_gain": move, "interest": cash, "cost": cost, "net": move + cash - cost,
+                         "etf_move": 1e4 * etf, "future_move": 1e4 * future, "price_gain": move, "interest": cash, "cost": cost, "net": move + cash - cost, "net_night": move + cash - cost + at_night - 1e4 * future,
                          "gap_closed": f["prem"][e] - f["prem"][x], "changes": int(changes), "trades_in": f["trades"][e], "trades_out": f["trades"][x]})  # fmt: skip
             t = x
     return pd.DataFrame(rows)
