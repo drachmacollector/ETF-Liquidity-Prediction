@@ -676,3 +676,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Future at 3:15 PM = world metal of 3:00 to 3:30 PM times the ratio future / world metal, on the line between MCX's true opening price (9:00 AM) and its true settlement at night** (`esw.contra.clock`). Better than the plan's first way, which uses the night only.
 - MCX settles at the average of the last half hour: read in circulars on delivery days and fitting our prices; MCX's own text on the daily settlement was not found.
 - The accuracy mark (below 0.3%) is met, see F102. Trade rules are not written yet.
+
+### D-089 — The rules of P24 are written down (hash)
+- Date: 2026-12-24 · Phase: P24 · Decided by: agent on the user's standing permission (D-066, D-070).
+- `config/contra_rule.md`, sha256 `e95c3b57c943ac1a2a95e32b224f96d796d151ecd08ecde1dd9a63e4cffea5c2`. Before it only signals were counted (A 68 trades in 37 episodes, B 120 in 50, C 155 in 54; 2015 to 2023). With night prices the copy gives the 71 trades of H-TRADE exactly.
+- Stricter than the plan: B and C must pass a 98.3% range, because three rules are tried.
+- The notices of June 2026 (no direct gold ETF purchases above Rs 25 crore) did not apply to market makers, those of October 2026 concern funds of funds (`reference/creation_rules_in.csv`). Only silver, 9 to 27 October 2025, is shown apart.

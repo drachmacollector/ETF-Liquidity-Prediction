@@ -100,5 +100,9 @@ def factor(
     w = world.mean(r.index, a, b)
     mid, z0, z1 = (a + b) / 2, hm("09:01"), r["close_min"] - SETTLE_MIN / 2
     s = (mid - z0) / (z1 - z0)
-    k = {"between": (1 - s) * r["k0"] + s * r["k1"], "night": r["k1"], "open": r["k0"]}[how]
+    line = (1 - s) * r["k0"] + s * r["k1"]
+    line = line.fillna(r["k0"]).fillna(
+        r["k1"]
+    )  # one of the two may be missing (hole of 2023, short sessions)
+    k = {"between": line, "night": r["k1"], "open": r["k0"]}[how]
     return pd.Series(w + k - np.log(r["F1"]), r.index)
