@@ -22,7 +22,7 @@ def _run(name: str):
     return r
 
 
-@pytest.mark.parametrize("name", ["us", "in_part1"])
+@pytest.mark.parametrize("name", ["us", "in_part1", "in_all"])
 def test_ac_19_1_and_2_opened_once_with_the_signed_hash(name):
     r = _run(name)
     ok = r[r["status"].eq("ok")]
@@ -38,7 +38,7 @@ def test_ac_19_1_and_2_opened_once_with_the_signed_hash(name):
     assert held_out.OPENINGS[name].end in note
 
 
-@pytest.mark.parametrize("name,market", [("us", "US"), ("in_part1", "IN")])
+@pytest.mark.parametrize("name,market", [("us", "US"), ("in_part1", "IN"), ("in_all", "IN")])
 def test_ac_19_3_every_test_has_a_line(name, market):
     d = RUNS / _run(name)["run_id"].iloc[-1]
     v = pd.read_csv(d / "verdicts.csv")
@@ -60,12 +60,16 @@ def test_ac_19_5_replays():
     _run("in_part1")
     for i in ("INC-US-2020-USO", "INC-US-2020-BOND", "INC-US-2020-GOLD-EFP", "INC-IN-2024-INTL"):
         assert (REP / "replays" / f"{i}.md").exists()
-    for i in ("INC-IN-2025-SILVER", "INC-IN-2026-CRASH", "INC-IN-2026-INTL"):  # part 2 stays closed
-        assert not (REP / "replays" / f"{i}.md").exists()
+    later = [
+        (REP / "replays" / f"{i}.md").exists()
+        for i in ("INC-IN-2025-SILVER", "INC-IN-2026-CRASH", "INC-IN-2026-INTL")
+    ]
+    opened = held_out.earlier_runs(ST, "lockbox_in_all")
+    assert all(later) if opened else not any(later)
 
 
 def test_ac_19_6_robustness_and_no_change_afterwards():
-    for name in ("us", "in_part1"):
+    for name in ("us", "in_all" if held_out.earlier_runs(ST, "lockbox_in_all") else "in_part1"):
         d = RUNS / _run(name)["run_id"].iloc[-1]
         s = pd.read_csv(d / "slices.csv")
         assert {"rev", "rev_adj", "y"} <= set(s["target"]) and set(s["horizon"]) == {1, 3, 5}
@@ -76,7 +80,7 @@ def test_ac_19_6_robustness_and_no_change_afterwards():
     )
 
 
-def test_part_2_is_in_no_table_of_the_indian_run():
+def test_part_2_is_in_no_table_of_the_run_of_part_1():
     d = RUNS / _run("in_part1")["run_id"].iloc[-1]
     end = pd.Timestamp(held_out.OPENINGS["in_part1"].end)
     for p in [*d.rglob("*.parquet")]:
@@ -91,3 +95,14 @@ def test_part_2_is_in_no_table_of_the_indian_run():
         for c in ("date", "exit", "from", "until", "month"):
             if c in x:
                 assert pd.to_datetime(x[c]).max() <= end
+
+
+def test_added_rules_were_frozen_before_part_2_was_opened():
+    r = _run("in_all")
+    d = RUNS / r["run_id"].iloc[-1]
+    assert held_out.check_added_rules(ST) in (d / "README.md").read_text(encoding="utf-8")
+    x = pd.read_csv(d / "added_rules.csv")
+    assert x["judged"].sum() == 2 and set(x["since"]) == {"2025-07-01"}
+    assert set(x.loc[x["judged"], "test"]) == {"H-FUND-2", "H-TRADE-2"}
+    b = pd.read_csv(d / "added_trade_rows.csv", parse_dates=["date"])
+    assert (b["date"] >= "2025-07-01").all() and b["group"].eq("IN_GOLD").all()

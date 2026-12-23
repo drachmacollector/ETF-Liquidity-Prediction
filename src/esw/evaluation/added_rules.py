@@ -22,6 +22,9 @@ TWO_TESTS = 1 - 0.05 / 2
 DEALER = Costs(metal_bps=28.0)  # F39
 PARTS, EPISODE_DAYS = 5, 5
 MIN_TRADES, MIN_MONTHS = 20, 6
+MIN_FOR_RANGE = 6  # months; below that the range of a yearly rate means nothing
+SEEN = ("2025-10", "2026-02")  # A8: known before the freeze
+WITHOUT = "without October 2025 and February 2026"
 
 
 def calm_rule(m: Market, costs: Costs) -> Rule:
@@ -36,7 +39,7 @@ def periods(d: pd.Series | pd.PeriodIndex) -> dict[str, np.ndarray]:
     at = lambda m: pd.Period(m, "M")  # noqa: E731
     out = {
         "part 1 (to June 2025)": month < at("2025-07"), "part 2 (from July 2025)": month >= at("2025-07"),
-        "without October 2025 and February 2026": ~month.isin([at("2025-10"), at("2026-02")]),
+        WITHOUT: ~month.isin([at(m) for m in SEEN]),
         "before the NAV change of 1 April 2026": month < at("2026-04"), "after the NAV change of 1 April 2026": month >= at("2026-04"),
         "after the price-band change of 7 September 2026": month >= at("2026-09"),
     }  # fmt: skip
@@ -57,6 +60,8 @@ def yearly(steps: pd.Series, seed: int) -> dict:
     """Percent a year with its ranges, from the same draws as `carry_study.interval`."""
     b = 1200 * block_means(steps.to_numpy(float), BLOCK, 2000, seed)
     (lo, hi), (lo2, hi2) = ci(b), ci(b, TWO_TESTS)
+    if len(steps) < MIN_FOR_RANGE:
+        lo = hi = lo2 = hi2 = np.nan
     return {"n": len(steps), "value": 1200 * steps.mean(), "lo": lo, "hi": hi, "lo_975": lo2, "hi_975": hi2}
 
 
@@ -68,14 +73,20 @@ def gold(settings: Settings, since: pd.Timestamp) -> tuple[pd.DataFrame, pd.Data
             "calm rule": spread(m, calm_rule(m, c), c, PARTS), "frozen rule": spread(m, cost_rule(m, c), c, PARTS),
             "always the future": simulate(m, Rule(always=True), c),
         }  # fmt: skip
-        steps = {
-            k: whole_months(monthly_steps(x["excess"], since), days, m.dates[-1]) for k, x in runs.items()
-        }
+        every = {k: monthly_steps(x["excess"], since) for k, x in runs.items()}
+        steps = {k: whole_months(q, days, m.dates[-1]) for k, q in every.items()}
         for k, q in steps.items():
-            y = runs[k].loc[since:]
+            y = runs[k].loc[since : q.index[-1].end_time]
             change = y["position"].diff().abs().sum()
             rows.append({"rule": k, "cost": name} | yearly(q, seed) | {"time_in_futures": y["position"].mean(), "changes": change})  # fmt: skip
             table[f"{k}, {name}"] = q
+            part = periods(q.index)
+            if WITHOUT in part:
+                rows.append({"rule": f"{k}, {WITHOUT}", "cost": name} | yearly(q[part[WITHOUT]], seed))
+            if len(every[k]) > len(q):
+                rows.append(
+                    {"rule": f"{k}, with the incomplete last month", "cost": name} | yearly(every[k], seed)
+                )
         rows.append({"rule": "calm rule minus always the future", "cost": name} | yearly(steps["calm rule"] - steps["always the future"], seed))  # fmt: skip
     return pd.DataFrame(rows), pd.DataFrame(table).rename_axis("month").reset_index()
 
@@ -111,6 +122,10 @@ def gold_only(settings: Settings, since: pd.Timestamp) -> tuple[pd.DataFrame, pd
         rows.append(
             {"rule": "dear ETF, gold only", "cost": size} | judge_trades(b, days, settings.params.SEED)
         )
+        part = periods(b["date"]) if len(b) else {}
+        if WITHOUT in part:
+            rest = judge_trades(b[part[WITHOUT]].reset_index(drop=True), days, settings.params.SEED)
+            rows.append({"rule": f"dear ETF, gold only, {WITHOUT}", "cost": size} | rest)
         books.append(b.assign(order=size, episode=episodes(b["date"], days) if len(b) else 0))
     return pd.DataFrame(rows), pd.concat(books, ignore_index=True)
 
@@ -122,9 +137,9 @@ def run(settings: Settings, run_dir, since: pd.Timestamp = PART_2) -> pd.DataFra
     g["test"], t["test"] = "H-FUND-2", "H-TRADE-2"
     g["holds"] = g["lo"].gt(0) & g["rule"].eq("calm rule") & g["cost"].eq("metal 0.10%")
     out = pd.concat([g, t], ignore_index=True)
-    out["judged"] = (g["rule"].eq("calm rule") & g["cost"].eq("metal 0.10%")).reindex(
-        out.index, fill_value=False
-    ) | (out["test"].eq("H-TRADE-2") & out["cost"].eq("Rs 1 lakh"))
+    out["judged"] = (out["rule"].eq("calm rule") & out["cost"].eq("metal 0.10%")) | (
+        out["rule"].eq("dear ETF, gold only") & out["cost"].eq("Rs 1 lakh")
+    )
     out["since"] = since.date()
     for name, x in (("added_rules", out), ("added_gold_months", months), ("added_trade_rows", book)):
         x.to_csv(run_dir / f"{name}.csv", index=False, float_format="%.6g")

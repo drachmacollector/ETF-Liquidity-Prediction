@@ -20,7 +20,7 @@ import pandas as pd
 from scipy.stats import t as student
 
 from esw.config import Settings
-from esw.evaluation.added_rules import periods, whole_months
+from esw.evaluation.added_rules import MIN_FOR_RANGE, SEEN, WITHOUT, periods, whole_months
 from esw.evaluation.bootstrap import ci, mean_boot
 from esw.evaluation.splits import market_days
 from esw.trading import buyers, dear_etf
@@ -67,6 +67,9 @@ def with_wide(x: dict, steps: pd.Series, seed: int) -> dict:
     """Adds the 98.3% range to `describe`, from the same draws."""
     b = 1200 * block_means(np.asarray(steps, float), BLOCK, 2000, seed)
     lo, hi = ci(b, THREE_TESTS)
+    if len(steps) < MIN_FOR_RANGE:
+        lo = hi = np.nan
+        x = x | {"lo": lo, "hi": hi}
     return x | {"lo_983": lo, "hi_983": hi}
 
 
@@ -78,10 +81,8 @@ def carry_first_roll(start: pd.Timestamp) -> pd.Timestamp:
 def carry(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], dict[str, pd.DataFrame]]:
     seed, rows, keep = settings.params.SEED, [], {}
     first = carry_first_roll(start)
-    for name, (case, etf_cost) in CARRY_CASES.items():
-        x = holding_cost_advantage("gold", settings, etf_cost, case=Case(**case), start=first)
-        if name == "main measure":
-            keep["carry_periods"] = x.reset_index(names="from")
+
+    def add(name, x):
         r = describe_cost(x, seed)
         half = float(cost_interval(x["advantage"].to_numpy(), seed)[0])
         dof, per_pa = len(x) // BLOCK, len(x) / (x["days"].sum() / 365.25)
@@ -90,17 +91,34 @@ def carry(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], dict[str
             {"test": "H-CARRY", "case": name, "n": r["periods"], "pct_a_year": r["pct_a_year"], "lo": r["lo"], "hi": r["hi"],
              "lo_983": per_year(x) - wide, "hi_983": per_year(x) + wide, "years_ahead": r["years_ahead"]}
         )  # fmt: skip
+
+    for name, (case, etf_cost) in CARRY_CASES.items():
+        x = holding_cost_advantage("gold", settings, etf_cost, case=Case(**case), start=first)
+        add(name, x)
+        if name == "main measure":
+            keep["carry_periods"] = x.reset_index(names="from")
+            seen = [pd.Period(m, "M") for m in SEEN]
+            hit = np.array(
+                [any(m.start_time <= b and a <= m.end_time for m in seen) for a, b in zip(x.index, x["until"], strict=True)]
+            )  # fmt: skip
+            if hit.any() and (~hit).sum() >= BLOCK:
+                add(f"{name}, without contracts held in October 2025 or February 2026", x[~hit])
     steps, days = {}, market_days("IN", settings)
     for name, kw in PRICE_CASES.items():
         d = compare("gold", settings=settings, **kw)
         for col, version in (("excess", ""), ("rule_excess", ", cheaper route at each contract change")):
-            q = whole_months(monthly_steps(d[col], max(start, START)), days, d.index[-1])
+            every = monthly_steps(d[col], max(start, START))
+            q = whole_months(every, days, d.index[-1])
             steps[f"future against {name}{version}"] = q
             rows.append(_line("H-CARRY prices", f"{name}{version}", q, seed))
             if name == "GOLDBEES price" and not version:
                 rows += [
                     _line("H-CARRY prices", f"{name}, {k}", q[on], seed) for k, on in periods(q.index).items()
                 ]
+                if len(every) > len(q):
+                    rows.append(
+                        _line("H-CARRY prices", f"{name}, with the incomplete last month", every, seed)
+                    )
         if name == "GOLDBEES price":
             y = d.loc[max(start, START) : q.index[-1].end_time]
             by = y.index.year
@@ -137,10 +155,13 @@ def fund(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], pd.DataFr
     first, steps, days = max(start, START), {}, market_days("IN", settings)
 
     def add(case, x):
-        q = whole_months(monthly_steps(x["excess"], first), days, x.index[-1])
+        every = monthly_steps(x["excess"], first)
+        q = whole_months(every, days, x.index[-1])
         y = x.loc[first : q.index[-1].end_time]
         years = len(q) / 12
         steps[f"rule: {case}"] = q
+        if case == "main case" and len(every) > len(q):
+            rows.append(_line("H-FUND", "main case, with the incomplete last month", every, seed))
         rows.append(
             _line("H-FUND", case, q, seed, time_in_futures=y["position"].mean(), changes_a_year=y["position"].diff().abs().sum() / years)
         )  # fmt: skip
@@ -237,9 +258,15 @@ def dear(size: str, settings: Settings, start: pd.Timestamp) -> tuple[list[dict]
     add("H-SIMPLE", "every gap of 2%, both sides", every)
     add("H-SIMPLE", "dear side", sides[1])
     add("H-SIMPLE", "cheap side", sides[-1])
-    if len(main) and len(every):
-        rows.append({"test": "H-SELECT", "case": "main rule minus every gap", "order": size, "trades": len(main)}
-                    | difference(main, every, seed))  # fmt: skip
+    seen = [pd.Period(m, "M") for m in SEEN]
+    less = [b[~b["date"].dt.to_period("M").isin(seen)] for b in (main, every)]
+    pairs = {"main rule minus every gap": (main, every)}
+    if len(less[1]) < len(every):
+        pairs[f"main rule minus every gap, {WITHOUT}"] = less
+    for case, (one, two) in pairs.items():
+        if len(one) and len(two):
+            row = {"test": "H-SELECT", "case": case, "order": size, "trades": len(one)}
+            rows.append(row | difference(one, two, seed))
     kept = pd.concat([main.assign(book="main rule"), every.assign(book="every gap")])
     return rows, kept.assign(order=size)
 
@@ -256,13 +283,21 @@ def at_high_cost(book: pd.DataFrame, days: list[dict], settings: Settings) -> pd
 def buyer_tables(settings: Settings, start: pd.Timestamp) -> pd.DataFrame:
     """B4: cheapest fund of the day, and waiting when a fund is dear. Reported, not tested."""
     w, seed, rows = buyers.wide_panel(settings), settings.params.SEED, []
+
+    def add(row, y):
+        rows.append(row | buyers.describe_saving(y, seed))
+        part = periods(y["date"])
+        if WITHOUT in part:
+            less = buyers.describe_saving(y[part[WITHOUT]], seed)
+            rows.append(row | {"case": f"{row['case']}, {WITHOUT}"} | less)
+
     for hold in (20, 60, 250):
         x = buyers.cheapest(w, hold, start=start)
         for least in (0, 100):
             y = x[x["fund"].ne(buyers.REFERENCE) & x["quoted"].ge(least)]
             if len(y):
                 case = f"cheapest fund instead of GOLDBEES, at least {least} bps cheaper, held {hold} days"
-                rows.append({"case": case, "days_offered": len(y) / len(x)} | buyers.describe_saving(y, seed))
+                add({"case": case, "days_offered": len(y) / len(x)}, y)
     b = pd.read_parquet(settings.path("derived") / "basis" / "basis_daily.parquet")
     spot = b[b["underlying"].eq("mcx_gold")].set_index("date")["S"]
     for limit in (100, 200, 300):
@@ -270,9 +305,7 @@ def buyer_tables(settings: Settings, start: pd.Timestamp) -> pd.DataFrame:
             x = buyers.waiting(w, spot, limit, hold)
             x = x[x["date"].ge(start)]
             if len(x):
-                rows.append(
-                    {"case": f"wait {hold} days when {limit} bps dear"} | buyers.describe_saving(x, seed)
-                )
+                add({"case": f"wait {hold} days when {limit} bps dear"}, x)
     return pd.DataFrame(rows)
 
 

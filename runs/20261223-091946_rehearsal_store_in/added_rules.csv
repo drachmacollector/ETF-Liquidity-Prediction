@@ -1,0 +1,11 @@
+rule,cost,n,value,lo,hi,lo_975,hi_975,time_in_futures,changes,test,holds,judged,since
+calm rule,metal 0.10%,6,-0.326244,-2.02669,0.812322,-2.02669,1.3742,1,0,H-FUND-2,False,True,2023-01-01
+frozen rule,metal 0.10%,6,2.33742,0.278936,3.67638,0.278936,4.3959,0.815625,3,H-FUND-2,False,False,2023-01-01
+always the future,metal 0.10%,6,-0.326244,-2.02669,0.812322,-2.02669,1.3742,1,0,H-FUND-2,False,False,2023-01-01
+calm rule minus always the future,metal 0.10%,6,-3.33067e-14,-9.99201e-14,2.77556e-14,-9.99201e-14,3.33067e-14,,,H-FUND-2,False,False,2023-01-01
+calm rule,metal 0.28%,6,-0.326244,-2.02669,0.812322,-2.02669,1.3742,1,0,H-FUND-2,False,False,2023-01-01
+frozen rule,metal 0.28%,6,0.58839,-1.23596,1.75299,-1.23596,2.41274,0.689063,3,H-FUND-2,False,False,2023-01-01
+always the future,metal 0.28%,6,-0.326244,-2.02669,0.812322,-2.02669,1.3742,1,0,H-FUND-2,False,False,2023-01-01
+calm rule minus always the future,metal 0.28%,6,-5.55112e-14,-1.16573e-13,2.22045e-14,-1.33227e-13,2.22045e-14,,,H-FUND-2,False,False,2023-01-01
+"dear ETF, gold only",Rs 1 lakh,0,,,,,,,,H-TRADE-2,False,True,2023-01-01
+"dear ETF, gold only",Rs 10 lakh,0,,,,,,,,H-TRADE-2,False,False,2023-01-01

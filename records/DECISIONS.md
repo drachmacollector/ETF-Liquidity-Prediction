@@ -504,3 +504,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Order: rules and pass marks written with a hash, code tested on years already open, independent review, then one opening.
 - The freedom to change course stays (D-054). After part 2 no unseen Indian month is left: a rule changed later can be judged only on new live data (forward log since 17 Nov 2026).
 
+### D-067 — Added rules frozen before India part 2 is opened
+- Date: 2026-12-23 · Phase: P19 · Decided by: agent on the user's approval (D-066)
+- File: `config/pre_registration_added_rules.md`. The signed pre-registration is unchanged.
+- SHA-256: d5543e1a830c21054a6d0aa7528a97aa63798ef189cccecc4341d0e57717b249
+- Holds: H-FUND-2 (calm gold rule), H-TRADE-2 (dear ETF, gold only), their pass marks, and clarifications for the frozen rules made before the opening: whole months only (34, as A6), October 2025 and February 2026 count and every money verdict is also shown without them, one run for all months.
+- Reviewed independently before the freeze: three must-fix points (two loose sentences, a hash check that could pass empty) and nine smaller ones, all done. The new code repeats every table of part 1.
+

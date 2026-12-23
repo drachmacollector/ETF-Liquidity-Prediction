@@ -1,0 +1,13 @@
+test,market,what,compared_with,rows,events,value,reference,diff,lo,hi,lo_983,hi_983,pass_mark,holds,opening
+H-CARRY,IN,"future with T-bills against a gold ETF, % a year",reference: gain against GOLDBEES in prices,8,,1.40975,1.61472,1.40975,-1.21593,4.03543,-3.25791,6.07741,lower end above 0 and gain in prices above 0,False,rehearsal_in
+H-FUND,IN,"metal-or-future rule, % a year",holding metal,18,,2.36675,,2.36675,0.653814,3.63816,0.343045,3.87134,lower end above 0,True,rehearsal_in
+H-TRADE,IN,"bps a trade after costs, Rs 1 lakh",,16,,-33.0522,,-33.0522,-118.625,29.0797,-138.455,39.828,"lower end above 0, at least 20 trades",False,rehearsal_in
+H-SIMPLE,IN,"bps a trade after costs, Rs 1 lakh",,40,,-39.3622,,-39.3622,-131.876,16.4378,-155.318,23.7593,lower end above 0,False,rehearsal_in
+H-SELECT,IN,"bps a trade after costs, Rs 1 lakh",,16,,6.30997,,6.30997,-74.061,93.1112,-101.994,112.726,lower end above 0,False,rehearsal_in
+H-REV,IN,"PR-AUC, gap closes in 5 days, gold and silver",B2,314,150,0.702192,0.670845,0.0313477,-0.0594415,0.165007,-0.0850938,0.204169,lower end above 0,False,rehearsal_in
+H-DPREM,IN,size of the error of the forecast change,B-AR,313,313,30.5195,30.4221,-0.0032039,-0.103444,0.215822,-0.115955,0.226114,lower end above 0,False,rehearsal_in
+H-WHERE,IN,"ROC-AUC, gap closes in 5 days",other Indian funds,616,374,0.675325,0.886418,-0.211093,-0.373703,-0.0290067,-0.404527,-0.0043443,lower end above 0,False,rehearsal_in
+H-L1,IN,"ROC-AUC, Indian premium over import cost closes in 5 days",guessing (0.5),55,23,0.622962,0.5,0.122962,-0.0936508,0.459159,-0.120006,0.486667,lower end above 0,False,rehearsal_in
+H-BRK,IN,"PR-AUC, lasting breakdown starts in 5 days",B3,10045,80,0.123369,0.130384,-0.00701408,-0.0805413,0.156307,-0.112173,0.173497,lower end above 0,False,rehearsal_in
+H-BASIS,IN,"ROC-AUC, futures mispricing closes in 1 day, mcx",B0,35,27,0.62963,0.694444,-0.0648148,-0.248997,0.148912,-0.289557,0.185287,"lower end above 0, and above 0.50",False,rehearsal_in
+"H-EXPL, one market",IN,cause tag equals the listed cause (chance by luck 1.00),always the most common cause,1,1,1,1,0,,,,,none: judged on both markets together (E4),False,rehearsal_in

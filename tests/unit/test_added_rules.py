@@ -79,3 +79,38 @@ def test_yearly_range_is_that_of_the_frozen_measure():
     )
     r = a.yearly(q, 5)
     assert (r["lo"], r["hi"]) == pytest.approx(interval(q, 5)) and r["lo_975"] <= r["lo"]
+
+
+def test_no_range_for_a_few_months():
+    q = pd.Series([0.001, 0.002], index=pd.period_range("2026-09", periods=2, freq="M"))
+    r = a.yearly(q, 1)
+    assert r["value"] == pytest.approx(1.8) and np.isnan(r["lo"])
+
+
+def test_added_rules_need_a_hash_for_every_file(tmp_path):
+    from esw.config import load_settings
+    from esw.evaluation import held_out
+    from esw.evaluation.dataset import LockboxError
+    from esw.evaluation.prereg import sha256, text_sha256
+
+    s = load_settings().model_copy(update={"root": tmp_path})
+    for d in ("config", "records", "src/esw/evaluation", "src/esw/trading"):
+        (tmp_path / d).mkdir(parents=True)
+    for f in held_out.ADDED_CODE:
+        (tmp_path / f).write_text("x = 1\n", encoding="utf-8")
+    p, log = tmp_path / "config" / "pre_registration_added_rules.md", tmp_path / "records" / "DECISIONS.md"
+
+    def freeze(lines):
+        p.write_text("\n".join(lines), encoding="utf-8")
+        log.write_text(f"Added rules frozen\nSHA-256: {sha256(p)}", encoding="utf-8")
+
+    line = [f"  - `{f}`: `{text_sha256(tmp_path / f)}`" for f in held_out.ADDED_CODE]
+    freeze(line)
+    assert held_out.check_added_rules(s) == sha256(p)
+    freeze(["`⟨hash⟩`"])
+    with pytest.raises(LockboxError, match="no hash"):
+        held_out.check_added_rules(s)
+    freeze(line)
+    (tmp_path / held_out.ADDED_CODE[0]).write_text("x = 2\n", encoding="utf-8")
+    with pytest.raises(LockboxError, match="changed after"):
+        held_out.check_added_rules(s)

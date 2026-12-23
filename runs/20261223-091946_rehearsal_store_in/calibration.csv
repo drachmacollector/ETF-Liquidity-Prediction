@@ -1,0 +1,115 @@
+target,pool,horizon,kind,part,forecast,happened,rows,market
+rev,core,1,tenth,1,0.0304106,0.0625,32,IN
+rev,core,1,tenth,2,0.0358804,0,32,IN
+rev,core,1,tenth,3,0.0425854,0,32,IN
+rev,core,1,tenth,4,0.0644457,0.03125,32,IN
+rev,core,1,tenth,5,0.0921964,0.25,32,IN
+rev,core,1,tenth,6,0.119453,0.0645161,31,IN
+rev,core,1,tenth,7,0.17634,0.0967742,31,IN
+rev,core,1,tenth,8,0.254496,0.225806,31,IN
+rev,core,1,tenth,9,0.41225,0.290323,31,IN
+rev,core,1,tenth,10,0.657743,0.612903,31,IN
+rev,core,1,band,below 30%,0.0985331,0.088,250,IN
+rev,core,1,band,30 to 50%,0.390938,0.322581,31,IN
+rev,core,1,band,50 to 70%,0.614827,0.538462,26,IN
+rev,core,1,band,70% or more,0.748436,0.625,8,IN
+rev,core,3,tenth,1,0.119269,0.28125,32,IN
+rev,core,3,tenth,2,0.138518,0.0625,32,IN
+rev,core,3,tenth,3,0.161093,0.1875,32,IN
+rev,core,3,tenth,4,0.228476,0.25,32,IN
+rev,core,3,tenth,5,0.302382,0.387097,31,IN
+rev,core,3,tenth,6,0.36735,0.129032,31,IN
+rev,core,3,tenth,7,0.477468,0.419355,31,IN
+rev,core,3,tenth,8,0.592987,0.387097,31,IN
+rev,core,3,tenth,9,0.747633,0.516129,31,IN
+rev,core,3,tenth,10,0.889906,0.741935,31,IN
+rev,core,3,band,below 30%,0.1738,0.232394,142,IN
+rev,core,3,band,30 to 50%,0.382124,0.26087,69,IN
+rev,core,3,band,50 to 70%,0.587304,0.413043,46,IN
+rev,core,3,band,70% or more,0.830924,0.614035,57,IN
+rev,core,5,tenth,1,0.204204,0.46875,32,IN
+rev,core,5,tenth,2,0.233638,0.09375,32,IN
+rev,core,5,tenth,3,0.266781,0.3125,32,IN
+rev,core,5,tenth,4,0.359018,0.46875,32,IN
+rev,core,5,tenth,5,0.451135,0.580645,31,IN
+rev,core,5,tenth,6,0.523668,0.193548,31,IN
+rev,core,5,tenth,7,0.633569,0.548387,31,IN
+rev,core,5,tenth,8,0.733781,0.548387,31,IN
+rev,core,5,tenth,9,0.848244,0.677419,31,IN
+rev,core,5,tenth,10,0.938503,0.903226,31,IN
+rev,core,5,band,below 30%,0.236104,0.306122,98,IN
+rev,core,5,band,30 to 50%,0.414431,0.469697,66,IN
+rev,core,5,band,50 to 70%,0.596024,0.412698,63,IN
+rev,core,5,band,70% or more,0.850486,0.724138,87,IN
+rev,other,1,tenth,1,0.0565681,0,32,IN
+rev,other,1,tenth,2,0.112266,0.0322581,31,IN
+rev,other,1,tenth,3,0.20921,0.16129,31,IN
+rev,other,1,tenth,4,0.310248,0.258065,31,IN
+rev,other,1,tenth,5,0.390705,0.419355,31,IN
+rev,other,1,tenth,6,0.49225,0.451613,31,IN
+rev,other,1,tenth,7,0.614297,0.612903,31,IN
+rev,other,1,tenth,8,0.690958,0.580645,31,IN
+rev,other,1,tenth,9,0.752894,0.83871,31,IN
+rev,other,1,tenth,10,0.801242,0.903226,31,IN
+rev,other,1,band,below 30%,0.141589,0.0857143,105,IN
+rev,other,1,band,30 to 50%,0.394241,0.385714,70,IN
+rev,other,1,band,50 to 70%,0.621555,0.560606,66,IN
+rev,other,1,band,70% or more,0.770286,0.842857,70,IN
+rev,other,3,tenth,1,0.231322,0.0967742,31,IN
+rev,other,3,tenth,2,0.412908,0.290323,31,IN
+rev,other,3,tenth,3,0.588763,0.322581,31,IN
+rev,other,3,tenth,4,0.703435,0.580645,31,IN
+rev,other,3,tenth,5,0.769839,0.774194,31,IN
+rev,other,3,tenth,6,0.837611,0.677419,31,IN
+rev,other,3,tenth,7,0.892398,0.870968,31,IN
+rev,other,3,tenth,8,0.919888,0.935484,31,IN
+rev,other,3,tenth,9,0.938558,1,30,IN
+rev,other,3,tenth,10,0.952331,1,30,IN
+rev,other,3,band,below 30%,0.211775,0.08,25,IN
+rev,other,3,band,30 to 50%,0.390432,0.257143,35,IN
+rev,other,3,band,50 to 70%,0.612993,0.404255,47,IN
+rev,other,3,band,70% or more,0.870635,0.850746,201,IN
+rev,other,5,tenth,1,0.398091,0.129032,31,IN
+rev,other,5,tenth,2,0.626393,0.483871,31,IN
+rev,other,5,tenth,3,0.773622,0.533333,30,IN
+rev,other,5,tenth,4,0.845069,0.7,30,IN
+rev,other,5,tenth,5,0.8846,0.8,30,IN
+rev,other,5,tenth,6,0.921236,0.9,30,IN
+rev,other,5,tenth,7,0.949594,0.933333,30,IN
+rev,other,5,tenth,8,0.962227,0.966667,30,IN
+rev,other,5,tenth,9,0.971443,1,30,IN
+rev,other,5,tenth,10,0.97803,1,30,IN
+rev,other,5,band,below 30%,0.259076,0.4,5,IN
+rev,other,5,band,30 to 50%,0.41358,0.0434783,23,IN
+rev,other,5,band,50 to 70%,0.604047,0.466667,30,IN
+rev,other,5,band,70% or more,0.907396,0.848361,244,IN
+y,all,1,tenth,1,5.16128e-05,0,1077,IN
+y,all,1,tenth,2,7.44994e-05,0,1077,IN
+y,all,1,tenth,3,0.000126474,0,1077,IN
+y,all,1,tenth,4,0.00025995,0,1077,IN
+y,all,1,tenth,5,0.000483836,0,1077,IN
+y,all,1,tenth,6,0.000811237,0,1077,IN
+y,all,1,tenth,7,0.00129298,0,1077,IN
+y,all,1,tenth,8,0.00220319,0,1077,IN
+y,all,1,tenth,9,0.00449494,0.00185874,1076,IN
+y,all,1,tenth,10,0.0256345,0.0130112,1076,IN
+y,all,3,tenth,1,0.000168312,0,1041,IN
+y,all,3,tenth,2,0.000242618,0,1041,IN
+y,all,3,tenth,3,0.00040946,0,1041,IN
+y,all,3,tenth,4,0.000851991,0,1041,IN
+y,all,3,tenth,5,0.00159501,0,1040,IN
+y,all,3,tenth,6,0.0026621,0,1040,IN
+y,all,3,tenth,7,0.00422951,0.000961538,1040,IN
+y,all,3,tenth,8,0.007175,0.000961538,1040,IN
+y,all,3,tenth,9,0.0145881,0.00288462,1040,IN
+y,all,3,tenth,10,0.0752321,0.0413462,1040,IN
+y,all,5,tenth,1,0.00029464,0,1005,IN
+y,all,5,tenth,2,0.000424637,0,1005,IN
+y,all,5,tenth,3,0.000717536,0,1005,IN
+y,all,5,tenth,4,0.00150505,0,1005,IN
+y,all,5,tenth,5,0.00281539,0,1005,IN
+y,all,5,tenth,6,0.00467926,0,1004,IN
+y,all,5,tenth,7,0.00743929,0.00199203,1004,IN
+y,all,5,tenth,8,0.0126354,0.00199203,1004,IN
+y,all,5,tenth,9,0.0255621,0.00796813,1004,IN
+y,all,5,tenth,10,0.121669,0.0677291,1004,IN

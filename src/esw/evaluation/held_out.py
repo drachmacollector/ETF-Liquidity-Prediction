@@ -87,6 +87,17 @@ def check_sign_off(settings: Settings, need_clean: bool = True) -> str:
     return found
 
 
+ADDED_CODE = tuple(
+    f"src/esw/{f}.py"
+    for f in (
+        "evaluation/added_rules",
+        "evaluation/lockbox_money",
+        "evaluation/verdicts",
+        "trading/carry_study",
+    )
+)
+
+
 def check_added_rules(settings: Settings) -> str:
     """Part 2 opens only with the added rules as written and hashed in the decision log, and with their code unchanged."""
     from esw.evaluation.prereg import sha256, text_sha256
@@ -96,7 +107,11 @@ def check_added_rules(settings: Settings) -> str:
     m = re.search(r"Added rules frozen[\s\S]*?SHA-256: ([0-9a-f]{64})", log)
     if not m or sha256(p) != m.group(1):
         raise LockboxError(f"{p.name} is not frozen as recorded in the decision log")
-    for f, h in re.findall(r"`(src/[^`]+)`: `([0-9a-f]{64})`", p.read_text(encoding="utf-8")):
+    code = re.findall(r"`(src/[^`]+)`: `([0-9a-f]{64})`", p.read_text(encoding="utf-8"))
+    missing = set(ADDED_CODE) - {f for f, _ in code}
+    if missing:
+        raise LockboxError(f"no hash recorded for {sorted(missing)}")
+    for f, h in code:
         if text_sha256(settings.root / f) != h:
             raise LockboxError(f"{f} changed after the added rules were frozen")
     return m.group(1)
