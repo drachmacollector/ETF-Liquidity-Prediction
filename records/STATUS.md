@@ -8,7 +8,8 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **THE GOAL (D-070):** G1 to G7 delivered; the deck part of G7 is made when the user asks.
 **Corrected in P22, do not quote the old figure:** buyers were Rs 3,190 crore behind metal, not 3,950 (D-081). The risk screen works in storms, hardly outside them (F82).
 **Runs by itself (D-074, D-075):** Windows task "ESW forward log", 11:30 PM and 7:15 AM: data, log, commit, then brief, dashboard tables and scorecard. Protocol `logs/daily_log.txt`. First live evening: data of 23 December 2026, written at 11:30 PM that night. Up to 10 PM: 0 evenings written in time, none missing.
-**Waiting on user (D-082):** a go for the proposed phase P23 (better results: live afternoon prices, contra trade with same-minute prices, creating units, risk screen learned anew; only the ETFs named in the meeting, D-083), and whether they can open a FYERS account for MCX minute prices. Nothing is made for Mirae now; summary and report are internal memory; sign-off and hosting (MI-12 C and B) rest. Advice: a backup of the folder `data/` (4 GB), which exists only on this laptop. The daily run moves to the cloud only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
+**Next:** P23 in a new chat, plan for P23 to P28: [`P23_to_P28_Better_Results_Plan.md`](../docs/technical/phases/P23_to_P28_Better_Results_Plan.md) (D-084); prompt in [`HANDOFF.md`](HANDOFF.md). Only the ETFs named in the meeting (D-083). Nothing is made for Mirae until the user asks; summary and report are internal memory; sign-off and hosting (MI-12) rest.
+**Waiting on user:** nothing that blocks. Is the laptop awake at 2:30 PM on working days (question 1 of the plan)? Advice: a backup of `data/raw` on another disk; the fallback copy lies on the same disk. The daily run moves to the cloud only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -39,7 +40,12 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P20 | Business value: premium call, market alarm, rupees overpaid, price chain (was: trading backtest) | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P20](walkthroughs/P20_walkthrough.md) | [P20](acceptance/P20_acceptance.md) | | D-069 to D-073; F62 to F73 |
 | P21 | Daily brief, signal sheet, dashboard, forward log | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P21](walkthroughs/P21_walkthrough.md) | [P21](acceptance/P21_acceptance.md) | | D-075, D-076; F74 to F79; MI-12 part A done |
 | P22 | Final validation, summary, report (deck postponed) | IMPLEMENTED | 2026-12-23 | 2026-12-23 | | [P22](walkthroughs/P22_walkthrough.md) | [P22](acceptance/P22_acceptance.md) | | D-078 to D-082; sign-off rests until the user calls the project finished |
-| P23 | Better results: act the same afternoon, same-minute contra trade, creating units, risk screen | PROPOSED | | | | | | user's go | D-082, D-083; first looks F88 to F94; way back: `docs/operations/FALLBACK.md` |
+| P23 | Afternoon signal | NOT_STARTED | | | | | | | Plan D-084; first look F88 |
+| P24 | Contra trade with prices of the same hour; creating units | NOT_STARTED | | | | | | | F57, F90 |
+| P25 | Risk screen and alarm, second version | NOT_STARTED | | | | | | | F74, F82 |
+| P26 | US oil and gas ETFs: spot against future | NOT_STARTED | | | | | | user's word on USL, UNL | Not looked at yet |
+| P27 | Put together, reviewed, closed | NOT_STARTED | | | | | | | Closes MI-12 and P22 |
+| P28 | Off the laptop | NOT_STARTED | | | | | | user's word (D-077) | MI-16 |
 
 Superseded plan rows (v1.2 P12–P17: model development, explainability, US lockbox, India transfer, brief/dashboard, final validation) were never started; their documents are archived (D-031).
 

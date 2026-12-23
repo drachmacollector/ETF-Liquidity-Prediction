@@ -4,7 +4,7 @@ Scratch studies, not reviewed. The Indian years 2024 to 2026 were already open, 
 
 | File | Question |
 |---|---|
-| `same_afternoon.py` (first `download_minutes.py 1h 730d`, then `download_hours.py`) | Buy the other fund the same afternoon instead of the next evening |
+| `same_afternoon.py` (prices: `data/raw/in_yf_intraday/first_look_2026-12-23/IN_metal_etfs_1h.parquet`, copied as `in_1h_all.parquet` into the current folder; made by `download_minutes.py 1h 730d`, then `download_hours.py`) | Buy the other fund the same afternoon instead of the next evening |
 | `cost_of_one_day_delay.py` | The same with closing prices, 2010 to 2026 |
 | `create_units_first_look.py` | Create units and sell them dear on the next day |
 | `within_day_gaps.py` | Do gaps appear within the day that the close does not show? |

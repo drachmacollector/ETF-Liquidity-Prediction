@@ -43,7 +43,7 @@ How to work towards it:
 1. `records/STATUS.md`: where the project is.
 2. The last 3 entries of `records/PROGRESS_LOG.md`, plus open items in `records/ISSUES.md` and `records/MANUAL_ACTIONS.md`.
 3. The latest file in `records/walkthroughs/`.
-4. The current phase document in `docs/technical/phases/` (P12–P22 are the v2.0 plan; P00–P11 are verified foundations).
+4. The current phase document in `docs/technical/phases/` (**P23–P28: `P23_to_P28_Better_Results_Plan.md`, the current plan, D-084**; P12–P22 are the v2.0 plan; P00–P11 are verified foundations).
 5. `docs/technical/00_System_Specification.md` (v2.0) for any definition, parameter, schema or convention.
 6. `docs/stakeholder/` for what Mirae asked for and the requirement trace (R/P/B IDs).
 

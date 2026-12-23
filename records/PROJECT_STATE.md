@@ -45,7 +45,7 @@ Data are not on GitHub. They exist only on the user's laptop. **A backup of the 
 
 ## What could come next, most useful first
 
-**Since D-082 (23 December 2026, late evening) phase P23 comes first:** see `DECISIONS.md` D-082. The list below is the state before it.
+**Since D-082 (23 December 2026, late evening) the plan for P23 to P28 counts:** `docs/technical/phases/P23_to_P28_Better_Results_Plan.md` (D-084). The list below is the state before it.
 
 1. **Let the live log grow** and judge it at 20 calls in 5 events, 5 alarms, 10 episodes. Not before.
 2. **Move the daily run to GitHub's computers** (MI-16, `docs/operations/CLOUD_MOVE.md`), when the user says so. A sleeping laptop is the weakest point today (I-030).

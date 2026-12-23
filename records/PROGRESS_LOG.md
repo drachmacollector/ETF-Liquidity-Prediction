@@ -256,4 +256,5 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Seven first looks in an hour (F88 to F94, `notebooks/p23_exploration/`). Promising: act the same afternoon, prices of the same minute for the contra trade, creating units with such prices. Dropped: US metal trusts, gaps within the day in calm markets, forecasting overseas ETFs.
 - FYERS lists prices by the minute of expired MCX contracts from 11 October 2018, 10 requests a day in the standard plan (read in its documents, not tested). Upstox and Dhan: not for expired MCX contracts, as far as their pages say.
 - User: only the ETFs the Head of ETF Products named, and a fallback to this point (D-083). Tag `fallback-2026-12-23` set, tables and runs copied and checked.
-- Next: the user's go for P23.
+- Plan written for P23 to P28 (D-084); nothing built. FYERS corrected: free plan too short, terms restrictive, not needed. Free minute prices of world gold and silver found (Dukascopy). Hourly prices of 30 funds saved to the raw store.
+- Next: P23 in a new chat.

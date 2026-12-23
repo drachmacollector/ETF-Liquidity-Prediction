@@ -1,34 +1,30 @@
 # Handoff to the next chat
 
-Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
+Paste the block below into a new chat. Update this file at the end of every phase.
 
-**The project is built, checked and running. The user wants better results before anything goes to Mirae (D-082). Proposed next phase: P23.**
+**The project is built, checked and running (P00 to P22). Next is P23, the first of the phases for better results. Plan: [`P23_to_P28_Better_Results_Plan.md`](../docs/technical/phases/P23_to_P28_Better_Results_Plan.md).**
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are verified, P22 is done (sign-off rests). Next is P23, better results: decision D-082, findings F88 to F94.
+Continue the ETF Arbitrage-Stress project in this repository. P00 to P22 are built and checked. Now start phase P23, "the afternoon signal", from the plan for better results.
 
-Read first: CLAUDE.md, records/STATUS.md, records/PROJECT_STATE.md, reports/final/Technical_Report.md, records/FINDINGS.md (F67 to F87 and section 5), decisions D-070 to D-081, records/ISSUES.md (I-030, I-034 to I-038), records/walkthroughs/P22_walkthrough.md.
+Read first, in this order: CLAUDE.md; docs/technical/phases/P23_to_P28_Better_Results_Plan.md (all of it, it is the plan); records/STATUS.md; decisions D-078 to D-084; findings F67 to F94; notebooks/p23_exploration/README.md and same_afternoon.py; docs/operations/FALLBACK.md.
 
-Start: look at logs/daily_log.txt and reports/forward/scorecard.md. How many evenings were written in time since 23 December 2026, what did they say, is one missing? If a day is missing: `python -m esw daily`, not while the Windows task runs (11:30 PM and 7:15 AM). Tell me in a few plain lines.
+Before you build, tell me in a few plain lines:
+1. What you understood, and what P23 will give me at the end.
+2. What logs/daily_log.txt and reports/forward/scorecard.md say: how many evenings were written in time since 23 December 2026, what did they say, is one missing? If a day is missing: `python -m esw daily`, but not while the Windows task runs (11:30 PM and 7:15 AM).
+Then go on with P23 without waiting for me. Ask only the two questions of section 5 of the plan.
 
-Then only what I ask for. Possible next steps:
-- P23 as proposed in D-082 and D-083, if I have said go. Only Indian gold and silver ETFs, US commodity ETFs as today; no overseas ETFs, no other countries. Build beside the old system, never change the three live signals. Way back: docs/operations/FALLBACK.md.
-- Nothing for Mirae (no summary, report, deck) until I ask. My sign-off (MI-12) and the tag `v2.0-research-complete` come when I call the project finished.
-- Cloud move of the daily run (MI-16, docs/operations/CLOUD_MOVE.md): only when I say "start the cloud move".
-- Deck for the second presentation: only when I ask (D-078). Figures from src/esw/final/ledger.py, pictures from src/esw/final/pictures.py, points and questions in FINDINGS section 5.
-- After the Union Budget (1 February 2027 expected): did the import duty change? The same evening one row in reference/duty_india.csv.
+Rules that must not be broken:
+- Only the ETFs the Head of ETF Products named: Indian gold and silver ETFs (Mirae's GOLDETF and SILVERAG first), US commodity ETFs. No overseas ETFs, no other countries, not even as a test.
+- Build beside the old system. The three live signals, outputs/forward_log/monitors.csv and the frozen files stay as they are. Way back: tag fallback-2026-12-23 and D:\Code\Mirae\ESW_fallback_2026-12-23.
+- Write each rule down and commit it before you look at any result. 2024 to 2026 are used up: a result there is an idea, not proof. Never change a rule until a failed test passes.
+- A signal and a purchase never use the same price. Count episodes, not days. Always show the result without October 2025 and January to February 2026, gold and silver apart, and how many cases came since April 2026.
+- Every figure must be true: Mirae's quant will check. Figures come from code, never typed. An independent reviewer with own code checks before the phase is called verified.
+- The first look (Rs 1,980 on Rs 1 lakh, 14 of 16 episodes, against Rs 960 at the next close) is not reviewed. Test it, do not trust it. Section 3 of the plan lists its weak points.
+- Nothing for Mirae now: no deck, notes, summary, report, PDF or sign-off request until I ask. No cloud move until I say so.
+- FYERS is not needed and its free plan does not reach back far enough (D-084). Some prices are free for research only.
+- Mirae cannot be asked for data until after my second presentation.
+- If P23 fails, say so plainly and show what is left of it. The plan says what to do then.
 
-What to know:
-- After any change of a figure: `python -m esw value build`, `desk --base`, `daily --no-update`, `report final`. Never type a figure by hand: the build refuses it.
-- Do not quote: Rs 3,950 crore behind metal (now 3,190, D-081), runs before 20261223-161539_value for that figure.
-- The risk screen works in storms (silver 47 of 123 at HIGH), hardly outside them (3 of 124); in gold it says far too much (9 of 236). Always say it.
-- The ten days of warning before October 2025 come from the part of the alarm found afterwards; the part fixed beforehand came on the day of the break.
-- "Another gold ETF" is a smaller loss, not a profit; the last case was on 16 February 2026.
-- 5 of 16 tests fixed beforehand are met, none of the 3 main ones.
-- Say "less dear", not "cheaper". Holder switch only for those who pay little tax. In silver no fund recommendation. SILVERAG is not cheaper than SILVERBEES.
-- No unseen Indian year is left. New rules are judged only on minute prices of 2018 to 2023, if they can be had, or on live days.
-- Some prices are free for research only. The GitHub project is private: no link to it for Mirae, send files.
-- Mirae cannot be asked for data until after my second presentation. MI-15 (screenshots 28 January to 4 February 2027) is optional.
-
-How to work: plain words, rupee examples, no statistics terms in questions to me; times with AM and PM; regular commits; at most 4 workers with 2 threads each (16 GB of memory); all records updated at the end.
+How to work: plain words, rupee examples, no statistics terms in questions to me; times with AM and PM; commit and push regularly to main, 2 to 3 lines, no attribution lines; at most 4 workers with 2 threads each (16 GB of memory); scripts that finish in about a minute. At the end: acceptance report, walkthrough, all records updated, and a new handoff prompt for P24. One phase per chat: stop after P23.
 ```
