@@ -199,3 +199,11 @@ def test_a_failing_signal_is_reported_and_does_not_stop_the_log(monkeypatch):
     monkeypatch.setattr(live, "value_rows", boom)
     rows, note = log._value_lines(None, None)
     assert rows is None and note.startswith("NOT LOGGED") and "value build" in note
+
+
+def test_live_signals_refuse_any_store_but_the_live_one():
+    from esw.config import load_settings
+    from esw.value import live
+
+    with pytest.raises(ValueError, match="live store"):
+        live.build_signals(load_settings())

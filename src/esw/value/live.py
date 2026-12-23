@@ -34,6 +34,8 @@ def with_last_day(live: Settings) -> Settings:
 
 def build_signals(live: Settings) -> pd.DataFrame:
     """Price chain and signals of the live store (about 7 seconds)."""
+    if live.paths.derived != "data/live/derived":
+        raise ValueError(f"only the live store may be read here, not {live.paths.derived}")
     from esw.features.build import build_features
     from esw.models import inputs
     from esw.waterfall.build import build_layer1, build_waterfall

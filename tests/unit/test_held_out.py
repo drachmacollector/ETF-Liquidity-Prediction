@@ -69,9 +69,9 @@ def test_no_setting_moves_the_indian_end_past_the_opened_day():
 
 def test_no_call_with_the_flag_in_the_package():
     """`models.inputs.signal_table` is frozen code without a guard of its own: nothing may call it with the flag. The only
-    caller of `frozen=True` is the live monitor."""
+    callers of `frozen=True` are the two live monitors, which read `data/live/` only (tested in `test_value.py`)."""
     hits = [
-        p.name
+        p.relative_to("src/esw").as_posix()
         for p in Path("src/esw").rglob("*.py")
         for line in p.read_text(encoding="utf-8").splitlines()
         if re.search(r"\(.*frozen=True\)", line)
@@ -79,7 +79,7 @@ def test_no_call_with_the_flag_in_the_package():
         and "raise" not in line
         and "`" not in line
     ]
-    assert hits == ["switch.py"]
+    assert sorted(hits) == ["monitors/switch.py", "value/live.py"]
 
 
 # ---------------------------------------------------------------- settings and folds
