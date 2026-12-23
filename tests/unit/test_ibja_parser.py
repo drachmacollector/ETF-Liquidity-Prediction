@@ -175,3 +175,17 @@ def test_wanted_takes_every_copy_of_the_overwritten_pdf_and_one_per_named_issue(
     ]
     day = [["20220301050000", "u", "1"], ["20220301140000", "u", "1"], ["20220302050000", "u", "1"]]
     assert [ts for ts, _ in ibja._wanted("home_all", day)] == ["20220301140000"]
+
+
+def test_pdf_reader_is_found_beside_git_when_not_on_the_path(tmp_path, monkeypatch):
+    """A Windows task has git on its PATH, but not the folder with pdftotext."""
+    from esw.ingest import ibja
+
+    git, reader = tmp_path / "Git/cmd/git.exe", tmp_path / "Git/mingw64/bin/pdftotext.exe"
+    for p in (git, reader):
+        p.parent.mkdir(parents=True)
+        p.touch()
+    monkeypatch.setattr(ibja.shutil, "which", lambda n: str(git) if n == "git" else None)
+    assert ibja._pdftotext() == str(reader.resolve())
+    reader.unlink()
+    assert ibja._pdftotext() is None

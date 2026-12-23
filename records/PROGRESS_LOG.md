@@ -223,3 +223,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Newest days (17 Nov to 22 Dec 2026), used for no rule: 15 of 15 premium calls right, pressure signal wrong twice.
 - Two old guard tests found scratch tables in the wrong folder (I-021).
 - Tests: 555 unit, 223 acceptance, 14 integration. **P20 VERIFIED.** Next: P21 in a new chat.
+- After P20: the user asked for an automatic daily run. Task, script, guide and tests added (D-074); new option `esw monitors --refresh`.

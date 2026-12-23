@@ -328,8 +328,20 @@ def parse_pdf_text(text: str) -> tuple[pd.DataFrame, list[str]]:
     return pd.DataFrame(rows, columns=ROW_COLS), notes
 
 
+def _pdftotext() -> str | None:
+    """The program on the PATH, else the copy that comes with Git for Windows: a scheduled task does not have Git's own
+    program folder on its PATH, a Git window does."""
+    exe, git = shutil.which("pdftotext"), shutil.which("git")
+    if exe or not git:
+        return exe
+    for folder in Path(git).resolve().parents:
+        if (p := folder / "mingw64" / "bin" / "pdftotext.exe").exists():
+            return str(p)
+    return None
+
+
 def _pdf_text(path: Path) -> str:
-    exe = shutil.which("pdftotext")
+    exe = _pdftotext()
     if exe is None:
         raise FileNotFoundError("pdftotext (poppler or xpdf) is needed to read the IBJA 30-day PDFs")
     return subprocess.run(

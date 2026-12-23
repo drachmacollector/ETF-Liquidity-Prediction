@@ -556,3 +556,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Wording:** ETF price and NAV after a call (ETF +2.4%, NAV +5.0%); share of the two storms in the money (64%); no success of the pressure signal in 2014 to 2023; Mirae against rivals from both sides, with middle values; "visible the evening before" taken off the page, because outside the two storms it is 9%.
 - **Log:** an Indian day counts as done only with its P20 signals, so a failure is made up for at the next run; the record in each line counts only outcomes known that evening.
 - Rejected: leaving out October 2025 or January 2026 from the headline (they are what Mirae asked about); instead the table without them is shown.
+
+### D-074 — The forward log runs by itself
+- Date: 2026-12-23 · Phase: after P20 · **Decided by: user** ("set up an automated timer or smth that runs this daily"); details by the agent.
+- Windows task "ESW forward log" on the user's laptop: 23:30 Monday to Friday, 07:15 Monday to Saturday, missed runs are made up for. Runs `scripts/daily_log.py`: download, log, commit only the log and its run records, push to `main` (never by force), Windows notification. Guide: `docs/operations/DAILY_LOG.md`.
+- Why twice: 91% of the Indian metal NAVs are out by 23:30, 95% by 08:00; US funds only in the morning. The morning run checks the last Indian day again.
+- Rejected: a cloud job (the data store and its history exist only on this laptop), changing the laptop's power settings (it is not woken on battery).

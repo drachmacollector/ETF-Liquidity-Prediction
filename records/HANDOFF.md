@@ -11,7 +11,7 @@ THE GOAL, before anything else: section "THE GOAL" in CLAUDE.md (G1 to G7, D-070
 
 Read first, in this order: CLAUDE.md, records/STATUS.md, reports/value/value_one_page.md, reports/value/value_annex.md, records/FINDINGS.md (F67 to F73), decisions D-068 and D-070 to D-073, open items in records/ISSUES.md, records/walkthroughs/P20_walkthrough.md, docs/technical/phases/P21_*.md, docs/stakeholder/Pitch_Deck_Summary.md (page 14, risk screen). Then tell me in a few plain lines what you understand and how you will start.
 
-Start: run `python -m esw monitors`, look at the first live lines of premium_call, market_alarm and buy_other_fund (data of 23 December 2026 on), commit outputs/forward_log.
+Start: the forward log runs by itself (Windows task "ESW forward log", D-074, docs/operations/DAILY_LOG.md). Look at logs/daily_log.txt for problems, `git pull` is not needed. Do not run `esw monitors` while the task runs. Look at the first live lines of premium_call, market_alarm and buy_other_fund (data of 23 December 2026 on). If a day is missing: `python -m esw monitors --refresh`, then commit outputs/forward_log.
 
 Goal of this chat, P21:
 1. Daily brief, one page, India gold and silver first, Mirae's GOLDETF and SILVERAG on top: how dear is each fund and what should be gone in 1, 3 and 5 days (G1); calm, PRESSURE or ALARM with the reasons (G2); which fund to buy instead (G3); price chain of the day and since a chosen date (G4); metal or future (G5); points card, reasons, record and a past case per signal (G6, from esw.explain). Name coming Budget and duty dates (I-023).

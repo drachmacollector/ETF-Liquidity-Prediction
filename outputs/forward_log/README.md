@@ -35,7 +35,7 @@ Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "L
 
 ## How to run
 
-`update_live()` in `src/esw/monitors/live.py` downloads the new days into `data/live/`; `run_all()` in `src/esw/monitors/log.py` adds every complete day not yet logged. The frozen research store is not touched. **Run it each trading morning before 08:00 IST and commit the file**: Indian NAVs are published late in the evening and US NAVs overnight. A day is skipped until at least half of the funds have both price and NAV.
+`update_live()` in `src/esw/monitors/live.py` downloads the new days into `data/live/`; `run_all()` in `src/esw/monitors/log.py` adds every complete day not yet logged. The frozen research store is not touched. **It runs by itself at 23:30 and 07:15 (Windows task, `docs/operations/DAILY_LOG.md`). By hand: `esw monitors --refresh` before 08:00 IST, then commit the file**: Indian NAVs are published late in the evening and US NAVs overnight. A day is skipped until at least half of the funds have both price and NAV.
 
 ## Limits
 
