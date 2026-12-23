@@ -1,0 +1,15 @@
+{
+  "H-BASIS_IN": 0.0519,
+  "H-BRK_IN": 0.0282,
+  "H-CARRY_IN": 2.4771,
+  "H-DPREM_IN": 0.2601,
+  "H-EXPL, one market_IN": 0.0,
+  "H-FUND_IN": 1.6714,
+  "H-L1_IN": 0.2774,
+  "H-REV_IN": 0.0095,
+  "H-SELECT_IN": 3.0222,
+  "H-SIMPLE_IN": 1.9831,
+  "H-TRADE_IN": 5.0053,
+  "H-WHERE_IN": -0.341,
+  "signed_hash_after_run": "ee10d1e19284d7cba5742b411c294539d20b5488bb3b870a9fd5441db60fd64d"
+}

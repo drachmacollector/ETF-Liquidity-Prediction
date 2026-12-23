@@ -1,0 +1,13 @@
+test,market,what,compared_with,rows,events,value,reference,diff,lo,hi,lo_983,hi_983,pass_mark,holds,opening
+H-CARRY,IN,"future with T-bills against a gold ETF, % a year",reference: gain against GOLDBEES in prices,8,,2.47707,2.66921,2.47707,-2.53639,7.49052,-6.43532,11.3895,lower end above 0 and gain in prices above 0,False,in_part1
+H-FUND,IN,"metal-or-future rule, % a year",holding metal,18,,1.67137,,1.67137,-0.057968,3.76318,-0.453966,4.29638,lower end above 0,False,in_part1
+H-TRADE,IN,"bps a trade after costs, Rs 1 lakh",,30,,5.00529,,5.00529,-123.713,50.4526,-152.817,56.7636,"lower end above 0, at least 20 trades",False,in_part1
+H-SIMPLE,IN,"bps a trade after costs, Rs 1 lakh",,42,,1.9831,,1.9831,-94.9701,47.6237,-119.893,56.5154,lower end above 0,False,in_part1
+H-SELECT,IN,"bps a trade after costs, Rs 1 lakh",,30,,3.02219,,3.02219,-78.4785,40.9018,-119.657,54.6046,lower end above 0,False,in_part1
+H-REV,IN,"PR-AUC, gap closes in 5 days, gold and silver",B2,430,400,0.951739,0.942217,0.00952196,-0.0131596,0.0235356,-0.0183068,0.026479,lower end above 0,False,in_part1
+H-DPREM,IN,size of the error of the forecast change,B-AR,427,427,23.3622,31.5768,0.260146,0.212492,0.37477,0.205247,0.392056,lower end above 0,True,in_part1
+H-WHERE,IN,"ROC-AUC, gap closes in 5 days",other Indian funds,882,718,0.584667,0.925678,-0.341012,-0.450329,-0.161349,-0.475788,-0.12509,lower end above 0,False,in_part1
+H-L1,IN,"ROC-AUC, Indian premium over import cost closes in 5 days",guessing (0.5),54,19,0.777444,0.5,0.277444,-0.252849,0.447368,-0.325523,0.473379,lower end above 0,False,in_part1
+H-BRK,IN,"PR-AUC, lasting breakdown starts in 5 days",B3,14424,123,0.0436899,0.0155014,0.0281885,0.00855839,0.0578849,0.00636286,0.0628107,lower end above 0,True,in_part1
+H-BASIS,IN,"ROC-AUC, futures mispricing closes in 1 day, mcx",B0,39,28,0.574675,0.522727,0.0519481,-0.0953386,0.198573,-0.126963,0.240239,"lower end above 0, and above 0.50",False,in_part1
+"H-EXPL, one market",IN,cause tag equals the listed cause (chance by luck 1.00),always the most common cause,1,1,1,1,0,,,,,none: judged on both markets together (E4),False,in_part1

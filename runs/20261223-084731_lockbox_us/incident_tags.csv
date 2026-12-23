@@ -1,0 +1,15 @@
+incident_id,name,market,cause,tag,second,points_rule,largest_swing_rule,funds,rows,window
+INC-US-2020-BOND,March 2020 bond-ETF discounts,US,STL,LIQ,STL,MKT,STL,7.0,35.0,start
+INC-US-2020-GOLD-EFP,COMEX-London gold dislocation,US,BAS,UND,MKT,MKT,UND,3.0,15.0,start
+INC-US-2020-USO,USO creation suspension,US,CRE,CRE,STL,NONE,CRE,1.0,5.0,start
+INC-US-2021-SLV,Silver squeeze,US,DEM,DEM,NONE,NONE,CRE,1.0,5.0,start
+INC-US-2025-SILVER,October 2025 London silver squeeze,US,UND,NONE,NONE,MAC,DEM,1.0,5.0,start
+INC-US-2026-METALS,Jan-Feb 2026 precious-metals crash,US,MKT,DEM,UND,MAC,UND,4.0,20.0,start
+INC-US-2020-WTI-NEGATIVE,Negative WTI settlement and extreme front-curve contango,US,BAS,DEM,STL,MAC,CRE,3.0,15.0,start
+INC-US-2020-BOND,March 2020 bond-ETF discounts,US,STL,MKT,STL,MKT,MKT,7.0,35.0,before
+INC-US-2020-GOLD-EFP,COMEX-London gold dislocation,US,BAS,MKT,UND,MKT,MKT,3.0,15.0,before
+INC-US-2020-USO,USO creation suspension,US,CRE,LIQ,BAS,MKT,LIQ,1.0,5.0,before
+INC-US-2021-SLV,Silver squeeze,US,DEM,NONE,NONE,MKT,UND,1.0,5.0,before
+INC-US-2025-SILVER,October 2025 London silver squeeze,US,UND,NONE,NONE,MAC,DEM,1.0,5.0,before
+INC-US-2026-METALS,Jan-Feb 2026 precious-metals crash,US,MKT,DEM,NONE,MAC,DEM,4.0,20.0,before
+INC-US-2020-WTI-NEGATIVE,Negative WTI settlement and extreme front-curve contango,US,BAS,BAS,LIQ,MKT,LIQ,3.0,15.0,before

@@ -1,0 +1,13 @@
+case,days_offered,days,months,saves (bps),range,helped,from 2021,Rs per lakh
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 20 days",0.859195,299,17,-5.61534,-11 to -1,35%,-5.61534,-56.1534
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 20 days",0.106322,37,10,-0.0660445,-10 to 14,41%,-0.0660445,-0.660445
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 60 days",0.844156,260,15,3.00891,-5 to 10,52%,3.00891,30.0891
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 60 days",0.0941558,29,8,10.1475,-5 to 25,62%,10.1475,101.475
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 250 days",0.823529,98,6,32.7543,22 to 42,84%,32.7543,327.543
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 250 days",0.10084,12,3,53.3972,-23 to 64,92%,53.3972,533.972
+wait 5 days when 100 bps dear,,162,12,97.4069,17 to 160,78%,97.4069,974.069
+wait 20 days when 100 bps dear,,162,12,112.567,19 to 180,87%,112.567,1125.67
+wait 5 days when 200 bps dear,,46,5,204.792,33 to 233,89%,204.792,2047.92
+wait 20 days when 200 bps dear,,46,5,220.768,35 to 251,98%,220.768,2207.68
+wait 5 days when 300 bps dear,,24,1,254.125,254 to 254,100%,254.125,2541.25
+wait 20 days when 300 bps dear,,24,1,261.894,262 to 262,100%,261.894,2618.94

@@ -1,0 +1,9 @@
+window,rule,incidents,agree,share,always the most common,chance of this by luck
+start,tag,7,2,0.285714,0.285714,0.639515
+start,points_rule,7,0,0,0.285714,1
+start,largest_swing_rule,7,2,0.285714,0.285714,0.639515
+start,tag or second cause,7,3,0.428571,,
+before,tag,7,1,0.142857,0.285714,0.905135
+before,points_rule,7,0,0,0.285714,1
+before,largest_swing_rule,7,0,0,0.285714,1
+before,tag or second cause,7,2,0.285714,,

@@ -1,0 +1,435 @@
+{
+ "tasks": [
+  {
+   "folds": 2,
+   "rows": 3302,
+   "last_date": "2025-06-17",
+   "b3_C": 0.01,
+   "task": "rev_h1|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1807,
+   "last_date": "2025-06-13",
+   "b3_C": 1.0,
+   "task": "rev_h1|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3302,
+   "last_date": "2025-06-17",
+   "b3_C": 0.01,
+   "task": "rev_full_h1|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1807,
+   "last_date": "2025-06-13",
+   "b3_C": 1.0,
+   "task": "rev_full_h1|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 51789,
+   "last_date": "2025-06-27",
+   "task": "dprem_h1|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 41219,
+   "last_date": "2025-06-27",
+   "task": "dprem_h1|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3302,
+   "last_date": "2025-06-17",
+   "task": "dprem_e_h1|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1807,
+   "last_date": "2025-06-13",
+   "task": "dprem_e_h1|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2980,
+   "last_date": "2025-06-27",
+   "b3_C": 0.01,
+   "task": "rev_adj_h1|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 81507,
+   "last_date": "2025-06-23",
+   "b3_C": 0.01,
+   "task": "y_h1|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 81509,
+   "last_date": "2025-06-23",
+   "b3_C": 0.01,
+   "task": "y_comp_h1|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 10.0,
+   "task": "lp_rev_h1|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 10.0,
+   "task": "lp_rev_full_h1|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 8771,
+   "last_date": "2025-06-27",
+   "task": "dlp_h1|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "task": "dlp_e_h1|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 262,
+   "last_date": "2025-05-20",
+   "b3_C": 0.001,
+   "task": "bas_rev_h1|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 262,
+   "last_date": "2025-05-20",
+   "b3_C": 0.001,
+   "task": "bas_rev_full_h1|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 5020,
+   "last_date": "2025-06-27",
+   "task": "dmispr_h1|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 262,
+   "last_date": "2025-05-20",
+   "task": "dmispr_e_h1|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 3281,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "rev_h3|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1805,
+   "last_date": "2025-06-13",
+   "b3_C": 0.1,
+   "task": "rev_h3|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3308,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "rev_full_h3|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1820,
+   "last_date": "2025-06-13",
+   "b3_C": 0.1,
+   "task": "rev_full_h3|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 51707,
+   "last_date": "2025-06-25",
+   "task": "dprem_h3|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 41144,
+   "last_date": "2025-06-25",
+   "task": "dprem_h3|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3306,
+   "last_date": "2025-06-17",
+   "task": "dprem_e_h3|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1819,
+   "last_date": "2025-06-13",
+   "task": "dprem_e_h3|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2949,
+   "last_date": "2025-06-16",
+   "b3_C": 0.001,
+   "task": "rev_adj_h3|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 78921,
+   "last_date": "2025-06-19",
+   "b3_C": 0.01,
+   "task": "y_h3|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 78929,
+   "last_date": "2025-06-19",
+   "b3_C": 0.01,
+   "task": "y_comp_h3|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 0.01,
+   "task": "lp_rev_h3|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 0.01,
+   "task": "lp_rev_full_h3|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 8733,
+   "last_date": "2025-06-25",
+   "task": "dlp_h3|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "task": "dlp_e_h3|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 273,
+   "last_date": "2025-05-20",
+   "b3_C": 0.1,
+   "task": "bas_rev_h3|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 277,
+   "last_date": "2025-05-20",
+   "b3_C": 1.0,
+   "task": "bas_rev_full_h3|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 4777,
+   "last_date": "2025-06-25",
+   "task": "dmispr_h3|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 257,
+   "last_date": "2025-05-20",
+   "task": "dmispr_e_h3|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 3286,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "rev_h5|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1798,
+   "last_date": "2025-06-13",
+   "b3_C": 0.1,
+   "task": "rev_h5|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3318,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "rev_full_h5|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1830,
+   "last_date": "2025-06-13",
+   "b3_C": 0.1,
+   "task": "rev_full_h5|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 51639,
+   "last_date": "2025-06-23",
+   "task": "dprem_h5|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 41084,
+   "last_date": "2025-06-23",
+   "task": "dprem_h5|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 3305,
+   "last_date": "2025-06-17",
+   "task": "dprem_e_h5|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 1816,
+   "last_date": "2025-06-13",
+   "task": "dprem_e_h5|IN|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2939,
+   "last_date": "2025-06-16",
+   "b3_C": 0.001,
+   "task": "rev_adj_h5|IN|core"
+  },
+  {
+   "folds": 2,
+   "rows": 76526,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "y_h5|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 76540,
+   "last_date": "2025-06-17",
+   "b3_C": 0.001,
+   "task": "y_comp_h5|IN|all"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 0.001,
+   "task": "lp_rev_h5|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "b3_C": 0.01,
+   "task": "lp_rev_full_h5|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 8715,
+   "last_date": "2025-06-23",
+   "task": "dlp_h5|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 630,
+   "last_date": "2025-05-07",
+   "task": "dlp_e_h5|IN|metals"
+  },
+  {
+   "folds": 2,
+   "rows": 278,
+   "last_date": "2025-05-20",
+   "b3_C": 1.0,
+   "task": "bas_rev_h5|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 281,
+   "last_date": "2025-05-20",
+   "b3_C": 1.0,
+   "task": "bas_rev_full_h5|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 4550,
+   "last_date": "2025-06-23",
+   "task": "dmispr_h5|IN|mcx"
+  },
+  {
+   "folds": 2,
+   "rows": 253,
+   "last_date": "2025-05-20",
+   "task": "dmispr_e_h5|IN|mcx"
+  }
+ ],
+ "families": [
+  {
+   "family": "bas_rev_IN_mcx",
+   "order_fixed": 0,
+   "rows": {
+    "1": 39,
+    "3": 44,
+    "5": 45
+   }
+  },
+  {
+   "family": "lp_rev_IN_metals",
+   "order_fixed": 0,
+   "rows": {
+    "1": 54,
+    "3": 54,
+    "5": 54
+   }
+  },
+  {
+   "family": "rev_IN_core",
+   "order_fixed": 0,
+   "rows": {
+    "1": 429,
+    "3": 430,
+    "5": 430
+   }
+  },
+  {
+   "family": "rev_IN_other",
+   "order_fixed": 0,
+   "rows": {
+    "1": 456,
+    "3": 458,
+    "5": 452
+   }
+  },
+  {
+   "family": "y_IN_all",
+   "order_fixed": 0,
+   "rows": {
+    "1": 15938,
+    "3": 15164,
+    "5": 14424
+   }
+  },
+  {
+   "family": "rev_adj_IN_core",
+   "order_fixed": 0,
+   "rows": {
+    "1": 352,
+    "3": 360,
+    "5": 366
+   }
+  }
+ ]
+}
