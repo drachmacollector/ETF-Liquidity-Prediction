@@ -17,7 +17,7 @@ Lockbox discipline (CLAUDE.md, Spec §4.22): four splits.
 window [t+1, t+H+PERSIST_MIN+GAP_BRIDGE] reaches past the market's development end, so no development row depends
 on lockbox data. `period="lockbox"` and `period="all"` need `frozen=True` (after MI-11 only).
 
-**India is open only to 30 June 2025 (`IN_OPEN_END`, D-061, D-063).** No setting and no flag of this package gets past
+**India is open to `IN_OPEN_END`: 30 June 2025 with MI-11 (D-063), 16 November 2026 with the user's go-ahead for part 2 (D-066).** No setting and no flag of this package gets past
 that day: `frozen=True` on a table with a later Indian row raises, and so does a development end after it. The held-out years
 are opened by `esw.evaluation.held_out`, which works on a copy of the data that ends there.
 
@@ -36,7 +36,7 @@ MARKETS = ("US", "IN")
 PERIODS = ("dev", "lockbox", "all")
 
 
-IN_OPEN_END = pd.Timestamp("2025-06-30")  # changes only with the user's written go-ahead for part 2
+IN_OPEN_END = pd.Timestamp("2026-11-16")  # part 1 to 2025-06-30 (D-063), part 2 to the end of the data (D-066)
 
 
 class LockboxError(RuntimeError):
@@ -50,7 +50,7 @@ def assert_opened(df: pd.DataFrame) -> None:
     )
     if late.any():
         raise LockboxError(
-            f"{int(late.sum())} Indian rows after {IN_OPEN_END:%Y-%m-%d}: closed until the user's go-ahead (D-063)"
+            f"{int(late.sum())} Indian rows after {IN_OPEN_END:%Y-%m-%d}: closed (D-063, D-066)"
         )
 
 
