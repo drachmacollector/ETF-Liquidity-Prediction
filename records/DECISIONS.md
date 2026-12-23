@@ -647,3 +647,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **New idea in the plan, not looked at:** US oil and gas ETFs fall behind the oil price because of the futures they hold. It answers the Head's wish for US results and his "spot and futures disconnect". Two ETFs would have to be added (USL, UNL): ask the user at the start of P26.
 - Modest on P25: 31 of 39 silver breakdowns fall into two storms, so no better model can be proven there; the aim is honest chances.
 - Saved at once, because the source deletes old days: hourly and 5-minute prices, `data/raw/in_yf_intraday/first_look_2026-12-23/`.
+
+### D-085 — How P23 is built: prices, comparison per gram, NSE's page as second source
+- Date: 2026-12-23 · Phase: P23 · Decided by: agent on the user's standing permission (D-066, D-070).
+- **Price store** `data/curated_hours/` (ignored by git), made from all folders in `data/raw/in_yf_intraday/`: 39 funds, hourly and 5-minute bars, COMEX and rupee. Built twice with the same content.
+- **Per gram instead of against yesterday's NAV.** The NAVs of the funds of one metal do not always describe the same hour or method; over 20 days single silver NAVs drifted up to 14% apart in autumn 2025. The rule compares price per gram of metal, with the metal in a unit read from 60 days of NAVs. Decided before any result was computed.
+- **NSE's own web page answers scripts now** when the page is opened first (cookies): one call gives the last price of all ETFs, another gives live fund value (iNAV), bid and ask, and units issued for one fund. One older address of NSE refuses (403) and is not used. In the live run: one call for all prices, at most eight for single funds, seconds apart.
+- Rejected: BSE prices (Yahoo has none by the hour).
+
+### D-086 — The afternoon rule is written down (hash)
+- Date: 2026-12-23 · Phase: P23 · Decided by: agent; pass marks as proposed in the plan (D-084).
+- `config/afternoon_rule.md`, sha256 `8248287e03ce60e953a814943db7fc0369c66f48a5ab7e29f717b2744af716b4`. Before it only the number of signals was counted: E1 gold 54 episodes, silver 2; hourly years gold 5, silver 3. E1 can therefore say nothing about silver.

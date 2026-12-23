@@ -20,6 +20,7 @@ data/derived/
 data/live/
 data/held_out/
 data/desk/
+data/curated_hours/
 
 # Outputs (samples are committed)
 outputs/*

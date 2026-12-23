@@ -1,0 +1,27 @@
+{
+  "etf_1h": {
+    "asked": 50,
+    "rows": 98482,
+    "symbols": 40
+  },
+  "etf_5m": {
+    "asked": 50,
+    "rows": 160631,
+    "symbols": 39
+  },
+  "folder": "2026-12-23_181621",
+  "in_hours": 122350,
+  "in_minutes": 160631,
+  "world_1h": {
+    "asked": 3,
+    "rows": 32320,
+    "symbols": 3
+  },
+  "world_5m": {
+    "asked": 3,
+    "rows": 32381,
+    "symbols": 3
+  },
+  "world_hours": 41541,
+  "world_minutes": 32381
+}
