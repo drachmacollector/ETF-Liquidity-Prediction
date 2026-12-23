@@ -9,7 +9,7 @@ Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are ver
 
 THE GOAL, before anything else: section "THE GOAL" in CLAUDE.md (G1 to G7, D-070). G1 to G7 are built and checked; what is missing is the form for senior management: a short deck and a final report. Every figure must be true: Mirae's quant will check.
 
-Read first, in this order: CLAUDE.md, records/STATUS.md, reports/value/value_one_page.md, records/FINDINGS.md (F67 to F78 and section 5), decisions D-070 to D-075, open items in records/ISSUES.md, records/walkthroughs/P21_walkthrough.md, docs/operations/RUNBOOK.md, docs/technical/phases/P22_*.md, docs/stakeholder/Pitch_Deck_Summary.md. Then start the dashboard (scripts/start_dashboard.bat) and look at every page once. Then tell me in a few plain lines what you understand and how you will start.
+Read first, in this order: CLAUDE.md, records/STATUS.md, reports/value/value_one_page.md, records/FINDINGS.md (F67 to F79 and section 5), decisions D-070 to D-076, open items in records/ISSUES.md, records/walkthroughs/P21_walkthrough.md, docs/operations/RUNBOOK.md, docs/technical/phases/P22_*.md, docs/stakeholder/Pitch_Deck_Summary.md. Then start the dashboard (scripts/start_dashboard.bat) and look at every page once. Then tell me in a few plain lines what you understand and how you will start.
 
 Start: look at logs/daily_log.txt and reports/forward/scorecard.md. The first live evening of the three signals is the data of 23 December 2026. How many evenings were written in time, what did they say? If a day is missing: `python -m esw daily`, not while the Windows task runs (23:30 and 07:15).
 
@@ -23,6 +23,8 @@ Goal of this chat, P22:
 
 What to know:
 - Figures come from `esw.value.report.facts`, `esw.brief.records` and `esw.brief.exam`; never type one by hand. `esw daily --no-update` rebuilds brief, dashboard tables and scorecard in 20 seconds.
+- Rupee figures of P20 were corrected in D-076 (overpaid Rs 2,855 crore, given away Rs 6,767 crore): older reports and notes hold the first count.
+- Breakdown card: good for silver, far too high for gold (F74). Always show it per metal.
 - Asterisk: the alarm and "another gold ETF" were found after the years had been seen. No asterisk: the premium call's cards and the breakdown card (frozen before the years were opened); its 1% limit and size repair were set later.
 - Say "less dear", not "cheaper". Holder switch only for those who pay little tax. In silver no fund recommendation. SILVERAG is not cheaper than SILVERBEES.
 - World price in the chain: New York close of the evening before.

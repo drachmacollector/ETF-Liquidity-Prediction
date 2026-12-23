@@ -36,7 +36,7 @@ def _env() -> Environment:
     e = Environment(loader=FileSystemLoader(HERE), autoescape=True, undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)  # fmt: skip
     e.globals |= {
         "d": ev.date, "up": ev._upper, "dearer": ev.dearer, "pct": ev.pct, "rs": ev.rupees, "percent": percent, "sign": _sign, "links": list(ch.NAMES), "rounded": ev.rounded,
-        "chip": lambda *a: Markup(look.chip(*a)), "meter": lambda *a: Markup(look.meter_svg(*a)), "share": lambda v: "n/a" if not np.isfinite(v) else f"{100 * v:.0f}%",
+        "chip": lambda *a: Markup(look.chip(*a)), "meter": lambda *a: Markup(look.meter_svg(*a)), "share": lambda v: "n/a" if not np.isfinite(v) else f"{100 if v >= 1 else min(round(100 * v), 99)}%",
         "price": price_line, "risk": lambda r: Markup(risk_text(r, True)), "against": against, "chance": lambda c: percent(c["chance"][2]) if c["chance"] else "n/a",
         "pc": ev.signed, "isnan": lambda v: not np.isfinite(v), "past": past_text, "disclaimer": DISCLAIMER, "points": lambda x: f"{x:+.0f}" if abs(x) >= 0.5 else "0",
     }  # fmt: skip

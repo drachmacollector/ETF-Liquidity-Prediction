@@ -225,3 +225,13 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Tests: 555 unit, 223 acceptance, 14 integration. **P20 VERIFIED.** Next: P21 in a new chat.
 - After P20: the user asked for an automatic daily run. Task, script, guide and tests added (D-074); new option `esw monitors --refresh`.
 - Phone check on the user's wish: `docs/operations/PHONE_CHECK.md` with prompts for Claude Duet (morning check) and Remote Control (start the run); the daily run also writes `outputs/forward_log/latest.md`. Neither can replace the run on the laptop, because the data exist only there.
+
+## 2026-12-23 — P21 — session 8
+- Daily log checked: two test runs, no live evening yet (the first is the data of 23 December, run at 23:30).
+- Found while building: the Indian calendar ended on 31 December 2026; the log would have stopped, the gold signal was already missing for 7 days. Fixed from the NSE circular of 22 December (I-025).
+- Built: `esw.brief` (desk tables, evening view, records as known, coming dates, brief, signal sheet, scorecard), dashboard `app/` with ten pages, commands `esw desk`, `brief`, `daily`, `report forward`, runbook, start file. The Windows task makes the brief after the log is saved.
+- Open issues closed: I-018, I-020, I-023.
+- Two independent reviews. Figures: all core figures match, nine must-fix points (rupees on the metal bought D-076, stage changes in the log I-027, T-bill yield I-028, missing NAV, holidays, duty of 2018 I-029, records per metal). Reading: nine must-fix points (results on the first page, the crash evening, fund choice, overseas funds). All done.
+- Value figures rebuilt (run `20261223-122552_value`): overpaid 2,855 instead of 2,938 crore, given away 6,767 instead of 6,476; conclusions unchanged. Not to be quoted any more: `20261223-104112_value`, `20261223-114129_value`.
+- Tests: see the acceptance report. **P21 VERIFIED.** Next: P22 in a new chat.
+
