@@ -1,6 +1,6 @@
 # Every signal explains itself: check on the development years (P18)
 
-*Model estimate for internal research. Not investment advice.* Development data only: US to 2019, India to 2023. Built by `esw explain dev`, run `20261223-061538_explain_dev`.
+*Model estimate for internal research. Not investment advice.* Development data only: US to 2019, India to 2023. Built by `esw explain dev`, run `20261223-062059_explain_dev`.
 
 ## 1. In short
 
@@ -8,7 +8,7 @@
 - **Cause tags are a hint, not proof.** They named the listed cause in 5 of 10 incidents. Always naming the most common cause gets 40%. With the second cause counted too: 7 of 10.
 - **The first plan for the tags failed:** 0 of 10. The cards hold no signal for blocked units.
 - **Closest incident:** the same cause in 4 of 9 cases, 1.8 expected by luck. Too few to conclude.
-- **US warnings are empty:** in US funds no warning level told anything useful in the last three years. Do not show them as signals.
+- **US warnings say little:** a breakdown followed on 0.8% of HIGH days in US funds, against 17% in India. Show US warnings as background only.
 
 ## 2. What a signal looks like
 
@@ -21,9 +21,9 @@ The last signal of each kind in the development years. Picked by this rule, not 
 > - T-bills pay 6.9% a year, which is 0.9% until this contract ends.  
 > - The future costs 0.5% more than metal.  
 > - One change in and one change out cost about 0.36% (our assumption).  
-> Before: 27 of 40 earlier contracts entered on this signal ended ahead of metal; on average Rs 44 lakh per Rs 100 crore.  
+> Before: In 27 of 40 earlier contracts for which the rule said futures, the money ended ahead of metal; on average Rs 44 lakh per Rs 100 crore. In the 3 years before this day: 7 of 9, on average Rs 40 lakh.  
 > Compare: Closest past contract change: 27 May 2016, future 0.4% (Rs 398 on Rs 1 lakh) cheaper. Holding the future instead of metal gained Rs 142 lakh per Rs 100 crore.  
-> Risk: The saving depends on trading costs: at a dealer's list price for metal most of it is gone in years like 2021 to 2023. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once.  
+> Risk: The saving depends on trading costs. From 2021 to 2023 about 0.8% a year was left at a dealer's list price for metal, and about 0.4% if futures were dear to trade as well. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once.  
 
 **The ETF you hold is dear** (21 Jul 2022)
 
@@ -44,7 +44,7 @@ The last signal of each kind in the development years. Picked by this rule, not 
 > - Over the last 20 days, 95% of a gap was usually still there the next day, which is high: speaks against closing.  
 > - Metal in India is 0.3 usual swings dearer than normal against its import cost, the same side as this gap: speaks for closing.  
 > Cause: no single cause stands out.  
-> Before: When the forecast was 70% or more, the gap closed within 5 days in 383 of 460 earlier cases (83%).  
+> Before: When the forecast was 70% or more, the gap closed within 5 days in 383 of 460 earlier cases (83%). In the 3 years before this day: 86 of 110.  
 > Compare: Closest past day: QGOLDHALF, 05 May 2022, 1.5% (Rs 1,452 on Rs 1 lakh) above its usual level. It closed by half within 5 days. Of the 20 most similar past days, 18 closed.  
 > Risk: A gap can also close because the NAV moves to the price. Then nobody earns anything.  
 
@@ -56,7 +56,7 @@ The last signal of each kind in the development years. Picked by this rule, not 
 > - Lending to US companies got dearer by 0.30 percentage points in 20 days: raises the risk.  
 > - The fund is dearer to trade than usual (estimated cost 1.1 usual swings above normal): raises the risk.  
 > Cause: no single cause stands out.  
-> Before: Of 924 earlier HIGH days, 160 (17%) had a breakdown start within 5 days. All earlier days together: 1.5%. The simple method shown beside it says 4% within 5 days.  
+> Before: Of 924 earlier HIGH days, 160 (17%) had a breakdown start within 5 days. In the 3 years before this day: 41 of 307. All earlier days together: 1.5%. The simple method shown beside it says 4% within 5 days.  
 > Compare: Closest past incident: 2013 import curbs and domestic gold premium (Jul 2013).  
 > Risk: Most warnings are not followed by a breakdown, and some breakdowns come without one.  
 
@@ -164,19 +164,19 @@ Each incident against those the public knew before it began.
 
 **UNG 2009: the fund ran out of shares it was allowed to issue.** "New units are blocked" (listed cause: "new units are blocked"). Right: the stop itself is a dated public notice.
 
-**Taper tantrum 2013: bond funds below NAV.** "The fund is hard to trade", then "the nav is out of date" (listed cause: "the nav is out of date"). Half right: trading costs jumped first, the outdated NAV came second.
+**Taper tantrum 2013: bond funds below NAV.** "The fund is hard to trade", then "the NAV is out of date" (listed cause: "the NAV is out of date"). Half right: trading costs jumped first, the outdated NAV came second.
 
 **India 2013: gold import curbs.** "The fund is hard to trade" (listed cause: "the metal or market behind the fund is under strain"). Wrong at the start: the metal got scarce slowly. The price chain shows the cause better than the tag: 
 
 > GOLDBEES, 29 Oct 2013: import cost (world price, rupee and duty) is the base. Gold in India trades 7.0% above import cost, the fund's NAV stands 7.3% below gold in India, and the fund's price is 5.6% above its NAV. Together: the price is 4.7% above import cost. The nearest MCX future is 4.8% below gold in India. In 5 trading days the price fell 0.5%: world price +2.7%, rupee +0.3%, gold in India against import cost -2.8%, NAV against gold in India +1.6%, the fund's price against its NAV -2.4%. The largest part: gold in India against import cost.  
 
-**Oil early 2016: steep futures curve, USO.** Not in the incident list, because the fund stayed close to its NAV. Tags in the four weeks: "the fund is hard to trade" 40%, "no single cause stands out" 35%, "the nav is out of date" 20%, "futures are out of line with the metal" 5%.
+**Oil early 2016: steep futures curve, USO.** Not in the incident list, because the fund stayed close to its NAV. Tags in the four weeks: "the fund is hard to trade" 40%, "no single cause stands out" 35%, "the NAV is out of date" 20%, "futures are out of line with the metal" 5%.
 
-**Autumn 2008: bond funds below NAV.** "The whole market is under stress", then "the nav is out of date" (listed cause: "the nav is out of date"). Half right: a market-wide shock made the NAVs outdated.
+**Autumn 2008: bond funds below NAV.** "The whole market is under stress", then "the NAV is out of date" (listed cause: "the NAV is out of date"). Half right: a market-wide shock made the NAVs outdated.
 
 ## 8. Limits
 
-- Ten incidents cannot prove a tag rule. The held-out years add about eleven.
+- Ten incidents cannot prove a tag rule. The held-out years add eleven, with more kinds of causes. There 7 of 11 must agree to pass.
 - A reason says what moved the forecast, not what caused the gap.
 - The record of a young signal rests on few cases; below 20 forecasts, 5 trades or 5 contracts no figure is shown.
 - The saving in the gold text rests on assumed trading costs; the price of metal for a large buyer is still open (F39).

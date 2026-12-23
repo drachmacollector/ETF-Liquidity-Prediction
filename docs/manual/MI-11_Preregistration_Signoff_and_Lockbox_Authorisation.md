@@ -22,7 +22,7 @@ The lockboxes (US data from 1 Jan 2020; Indian data from 1 Jan 2024, D-028) can 
 4. If you want changes, say so now (changes after sign-off are not possible without invalidating the lockbox). The agent will revise, re-hash and ask again.
 5. To authorise, reply exactly:
    ```
-   MI-11: I have read the pre-registration (hash <first 12 characters>) and authorise opening the lockbox.
+   MI-11: I have read the pre-registration (hash <first 12 characters>) and authorise opening the held-out years: US, and India <part 1 / all>.
    ```
 
 ## What the agent does next

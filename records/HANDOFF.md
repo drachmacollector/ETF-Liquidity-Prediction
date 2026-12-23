@@ -2,27 +2,25 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
-**P17 is verified.** Part B is frozen (D-P17-PREREG-B). Next phase: P18.
+**P18 is implemented, not verified.** Two answers from the user are open (D-060, D-061), then the freeze, then MI-11.
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository at phase P18. P00 to P17 are verified.
+Continue the ETF Arbitrage-Stress project in this repository. P00 to P17 are verified; P18 is implemented and waits for its freeze.
 
-Read first, in this order: CLAUDE.md, records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, records/walkthroughs/P17_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-052 to D-P17-PREREG-B in records/DECISIONS.md, config/pre_registration.md (frozen), reports/trading/gold_switch_dev.md, reports/trading/money_rules_dev.md, reports/models/model_dev_report_v2.md, then docs/technical/phases/P18_*.md. Then tell me in a few plain lines what you understand and how you will start.
+Read first, in this order: CLAUDE.md, records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, records/walkthroughs/P18_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-054 and D-058 to D-061 in records/DECISIONS.md, records/acceptance/MI-11_lockbox_request.md, config/pre_registration.md, config/pre_registration_appendix_draft.md, reports/explain/explain_dev_report_v2.md. Then tell me in a few plain lines what you understand and how you will start.
 
-Goal of this chat: complete P18, so that every signal explains itself.
-1. For each of the three outputs (metal or futures, dear ETF, will the gap close / is a breakdown coming): the signal, the reasons in plain words, what it earned or how often it was right before, and the main risk.
-2. The closest past case for each signal.
-3. Root-cause tags checked against the incident list, as Part A says (H-EXPL).
-4. Settle OQ-40 (which costs H-SIMPLE uses) with me before the P18 freeze.
-5. Prepare MI-11, my sign-off for opening the held-out years. Offer me to open them in two parts (D-054) and explain in plain words what I would gain and lose.
+Goal of this chat:
+1. If I have not answered yet: ask me the two open questions in plain words with rupee examples (terms of "trade every 2% gap"; open India in one step or two).
+2. Freeze: `esw prereg-expl --approval "<my words>" --two-parts` (or `--one-part`), record the hash as D-P18-PREREG-EXPL with a line "SHA-256: ...", delete the draft, put the hash into the MI-11 request, set P18 VERIFIED and P19 BLOCKED_ON_USER.
+3. After my MI-11 reply: P19 (docs/technical/phases/P19_*.md). Without it: P21 on development data.
 
 What to know:
-- Results to plan with (F29 to F38): gold rule about 1.8% a year from 2015 and 1.0% from 2021; dear-ETF trade +76 bps at Rs 10 lakh on 21 trades, not proven; the forecasts beat simple methods clearly up to 2020 and a little from 2021.
-- First real quotes are in (F39): MCX futures cost less than assumed, metal from a dealer's price list more. The biggest open question is what a large buyer pays for metal. I may add more screenshots from 28 Jan to 4 Feb 2027 (MI-15): look in data/manual_drop/trading_costs/.
-- Development data only: US to 2019, India to 2023, until I sign MI-11. Part B is frozen: rules, models, alert levels and the code listed in its section B6 do not change without a logged reason, a new hash and my approval.
-- Explain everything in plain words with rupee examples; no statistics terms in questions to me.
-- Run `esw monitors` at the start and commit outputs/forward_log. It now also logs the metal-or-future signal.
-- Mirae cannot be asked for data until after my second presentation. I can download files by hand if a site blocks you.
+- Development data only (US to 2019, India to 2023) until I sign MI-11. Rules, models, alert levels and the code named in the pre-registration do not change without a logged reason, a new hash and my approval.
+- `esw explain dev` builds all explanations (about 7 minutes; `--reuse-points` about 2).
+- Cause tags are a hint only (5 of 10). US breakdown warnings are background only.
+- The biggest open point is what a large buyer pays for metal (F39). I may add screenshots from 28 Jan to 4 Feb 2027 (MI-15): data/manual_drop/trading_costs/.
+- Mirae cannot be asked for data until after my second presentation.
+- Run `esw monitors` at the start and commit outputs/forward_log.
 
-How to work: small clear updates, regular commits, keep records/FINDINGS.md current, use subagents to save time, at most 6 workers with 2 threads each (16 GB of memory). Stop at a verified phase and update records/HANDOFF.md.
+How to work: plain words, rupee examples, no statistics terms in questions to me; regular commits; keep records/FINDINGS.md current; at most 6 workers with 2 threads each (16 GB of memory). Stop at a verified phase and update records/HANDOFF.md.
 ```

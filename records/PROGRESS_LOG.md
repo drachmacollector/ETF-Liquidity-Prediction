@@ -171,3 +171,12 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Part B drafted; waiting for the user's approval. P17 is IMPLEMENTED, not VERIFIED.
 - Later the same day: the user approved Part B and the three changed tests ("yes appoved"). Frozen, hash in D-P17-PREREG-B; draft removed. `esw prereg` now refuses to overwrite the frozen file, and a test compares frozen code and settings with the text. 459 unit and 183 acceptance tests pass; integration tests not repeated (no pipeline change). **P17 VERIFIED.** Next: P18 in a new chat. OQ-40 to settle before MI-11.
 - MI-15 round 1: the user's screenshots of MCX's quote page and a dealer's rates. Futures cost less than assumed (1 to 3 bps a leg), metal more (28 bps list price); plan figure for the gold rule stays near 0.8% a year from 2021 (F39). Frozen costs unchanged.
+
+## 2026-12-23 — P18 — session 5
+- Monitors run: one new US line, nothing unusual. No new MI-15 screenshots.
+- Built `esw.explain`: reasons, records, closest past cases, risks, cause tags, price-chain texts (F40). The frozen cards were refitted and give the stored forecasts exactly.
+- Cause tags: rule fixed and committed before the comparison; 5 of 10 incidents, no better than luck. The planned points rule got 0 of 10 (D-058, F41).
+- Warnings: useful in India, close to empty in the US (F42).
+- OQ-40 worked out (D-060, F44); opening India in two parts proposed (D-061); MI-11 request written.
+- Evidence: runs `20261223-061538_explain_dev`, `20261223-062059_explain_dev`.
+- Waiting for the user: D-060, D-061, then the freeze and MI-11. P18 is IMPLEMENTED, not VERIFIED.

@@ -436,3 +436,26 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Replaces the hash of D-P16-PREREG-A. H-FUND uses the daily rule (D-055); H-TRADE covers only the dear side with interest on the sale money, decided at Rs 1 lakh, gold and silver (D-056); H-SELECT compares that rule with trading every gap of 2% or more. As a consequence the trade signal in A4 is a fixed rule, and the stated expectations follow the new rules.
 - No held-out year was opened. From here on rules, settings, alert levels and code of B6 change only with a logged reason, a new hash and the user's approval. A test compares them with the frozen text.
 - Reversible: until MI-11
+
+### D-058 — Cause tags from rare evidence, not from card points
+- Date: 2026-12-23 · Phase: P18 · Decided by: agent; part of the appendix the user is asked to approve
+- The plan took the cause from the points of the breakdown card. The cards hold 6 to 8 signals, none about blocked units and almost none about an outdated NAV, the causes of most listed incidents. New rule: for each cause, how rare was today's evidence in earlier years? The rarest is the tag, if as rare as 1 day in 20.
+- The rule was committed (294ff9f) before it was compared with the incident list and was not changed afterwards. Result: 5 of 10; points rule 0 of 10; largest-swing rule 5 of 10.
+- Macro signals name no cause: the incident list has no such cause, so it could not be checked.
+- Reversible: until the freeze
+
+### D-059 — Explanations: two simplifications against the P18 plan
+- Date: 2026-12-23 · Phase: P18 · Decided by: agent
+- Trees were adopted nowhere, so no output shows them. Their contributions (exact SHAP values) are stored beside the card's points but not written as sentences.
+- For the gap forecast, the dear-ETF trade and the gold rule, the closest past case is an earlier day, trade or contract with a known outcome, not a catalogue incident: it answers "what happened last time?". Warnings keep the closest incident.
+- Reversible: yes
+
+### D-060 — Terms of H-SIMPLE (OQ-40) (PROPOSED, waiting for the user)
+- Date: 2026-12-23 · Phase: P18
+- Proposal: same terms as the main trade (B3): small contracts, interest on the sale money, 20 trading days, both sides, no limit on the trade cost. The P16 terms are shown beside it. Development: +18 bps at Rs 1 lakh (-51 to 74) against +43 (10 to 75) on the old terms.
+- Why: the comparison with our rule is fair only on equal terms. It makes this test harder to pass.
+
+### D-061 — Open the Indian held-out years in two parts (D-054) (PROPOSED, waiting for the user)
+- Date: 2026-12-23 · Phase: P18
+- Proposal: January 2024 to June 2025 first, July 2025 to 16 November 2026 later, on the user's written go-ahead. The frozen rules are judged on all months in any case. A rule changed after part 1 is judged on part 2 alone.
+- Chance to confirm a true 2% a year for the gold rule: about 70 of 100 with all months, about 35 to 40 with part 1 or part 2 alone.

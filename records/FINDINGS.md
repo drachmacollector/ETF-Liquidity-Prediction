@@ -4,7 +4,7 @@ The project's story in plain language, for new sessions and for the final presen
 
 *Model estimate for internal research. Not investment advice.*
 
-## 1. Where things stand (23 Dec 2026, end of P17)
+## 1. Where things stand (23 Dec 2026, P18)
 
 1. **ETF price gaps are real and do close**, but how, and whether anyone can earn from it, differs a lot by market.
 2. **US commodity ETFs:** big gaps are mostly a clock effect. Nothing left to earn a day later.
@@ -16,6 +16,7 @@ The project's story in plain language, for new sessions and for the final presen
 8. **The forecasts promised to the panel work (F36, F37):** a points card anyone can fill in by hand says how likely a gap is to close in 1, 3 or 5 days, and warns of lasting breakdowns. Clearly better than simple methods up to 2020, a little better or equal from 2021.
 9. **Other clear uses:** telling a buyer which gold ETF is cheapest today (F6), warning a buyer to wait when the ETF is dear (F24), and explaining why India moved differently from the world (F12).
 10. **The rules are now fixed (D-P17-PREREG-B).** The gold rule, the dear-ETF trade and the forecast cards were frozen with the user's approval before any later year was opened, so the later years can judge them fairly.
+11. **Every signal explains itself (F40):** the signal, the reasons, its record, a past case, the main risk. Causes of a gap are only a hint (F41).
 
 ## 2. Results so far
 
@@ -54,6 +55,11 @@ The project's story in plain language, for new sessions and for the final presen
 | F37 | Is a lasting breakdown coming? India | At one alert day per fund and quarter the card warned of 66 of 141 breakdowns, about 3 days ahead; the simple method of 37. On 2021 to 2023 both warned of 15 of 22 | same | Better on the whole, not confirmed in recent years: show both |
 | F38 | Does the closing forecast pick better trades? | No: on the dear-ETF trades with a forecast, those with the highest chance to close earned least at Rs 1 lakh (39 bps against 212 for the lowest) | `notebooks/p17_exploration/forecast_checks.py` | Stands (negative); confirms F16: closing is not earning |
 | F39 | First real quotes for gold (23 Dec 2026, about 11:00) | MCX, 1 kg contract: February 24 rupees between buy and sell price, April 77 rupees, so about 1 and 3 bps a leg (we assumed 5). One dealer's list price for 995 bars: 700 rupees, 28 bps a purchase or sale (we assumed 10). Gold rule with these costs, development years, middle of all settings: 1.7% a year from 2015 and 0.8% from 2021 (assumed costs: 1.8 and 0.9; real futures cost with 10 bps metal: 2.1 and 1.3) | `notebooks/p17_exploration/gold_switch_quotes.py` | One moment and one dealer. Futures are cheaper than assumed; the price of metal is now the open point |
+| F40 | Every signal now explains itself | Reasons in plain words, how often it was right before that day, the closest past case and the main risk: 143,253 forecasts, 2,299 days of the gold rule, 510 dear-ETF signals, 45,004 price-chain texts | `esw explain dev`, `reports/explain/explain_dev_report_v2.md` | Done on development years |
+| F41 | Can the system name the cause of a gap? | Only as a hint. It named the listed cause in 5 of 10 incidents; always saying "outdated NAV" gets 4. The planned method (points of the card) got 0. Blocked units are recognised every time (3 of 3), because the stop is a public notice | same, §5 | Not better than luck; we expect the held-out test to fail |
+| F42 | How much is a warning worth? | India: a breakdown followed within 5 days on 17% of HIGH days, 9% of WATCH days and 0.7% of normal days. US: under 1% even on HIGH days | same, §3 | India useful; US warnings are background only |
+| F43 | Do the most similar past days forecast well? | They rank gaps worse than the card (0.71 against 0.77 for Indian gold and silver, 0.5 is guessing), but on average they are right: 52% closed, 52% expected | same, §4 | Good as an illustration; the card decides |
+| F44 | "Trade every 2% gap" on the same terms as our main trade | Rs 1 lakh: +18 bps (-51 to 74) on 157 trades; Rs 10 lakh: 0. Dear side +74, cheap side -45. On the old terms it was +43 (10 to 75) | `esw.trading.dear_etf` without its cost limit, both sides | Choosing the dear side is what earns |
 | F22 | Simple trading rules, tested year by year on unseen later years (India, ETF against future, up to 20 days) | Rs 1 lakh: every gap +3 (-25 to 27); gaps of 200 bps or more +43 (10 to 75), 133 trades; dear side alone +67 (31 to 99). Rs 10 lakh: all lose except "expected gain above known cost" at +19 (-16 to 52) | `reports/evaluation/baselines_dev_v2.md` §2 | Stands. The 200 bps limit was chosen on these years, so it still needs the held-out test |
 | F23 | The rule-based points score | Ranks closing gaps a little (AUC 0.58) but does not pick better trades: -7 bps against +3 for trading everything | same | Stands (negative) |
 | F24 | A buyer who waits when an Indian metal ETF is unusually dear | Avoids +52 bps of premium in 5 days (11 to 82) and +101 in 20 days (27 to 158); 68% and 75% of cases. The gold price can move meanwhile | same | Stands |
@@ -104,6 +110,7 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 - **Refit slightly and look again.** A real effect survives a small change; two excellent trade results did not.
 - **Use a contract the order can buy.** The 1 kg gold contract costs over Rs 60 lakh; a Rs 1 lakh order needs the 8 g one.
 - **Judge a rule by the middle of all settings, not by the best one.**
+- **An explanation can only name what the model looks at.** The cards never look at blocked units, so their points could never name them.
 - **Fix the simple rule before looking at results.** The rule-based score the models must beat was written first (D-039, `config/b_rule_annex.md`).
 
 ## 5. Points for the final presentation
@@ -113,6 +120,7 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 | "Can I make money from this?" | Yes, still to be confirmed on held-out years. For a gold fund: a daily signal, metal or futures, worth about 1 to 2% a year on the half that may switch (F29). For a holder: sell an ETF that is 2% dear and buy the future, about 0.8% a trade, a few times a year (F31) |
 | Where does it work? | Not in US commodity premiums (clock effect). Indian gold is where gaps last and pay |
 | Will the premium come down? | A chance for 1, 3 and 5 days with the reasons in points. Said 70% or more: 82% came down. Said below 30%: 24% (F36) |
+| Why should I trust a signal? | It shows its reasons, how often it was right before, a past case and what can go wrong (F40). Example: HIGH in India was followed by a breakdown on 17% of days, against 0.7% on normal days (F42) |
 | Why not a rule-based score? | It is one: signals in groups, points per group, no black box. Decision trees were tried and never did better |
 | Contra trade with futures | Built and tested with NSE's measured trading costs |
 | Who benefits? | Buyers first (cheapest fund), then holders, in small sizes |
