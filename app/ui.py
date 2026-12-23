@@ -14,7 +14,11 @@ from esw.reporting.wording import DISCLAIMER
 from esw.value import report
 
 SHOW = {
+    "2024-07-22": "22 Jul 2024: before the Budget",
+    "2025-09-23": "23 Sep 2025: first silver warning",
     "2025-10-08": "8 Oct 2025: silver breaks away",
+    "2025-10-14": "14 Oct 2025: SILVERAG at HIGH",
+    "2026-01-16": "16 Jan 2026: gold and silver warned",
     "2026-01-21": "21 Jan 2026: the gold rush",
     "2026-01-30": "30 Jan 2026: the crash",
     "2026-11-26": "26 Nov 2026: silver funds dear",
@@ -96,7 +100,7 @@ def side_bar() -> None:
         asked = pd.to_datetime(st.query_params.get("day", ""), errors="coerce")
         st.session_state["evening"] = snap(asked if pd.notna(asked) else last, days).date()
     with st.sidebar:
-        st.date_input("Evening", key="evening", min_value=days[0].date(), max_value=last.date(), format="DD/MM/YYYY", help="All pages of an evening show only what was known on it.")  # fmt: skip
+        st.date_input("Evening", key="evening", min_value=days[0].date(), max_value=last.date(), format="DD/MM/YYYY", help="The pages under \"This evening\" show only what was known on the evening chosen here.")  # fmt: skip
         st.session_state["shown"] = snap(st.session_state["evening"], days)
         st.button(f"Last evening: {ev.date(last)}", on_click=_go, args=(str(last.date()),), width="stretch", type="primary" if st.session_state["shown"] == last else "secondary")  # fmt: skip
         st.caption("Look back")
@@ -155,6 +159,12 @@ def num(x: float, digits: int = 1, tail: str = "", sign: bool = True) -> str:
     return f"{0:.{d}f}{tail}" if r == 0 else f"{r:{'+' if sign else ''},.{d}f}{tail}"
 
 
+def fixed_period() -> None:
+    """For pages that do not follow the chosen evening."""
+    end = pd.Timestamp(data()["meta"]["research_end"])
+    quiet(f"This page covers January 2024 to {ev.date(end)}, whatever evening is chosen on the left.")
+
+
 def stat(value: str, label: str) -> None:
     write(f'<div class="stat"><div class="v">{esc(value)}</div><div class="l">{esc(label)}</div></div>')
 
@@ -191,7 +201,9 @@ def signal_card(c: dict, key: str, open_: bool = False) -> None:
                 table([[esc(p["text"]), f"{p['points']:+.0f}" if abs(p["points"]) >= 0.5 else "0"] for p in c["points"]], ["Points card", "Points"], right=(1,))  # fmt: skip
             with right:
                 chart(figures.points(c["points"]), key + "_points")
-                quiet("Right: speaks for a quick close. 20 points double the odds.")
+                quiet(
+                    "Right: speaks for a quick close. Left: against. 20 points more turn a chance of 1 in 10 into about 2 in 10, or 1 in 2 into 2 in 3."
+                )
         elif c["reasons"]:
             write("<ul>" + "".join(f"<li>{esc(r)}</li>" for r in c["reasons"]) + "</ul>")
         rows = [
@@ -217,10 +229,11 @@ def afterwards(d: dict, e: dict) -> None:
                 st.write(f"{m.capitalize()} ETFs: no break within ten trading days{'' if x['over'] else ' so far'}, the middle fund was up to {x['largest'] / 100:.1f}% off.")  # fmt: skip
         c = a["calls"]
         if len(c):
-            one = lambda v: "" if pd.isna(v) else num(v / 100)  # noqa: E731
+            one = lambda v: "" if pd.isna(v) else num(v / 100, sign=False)  # noqa: E731
+            went = lambda v: "no NAV" if pd.isna(v) else one(v) if v >= 0 else f"{one(-v)} dearer"  # noqa: E731
             c = c.sort_values("dearer", ascending=False)
-            table([[r["fund"], one(r["dearer"]), *[f"{one(r[f'said_{h}'])} / {one(r[f'fell_{h}']) or 'no NAV'}" for h in (1, 3, 5)]] for _, r in c.iterrows()],
-                  ["Fund", "Dearer than usual, %", "Said / gone after 1 day", "3 days", "5 days"], right=(1, 2, 3, 4))  # fmt: skip
+            table([[r["fund"], one(r["dearer"]), *[f"{one(r[f'said_{h}'])} / {went(r[f'fell_{h}'])}" for h in (1, 3, 5)]] for _, r in c.iterrows()],
+                  ["Fund", "Dearer than usual, %", "Points said / gone after 1 day", "3 days", "5 days"], right=(1, 2, 3, 4))  # fmt: skip
 
 
 def footer(star: bool = True) -> None:

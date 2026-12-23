@@ -3,6 +3,8 @@ an evening. Only rows up to that evening are read, and records count only outcom
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -19,6 +21,8 @@ METALS = ("gold", "silver")
 OWN = {"gold": "GOLDETF", "silver": "SILVERAG"}
 RIVAL = {"gold": "GOLDBEES", "silver": "SILVERBEES"}
 RULES_SINCE = pd.Timestamp("2026-12-23")  # D-072: alarm and "another fund" were written down that day
+FAR = 100.0  # bps: the middle fund, or Mirae's, is far from its usual level
+BUDGET_NEAR = 3  # trading days
 CLOSE_TO = 10.0  # bps: "about its usual level"
 LINKS = {
     "global_price": "world price", "rupee": "rupee", "duty": "import duty", "domestic_premium": "price in India against import cost",
@@ -32,8 +36,19 @@ def pct(bps: float, digits: int = 1) -> str:
     return f"{abs(bps) / 100:.{digits}f}%"
 
 
+def signed(bps: float, digits: int = 1) -> str:
+    """ "+1.3%"; what rounds to zero is "0.0%", never "-0.0%"."""
+    r = round(bps / 100, digits)
+    return f"{0:.{digits}f}%" if r == 0 else f"{r:+.{digits}f}%"
+
+
+def metal_for(prem_bps: float) -> float:
+    """Rupees of metal (NAV) that Rs 1 lakh buys at this premium."""
+    return 1e5 / (1 + prem_bps / 1e4)
+
+
 def rupees(bps: float) -> str:
-    """On Rs 1 lakh, to the nearest Rs 10."""
+    """On metal worth Rs 1 lakh, to the nearest Rs 10."""
     return f"Rs {round(abs(bps) * 10, -1):,.0f}"
 
 
@@ -42,12 +57,30 @@ def dearer(bps: float) -> str:
         return "no new NAV"
     if abs(bps) < CLOSE_TO:
         return "at its usual level"
-    return f"{pct(bps)} {'dearer' if bps > 0 else 'less dear'} than usual"
+    return f"{pct(bps)} dearer than usual" if bps > 0 else f"{pct(bps)} below its usual level"
 
 
 def date(d) -> str:
     d = pd.Timestamp(d)
     return f"{d.day} {d:%b %Y}"
+
+
+def month_names(text: str) -> str:
+    """ "2027-02" -> "Feb 2027", "Rs -71 lakh" -> "minus Rs 71 lakh": texts of the frozen templates as people write them."""
+    text = re.sub(r"\b(20\d\d)-(\d\d)\b(?!-)", lambda m: f"{pd.Timestamp(m[0] + '-01'):%b %Y}", text)
+    return re.sub(r"Rs -(\d)", r"minus Rs \1", text)
+
+
+def rounded(c: dict) -> tuple[dict, float]:
+    """The links to one decimal so that they add up to the shown total. The rest goes to the link that was rounded most, never to the
+    world price, which is also shown by itself."""
+    total = round(c["etf"], 1) + 0.0
+    v = {k: round(x, 1) + 0.0 for k, x in c["points"].items()}
+    while abs(rest := round(total - sum(v.values()), 1)) >= 0.1:
+        step = 0.1 if rest > 0 else -0.1
+        k = max((k for k in v if k != "global_price"), key=lambda k: (c["points"][k] - v[k]) * step)
+        v[k] = round(v[k] + step, 1) + 0.0
+    return v, total
 
 
 def _upper(s: str) -> str:
@@ -82,6 +115,13 @@ def cheapest(funds: pd.DataFrame, metal: str) -> pd.Series | None:
     return x.loc[x["all_in"].idxmin()] if len(x) else None
 
 
+def level_with(funds: pd.DataFrame, best: pd.Series, within: float = 2.0) -> str:
+    """Funds that cost practically the same as the cheapest: within 2 bps, Rs 20 on Rs 1 lakh."""
+    x = funds[funds["metal"].eq(best["metal"]) & funds["fund"].ne(best["fund"]) & (funds["all_in"] <= best["all_in"] + within)]  # fmt: skip
+    names = x.sort_values("all_in")["fund"].tolist()
+    return "" if not names else f", level with {names[0]}" + (f" and {len(names) - 1} more" if len(names) > 1 else "")  # fmt: skip
+
+
 def stage_view(d: dict, day: pd.Timestamp, metal: str) -> dict | None:
     x = d["stages"]
     x = x[x["metal"].eq(metal) & x["date"].eq(day)]
@@ -89,12 +129,16 @@ def stage_view(d: dict, day: pd.Timestamp, metal: str) -> dict | None:
         return None
     r, limit = x.iloc[0], round(100 * ma.TOP)
 
-    def busier(v):
-        return "not known yet" if not np.isfinite(v) else f"more than on {100 * v:.0f}% of all evenings"
+    def busier(v, say="more than on"):
+        if not np.isfinite(v):
+            return "not known yet"
+        return (
+            f"{say} any evening since 2010" if v >= 1 else f"{say} {min(round(100 * v), 99)}% of all evenings"
+        )
 
     reasons = [
         f"Trading in {metal} ETFs is {r['busy']:.1f} times normal, {busier(r['busy_place'])} (limit {limit}%).",
-        f"Metal in India is dearer against its import cost than on {100 * r['india_place']:.0f}% of all evenings (limit {limit}%)." if np.isfinite(r["india_place"]) else "The price of metal in India is not known for this evening.",
+        f"Metal in India is dearer against its import cost {busier(r['india_place'], 'than on')} (limit {limit}%)." if np.isfinite(r["india_place"]) else "The price of metal in India is not known for this evening.",
         f"{100 * r['share_high']:.0f}% of the {metal} ETFs are at HIGH (limit {100 * ma.SHARE_HIGH:.0f}%)." if np.isfinite(r["share_high"]) else "The share of funds at HIGH is not known for this evening.",
     ]  # fmt: skip
     say = {
@@ -102,7 +146,7 @@ def stage_view(d: dict, day: pd.Timestamp, metal: str) -> dict | None:
         "PRESSURE": "Pressure is building: premiums can rise first and break away within days.",
         "ALARM": "Half or more of the funds are at HIGH: the market is breaking away or about to.",
     }[r["stage"]]
-    return {"metal": metal, "stage": r["stage"], "say": say, "reasons": reasons, "gap": r["gap"], "busy": r["busy"],
+    return {"metal": metal, "stage": r["stage"], "say": say, "reasons": reasons, "gap": r["gap"], "side": r["side"], "busy": r["busy"],
             "busy_place": r["busy_place"], "india_place": r["india_place"], "share_high": r["share_high"], "funds": int(r["funds"])}  # fmt: skip
 
 
@@ -117,7 +161,7 @@ def chain_of(d: dict, fund_id: str, start, end) -> dict | None:
 
 def chain_sentence(c: dict, fund: str, metal: str) -> str:
     """ "GOLDETF rose 1.2%. World price +0.9, rupee +0.1, ... The largest part: world price." """
-    v = {k: round(x, 1) + 0.0 for k, x in c["points"].items()}
+    v, _ = rounded(c)
     move = "did not move" if abs(c["etf"]) < 0.05 else f"{'rose' if c['etf'] > 0 else 'fell'} {abs(c['etf']):.1f}%"  # fmt: skip
     parts = ", ".join(f"{LINKS[k]} {x:+.1f}" for k, x in v.items() if x)
     big = LINKS[max(c["points"], key=lambda k: abs(c["points"][k]))]
@@ -131,8 +175,13 @@ def record_calls(r: dict, end: pd.Timestamp, own: bool = False) -> str:
     a, b = r["exam"], r["new"]
     if not a[n] and not b[n]:
         return "No finished call since January 2024."
-    out = f"{a[k]} of {a[n]} came down within 5 trading days since January 2024" + (f" ({100 * a[k] / a[n]:.0f}%)" if a[n] >= 20 else "")  # fmt: skip
-    return out + (f", {b[k]} of {b[n]} after {date(end)}." if b[n] else ".")
+    share = lambda x: f"{100 * x['right'] / x['calls']:.0f}%"  # noqa: E731
+    more = ""
+    if not own and a[n] >= 20:
+        more = f" ({share(a)}, {_plural(a['events'], 'event')}; after 1 day {share(r['day1'])}, after 3 days {share(r['day3'])})"
+    out = f"{a[k]} of {a[n]} less dear 5 trading days later, since January 2024{more}"
+    late = "" if own or not b[n] else f", all on {_plural(b['evenings'], 'evening')}" if b["evenings"] < 10 else f" on {b['evenings']} evenings"  # fmt: skip
+    return out + (f", {b[k]} of {b[n]} after {date(end)}{late}." if b[n] else ".")
 
 
 def record_alarm(r: dict, end: pd.Timestamp) -> str:
@@ -175,17 +224,23 @@ def points_table(row: pd.Series, config: dict) -> list[dict]:
     return sorted(out, key=lambda x: -abs(x["points"]))
 
 
+CARE = {
+    "PRESSURE": "Careful: pressure is building in this market, the premium can rise first.",
+    "ALARM": "Careful: this market is breaking away, the premium can rise further before it falls.",
+}
+
+
 def call_card(d: dict, r: pd.Series, stage: str, rec: dict, end: pd.Timestamp) -> dict:
     x = d["closing"]
     x = x[x["instrument_id"].eq(r["instrument_id"]) & x["date"].eq(r["date"])]
     e = x.iloc[0] if len(x) else None
     names = d["funds"].drop_duplicates("instrument_id").set_index("instrument_id")["fund"]
-    gone = f"Expected to be gone: {r['said_1'] / 100:.1f} points in 1 day, {r['said_3'] / 100:.1f} in 3, {r['said_5'] / 100:.1f} in 5 trading days."
+    gone = f"Expected to go: {r['said_1'] / 100:.1f} points in 1 day, {r['said_3'] / 100:.1f} in 3, {r['said_5'] / 100:.1f} in 5 trading days."
     card = {
         "kind": "premium_call", "fund": r["fund"], "metal": r["metal"], "mirae": bool(r["mirae"]), "level": "dear", "star": False,
         "title": f"{r['fund']} is {pct(r['dev_bps'])} dearer than usual", "horizon": "1, 3 and 5 trading days",
-        "text": f"A buyer pays {rupees(r['dev_bps'])} more than usual on Rs 1 lakh. {gone}",
-        "care": "Careful: pressure is building in this market, the premium can rise first." if stage == "PRESSURE" else "",
+        "text": f"For metal worth Rs 1 lakh a buyer pays {rupees(r['dev_bps'])} more than usual. {gone}",
+        "care": CARE.get(stage, ""),
         "thin": not bool(r["liquid"]), "value": r["dev_bps"], "said": [r["said_1"], r["said_3"], r["said_5"]], "chance": None, "reasons": [], "points": [], "case": "No comparable case before this day.",
         "record": record_calls(rec, end) + (" Mirae's two funds: " + record_calls(rec, end, True) if r["mirae"] else ""),
         "risk": "The premium can go while the ETF price rises: the ETF then only falls behind its metal. Waiting to buy is a bet on the metal price.",
@@ -226,12 +281,17 @@ def alarm_card(s: dict, rec: dict, end: pd.Timestamp, day: pd.Timestamp, days: p
     }  # fmt: skip
 
 
-def other_card(r: pd.Series, rec: dict, end: pd.Timestamp, own: str) -> dict:
+SMALL = 10.0  # Rs crore a day
+
+
+def other_card(r: pd.Series, rec: dict, end: pd.Timestamp, own: str, crore: float, also_dear: float) -> dict:
     gold = r["metal"] == "gold"
+    size = f"; it trades about Rs {crore:,.0f} crore a day" + (", so for small orders only" if crore < SMALL else "") if np.isfinite(crore) else ""  # fmt: skip
+    also = f" {r['other']} is itself {dearer(also_dear)}, but less dear." if also_dear >= FAR else ""
     return {
         "kind": "buy_other_fund", "fund": r["fund"], "metal": r["metal"], "mirae": r["fund"] == own, "level": r["other"], "star": True,
         "title": f"{r['fund']} is {pct(r['dear'])} dearer than usual" + (f": buy candidate instead: {r['other']}" if gold else f", {r['other']} costs less tonight"), "horizon": f"{op.SWITCH_HOLD} trading days",
-        "text": f"{r['other']} is {pct(r['cheaper by'])} cheaper after trading costs, {rupees(r['cheaper by'])} on Rs 1 lakh." + ("" if gold else " In silver taking the other fund has not paid reliably, so this is information only."),
+        "dear": r["dear"], "size": size, "text": f"{r['other']} costs {pct(r['cheaper by'])} less against NAV after trading costs, {rupees(r['cheaper by'])} on metal worth Rs 1 lakh{size}.{also}" + ("" if gold else " In silver taking the other fund has not paid reliably, so this is information only."),
         "care": "", "value": r["cheaper by"], "said": None, "chance": None, "points": [],
         "reasons": [f"{r['fund']} stands {pct(r['dear'])} above its usual premium.", f"Premium and trading costs of {r['other']} are together {pct(r['cheaper by'])} lower.", "Both hold the same metal, so this is no bet on its price."],
         "record": record_other(rec, end), "case": "",
@@ -243,8 +303,8 @@ def gold_card(r: pd.Series) -> dict:
     title = {"futures": "Gold fund: futures candidate", "metal": "Gold fund: hold metal", "no change": "Gold fund: keep what you hold"}[r["signal"]]  # fmt: skip
     return {
         "kind": "metal_or_future", "fund": "Gold fund", "metal": "gold", "mirae": False, "level": r["signal"], "star": False, "title": title,
-        "horizon": "until the next contract change", "text": _upper(r["headline"].split(": ", 1)[-1]), "care": "", "value": r["gap_bps"], "said": None, "chance": None,
-        "reasons": [r["reason_1"], r["reason_2"], r["reason_3"]], "points": [], "record": r["record"], "case": r["case"], "risk": r["risk"],
+        "horizon": "until the next contract change", "text": month_names(r["headline"].split(". ", 1)[-1]), "care": "", "value": r["gap_bps"], "said": None, "chance": None,
+        "reasons": [r["reason_1"], r["reason_2"], r["reason_3"]], "points": [], "record": month_names(r["record"]), "case": month_names(r["case"]), "risk": r["risk"],
     }  # fmt: skip
 
 
@@ -275,24 +335,43 @@ def evenings(d: dict) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(sorted(s.loc[s["date"].ge(FIRST), "date"].unique()))
 
 
+def far_off(s: dict | None) -> bool:
+    return s is not None and np.isfinite(s["side"]) and abs(s["side"]) >= FAR
+
+
 def headline(e: dict) -> str:
-    """The evening in one or two sentences."""
-    loud = [s for s in e["stage"].values() if s and s["stage"] != "calm"]
+    """The evening in a few sentences: alarm, which way the whole market is off, the dearest funds, a Budget that is near."""
+    loud, out = [s for s in e["stage"].values() if s and s["stage"] != "calm"], []
     if len(loud) == 2 and loud[0]["stage"] == loud[1]["stage"]:
-        out = f"Gold and silver ETFs: {loud[0]['stage']}. {loud[0]['say']}"
+        out.append(f"Gold and silver ETFs: {loud[0]['stage']}{STAR}. {loud[0]['say']}")
     else:
-        out = " ".join(f"{s['metal'].capitalize()} ETFs: {s['stage']}. {s['say']}" for s in loud)
+        out += [f"{s['metal'].capitalize()} ETFs: {s['stage']}{STAR}. {s['say']}" for s in loud]
+    for s in e["stage"].values():
+        if far_off(s):
+            own = [
+                m["row"]
+                for m in e["mirae"]
+                if m["row"]["metal"] == s["metal"] and np.isfinite(m["row"]["gap_bps"])
+            ]
+            out.append(f"The middle {s['metal']} ETF is {dearer(s['side'])}" + (f", {own[0]['fund']} {pct(own[0]['gap_bps']) if own[0]['gap_bps'] * s['side'] > 0 else dearer(own[0]['gap_bps'])}." if own else "."))  # fmt: skip
     calls = [c for c in e["signals"] if c["kind"] == "premium_call"]
     if calls:
-        first = max(calls, key=lambda c: c["value"])
-        own = [c for c in calls if c["mirae"] and c is not first]
-        out += f" {_plural(len(calls), 'fund is', 'funds are')} unusually dear, most of all {first['fund']} with {pct(first['value'])}" if len(calls) > 1 else f" One fund is unusually dear: {first['fund']} with {pct(first['value'])}"  # fmt: skip
-        out += (
-            "; Mirae's " + " and ".join(f"{c['fund']} {pct(c['value'])}" for c in own) if own else ""
-        ) + "."
+        top = max([c for c in calls if not c["thin"]] or calls, key=lambda c: c["value"])
+        own = [c for c in calls if c["mirae"] and c is not top]
+        text = f"{_plural(len(calls), 'fund is', 'funds are')} unusually dear, most of all {top['fund']} with {pct(top['value'])}" if len(calls) > 1 else f"One fund is unusually dear: {top['fund']} with {pct(top['value'])}"  # fmt: skip
+        out.append(text + ("; Mirae's " + " and ".join(f"{c['fund']} {pct(c['value'])}" for c in own) if own else "") + ".")  # fmt: skip
+    gap = len(e["no_nav"])
     if not out:
-        return "A quiet evening. No gold or silver ETF is unusually dear, and the market alarm is off for both metals."
-    return out.strip() if loud else "The market alarm is off for both metals." + out
+        out.append("No gold or silver ETF with a NAV is unusually dear, and the market alarm is off for both metals." if gap else "A quiet evening. No gold or silver ETF is unusually dear, and the market alarm is off for both metals.")  # fmt: skip
+    elif not loud:
+        out.insert(0, "The market alarm is off for both metals.")
+    if gap:
+        out.append(f"{gap} of {len(e['funds'])} funds have no NAV for this evening.")
+    b = e["dates"][e["dates"]["event"].eq("union_budget") & e["dates"]["trading_days"].le(BUDGET_NEAR)]
+    if len(b):
+        n = int(b.iloc[0]["trading_days"])
+        out.append(f"Union Budget {'on the next trading day' if n == 1 else f'in {n} trading days'}: import duty can change overnight, and no price shows that in advance.")  # fmt: skip
+    return " ".join(out)
 
 
 def todo(e: dict) -> list[tuple[str, str]]:
@@ -301,27 +380,41 @@ def todo(e: dict) -> list[tuple[str, str]]:
     best = {m: cheapest(e["funds"], m) for m in METALS}
     dear = [c for c in e["signals"] if c["kind"] == "buy_other_fund" and c["metal"] == "gold"]
     if dear:
-        x = dear[0]
+        x = dear[0]  # Mirae's own fund first, then the dearest
         more = f" The same holds for {_plural(len(dear) - 1, 'other gold ETF', 'other gold ETFs')} tonight." if len(dear) > 1 else ""  # fmt: skip
-        out.append(("Buyer of gold", f"{x['fund']} is {x['title'].split(' is ')[1].split(':')[0]}. Buy candidate instead: {x['level']}, {rupees(x['value'])} cheaper on Rs 1 lakh after costs{STAR}.{more}"))  # fmt: skip
+        out.append(("Buyer of gold", f"{x['fund']} is {pct(x['dear'])} dearer than usual. Buy candidate instead: {x['level']}, {rupees(x['value'])} less for metal worth Rs 1 lakh, after costs{STAR}{x['size']}.{more}"))  # fmt: skip
         out.append(("Holder of gold", f"Switch candidate: {x['fund']} into {x['level']}, only for those who pay little or no tax on the sale{STAR}."))  # fmt: skip
-    text = [f"{m} {b['fund']} ({b['prem_bps'] / 100:+.1f}% to NAV)" for m, b in best.items() if b is not None and not (dear and m == "gold")]  # fmt: skip
+    text = [f"{m} {b['fund']} ({signed(b['prem_bps'])} to NAV{level_with(e['funds'], b)})" for m, b in best.items() if b is not None and not (dear and m == "gold")]  # fmt: skip
     if text:
-        out.append(("Buyer", "Cheapest to own after trading costs, among funds with Rs 1 crore a day: " + ", ".join(text) + "."))  # fmt: skip
-    loud = [s["metal"] for s in e["stage"].values() if s and s["stage"] != "calm"]
-    if loud:
-        out.append(("Mirae, product", f"{' and '.join(loud).capitalize()}: tell investors today's fair price, ask market makers for more units, show orders above Rs 25 crore the direct route{STAR}."))  # fmt: skip
+        out.append(("Buyer", "Lowest price tonight, trading costs included, among funds with Rs 1 crore a day: " + ", ".join(text) + "."))  # fmt: skip
+    rows = [m["row"] for m in e["mirae"]]
+    low = [r for r in rows if np.isfinite(r["gap_bps"]) and r["gap_bps"] <= -FAR]
+    if low:
+        out.append(("Seller", " ".join(f"{r['fund']} is {dearer(r['gap_bps'])}: a sale tonight gives away about {rupees(r['gap_bps'])} on metal worth Rs 1 lakh." for r in low)))  # fmt: skip
+    loud = {m: s for m, s in e["stage"].items() if s and s["stage"] != "calm"}
+    under = [m for m, s in loud.items() if far_off(s) and s["side"] < 0]
+    over = [m for m in loud if m not in under]
+    if over:
+        out.append(("Mirae, product", f"{' and '.join(over).capitalize()}: tell investors today's fair price, ask market makers for more units, show orders above Rs 25 crore the direct route{STAR}."))  # fmt: skip
+    if under:
+        out.append(("Mirae, product", f"{' and '.join(under).capitalize()}: tell holders today's fair price, ask market makers to buy units and redeem them{STAR}."))  # fmt: skip
     own = [c for c in e["signals"] if c["kind"] == "premium_call" and c["mirae"]]
     if own:
-        out.append(("Mirae, sales", " ".join(f"{c['fund']} is {pct(c['value'])} dearer than usual: tell buyers." for c in own)))  # fmt: skip
-    if (
-        not own
-        and not loud
-        and len(e["mirae"]) == 2
-        and all(abs(m["row"]["gap_bps"]) < 50 for m in e["mirae"])
-    ):
+        out.append(("Mirae, sales", "Tell buyers: " + " ".join(f"{c['fund']} costs {pct(c['value'])} more than usual tonight, about {c['said'][2] / 100:.1f} points are expected to go within 5 trading days." for c in own) + " Large orders: the direct route."))  # fmt: skip
+    if not own and not low and not loud and len(rows) == 2 and all(abs(r["gap_bps"]) < 50 for r in rows):
         out.append(("Mirae", "Nothing to do: both funds trade near their usual level."))
     return out
+
+
+def last_call(d: dict, day: pd.Timestamp, days: pd.DatetimeIndex) -> str:
+    """Mirae's last finished premium call before this evening: what was said, what came."""
+    x = records.dear_calls(d["calls"])
+    x = x[x["mirae"] & x["fell"].notna() & records.known(x["date"], day, days, 5)].sort_values("date")
+    if x.empty:
+        return ""
+    r = x.iloc[-1]
+    went = f"{r['fell'] / 100:.1f} went" if r["fell"] > 0 else f"it became {-r['fell'] / 100:.1f} dearer"
+    return f"Mirae's last finished call: {date(r['date'])}, {r['fund']} {pct(r['dev_bps'])} dearer than usual. Said: {r['said'] / 100:.1f} points would go in 5 trading days; {went}."  # fmt: skip
 
 
 def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> dict:
@@ -338,8 +431,10 @@ def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> 
     f = fund_rows(d, day)
     metal_funds = f[f["metal"].isin(METALS)].reset_index(drop=True)
     e: dict = {"day": day, "prev": prev, "next": days[days > day][0], "since": since, "end": end, "funds": metal_funds,
-               "stage": {m: stage_view(d, day, m) for m in METALS}, "before_rules": day < RULES_SINCE - pd.offsets.BDay(1), "is_last": day == all_[-1]}  # fmt: skip
-    rec = {"calls": records.calls(d, day, days, end), "alarm": records.alarm(d, day, days, end), "other": {m: records.other(d, day, days, end, m) for m in METALS}}  # fmt: skip
+               "no_nav": metal_funds.loc[metal_funds["nav"].isna(), "fund"].tolist(), "stage": {m: stage_view(d, day, m) for m in METALS}, "before_rules": day < RULES_SINCE - pd.offsets.BDay(1), "is_last": day == all_[-1]}  # fmt: skip
+    calls = records.calls(d, day, days, end)
+    calls |= {f"day{h}": records.calls(d, day, days, end, h)["exam"] for h in (1, 3)}
+    rec = {"calls": calls, "alarm": records.alarm(d, day, days, end), "other": {m: records.other(d, day, days, end, m) for m in METALS}}  # fmt: skip
     e["records"] = rec
     e["record_text"] = {
         "calls": record_calls(rec["calls"], end), "mirae": record_calls(rec["calls"], end, True), "alarm": record_alarm(rec["alarm"], end),
@@ -351,8 +446,22 @@ def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> 
     ]
     dear = metal_funds[metal_funds["call"]].sort_values(["mirae", "dev_bps"], ascending=False)
     cards += [call_card(d, r, stage[r["metal"]], rec["calls"], end) for _, r in dear.iterrows()]
-    o = d["other"][d["other"]["date"].eq(day)].sort_values(["metal", "dear"], ascending=[True, False])
-    cards += [other_card(r, rec["other"][r["metal"]], end, OWN[r["metal"]]) for _, r in o.iterrows()]
+    o = d["other"][d["other"]["date"].eq(day)]
+    o = o.assign(own=o["fund"].isin(OWN.values())).sort_values(
+        ["metal", "own", "dear"], ascending=[True, False, False]
+    )
+    by = metal_funds.set_index("fund")
+    cards += [
+        other_card(
+            r,
+            rec["other"][r["metal"]],
+            end,
+            OWN[r["metal"]],
+            by["usual_crore"].get(r["other"], np.nan),
+            by["gap_bps"].get(r["other"], np.nan),
+        )
+        for _, r in o.iterrows()
+    ]
     g = d["gold"][d["gold"]["date"].eq(day)]
     e["gold"] = gold_card(g.iloc[0]) if len(g) else None
     e["signals"], e["futures"] = cards, futures_rows(d, day)
@@ -362,10 +471,19 @@ def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> 
         if own.empty:
             continue
         r, rival = own.iloc[0], metal_funds[metal_funds["fund"].eq(RIVAL[m])]
-        q = rival.iloc[0]["prem_bps"] - r["prem_bps"] if len(rival) else np.nan
-        same = metal_funds[metal_funds["metal"].eq(m) & metal_funds["all_in"].notna()].sort_values("all_in")
-        rank = int(np.nonzero(same["fund"].eq(OWN[m]).to_numpy())[0][0]) + 1 if OWN[m] in set(same["fund"]) else None  # fmt: skip
-        e["mirae"].append({"row": r, "rival": RIVAL[m], "against": q, "rank": rank, "of": len(same)})
+        q = (
+            metal_for(r["prem_bps"]) - metal_for(rival.iloc[0]["prem_bps"]) if len(rival) else np.nan
+        )  # Rs of metal
+        both = d["funds"][d["funds"]["fund"].isin([OWN[m], RIVAL[m]]) & d["funds"]["date"].le(day)]
+        both = both.pivot(index="date", columns="fund", values="prem_bps").tail(250).dropna()
+        usual = (metal_for(both[OWN[m]]) - metal_for(both[RIVAL[m]])).median() if len(both.columns) == 2 and len(both) >= 60 else np.nan  # fmt: skip
+        past = None
+        if isinstance(r["level_5"], str) and r["level_5"] != "NORMAL":
+            v2 = settings.params_v2
+            past = records.breakdown(
+                d, day, days, r["level_5"], (v2.THR_WATCH["IN"][5], v2.THR_HIGH["IN"][5]), m
+            )
+        e["mirae"].append({"row": r, "rival": RIVAL[m], "against": q, "past": past, "usual_against": usual})
         for name, a in (("day", prev), ("since", since)):
             c = chain_of(d, r["instrument_id"], a, day)
             if c:
@@ -373,7 +491,7 @@ def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> 
     e["overseas"] = f[f["metal"].eq("overseas") & f["mirae"]].sort_values("fund").to_dict("records")
     e["dates"] = dates.coming(day, days, settings)
     e["duty"] = {m: dates.duty_now(day, settings, m) for m in METALS}
-    e["headline"], e["todo"] = headline(e), todo(e)
+    e["headline"], e["todo"], e["last_call"] = headline(e), todo(e), last_call(d, day, days)
     return e
 
 

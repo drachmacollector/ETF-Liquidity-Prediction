@@ -11,8 +11,8 @@ def page() -> None:
     d, e = ui.data(), ui.current()
     x = d["us_exam"]
     n, closed = len(x), x["y"].mean()
-    ui.title("US commodity ETFs", f"In the US a gap closes by itself: {100 * closed:.0f}% of {n:,} unusual gaps since 2020 were at least half gone within five trading days.")  # fmt: skip
-    ui.quiet("Background, no signals. Market makers can create and redeem units every day, the metal is in the vault, the future trades next door. That is the difference to India in a storm.")  # fmt: skip
+    ui.title("US commodity ETFs", f"In the US a gap closes by itself: {100 * closed:.0f}% of {n:,} unusual gaps since 2020 were at least half gone within five trading days. Part of such a gap is only the different closing hour.")  # fmt: skip
+    ui.quiet("Background, no signals. On normal days market makers create and redeem units, the metal lies in the vault and the future trades next door. That is the difference to India in a storm.")  # fmt: skip
     u = d["us"]
     u = u[u["date"].le(e["day"]) & u["prem_bps"].notna()]
     last = u.sort_values("date").groupby("fund").tail(1)
@@ -22,7 +22,7 @@ def page() -> None:
     kind = {"US_COMM_PHYS": "metal in the vault", "US_COMM_FUT": "holds futures"}
     state = lambda r: "unusual" if abs(r["z"]) >= 2 and abs(r["dev_bps"]) >= 30 else "usual"  # noqa: E731
     rows = [[f"<b>{r['fund']}</b>", kind.get(r["group"], ""), ev.date(r["date"]), f"{r['prem_bps'] / 100:+.2f}%", f"{r['b_bps'] / 100:+.2f}%", state(r)] for _, r in last.iterrows()]  # fmt: skip
-    st.header("The last evening")
+    st.header(f"Up to {ev.date(e['day'])}")
     ui.table(rows, ["ETF", "Kind", "Date", "Price against NAV", "Usual", "State"], right=(3, 4))
     st.header("Price against NAV over a year")
     names = last["fund"].tolist()
@@ -40,5 +40,5 @@ def page() -> None:
     ui.quiet("Distance of the nearest future from metal plus T-bill interest. The two prices are set hours apart, so single days say little.")  # fmt: skip
     st.header("Since 2020, year by year")
     y = x.assign(year=x["date"].dt.year).groupby("year")["y"].agg(["size", "mean"]).reset_index()
-    ui.table([[int(r["year"]), f"{int(r['size']):,}", f"{100 * r['mean']:.0f}%"] for _, r in y.iterrows()], ["Year", "Unusual gaps, funds times days", "Half gone within 5 days"], right=(1, 2))  # fmt: skip
+    ui.table([[int(r["year"]), f"{int(r['size']):,}", f"{100 * r['mean']:.0f}%"] for _, r in y.iterrows()], ["Year", "Unusual gaps (every fund and day counted)", "Half gone within 5 days"], right=(1, 2))  # fmt: skip
     ui.footer(star=False)

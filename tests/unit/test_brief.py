@@ -15,7 +15,7 @@ END = pd.Timestamp("2026-11-16")
 
 # ---------------------------------------------------------------- records
 def _calls(n=30):
-    return pd.DataFrame({"horizon": 5, "date": DAYS[:n], "dev_bps": 200.0, "fell": 150.0, "mirae": [i % 10 == 0 for i in range(n)]})  # fmt: skip
+    return pd.DataFrame({"horizon": 5, "date": DAYS[:n], "dev_bps": 200.0, "fell": 150.0, "metal": "gold", "mirae": [i % 10 == 0 for i in range(n)]})  # fmt: skip
 
 
 def test_a_call_counts_only_once_its_five_days_are_over():
@@ -118,7 +118,7 @@ def test_duty_changes_and_todays_rate():
 
 
 # ---------------------------------------------------------------- words and pictures
-@pytest.mark.parametrize("bps,text", [(4, "at its usual level"), (270, "2.7% dearer than usual"), (-130, "1.3% less dear than usual"), (np.nan, "no new NAV")])  # fmt: skip
+@pytest.mark.parametrize("bps,text", [(4, "at its usual level"), (270, "2.7% dearer than usual"), (-130, "1.3% below its usual level"), (np.nan, "no new NAV")])  # fmt: skip
 def test_words_for_a_distance(bps, text):
     assert ev.dearer(bps) == text
 
@@ -148,3 +148,50 @@ def test_after_a_budget_the_duty_is_asked_for_until_the_table_holds_it():
     assert "Budget of 01 Feb 2025" in dates.duty_check(c, m, day, ST)[0]
     c, m, day = _chain(0.0, 0.0, "2024-07-24")  # the change of that Budget is in the table
     assert dates.duty_check(c, m, day, ST) == []
+
+
+# ---------------------------------------------------------------- after the two reviews
+def test_rupees_of_metal_and_printed_signs():
+    assert round(ev.metal_for(1000)) == 90909 and ev.metal_for(0) == 1e5
+    assert ev.signed(-4) == "0.0%" and ev.signed(-60) == "-0.6%" and ev.signed(4680, 0) == "+47%"
+
+
+def test_printed_points_add_up_and_the_world_price_stays():
+    c = {"etf": -8.04, "points": {"global_price": -17.13, "rupee": 2.24, "duty": 7.17, "domestic_premium": 0.37, "nav_vs_spot": 0.04, "etf_premium": -0.73}}  # fmt: skip
+    v, total = ev.rounded(c)
+    assert total == -8.0 and round(sum(v.values()), 1) == -8.0 and v["global_price"] == -17.1
+
+
+def test_holidays_are_named_only_when_their_notice_is_known():
+    days = pd.bdate_range("2025-12-01", "2027-06-30").drop(pd.to_datetime(["2026-01-15", "2027-01-26"]))
+    assert not dates.coming(pd.Timestamp("2026-01-06"), days, ST)["event"].eq("holiday").any()
+    assert dates.coming(pd.Timestamp("2027-01-20"), days, ST)["event"].eq("holiday").any()
+
+
+def test_the_surcharge_of_2018_to_2021_moves_points_from_india_to_the_duty():
+    from esw.brief.desk import true_duty
+
+    d = pd.DataFrame({"date": pd.to_datetime(["2018-02-01", "2018-03-01", "2020-01-01", "2021-03-01"]), "duty_total_pct": [10.3, 10.0, 12.5, 10.75], "parity_inr": [110.3, 110.0, 112.5, 110.75]})  # fmt: skip
+    x = true_duty(d)
+    assert x["duty_total_pct"].tolist() == [10.3, 10.3, 12.875, 10.75]
+    assert np.allclose(x["parity_inr"], [110.3, 110.3, 112.875, 110.75])
+    g = dates.duty_changes(ST)
+    assert pd.Timestamp("2018-02-02") not in set(g["from"]) and pd.Timestamp("2012-01-17") in set(g["from"])
+
+
+def test_metal_or_future_is_judged_by_the_evening_before_the_contract_change():
+    x = pd.DataFrame({"monitor": "metal_or_future", "date": [DAYS[9], DAYS[10]], "direction": ["metal", "futures"], "on_time": [True, True]})  # fmt: skip
+    book = pd.DataFrame({"start": [DAYS[10]], "future": [-50.0]})
+    r = scorecard.gold(x, book, DAYS)
+    assert r["said"].tolist() == ["metal"] and r["right"].tolist() == [1]
+
+
+def test_records_are_kept_apart_by_metal():
+    x = pd.DataFrame({"date": list(DAYS[:40]) * 2, "p": 0.2, "y": [1.0] * 40 + [0.0] * 40, "group": ["IN_SILVER"] * 40 + ["IN_GOLD"] * 40})  # fmt: skip
+    r = {m: records.breakdown({"exam_risk": x}, DAYS[60], DAYS, "HIGH", (0.05, 0.15), m) for m in ("gold", "silver")}  # fmt: skip
+    assert (r["gold"]["hits"], r["silver"]["hits"]) == (0, 40)
+
+
+def test_words_after_the_frozen_templates():
+    assert ev.month_names("the MCX gold future 2027-02 was") == "the MCX gold future Feb 2027 was"
+    assert ev.month_names("by Rs -71 lakh") == "by minus Rs 71 lakh"

@@ -69,6 +69,9 @@ def calls(x: pd.DataFrame, funds: pd.DataFrame, days: pd.DatetimeIndex, last: pd
         c[f"fell_{h}"] = [prem.get((i, t), np.nan) - prem.get((i, u), np.nan) if u <= last else np.nan for i, t, u in zip(c["id"], c["date"], at, strict=True)]  # fmt: skip
     metal = funds.drop_duplicates("instrument_id").set_index("instrument_id")["metal"]
     c["metal"] = c["id"].map(metal)
+    c["over"] = (
+        days[np.minimum(days.searchsorted(c["date"]) + 5, len(days) - 1)] <= last
+    )  # five days are over, NAV or not
     c["event"] = event_id(c["date"], c["metal"], days) if len(c) else pd.Series(dtype=object)
     return c
 
@@ -113,11 +116,12 @@ def others(x: pd.DataFrame, funds: pd.DataFrame, days: pd.DatetimeIndex, last: p
     return o
 
 
-def gold(x: pd.DataFrame, book: pd.DataFrame) -> pd.DataFrame:
-    """One row per finished contract that began with a logged signal."""
+def gold(x: pd.DataFrame, book: pd.DataFrame, days: pd.DatetimeIndex) -> pd.DataFrame:
+    """One row per finished contract. Judged is the signal of the evening before the contract change, the last one a fund could act on."""
     g = x[x["monitor"].eq("metal_or_future")].set_index("date")
-    b = book[book["start"].isin(g.index)].copy()
-    b["said"], b["on_time"] = b["start"].map(g["direction"]), b["start"].map(g["on_time"])
+    eve = days[np.maximum(days.searchsorted(book["start"]) - 1, 0)]
+    b = book.assign(evening=eve)[pd.Index(eve).isin(g.index)].copy()
+    b["said"], b["on_time"] = b["evening"].map(g["direction"]), b["evening"].map(g["on_time"])
     b["right"] = np.where(b["said"].eq("metal"), b["future"] < 0, np.where(b["said"].eq("futures"), b["future"] > 0, np.nan))  # fmt: skip
     return b
 
@@ -137,7 +141,7 @@ def build(d: dict, settings: Settings | None = None, log: pd.DataFrame | None = 
     f = d["funds"][d["funds"]["metal"].isin(["gold", "silver"])]
     return {
         "lines": x, "last": last, "evenings": evenings(x, days, last), "calls": calls(x, f, days, last), "others": others(x, f, days, last),
-        "alarm": {t: alarm_spells(x, d["stages"], days, t) for t in (True, False)}, "gold": gold(x, d["gold_book"]),
+        "alarm": {t: alarm_spells(x, d["stages"], days, t) for t in (True, False)}, "gold": gold(x, d["gold_book"], days),
     }  # fmt: skip
 
 
@@ -147,8 +151,8 @@ def summary(r: dict, on_time: bool) -> pd.DataFrame:
     c = r["calls"][r["calls"]["on_time"].eq(on_time)]
     k = c[c["fell_5"].notna()]
     enough = len(k) >= LIMITS["premium_call"][0] and k["event"].nunique() >= CALL_EVENTS
-    rows.append({"signal": "Premium call", "said": len(c), "judged": len(k), "right": int((k["fell_5"] > 0).sum()), "open": len(c) - len(k),
-                 "result": f"{k['dearer'].mean() / 100:.1f}% dearer, {k['said_5'].mean() / 100:.1f} said, {k['fell_5'].mean() / 100:.1f} gone after 5 days" if len(k) else "", "enough": enough})  # fmt: skip
+    rows.append({"signal": "Premium call", "said": len(c), "judged": len(k), "right": int((k["fell_5"] > 0).sum()), "open": int((~c["over"]).sum()),
+                 "result": f"{k['dearer'].mean() / 100:.1f}% dearer, {k['said_5'].mean() / 100:.1f} said, {k['fell_5'].mean() / 100:.1f} gone after 5 days" + (f"; {int((c['over'] & c['fell_5'].isna()).sum())} without a NAV on the fifth day" if (c["over"] & c["fell_5"].isna()).any() else "") if len(k) else "", "enough": enough})  # fmt: skip
     a = r["alarm"][on_time]
     j = a[a["outcome"].ne("open")] if len(a) else a
     rows.append({"signal": "Market alarm*", "said": len(a), "judged": len(j), "right": int(j["outcome"].eq("right").sum()) if len(j) else 0, "open": len(a) - len(j),

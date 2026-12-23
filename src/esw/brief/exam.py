@@ -45,6 +45,26 @@ def failed_trades(settings: Settings | None = None) -> dict[str, dict]:
     return out
 
 
+def own_breakdowns(d: dict, days: pd.DatetimeIndex, before: int = 5) -> list[dict]:
+    """Mirae's gold and silver ETF in the exam years: every lasting breakdown with the levels of the evenings before it, and how many
+    evenings the card stood at WATCH or HIGH in all."""
+    f = d["funds"][d["funds"]["mirae"] & d["funds"]["metal"].isin(["gold", "silver"])]
+    out = []
+    for i, x in f.groupby("instrument_id"):
+        r = d["risk"][d["risk"]["instrument_id"].eq(i) & d["risk"]["date"].le(pd.Timestamp(d["meta"]["research_end"]))].set_index("date")  # fmt: skip
+        b = d["breakdowns"][d["breakdowns"]["instrument_id"].eq(i)]
+        cases = []
+        for _, e in b.iterrows():
+            k = days.searchsorted(e["date"])
+            w = r.reindex(days[max(0, k - before) : k])
+            lead = {
+                lev: [before - j for j, v in enumerate(w["level_5"]) if v == lev] for lev in ("WATCH", "HIGH")
+            }
+            cases.append({"first": e["date"], "last": e["end"], "largest": e["peak_dev_bps"], "evenings": w[["p_5", "level_5"]], "days_before": max([*lead["WATCH"], *lead["HIGH"]], default=0), "high_before": max(lead["HIGH"], default=0)})  # fmt: skip
+        out.append({"fund": x["fund"].iloc[0], "cases": cases, "high": int(r["level_5"].eq("HIGH").sum()), "watch": int(r["level_5"].eq("WATCH").sum()), "all": len(r)})  # fmt: skip
+    return out
+
+
 def calls_without_result(calls: pd.DataFrame, end: pd.Timestamp) -> tuple[int, int, pd.Timestamp]:
     """Premium calls of the exam years whose outcome after five days does not exist: how many, and how many of them fell on the busiest day."""
     x = calls[calls["horizon"].eq(5) & calls["dev_bps"].ge(100) & calls["fell"].isna() & calls["date"].between("2024-01-01", end)]  # fmt: skip
@@ -52,4 +72,4 @@ def calls_without_result(calls: pd.DataFrame, end: pd.Timestamp) -> tuple[int, i
     return len(x), int(n.iloc[0]) if len(n) else 0, n.index[0] if len(n) else pd.NaT
 
 
-__all__ = ["calls_without_result", "failed_trades", "gold_rule", "warnings"]
+__all__ = ["calls_without_result", "failed_trades", "gold_rule", "own_breakdowns", "warnings"]

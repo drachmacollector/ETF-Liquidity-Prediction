@@ -17,6 +17,9 @@ NAMES = {
 }  # fmt: skip
 LOOK = 50  # calendar days
 DUTY_MOVE = 4.0  # percent in one day, both metals the same way: 11 of 733 evenings since 2024, two of them at the Budget of July 2024
+HOLIDAYS_FROM = pd.Timestamp(
+    "2026-12-22"
+)  # NSE's list for 2027; for older evenings we do not know when a holiday was announced
 SAME_BUDGET = 1  # a Budget change is in force the day after the speech
 
 
@@ -38,13 +41,18 @@ def _expiries(ref, day: pd.Timestamp) -> pd.DataFrame:
 
 
 def duty_changes(settings: Settings | None = None, metal: str = "gold", since: str = "2012-01-01") -> pd.DataFrame:  # fmt: skip
-    """Every change of the import duty since `since`: first day in force, rate before and after, and whether it came with a Budget."""
+    """Every change of the import duty since `since`: first day in force, rate before and after (in %; `before` is missing where
+    the duty was a fixed amount in rupees), and whether it came with a Budget. With the surcharge of 2018 to 2021 (I-029)."""
+    from esw.brief.desk import SURCHARGE
+
     ref = (settings or get_settings()).path("reference")
     d = pd.read_csv(ref / "duty_india.csv", parse_dates=["effective_from"])
     d = d[d["metal"].eq(metal)].sort_values("effective_from")
+    for a, _, old, new in SURCHARGE:
+        d.loc[d["effective_from"].eq(a) & d["total_pct"].eq(old), "total_pct"] = new
     d["before"] = d["total_pct"].shift(1)
     budget = pd.DatetimeIndex(_events(ref).query("event == 'union_budget'")["date"])
-    d = d[d["effective_from"].ge(since) & d["before"].notna() & d["total_pct"].ne(d["before"])]
+    d = d[d["effective_from"].ge(since) & d["total_pct"].ne(d["before"])]
     near = [bool(((t - budget).days.isin(range(0, SAME_BUDGET + 1))).any()) for t in d["effective_from"]]
     return pd.DataFrame({"metal": metal, "from": d["effective_from"], "before": d["before"], "after": d["total_pct"], "budget": near}).reset_index(drop=True)  # fmt: skip
 
@@ -86,7 +94,7 @@ def coming(day: pd.Timestamp, days: pd.DatetimeIndex, settings: Settings | None 
     e = e[(e["known_at"] <= day) & (e["date"] > day)]
     x = pd.concat([e, _expiries(ref, day)], ignore_index=True)
     h = pd.date_range(day + pd.Timedelta(days=1), min(day + pd.Timedelta(days=21), days[-1]), freq="B")
-    h = h[~h.isin(days)]
+    h = h[~h.isin(days)] if day >= HOLIDAYS_FROM else h[:0]
     x = pd.concat([x, pd.DataFrame({"event": "holiday", "date": h, "status": "fixed"})], ignore_index=True)
     x = x[(x["date"] <= day + pd.Timedelta(days=look)) & (x["date"] > day)].sort_values("date", ignore_index=True)  # fmt: skip
     x["name"] = x["event"].map(NAMES)

@@ -28,11 +28,11 @@ def _presets(day: pd.Timestamp) -> dict:
     }
 
 
-def _set(a, b) -> None:
-    st.session_state["chain_from"], st.session_state["chain_to"] = (
-        pd.Timestamp(a).date(),
-        pd.Timestamp(b).date(),
-    )
+def _set(a, b, fund: str | None = None) -> None:
+    st.session_state["chain_from"] = pd.Timestamp(a).date()
+    st.session_state["chain_to"] = pd.Timestamp(b).date()
+    if fund:
+        st.session_state["chain_fund"] = fund
 
 
 def page() -> None:
@@ -44,19 +44,25 @@ def page() -> None:
     names = sorted(who["fund"])
     first = [ev.OWN["gold"], ev.OWN["silver"], ev.RIVAL["gold"], ev.RIVAL["silver"]]
     names = [*first, *[n for n in names if n not in first]]
-    last = x["date"].max()
-    if "chain_from" not in st.session_state:
-        _set(f"{last.year - 1}-12-31", last)
+    last, chosen = x["date"].max(), ui.current()["day"]
+    # a new evening on the left: this year up to that evening
+    if st.session_state.get("chain_evening") != chosen:
+        st.session_state["chain_evening"] = chosen
+        _set(f"{chosen.year - 1}-12-31", chosen)
     a, b, c = st.columns([2, 1, 1])
-    fund = a.selectbox("Fund", names, format_func=lambda n: f"{n} (Mirae)" if n in ev.OWN.values() else n)
+    fund = a.selectbox(
+        "Fund", names, key="chain_fund", format_func=lambda n: f"{n} (Mirae)" if n in ev.OWN.values() else n
+    )
     i = who.index[who["fund"].eq(fund)][0]
     y = x[x["instrument_id"].eq(i)]
     start = y["date"].min()
     b.date_input("From", key="chain_from", min_value=x["date"].min().date(), max_value=last.date(), format="DD/MM/YYYY")  # fmt: skip
     c.date_input("To", key="chain_to", min_value=x["date"].min().date(), max_value=last.date(), format="DD/MM/YYYY")  # fmt: skip
-    for col, (text, (p, q)) in zip(st.columns(5), _presets(last).items(), strict=True):
-        p = y["date"].iloc[-6] if p is None else p
-        col.button(text, on_click=_set, args=(p, q), width="stretch")
+    for col, (text, (p, q)) in zip(st.columns(5), _presets(chosen).items(), strict=True):
+        near = y.loc[y["date"].le(chosen), "date"]
+        p = near.iloc[-6] if p is None and len(near) > 5 else p if p is not None else q
+        own = ev.OWN["silver"] if text.startswith("Silver") else None
+        col.button(text, on_click=_set, args=(p, q, own), width="stretch")
     lo, hi = pd.Timestamp(st.session_state["chain_from"]), pd.Timestamp(st.session_state["chain_to"])
     if hi <= lo:
         st.warning("The first day must lie before the last day.")
@@ -76,8 +82,9 @@ def page() -> None:
     ui.quiet(f"{ev.date(r['from'])} to {ev.date(r['to'])}.")
     fig = figures.waterfall(r)
     ui.chart(fig, "chain")
-    rows = [[f"<b>{ch.NAMES[k].replace(chr(10), ' ')}</b>", ui.num(v), MEANING[k]] for k, v in r["points"].items()]  # fmt: skip
-    rows.append([f"<b>{fund}</b>", f"<b>{ui.num(r['etf'])}%</b>", "Sum of the links."])
+    v, total = ev.rounded(r)
+    rows = [[f"<b>{ch.NAMES[k].replace(chr(10), ' ')}</b>", ui.num(x), MEANING[k]] for k, x in v.items()]
+    rows.append([f"<b>{fund}</b>", f"<b>{ui.num(total)}%</b>", "Sum of the links."])
     ui.table(rows, ["Link", "Points", "What it means"], right=(1,), own=(6,))
     st.header("On the way")
     ui.chart(figures.index_lines(y, r["from"], r["to"], fund, metal), "index")

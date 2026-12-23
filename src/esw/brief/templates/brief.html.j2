@@ -6,7 +6,7 @@
 <title>Gold and silver ETF brief, {{ d(e.day) }}</title>
 <style>{{ css }}</style>
 </head>
-<body{% if calls|length > rows %} class="busy full"{% elif e.signals|length > 2 %} class="busy"{% endif %}>
+<body{% if size %} class="{{ size }}"{% endif %}>
 <header class="top">
   <h1>Gold and silver ETFs in India</h1>
   <div class="when">Evening of <b>{{ e.day.strftime("%A") }}, {{ d(e.day) }}</b>, for {{ d(e.next) }}<br>All closing prices and NAVs of the day</div>
@@ -20,10 +20,10 @@
     <h2><span class="own-name">{{ r.fund }}</span> (Mirae)</h2>
     <p class="big">{{ up(dearer(r.gap_bps)) }}</p>
     <div class="own"><div>
-    <p>Price Rs {{ "%.2f"|format(r.close) }}, NAV Rs {{ "%.2f"|format(r.nav) }}: {{ "%+.1f"|format(r.prem_bps / 100) }}%, usual {{ "%+.1f"|format(r.b_bps / 100) }}%.
-    {% if r.call %}<b>Should be gone: {{ "%.1f"|format(r.said_1 / 100) }} points in 1 day, {{ "%.1f"|format(r.said_3 / 100) }} in 3, {{ "%.1f"|format(r.said_5 / 100) }} in 5.</b>{% endif %}</p>
+    <p>{{ price(r) }}
+    {% if r.call %}<b>Expected to go: {{ "%.1f"|format(r.said_1 / 100) }} points in 1 day, {{ "%.1f"|format(r.said_3 / 100) }} in 3, {{ "%.1f"|format(r.said_5 / 100) }} in 5.</b>{% endif %}</p>
     <p>{{ against(m) }}</p>
-    <p>Risk of a lasting breakdown, 5 days: {{ risk(r) }}</p>
+    <p>Risk of a lasting breakdown, 5 days: {{ risk(r) }} {{ past(m) }}</p>
     </div><div>{{ band[r.fund] }}</div></div>
   </div>
 {% endfor %}
@@ -47,12 +47,12 @@
 {% if calls %}<section class="block">
   <h2>Unusually dear tonight</h2>
   <div class="wide"><table>
-    <tr><th>Fund</th><th class="n">Dearer than usual</th><th class="n">On Rs 1 lakh</th><th class="n">Should be gone in 1 day</th><th class="n">3 days</th><th class="n">5 days</th><th class="n">Half gone in 5 days: chance</th></tr>
-    {% for c in calls[:rows] %}<tr{% if c.mirae %} class="sum"{% endif %}><td>{{ c.fund }}{% if c.mirae %} (Mirae){% elif c.thin %} (hardly traded){% endif %}</td><td class="n">{{ pct(c.value) }}</td><td class="n">{{ rs(c.value) }}</td>{% for s in c.said %}<td class="n">{{ pct(s) }}</td>{% endfor %}<td class="n">{{ chance(c) }}</td></tr>
+    <tr><th>Fund</th><th class="n">Dearer than usual</th><th class="n">More on metal worth Rs 1 lakh</th><th class="n">Expected to go in 1 day, points</th><th class="n">3 days</th><th class="n">5 days</th><th class="n">Half gone in 5 days: chance</th></tr>
+    {% for c in calls[:rows] %}<tr{% if c.mirae %} class="sum"{% endif %}><td>{{ c.fund }}{% if c.mirae %} (Mirae){% elif c.thin %} (hardly traded){% endif %}</td><td class="n">{{ pct(c.value) }}</td><td class="n">{{ rs(c.value) }}</td>{% for s in c.said %}<td class="n">{{ "%.1f"|format(s / 100) }}</td>{% endfor %}<td class="n">{{ chance(c) }}</td></tr>
     {% endfor %}
   </table></div>
   {% if calls|length > rows %}<p class="note">And {{ calls|length - rows }} more: see the signal sheet.</p>{% endif %}
-  {% if calls|selectattr("care")|list %}<p class="note"><b>Careful:</b> pressure is building in this market, premiums can rise first.</p>{% endif %}
+  {% if calls|selectattr("care")|list %}<p class="note"><b>{{ (calls|selectattr("care")|list)[0].care }}</b></p>{% endif %}
 </section>{% endif %}
 
 <section class="block">
@@ -64,7 +64,7 @@
   <h2>Why the price moved: points of the ETF's return, from the world price to the exchange</h2>
   <div class="wide"><table>
     <tr><th>Fund</th><th>From</th><th class="n">World price</th><th class="n">Rupee</th><th class="n">Import duty</th><th class="n">Price in India</th><th class="n">NAV</th><th class="n">ETF gap</th><th class="n">ETF price</th></tr>
-    {% for c in e.chain %}<tr><td>{{ c.fund }}</td><td>{{ d(c["from"]) }}</td>{% for k in links %}<td class="n">{{ sign(c.points[k]) }}</td>{% endfor %}<td class="n"><b>{{ sign(c.etf) }}%</b></td></tr>{% endfor %}
+    {% for c in e.chain %}{% set v, total = rounded(c) %}<tr><td>{{ c.fund }}</td><td>{{ d(c["from"]) }}{% if c.to < e.day %} to {{ d(c.to) }}{% endif %}</td>{% for k in links %}<td class="n">{{ sign(v[k]) }}</td>{% endfor %}<td class="n"><b>{{ sign(total) }}%</b></td></tr>{% endfor %}
   </table></div>
   <p class="note">World price: New York close of the evening before; later moves appear under "Price in India" (against import cost). Duty today: gold {{ "%g"|format(e.duty.gold) }}%, silver {{ "%g"|format(e.duty.silver) }}%.</p>
 </section>
@@ -74,7 +74,7 @@
     <h2>Metal or future{% if e.gold %}: {{ e.gold.title.split(": ")[1] }}{% endif %}</h2>
     <table>
       <tr><th>Nearest future</th><th class="n">Over metal</th><th class="n">T-bill interest</th><th>State</th></tr>
-      {% for x in e.futures if x.key.startswith("mcx") %}<tr><td>{{ x.name }}, {{ x.ends.strftime("%b %Y") }}{% if x.old %} (price of {{ d(x.date) }}){% endif %}</td><td class="n">{{ "%+.1f"|format(x.over_metal) }}%</td><td class="n">{{ "%.1f"|format(x.interest) }}%</td><td>{{ x.state }}</td></tr>{% endfor %}
+      {% for x in e.futures if x.key.startswith("mcx") %}<tr><td>{{ x.name }}, {{ x.ends.strftime("%b %Y") }}{% if x.old %} (price of {{ d(x.date) }}){% endif %}</td><td class="n">{{ pc(100 * x.over_metal) }}</td><td class="n">{{ "%.1f"|format(x.interest) }}%</td><td>{{ x.state }}</td></tr>{% endfor %}
     </table>
     <p class="note">{% if e.gold %}{{ e.gold.text }} {% endif %}Futures: night price; metal: afternoon price.</p>
   </div>
@@ -90,7 +90,7 @@
 <footer class="foot">
   <table>
     <tr><th style="width:36mm">Record to this evening</th><th></th></tr>
-    <tr><td>Premium calls</td><td>{{ e.record_text.calls }} <b>Mirae's two funds:</b> {{ up(e.record_text.mirae) }}</td></tr>
+    <tr><td>Premium calls</td><td>{{ e.record_text.calls }} <b>Mirae's two funds:</b> {{ up(e.record_text.mirae) }} {{ e.last_call }}</td></tr>
     <tr><td>Market alarm*</td><td>{{ e.record_text.alarm }}</td></tr>
     <tr><td>Another gold ETF*</td><td>{{ e.record_text.other }}</td></tr>
   </table>

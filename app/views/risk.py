@@ -10,27 +10,31 @@ from esw.brief import figures, records, render
 from esw.config import get_settings
 
 
-def _record(d: dict, e: dict, level: str) -> str:
+def _record(d: dict, e: dict, level: str, metal: str) -> str:
     v2 = get_settings().params_v2
-    r = records.breakdown(d, e["day"], pd.DatetimeIndex(d["days"]["date"]), level, (v2.THR_WATCH["IN"][5], v2.THR_HIGH["IN"][5]))  # fmt: skip
+    r = records.breakdown(d, e["day"], pd.DatetimeIndex(d["days"]["date"]), level, (v2.THR_WATCH["IN"][5], v2.THR_HIGH["IN"][5]), metal)  # fmt: skip
     if r["n"] < 20:
         return "Too few earlier cases to give a record."
-    return f"Of {r['n']:,} earlier evenings at {level}, {r['hits']:,} ({100 * r['hits'] / r['n']:.0f}%) were followed by a lasting breakdown within 5 trading days. All evenings together: {100 * r['all_hits'] / r['all_n']:.1f}%. All Indian ETFs since 2014."  # fmt: skip
+    share = lambda a, b: f"{100 * a / b:.1f}%" if a / b < 0.1 else f"{100 * a / b:.0f}%"  # noqa: E731
+    kind = {"gold": "Indian gold ETFs", "silver": "Indian silver ETFs"}[metal]
+    return f"{kind} since 2014: of {r['n']:,} earlier evenings at {level}, {r['hits']:,} ({share(r['hits'], r['n'])}) were followed by a lasting breakdown within 5 trading days. All evenings together: {share(r['all_hits'], r['all_n'])}."  # fmt: skip
 
 
 def page() -> None:
     d, e = ui.data(), ui.current()
     f = ev.fund_rows(d, e["day"])
-    f = f[f["p_5"].notna()]
+    f = f[
+        f["p_5"].notna() & f["metal"].isin(ev.METALS)
+    ]  # overseas ETFs: watched on the first page, nothing is forecast
     ui.title("Risk screen")
     ui.evening_note(e)
     names = f["fund"].tolist()
     if not names:
         st.write("No fund has enough data on this evening.")
         return
-    want = st.session_state.get("risk_fund", ev.OWN["silver"])
-    pick = st.selectbox("Fund", names, index=names.index(want) if want in names else 0)
-    st.session_state["risk_fund"] = pick
+    if st.session_state.get("risk_fund") not in names:
+        st.session_state["risk_fund"] = ev.OWN["silver"] if ev.OWN["silver"] in names else names[0]
+    pick = st.selectbox("Fund", names, key="risk_fund")
     r = f[f["fund"].eq(pick)].iloc[0]
     q = d["risk"][d["risk"]["date"].eq(e["day"]) & d["risk"]["instrument_id"].eq(r["instrument_id"])].iloc[0]
     level, v2 = render.level_of(r), get_settings().params_v2
@@ -38,6 +42,9 @@ def page() -> None:
     ui.write(
         f'<p class="big">{pick}: {ui.chip(level, "breakdown running" if level == "RUNNING" else level)}</p>'
     )
+    s = e["stage"][r["metal"]]
+    if s:
+        ui.write(f"The fund itself: {ui.chip(level, 'running' if level == 'RUNNING' else level)}. The whole {r['metal']} ETF market: {ui.chip(s['stage'], s['stage'] + '*')}. {s['say']}")  # fmt: skip
     left, right = st.columns([2, 3], gap="large")
     with left:
         ui.chart(figures.chances(q, v2.THR_WATCH["IN"], v2.THR_HIGH["IN"]), "chances")
@@ -58,25 +65,29 @@ def page() -> None:
         ui.table([[ui.esc(p["text"]), f"{p['points']:+.0f}" if abs(p["points"]) >= 0.5 else "0"] for p in pts], ["Points card", "Points"], right=(1,))  # fmt: skip
     with b:
         ui.chart(figures.points(pts, risk=True), "risk_points")
-        ui.quiet("Right: raises the risk. Left: lowers it. 20 points double the odds.")
+        ui.quiet(
+            "Right: raises the risk. Left: lowers it. 20 points more turn a chance of 1 in 10 into about 2 in 10."
+        )
 
-    st.header("Has this happened before?")
-    if isinstance(q["incident"], str):
-        close = q["incident_distance"] <= 0.5
-        ui.write(f"Closest known incident: <b>{ui.esc(q['incident_name'])}</b>, from {q['incident_start']:%B %Y}." + ("" if close else " It is not really similar."))  # fmt: skip
-        ui.quiet("A comparison with a list of known incidents, not a forecast.")
-    else:
-        st.write("No known incident before this evening.")
+    st.header("The chance over the last 120 evenings")
+    h = d["risk"][d["risk"]["instrument_id"].eq(r["instrument_id"]) & d["risk"]["date"].le(e["day"])].sort_values("date").tail(120)  # fmt: skip
+    ui.chart(figures.chance_history(h, v2.THR_WATCH["IN"][5], v2.THR_HIGH["IN"][5]), "chance_history")
+    if level != "NORMAL":  # on a quiet evening there is nothing to compare
+        st.header("Has this happened before?")
+        if isinstance(q["incident"], str):
+            close = q["incident_distance"] <= 0.5
+            ui.write(f"Closest known incident: <b>{ui.esc(q['incident_name'])}</b>, from {q['incident_start']:%B %Y}." + ("" if close else " It is not really similar."))  # fmt: skip
+            ui.quiet("A comparison with a list of known incidents, not a forecast.")
+        else:
+            st.write("No known incident before this evening.")
 
     st.header("How good is this warning?")
-    st.write(_record(d, e, "HIGH" if level == "RUNNING" else level))
+    st.write(_record(d, e, "HIGH" if level == "RUNNING" else level, r["metal"]))
     if r["metal"] == "gold":
-        st.write("For gold ETFs alone the card is no better than a simple look at the size of the gap. Its strength is silver.")  # fmt: skip
-    if r["metal"] == "overseas":
-        st.write("Overseas ETFs stand far above NAV for years. The card only looks at jumps from that level.")
-    c = ev.chain_of(d, r["instrument_id"], e["prev"], e["day"]) if r["metal"] != "overseas" else None
+        st.write("For gold ETFs the chances have been far too high. Read them as a sign of a restless market, not as a forecast. The strength of the card is silver.")  # fmt: skip
+    c = ev.chain_of(d, r["instrument_id"], e["prev"], e["day"])
     if c:
-        st.header("Where does the gap sit?")
+        st.header("Why the price moved on this day")
         ui.write(f"<p>{ui.esc(ev.chain_sentence(c, pick, r['metal']))}</p>")
     own = [s for s in e["signals"] if s["fund"] == pick]
     if own:
@@ -84,4 +95,4 @@ def page() -> None:
         for i, s in enumerate(own):
             ui.signal_card(s, f"risk{i}")
     ui.quiet("Lasting breakdown: the price stays 2% or more, and at least three usual swings, away from its usual level for three days or longer. WATCH and HIGH were set on the years to 2023, so that a fund shows about one false HIGH a quarter at most.")  # fmt: skip
-    ui.footer(star=False)
+    ui.footer()

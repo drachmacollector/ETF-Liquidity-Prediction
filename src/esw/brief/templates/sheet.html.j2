@@ -18,7 +18,7 @@
   <h2>{% if c.kind == "market_alarm" %}{{ chip(c.level, c.title) }}{% else %}{{ c.title }}{% endif %}{% if c.star %}*{% endif %}{% if c.mirae %} <span class="note">(Mirae)</span>{% endif %}</h2>
   <p>{{ c.text }}{% if c.chance %} Chance that at least half of the gap is gone: {{ percent(c.chance[0]) }} in 1 day, {{ percent(c.chance[1]) }} in 3, {{ percent(c.chance[2]) }} in 5.{% endif %} {% if c.care %}<b>{{ c.care }}</b>{% endif %}</p>
   {% if c.points %}<ul class="why" style="list-style:none">{% for p in c.points %}<li><span class="pts">{{ points(p.points) }}</span>&ensp;{{ p.text }}</li>{% endfor %}</ul>
-  <p class="note">Points of the card: 20 points double the odds that half of the gap closes. The sum gives the chances above.</p>
+  <p class="note">Points of the card: 20 points more turn a chance of 1 in 10 into about 2 in 10, or 1 in 2 into 2 in 3. The sum gives the chances above.</p>
   {% elif c.reasons %}<ul class="why">{% for r in c.reasons %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
   <table>
     <tr><td style="width:20mm"><b>Horizon</b></td><td>{{ c.horizon }}</td></tr>
@@ -28,6 +28,10 @@
   </table>
 </section>
 {% endfor %}
+{% if rest %}<section class="card"><h2>All other signals</h2>
+<table><tr><th>Signal</th><th>What it says</th><th>Main reason</th></tr>
+{% for c in rest %}<tr><td>{{ c.title }}{% if c.star %}*{% endif %}</td><td>{{ c.text }}</td><td>{{ c.reasons[0] if c.reasons else "" }}</td></tr>{% endfor %}</table>
+<p class="note">Record, past case and risk of each are in the signal table (CSV) and in the dashboard.</p></section>{% endif %}
 {% if watch %}<section class="card"><h2>Funds on WATCH or HIGH for a lasting breakdown</h2>
 <table><tr><th>Fund</th><th>Level</th><th class="n">Within 1 day</th><th class="n">3 days</th><th class="n">5 days</th><th>Main reason</th></tr>
 {% for w in watch %}<tr><td>{{ w.fund }}</td><td>{{ chip(w.level) }}</td><td class="n">{{ percent(w.p_1) }}</td><td class="n">{{ percent(w.p_3) }}</td><td class="n">{{ percent(w.p_5) }}</td><td>{{ w.reason }}</td></tr>{% endfor %}</table>

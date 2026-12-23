@@ -19,6 +19,7 @@ p { margin: 0 0 .7mm; }
 .own { display: grid; grid-template-columns: 1fr 44mm; gap: 2mm; align-items: start; }
 .busy { zoom: .95; max-width: 198mm; }
 .full { zoom: .9; max-width: 209mm; }
+.crowded { zoom: .84; max-width: 224mm; }
 .own-name { font-weight: 700; color: #191919; }
 .big { font-size: 13pt; line-height: 1.15; font-weight: 700; margin: .3mm 0 .8mm; }
 .note { color: #666; font-size: 7.4pt; line-height: 1.26; }
@@ -38,7 +39,7 @@ svg text.own { font: 600 10px "Segoe UI", sans-serif; fill: #191919; }
 .card .why li { margin: .3mm 0; }
 .pts { display: inline-block; min-width: 9mm; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 @media screen { body { padding: 8mm 6mm; } }
-@media screen and (max-width: 640px) { .two, .own { grid-template-columns: 1fr; } .busy, .full { zoom: 1; } body { font-size: 10.5pt; } table { font-size: 9.5pt; } .wide { overflow-x: auto; } }
+@media screen and (max-width: 640px) { .two, .own { grid-template-columns: 1fr; } .busy, .full, .crowded { zoom: 1; } body { font-size: 10.5pt; } table { font-size: 9.5pt; } .wide { overflow-x: auto; } }
 </style>
 </head>
 <body>
@@ -48,12 +49,12 @@ svg text.own { font: 600 10px "Segoe UI", sans-serif; fill: #191919; }
 </header>
 <p class="lead">A quiet evening. No gold or silver ETF is unusually dear, and the market alarm is off for both metals.</p>
 <section class="card">
-  <h2>Gold fund: hold metal</h2>
-  <p>Stay in metal or go back to it. Over the last 10 days the MCX gold future 2027-02 was on average 0.1% (Rs 104 on Rs 1 lakh) dearer than metal, T-bill interest included. </p>
-<ul class="why"><li>T-bills pay 5.4% a year, which is 0.8% until this contract ends (average of the last 10 days).</li><li>The future costs 0.9% more than metal.</li><li>One change in and one change out cost about 0.36% (our assumption).</li></ul>  <table>
+  <h2>Gold fund: keep what you hold</h2>
+  <p>Over the last 10 days the MCX gold future Feb 2027 was on average 0.00% (Rs 1 on Rs 1 lakh) cheaper than metal, T-bill interest included, too little to pay for a change. </p>
+<ul class="why"><li>T-bills pay 6.1% a year, which is 0.9% until this contract ends (average of the last 10 days).</li><li>The future costs 0.9% more than metal.</li><li>One change in and one change out cost about 0.36% (our assumption).</li></ul>  <table>
     <tr><td style="width:20mm"><b>Horizon</b></td><td>until the next contract change</td></tr>
-    <tr><td><b>Record</b></td><td>In 17 of 21 earlier contracts for which the rule said metal, the future did worse than metal; on average a future would have changed the result by Rs -71 lakh per Rs 100 crore.</td></tr>
-<tr><td><b>Past case</b></td><td>Closest past contract change: 29 Jul 2025, future 0.00% (Rs 0 on Rs 1 lakh) dearer. Holding the future instead of metal gained Rs 6 lakh per Rs 100 crore.</td></tr>    <tr><td><b>Risk</b></td><td>If the future gets cheap soon after, a fund in metal misses that saving.</td></tr>
+    <tr><td><b>Record</b></td><td>In 32 of 48 earlier contracts for which the rule said futures, the money ended ahead of metal; on average Rs 42 lakh per Rs 100 crore. In the 3 years before this day: 4 of 6, on average Rs 27 lakh.</td></tr>
+<tr><td><b>Past case</b></td><td>Closest past contract change: 29 May 2018, future 0.1% (Rs 122 on Rs 1 lakh) cheaper. Holding the future instead of metal lost Rs 12 lakh per Rs 100 crore.</td></tr>    <tr><td><b>Risk</b></td><td>The saving depends on trading costs. If a purchase or sale of metal costs 0.28% instead of the assumed 0.10%, one change in and out costs twice as much. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once.</td></tr>
   </table>
 </section>
 <p class="note foot">* Rule found after 2024 to 2026 had been looked at; its proof is the live log since 23 Dec 2026. Model estimate for internal research. Not investment advice.</p>

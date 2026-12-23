@@ -10,6 +10,7 @@
 | `gold`, `gold_book`, `basis` | day, contract | metal or future, what followed, mispricing of the futures (G5) |
 | `risk`, `closing` | fund and day since 2024 | points, chances, reasons, past case (G6) |
 | `exam_risk` | fund and day since 2014 | forecast and outcome, for the records |
+| `breakdowns` | lasting breakdown since 2024, exam years | first and last day, largest distance |
 | `us`, `us_exam` | US commodity fund and day since 2024; unusual gaps of 2020 to 2026 | background |
 
 Two parts: the research store up to 16 November 2026 (`base_*.parquet`, built once) and the live store after it (built
@@ -52,6 +53,7 @@ TABLES = (
     "exam_risk",
     "us",
     "us_exam",
+    "breakdowns",
 )
 ORDER_INR = 1e5  # the order size behind `cost_bps`
 FUND_COLUMNS = [
@@ -97,7 +99,21 @@ def chain_table(settings: Settings, start: str) -> pd.DataFrame:
         columns=[*KEY, *ch.NEED, "spot_source", "wf_parity_to_spot", "wf_spot_to_nav", "wf_nav_to_price", "wf_total"],
         filters=[("group", "in", ["IN_GOLD", "IN_SILVER"]), ("date", ">=", pd.Timestamp(start))],
     )  # fmt: skip
-    return d.dropna(subset=ch.NEED).sort_values(KEY, ignore_index=True)
+    return true_duty(d.dropna(subset=ch.NEED).sort_values(KEY, ignore_index=True))
+
+
+# From 2 Feb 2018 to 1 Feb 2021 a surcharge of 3% of the duty was due on gold and silver (notification 12/2018-Customs); the frozen
+# duty table leaves it out (I-029). The cards were fitted with that table, so it stays; only the price chain shown to people is put right.
+SURCHARGE = (("2018-02-02", "2019-07-05", 10.0, 10.3), ("2019-07-06", "2021-02-01", 12.5, 12.875))
+
+
+def true_duty(d: pd.DataFrame) -> pd.DataFrame:
+    d = d.copy()
+    for a, b, old, new in SURCHARGE:
+        on = d["date"].between(a, b) & np.isclose(d["duty_total_pct"], old)
+        d.loc[on, "parity_inr"] *= (1 + new / 100) / (1 + old / 100)
+        d.loc[on, "duty_total_pct"] = new
+    return d
 
 
 def missing_calls(p: pd.DataFrame, table: pd.DataFrame, history: pd.DataFrame, change_cards: dict, days) -> pd.DataFrame:  # fmt: skip
@@ -146,6 +162,10 @@ def _base_prices(out: Path) -> None:
     f = funds_table(p, s, load_model(s))
     f[f["date"] >= FIRST].to_parquet(out / "base_funds.parquet", index=False)
     chain_table(s, "2010-01-01").to_parquet(out / "base_chain.parquet", index=False)
+    e = pd.read_parquet(s.path("derived") / "labels" / "episodes.parquet")
+    e = e[e["group"].isin(GROUPS) & pd.to_datetime(e["onset"]).ge(FIRST)]
+    e = e.rename(columns={"onset": "date"})[[*KEY, "end", "n_days", "direction", "peak_dev_bps"]]
+    e.to_parquet(out / "base_breakdowns.parquet", index=False)
 
 
 def _base_calls(out: Path) -> None:
@@ -200,7 +220,11 @@ def build_base(settings: Settings) -> None:
     t, run_id = load_tables(settings)
     t["other_fund_rows"].to_parquet(out / "base_other.parquet", index=False)
     shutil.copyfile(value / "stages.parquet", out / "base_stages.parquet")
-    cards.exam_outcomes(settings.path("runs") / EXAM_RUN, "y_h5_IN_all").to_parquet(out / "base_exam_risk.parquet", index=False)  # fmt: skip
+    group = pd.read_parquet(settings.path("curated") / "instrument.parquet").set_index("instrument_id")[
+        "group"
+    ]
+    r = cards.exam_outcomes(settings.path("runs") / EXAM_RUN, "y_h5_IN_all")
+    r.assign(group=r["instrument_id"].map(group)).to_parquet(out / "base_exam_risk.parquet", index=False)
     us = pd.read_parquet(settings.path("runs") / US_RUN / "oof" / "rev_h5_US_core.parquet", columns=[*KEY, "group", "y"])  # fmt: skip
     us.to_parquet(out / "base_us_exam.parquet", index=False)
     with ProcessPoolExecutor(WORKERS, initializer=_limit) as pool:
@@ -210,13 +234,31 @@ def build_base(settings: Settings) -> None:
 
 
 # ---------------------------------------------------------------- the live part
+def whole_book(m) -> pd.DataFrame:
+    """`contract_book` plus the last finished contract, which it leaves out because no later contract has ended."""
+    from esw.explain import money as mo
+    from esw.trading.gold_switch import Costs, Rule, cost_rule, simulate
+    from esw.trading.gold_switch_study import per_contract
+
+    book, costs = mo.contract_book(m), Costs()
+    last = per_contract(m, cost_rule(m, costs), costs).iloc[-1]
+    ref = simulate(m, Rule(always=True), costs)
+    start, end = pd.Timestamp(last["contract change"]), ref.index[ref["action"].eq("roll")][-1]
+    at = m.dates.get_loc(end) + mo.SETTLE_DAYS
+    if len(book) and start <= book["start"].max() or at >= len(m.dates):
+        return book
+    row = {"start": start, "end": end, "gap": last["future cheaper by (bps)"], "signal": last["signal"], "rule": last["rule: Rs lakh per 100 crore"],
+           "future": last["always futures: Rs lakh"], "bill": pd.Series(m.interest, index=m.dates)[start], "known": m.dates[at]}  # fmt: skip
+    return pd.concat([book, pd.DataFrame([row])], ignore_index=True)
+
+
 def _gold_live(live: Settings, out: Path, after: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame]:
     """`gold_days` for the new days; record and past case also use the contracts before the live store began."""
     from esw.explain import money as mo
     from esw.monitors.switch import live_market
 
     m = live_market(live)
-    d, old, new = mo.gold_days(m, start=str((after + pd.Timedelta(days=1)).date())), pd.read_parquet(out / "base_gold_book.parquet"), mo.contract_book(m)  # fmt: skip
+    d, old, new = mo.gold_days(m, start=str((after + pd.Timedelta(days=1)).date())), pd.read_parquet(out / "base_gold_book.parquet"), whole_book(m)  # fmt: skip
     book = pd.concat([old, new[new["start"] > old["start"].max()]], ignore_index=True)
     bill, t = pd.Series(m.interest, index=m.dates), mo.templates()
     for i, r in d.iterrows():
@@ -244,6 +286,11 @@ def live_tables(settings: Settings) -> dict[str, pd.DataFrame]:
     out, live = folder(settings), live_settings(settings)
     x, store = lv.compute(live, settings), held_out.settings_for(STORE, settings)
     after, p, days, table = x["after"], x["p"], x["days"], x["signals"]
+    # an evening is shown when at least half of the funds have price and NAV, the rule of the forward log
+    from esw.monitors.log import _complete_days
+
+    panel = pd.read_parquet(live.path("derived") / "pricing" / "pricing_panel.parquet", columns=[*KEY, "market", "valid"])  # fmt: skip
+    x["stages"] = x["stages"][x["stages"]["date"].isin(_complete_days(panel, "IN"))]
     years = sorted(table.loc[table["date"] > after, "date"].dt.year.unique())
     inst = pd.read_parquet(live.path("curated") / "instrument.parquet").set_index("instrument_id")
     f = funds_table(p, live, lv._cost_model(store, live, after))
@@ -266,7 +313,10 @@ def live_tables(settings: Settings) -> dict[str, pd.DataFrame]:
         "basis": basis[basis["underlying"].str.contains("gold|silver")],
         "us": us[[*KEY, "fund", "group", "underlying", "close", "nav", "prem_bps", "b_bps", "dev_bps", "z", "band_lo_bps", "band_hi_bps", "valid"]],
     }  # fmt: skip
-    return parts | {"days": pd.DataFrame({"date": days}), "gold_book": book}
+    bill = pd.read_parquet(
+        live.path("curated") / "series_daily.parquet", filters=[("series_id", "==", "in_tbill91")]
+    )
+    return parts | {"days": pd.DataFrame({"date": days}), "gold_book": book, "bill_date": bill["date"].max()}
 
 
 # ---------------------------------------------------------------- both together
@@ -333,6 +383,10 @@ def build(settings: Settings | None = None, base: bool = False) -> dict:
 
     metal = tab["funds"].drop_duplicates("instrument_id").set_index("instrument_id")["metal"]
     meta["check"] = duty_check(tab["chain"], metal, s["date"].max(), settings)
+    bill = pd.Timestamp(live["bill_date"])
+    meta["bill_date"] = str(bill.date())
+    if (s["date"].max() - bill).days > 15:
+        meta["check"].append(f"the last T-bill auction in the data is of {bill:%d %b %Y}: is the RBI page still read?")  # fmt: skip
     for n, t in tab.items():
         t.to_parquet(out / f"new_{n}.parquet", index=False)
     for n in tab:

@@ -27,18 +27,19 @@ def page() -> None:
     ui.chart(
         figures.gold_signal(x, enter, e["day"] - pd.Timedelta(days=SPANS[span]), e["day"]), "gold_signal"
     )
-    ui.quiet("Average of ten days: what a holder saves until the contract ends if the money sits in T-bills meanwhile. Above the dashed line a change into the future pays its cost. Until autumn 2025 the future was often the cheaper way to hold gold; since December 2025 it has mostly been the dearer one, and the signal stepped aside in time.")  # fmt: skip
+    ui.quiet("Average of ten days: what a holder saves until the contract ends if the money sits in T-bills meanwhile. Above the dashed line a change into the future pays its cost; below 0 metal is the cheaper way to hold gold.")  # fmt: skip
     b = d["gold_book"]
     b = b[b["known"].le(e["day"]) & b["start"].ge("2024-01-01")].sort_values("start", ascending=False)
     rows = [[ev.date(r.start), r.signal, f"{r.future:+,.0f}", "yes" if (r.future < 0) == (r.signal == "metal") else "no"] for r in b.itertuples() if r.signal in ("metal", "futures")]  # fmt: skip
     if rows:
         st.subheader("Every contract change since 2024")
         ui.table(rows, ["Contract change", "Signal", "Future against metal, Rs lakh on Rs 100 crore", "Signal right"], right=(2,))  # fmt: skip
-    _exam()
 
     st.header("How far are the futures from fair value?")
     rows = [[x["name"] + (f" (price of {ev.date(x['date'])})" if x["old"] else ""), f"{x['ends']:%b %Y}", ui.num(x["over_metal"]) + "%", f"{x['interest']:.1f}%", ui.num(x["off_fair"] / 100) + "%", ui.num(x["usual"] / 100) + "%", x["state"]] for x in e["futures"]]  # fmt: skip
     ui.table(rows, ["Nearest future", "Ends", "Over metal", "T-bill interest", "Off fair value", "Usual", "State"], right=(2, 3, 4, 5))  # fmt: skip
+    if any(x["state"] != "normal" for x in e["futures"]):
+        st.write("Such a distance often comes from the hours between the afternoon price of metal and the night price of the future. The signal above uses ten days, not one.")  # fmt: skip
     a, c = st.columns(2, gap="large")
     with a:
         st.subheader("MCX gold")
@@ -47,6 +48,8 @@ def page() -> None:
         st.subheader("MCX silver")
         ui.chart(figures.off_fair(d["basis"], "mcx_silver", e["day"]), "fair_silver")
     ui.quiet("Fair value = metal plus T-bill interest until the contract ends. Shaded: usual range. The future settles at night, metal is priced in the afternoon, so single wild days say little. Trading this gap lost money after costs in the exam years; it is shown to explain, not to trade.")  # fmt: skip
+    st.header("Seen from today")
+    _exam()
     ui.footer(star=False)
 
 
@@ -61,4 +64,4 @@ def _limit(d: dict) -> float:
 
 def _exam() -> None:
     f = exam.gold_rule()
-    ui.quiet(f"Exam, {f['months']} full months from January 2024: {f['rule']:+.1f}% a year against metal (range {f['low']:.1f} to {f['high']:.1f}), so no gain is proven. Always holding the future: {f['always']:+.1f}% a year. The use of the signal is to know when to stay away from futures.")  # fmt: skip
+    ui.quiet(f"Exam, {f['months']} full months from January 2024: {f['rule']:+.1f}% a year against metal (it could also have been anything from {f['low']:+.1f} to {f['high']:+.1f}), so no gain is proven. Always holding the future: {f['always']:+.1f}% a year. Until autumn 2025 the future was often the cheaper way to hold gold, since December 2025 mostly the dearer one. The use of the signal is to know when to stay away from futures.")  # fmt: skip

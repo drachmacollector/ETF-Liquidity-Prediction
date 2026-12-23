@@ -78,11 +78,12 @@ def bars(names, values, own=(), unit: str = "Rs", height: int | None = None, x: 
     f = go.Figure(go.Bar(x=d["v"], y=d["n"], orientation="h", marker={"color": [ORANGE if n in own else BLUE if not own else NEUTRAL for n in d["n"]], "cornerradius": 3}, text=text, textposition="outside", cliponaxis=False, hovertemplate="%{y}: " + unit + " %{x:,.0f}<extra></extra>"))  # fmt: skip
     f = _look(f, height or 60 + 26 * len(d), x=x)
     f.update_yaxes(showgrid=False, tickfont={"color": INK})
-    f.update_xaxes(showline=False, showticklabels=False, range=[0, 1.16 * max(d["v"].max(), 1)])
+    f.update_xaxes(showline=False, showticklabels=False, range=[0, 1.25 * max(d["v"].max(), 1)])
     if signed:
         f.add_vline(x=0, line_color="#c2c2c2", line_width=1)
         span = d["v"].max() - min(d["v"].min(), 0)
-        f.update_xaxes(range=[min(d["v"].min(), 0) - 0.15 * span, max(d["v"].max(), 0) + 0.15 * span])
+        left = 0.3 if d["v"].min() < 0 else 0.02  # room for the number between bar and name
+        f.update_xaxes(range=[min(d["v"].min(), 0) - left * span, max(d["v"].max(), 0) + 0.22 * span])
     return f
 
 
@@ -99,12 +100,14 @@ def heat(h: pd.DataFrame, order: list[str], height: int | None = None) -> go.Fig
 
 
 def waterfall(c: dict, height: int = 400) -> go.Figure:
-    """From the world price to the ETF price, in points of the ETF's return."""
+    """From the world price to the ETF price, in points of the ETF's return. The printed numbers add up to the printed total."""
+    from esw.brief.evening import rounded
+
     names = [ch.NAMES[k].replace("\n", "<br>") for k in ch.NAMES]
-    v = [c["points"][k] for k in ch.NAMES]
-    word = lambda x: "0.0" if abs(x) < 0.05 else f"{x:+.1f}"  # noqa: E731
+    v, (shown, total) = [c["points"][k] for k in ch.NAMES], rounded(c)
+    word = lambda x: "0.0" if x == 0 else f"{x:+.1f}"  # noqa: E731
     f = go.Figure(go.Waterfall(
-        x=[*names, "<b>ETF price</b>"], y=[*v, sum(v)], measure=["relative"] * 6 + ["total"], text=[word(x) for x in v] + [f"<b>{word(sum(v))}%</b>"], textposition="outside",
+        x=[*names, "<b>ETF price</b>"], y=[*v, sum(v)], measure=["relative"] * 6 + ["total"], text=[word(shown[k]) for k in ch.NAMES] + [f"<b>{word(total)}%</b>"], textposition="outside",
         increasing={"marker": {"color": UP}}, decreasing={"marker": {"color": DOWN}}, totals={"marker": {"color": NEUTRAL}}, connector={"line": {"color": "#c2c2c2", "width": 1}},
         width=0.55, cliponaxis=False, hovertemplate="%{x}: %{text}<extra></extra>",
     ))  # fmt: skip
@@ -123,12 +126,15 @@ def index_lines(d: pd.DataFrame, a, b, fund: str, metal: str, height: int = 330)
     for col, name, colour in (("g_usd", f"{metal.capitalize()} in the world, dollars", BLUE), ("parity_inr", "With rupee and import duty", GREEN), ("close", fund, ORANGE)):  # fmt: skip
         v = 100 * x[col] / x[col].iloc[0]
         f.add_scatter(x=x["date"], y=v, name=name, line={"color": colour, "width": 2}, hovertemplate="%{y:.1f}<extra>" + name + "</extra>")  # fmt: skip
-        f.add_annotation(x=x["date"].iloc[-1], y=v.iloc[-1], text=f"{v.iloc[-1]:.0f}", showarrow=False, xanchor="left", xshift=6, font={"color": INK})  # fmt: skip
+        if col != "parity_inr":  # its end lies close to the ETF's and would be printed over it
+            f.add_annotation(x=x["date"].iloc[-1], y=v.iloc[-1], text=f"{v.iloc[-1]:.0f}", showarrow=False, xanchor="left", xshift=6, font={"color": INK})  # fmt: skip
     f.add_hline(y=100, line_color="#c2c2c2", line_width=1)
     f = _look(
         f, height, f"First day = 100 ({x['date'].iloc[0]:%d %b %Y})", legend=True, hovermode="x unified"
     )
     f.update_layout(margin={"l": 8, "r": 40, "t": 30, "b": 8})
+    if len(x) <= 12:  # daily prices: no hours on the axis
+        f.update_xaxes(tickvals=x["date"], tickformat="%d %b")
     return f
 
 
@@ -168,7 +174,7 @@ def gold_signal(g: pd.DataFrame, enter: float, start, end, height: int = 290) ->
     f = go.Figure()
     f.add_scatter(x=d["date"], y=d["gap_bps"] / 100, line={"color": BLUE, "width": 2}, customdata=d["signal"], hovertemplate="%{x|%d %b %Y}: %{y:+.2f}%, %{customdata}<extra></extra>")  # fmt: skip
     _zero(f)
-    f.add_hline(y=enter / 100, line_color=MUTED, line_width=1.5, line_dash="dash", annotation_text=f"futures from {enter / 100:.2f}%", annotation_position="top left", annotation_font_color=MUTED)  # fmt: skip
+    f.add_hline(y=enter / 100, line_color=MUTED, line_width=1.5, line_dash="dash", annotation_text=f"futures from {enter / 100:.2f}%", annotation_position="top right", annotation_font_color=MUTED)  # fmt: skip
     f.add_annotation(xref="paper", yref="paper", x=0.01, y=0.02, text="below 0: hold metal", showarrow=False, font={"color": MUTED, "size": 12}, xanchor="left", yanchor="bottom")  # fmt: skip
     return _look(f, height, "Future cheaper (+) or dearer (-), %")
 
@@ -196,7 +202,7 @@ def path(p: pd.DataFrame, cases: int, height: int = 300) -> go.Figure:
     f.add_scatter(x=p.index, y=p["all"] / 100, mode="lines+markers", line={"color": BLUE, "width": 2}, marker={"size": 8, "line": {"color": "#fff", "width": 2}}, hovertemplate="day %{x}: %{y:.1f}%<extra></extra>")  # fmt: skip
     for k in (0, 1, 3, 5):
         f.add_annotation(x=k, y=p.loc[k, "all"] / 100, text=f"{p.loc[k, 'all'] / 100:.1f}%", showarrow=False, yshift=14, xshift=14, font={"color": INK})  # fmt: skip
-    f.add_vline(x=0, line_color=MUTED, line_width=1, line_dash="dash", annotation_text="evening of the call", annotation_position="top left", annotation_font_color=MUTED)  # fmt: skip
+    f.add_vline(x=0, line_color=MUTED, line_width=1, line_dash="dash", annotation_text="evening of the call", annotation_position="bottom left", annotation_font_color=MUTED)  # fmt: skip
     _zero(f)
     f = _look(f, height, "Dearer than usual, %", f"Trading days before and after the call ({cases} calls)")
     f.update_xaxes(dtick=1)
@@ -232,6 +238,17 @@ def chances(row, watch: dict, high: dict, height: int = 200) -> go.Figure:
     f = _look(f, height, barmode="overlay")
     f.update_xaxes(range=[0, 100 * top], ticksuffix="%")
     f.update_yaxes(autorange="reversed", showgrid=False, tickfont={"color": INK, "size": 14})
+    return f
+
+
+def chance_history(h: pd.DataFrame, watch: float, high: float, height: int = 240) -> go.Figure:
+    """Chance of a lasting breakdown within 5 days, evening by evening, with the limits of WATCH and HIGH."""
+    f = go.Figure()
+    f.add_scatter(x=h["date"], y=100 * h["p_5"], line={"color": BLUE, "width": 2}, customdata=h["level_5"], hovertemplate="%{x|%d %b %Y}: %{y:.0f}%, %{customdata}<extra></extra>")  # fmt: skip
+    for v, word in ((watch, "WATCH"), (high, "HIGH")):
+        f.add_hline(y=100 * v, line_color=MUTED, line_width=1.5, line_dash="dash", annotation_text=word, annotation_position="top left", annotation_font_color=MUTED)  # fmt: skip
+    f = _look(f, height, "Chance within 5 days, %")
+    f.update_yaxes(range=[0, max(1.4 * 100 * high, 1.1 * 100 * h["p_5"].max())])
     return f
 
 

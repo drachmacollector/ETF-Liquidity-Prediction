@@ -13,7 +13,9 @@ from esw.brief.desk import FIRST
 from esw.value import market_alarm as ma
 from esw.value import overpaid as op
 from esw.value import premium_call as pc
+from esw.value.metals import event_id
 
+THREE_YEARS = 750  # trading days
 BREAKDOWN_KNOWN = 9  # 5 days ahead plus the 4 days it takes to see that a breakdown lasts
 
 
@@ -40,7 +42,8 @@ def calls(d: dict, day: pd.Timestamp, days: pd.DatetimeIndex, end: pd.Timestamp,
         m = y[y["mirae"]]
         out[name] = {
             "calls": len(y), "right": int((y["fell"] > 0).sum()), "before": y["dev_bps"].mean(), "after": (y["dev_bps"] - y["fell"]).mean(),
-            "mirae": len(m), "mirae_right": int((m["fell"] > 0).sum()),
+            "mirae": len(m), "mirae_right": int((m["fell"] > 0).sum()), "evenings": y["date"].nunique(),
+            "events": event_id(y["date"], y["metal"], days).nunique() if len(y) else 0,
         }  # fmt: skip
     return out
 
@@ -82,12 +85,18 @@ def other(d: dict, day: pd.Timestamp, days: pd.DatetimeIndex, end: pd.Timestamp,
     return out
 
 
-def breakdown(
-    d: dict, day: pd.Timestamp, days: pd.DatetimeIndex, level: str, thr: tuple[float, float]
-) -> dict:
-    """How often a lasting breakdown followed within 5 days after evenings of this level, all Indian ETFs since 2014."""
+GROUP = {"gold": "IN_GOLD", "silver": "IN_SILVER"}
+
+
+def breakdown(d: dict, day: pd.Timestamp, days: pd.DatetimeIndex, level: str, thr: tuple[float, float], metal: str) -> dict:  # fmt: skip
+    """How often a lasting breakdown followed within 5 days after evenings of this level, funds of this metal since 2014. Gold and
+    silver are never added up: at HIGH the card is about right for silver and far too high for gold (review of P21)."""
     x = d["exam_risk"]
+    x = x[x["group"].eq(GROUP[metal])]
     lev = np.where(x["p"] >= thr[1], "HIGH", np.where(x["p"] >= thr[0], "WATCH", "NORMAL"))
     ok = days.searchsorted(x["date"]) + BREAKDOWN_KNOWN < days.searchsorted(day)
     y, all_ = x.loc[ok & (lev == level), "y"], x.loc[ok, "y"]
-    return {"n": len(y), "hits": int(y.sum()), "all_n": len(all_), "all_hits": int(all_.sum())}
+    late = x.loc[
+        ok & (lev == level) & (days.searchsorted(x["date"]) >= days.searchsorted(day) - THREE_YEARS), "y"
+    ]
+    return {"n": len(y), "hits": int(y.sum()), "all_n": len(all_), "all_hits": int(all_.sum()), "late_n": len(late), "late_hits": int(late.sum())}  # fmt: skip

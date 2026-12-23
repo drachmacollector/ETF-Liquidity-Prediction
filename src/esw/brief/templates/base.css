@@ -13,6 +13,7 @@ p { margin: 0 0 .7mm; }
 .own { display: grid; grid-template-columns: 1fr 44mm; gap: 2mm; align-items: start; }
 .busy { zoom: .95; max-width: 198mm; }
 .full { zoom: .9; max-width: 209mm; }
+.crowded { zoom: .84; max-width: 224mm; }
 .own-name { font-weight: 700; color: #191919; }
 .big { font-size: 13pt; line-height: 1.15; font-weight: 700; margin: .3mm 0 .8mm; }
 .note { color: #666; font-size: 7.4pt; line-height: 1.26; }
@@ -32,4 +33,4 @@ svg text.own { font: 600 10px "Segoe UI", sans-serif; fill: #191919; }
 .card .why li { margin: .3mm 0; }
 .pts { display: inline-block; min-width: 9mm; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 @media screen { body { padding: 8mm 6mm; } }
-@media screen and (max-width: 640px) { .two, .own { grid-template-columns: 1fr; } .busy, .full { zoom: 1; } body { font-size: 10.5pt; } table { font-size: 9.5pt; } .wide { overflow-x: auto; } }
+@media screen and (max-width: 640px) { .two, .own { grid-template-columns: 1fr; } .busy, .full, .crowded { zoom: 1; } body { font-size: 10.5pt; } table { font-size: 9.5pt; } .wide { overflow-x: auto; } }

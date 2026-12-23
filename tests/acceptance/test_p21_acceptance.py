@@ -75,7 +75,7 @@ def test_ac_21_5_texts_keep_the_wording_rules(d, day, tmp_path):
     for k in ("brief", "text", "sheet"):
         t = files[k].read_text(encoding="utf-8")
         assert not scan(t) and has_disclaimer(t), k
-        assert "nan" not in re.sub(r"<[^>]+>", " ", t).lower().split() and "-0.0%" not in t
+        assert not re.search(r"\bnan\b", re.sub(r"<[^>]+>", " ", t).lower()) and "-0.0%" not in t
     s = pd.read_csv(files["signals"])
     assert len(s) and s["disclaimer"].notna().all() and s["horizon"].notna().all() and s["risk"].notna().all()
     main = s[s["signal"].ne("breakdown_level")]
@@ -102,6 +102,78 @@ def test_ac_21_3_and_5_every_page_opens_with_its_disclaimer(monkeypatch):
             assert not a.exception, (page, day, a.exception[0].value)
             text = " ".join(m.value for m in a.markdown)
             assert has_disclaimer(text) and not scan(text), (page, day)
+
+
+def _app(page: str, day: str | None = None):
+    from streamlit.testing.v1 import AppTest
+
+    a = AppTest.from_string(f"import sys; sys.path.insert(0, 'app')\nimport ui\nfrom views import {page}\nui.side_bar()\n{page}.page()\n", default_timeout=60)  # fmt: skip
+    if day:
+        a.query_params["day"] = day
+    return a.run()
+
+
+def _big(a) -> str:
+    return next(m.value for m in a.markdown if 'class="big"' in m.value)
+
+
+def test_ac_21_3_every_choice_of_a_fund_counts(monkeypatch):
+    """Second review: every second choice on the risk screen was ignored."""
+    monkeypatch.chdir(ST.root)
+    a = _app("risk", "2025-10-14")
+    for fund in ("GOLDETF", "SILVERBEES", "TATSILV", "GOLDBEES", "SILVERAG"):
+        a.selectbox(key="risk_fund").select(fund).run()
+        assert not a.exception and f">{fund}: " in _big(a), fund
+    assert not {"MAFANG", "MAHKTECH", "MASPTOP50"} & set(a.selectbox(key="risk_fund").options)
+
+
+def test_ac_21_6_every_button_of_the_price_chain_works(monkeypatch):
+    monkeypatch.chdir(ST.root)
+    a = _app("chain", "2025-10-08")
+    assert a.session_state["chain_to"] == pd.Timestamp("2025-10-08").date()  # follows the chosen evening
+    for label in [b.label for b in a.main.button]:
+        next(b for b in a.main.button if b.label == label).click().run()
+        assert not a.exception and not a.warning and "in the world" in _big(a), label
+        if label.startswith("Silver"):
+            assert "SILVERAG" in _big(a)
+
+
+def test_ac_21_3_the_evening_buttons_change_the_page(monkeypatch):
+    monkeypatch.chdir(ST.root)
+    a = _app("mirae")
+    for label in [b.label for b in a.sidebar.button if not b.label.startswith("Last evening")]:
+        next(b for b in a.sidebar.button if b.label == label).click().run()
+        assert not a.exception and any("A past evening" in m.value for m in a.markdown), label
+
+
+def test_ac_21_2_missing_navs_and_an_empty_evening_are_no_problem(d, tmp_path):
+    """First review: a missing NAV was printed as "Rs nan"; an evening without any signal broke the table for desks."""
+    f = d["funds"].copy()
+    last = pd.Timestamp(d["meta"]["last_evening"])
+    hole = f["date"].eq(last) & f["fund"].isin(["GOLDETF", "GOLDBEES", "SILVERBEES"])
+    f.loc[hole, ["nav", "prem_bps", "dev_bps", "gap_bps", "dev_avg", "z"]] = np.nan
+    f.loc[hole, ["valid", "unusual"]] = False
+    x = d | {"funds": f, "gold": d["gold"][d["gold"]["date"] < last], "calls": d["calls"][d["calls"]["date"] < last], "other": d["other"][d["other"]["date"] < last]}  # fmt: skip
+    for tab, day in ((x, None), (d, "2024-01-20")):
+        files = render.write(tab, day, None, ST, tmp_path)
+        for k in ("brief", "text", "sheet"):
+            t = re.sub(r"<[^>]+>", " ", files[k].read_text(encoding="utf-8")).lower()
+            assert not re.search(r"\bnan\b", t), (k, day)
+        t = files["text"].read_text(encoding="utf-8")
+        assert (
+            "have no NAV for this evening" in t
+            and "A quiet evening" not in t
+            and "No NAV for this evening" in t
+        )
+        assert list(pd.read_csv(files["signals"]).columns) == render.SIGNAL_COLUMNS
+
+
+def test_ac_21_2_points_of_the_price_chain_add_up_as_printed(d):
+    for day in EVENINGS:
+        for c in ev.evening(d, day, None, ST)["chain"]:
+            v, total = ev.rounded(c)
+            assert round(sum(v.values()), 1) == total == round(c["etf"], 1)
+            assert max(abs(v[k] - c["points"][k]) for k in v) < 0.1 + 1e-9
 
 
 def test_ac_21_4_scorecard_counts_only_lines_in_time(d):

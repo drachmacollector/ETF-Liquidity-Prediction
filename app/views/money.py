@@ -26,24 +26,30 @@ def _calculator(d: dict, e: dict) -> None:
         return
     r = x.iloc[-1]
     same = f[f["date"].eq(r["date"]) & f["metal"].eq(r["metal"]) & f["avg"].notna() & f["prem_bps"].notna() & f["usual_crore"].ge(op.LIQUID_CRORE)]  # fmt: skip
-    over = amount * (r["avg"] / r["nav"] - 1)
-    say = "more" if over > 0 else "less"
-    ui.write(f'<p class="big">Rs {abs(over):,.0f} {say} than the NAV of the units</p>')
+    worth = amount * r["nav"] / r["avg"]  # metal in the units bought
+    over = amount - worth
+    ui.write(
+        f'<p class="big">Rs {abs(over):,.0f} {"more" if over > 0 else "less"} than the metal in it was worth</p>'
+    )
+    ui.write(f"For Rs {amount:,.0f} the buyer got units with a NAV of Rs {worth:,.0f}.")
     ui.write(f"{ev.date(r['date'])}: {fund} traded at Rs {r['avg']:.2f} on average, its NAV was Rs {r['nav']:.2f} ({100 * (r['avg'] / r['nav'] - 1):+.1f}%). Its usual premium: {r['b_bps'] / 100:+.1f}%.")  # fmt: skip
     if len(same) > 1:
         p = (same["avg"] / same["nav"] - 1).to_numpy()
         k = same.iloc[int(np.argmin(p))]
-        gain = amount * ((r["avg"] / r["nav"]) - (k["avg"] / k["nav"]))
+        gain = amount - worth * k["avg"] / k["nav"]  # the same metal bought through the other fund
         if k["fund"] != fund and gain > 0:
-            ui.write(f"The lowest price against NAV that day: <b>{k['fund']}</b> at {100 * (k['avg'] / k['nav'] - 1):+.1f}%, Rs {gain:,.0f} less for the same metal, before trading costs.")  # fmt: skip
+            ui.write(f"The lowest price against NAV that day: <b>{k['fund']}</b> at {100 * (k['avg'] / k['nav'] - 1):+.1f}%, the same metal would have cost Rs {gain:,.0f} less there, before trading costs.")  # fmt: skip
     if bool(r["nav_old"]):
         st.write("Careful: the NAV of that day was not renewed, so the difference says little.")
-    ui.quiet("Average traded price of the day. A look back, not advice.")
+    ui.quiet(
+        "Average traded price of the day. Prices of funds that split later are shown in today's units. The pages of an evening use the closing price instead. A look back, not advice."
+    )
 
 
 def page() -> None:
     d, e, f, t = ui.data(), ui.current(), ui.facts(), ui.data()["value"]
-    ui.title("What premiums cost", "Most of the money is lost in a few storms. A buyer of gold can save a part of it by taking another fund.")  # fmt: skip
+    ui.title("What premiums cost", "Most of the money is lost in a few storms. A buyer of gold can save a part of it by taking another fund*.")  # fmt: skip
+    ui.fixed_period()
     a, b, c = st.columns(3, gap="large")
     with a:
         ui.stat(f"Rs {round(f['overpaid'], -2):,.0f} crore", f"paid too much by buyers of gold and silver ETFs, January 2024 to 16 November 2026, on Rs {f['traded'] / 1e5:.1f} lakh crore traded")  # fmt: skip
@@ -86,7 +92,7 @@ def page() -> None:
         ["Who", "Action", "Rs on Rs 1 lakh, 2024 to 2026", "Episodes better", "2010 to 2023"], right=(2, 3, 4),
     )  # fmt: skip
     z = t["other_fund"].set_index(["metal", "years", "who"]).loc[("silver", "2024 to 2026", "buyer")]
-    ui.quiet(f"After 20 trading days, trading costs deducted, order of Rs 1 lakh. In silver the same rule was better in only {int(z['better'])} of {int(z['events'])} episodes, so it is not recommended there. Waiting for the premium to go did not pay either: after a call the ETF price itself was lower in only {100 * f['price']['ETF price lower after 5 days']:.0f}% of cases, because the metal rose.")  # fmt: skip
+    ui.quiet(f"After 20 trading days, trading costs deducted, order of Rs 1 lakh. In silver the same rule was better in only {int(z['better'])} of {int(z['events'])} episodes, so there it is information only. Waiting for the premium to go did not pay either: after a call the ETF price itself was lower in only {100 * f['price']['ETF price lower after 5 days']:.0f}% of cases, because the metal rose.")  # fmt: skip
 
     st.header("Mirae against its rivals, both ways")
     w = t["money_mirae_against"]
