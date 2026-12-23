@@ -67,3 +67,25 @@ def test_result_and_summary(repo):
             "2026-12-24,IN,premium_call,a,SILVERAG,dear,x", "2026-12-24,IN,premium_call,b,TATSILV,dear,Withdrawn: x", "2026-12-23,IN,premium_call,c,OLD,dear,x"]  # fmt: skip
     (repo / dl.LOG).write_text(HEAD + "\n".join(rows) + "\n", encoding="utf-8")
     assert dl.summary(*dl.last_day(repo)) == "2026-12-24: gold calm, silver PRESSURE. Dear funds: SILVERAG."
+
+
+@pytest.mark.parametrize("late,word", [("False", "ON TIME"), ("True", "LATE")])
+def test_status_for_the_phone(repo, late, word):
+    head = "asof_date,market,monitor,id,name,direction,text,logged_at_utc,backfilled\n"
+    rows = [
+        f"2026-12-24,IN,market_alarm,{m},M,calm,x,2026-12-24T18:03:00Z,{late}" for m in ("gold", "silver")
+    ]
+    (repo / dl.LOG).write_text(head + "\n".join([*rows, "2026-12-23,US,run_summary,US:ALL,A,,x,,False"]) + "\n", encoding="utf-8")  # fmt: skip
+    text = dl.write_latest(repo).read_text(encoding="utf-8")
+    assert "last Indian day 2026-12-24" in text and "Written 2026-12-24 23:33 India time" in text
+    assert (
+        word in text
+        and "gold calm, silver calm" in text
+        and "Last US day: 2026-12-23" in text
+        and dl.DISCLAIMER in text
+    )
+
+
+def test_status_says_when_the_signals_are_missing(repo):
+    (repo / dl.LOG).write_text(HEAD + "2026-12-24,IN,run_summary,IN:ALL,A,,x\n2026-12-23,US,run_summary,US:ALL,A,,x\n", encoding="utf-8")  # fmt: skip
+    assert "MISSING" in dl.write_latest(repo).read_text(encoding="utf-8")

@@ -6,7 +6,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Read next:** [`value_one_page.md`](../reports/value/value_one_page.md), then [`FINDINGS.md`](FINDINGS.md) F67 to F73.
 **THE GOAL (D-070):** G1 to G4 done, G5 (metal or future) runs in the live log, G6 (reasons, cards, past cases) exists from P18. Open: G7, dashboard, brief and deck.
 **Current phase:** P21, not started: dashboard and daily brief with G1 to G6, Mirae's own funds on top.
-**Forward log runs by itself (D-074):** Windows task "ESW forward log", 23:30 and 07:15, commits and pushes; guide [`DAILY_LOG.md`](../docs/operations/DAILY_LOG.md), protocol `logs/daily_log.txt`. The first live evening of the new signals is the data of 23 December 2026.
+**Forward log runs by itself (D-074):** Windows task "ESW forward log", 23:30 and 07:15, commits and pushes; guide [`DAILY_LOG.md`](../docs/operations/DAILY_LOG.md), protocol `logs/daily_log.txt`; check from the phone: [`PHONE_CHECK.md`](../docs/operations/PHONE_CHECK.md). The first live evening of the new signals is the data of 23 December 2026.
 **Waiting on user:** nothing now. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).

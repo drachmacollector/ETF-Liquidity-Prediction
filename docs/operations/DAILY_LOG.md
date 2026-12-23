@@ -7,6 +7,8 @@ The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop.
 | 23:30, Monday to Friday | About 91% of the Indian gold and silver NAVs are out |
 | 07:15, Monday to Saturday | US funds, and Indian NAVs that came later (the last day is checked again before 08:00) |
 
+To check it from the phone, with prompts for Claude Duet and the Android app: [PHONE_CHECK.md](PHONE_CHECK.md). The short status for that is `outputs/forward_log/latest.md`.
+
 A line counts as evidence only if it was written before 08:00 on the next trading day (`backfilled` = False). One of the two runs is enough.
 
 **The laptop must be on or asleep on mains power, with you signed in** (a locked screen is fine). On battery Windows does not wake it. A missed run starts by itself when the laptop is on again; after 08:00 its lines are marked as backfilled.

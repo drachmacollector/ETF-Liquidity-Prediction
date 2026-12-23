@@ -561,4 +561,5 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Date: 2026-12-23 · Phase: after P20 · **Decided by: user** ("set up an automated timer or smth that runs this daily"); details by the agent.
 - Windows task "ESW forward log" on the user's laptop: 23:30 Monday to Friday, 07:15 Monday to Saturday, missed runs are made up for. Runs `scripts/daily_log.py`: download, log, commit only the log and its run records, push to `main` (never by force), Windows notification. Guide: `docs/operations/DAILY_LOG.md`.
 - Why twice: 91% of the Indian metal NAVs are out by 23:30, 95% by 08:00; US funds only in the morning. The morning run checks the last Indian day again.
+- Phone: Claude Duet checks at 07:30 whether the log arrived, Remote Control can start the run from the Android app (`docs/operations/PHONE_CHECK.md`, user's wish).
 - Rejected: a cloud job (the data store and its history exist only on this laptop), changing the laptop's power settings (it is not woken on battery).

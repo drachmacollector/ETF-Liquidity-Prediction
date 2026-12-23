@@ -224,3 +224,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Two old guard tests found scratch tables in the wrong folder (I-021).
 - Tests: 555 unit, 223 acceptance, 14 integration. **P20 VERIFIED.** Next: P21 in a new chat.
 - After P20: the user asked for an automatic daily run. Task, script, guide and tests added (D-074); new option `esw monitors --refresh`.
+- Phone check on the user's wish: `docs/operations/PHONE_CHECK.md` with prompts for Claude Duet (morning check) and Remote Control (start the run); the daily run also writes `outputs/forward_log/latest.md`. Neither can replace the run on the laptop, because the data exist only there.

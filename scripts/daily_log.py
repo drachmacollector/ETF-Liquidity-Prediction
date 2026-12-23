@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOG = Path("outputs") / "forward_log" / "monitors.csv"
 SAVED = ("outputs/forward_log", "data/manifests/ingest_log.jsonl", "runs/registry.csv")
+DISCLAIMER = "Model estimate for internal research. Not investment advice."
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 QUIET_GIT = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}  # never wait for a password window
 TOAST = """
@@ -95,6 +96,25 @@ def summary(day: str, rows: list[dict]) -> str:
     return " ".join(parts)
 
 
+def write_latest(root: Path = ROOT) -> Path:
+    """`outputs/forward_log/latest.md`: the last day in five lines, for a look from the phone (docs/operations/PHONE_CHECK.md)."""
+    day, rows = last_day(root)
+    alarm = [r for r in rows if r["monitor"] == "market_alarm"]
+    lines = [f"# Forward log: last Indian day {day}", ""]
+    if alarm:
+        when = dt.datetime.strptime(max(r["logged_at_utc"] for r in alarm), "%Y-%m-%dT%H:%M:%SZ")
+        when += dt.timedelta(hours=5, minutes=30)
+        late = any(r["backfilled"] == "True" for r in alarm)
+        said = "LATE: after 08:00 of the next trading day, no evidence" if late else "ON TIME: before 08:00 of the next trading day"  # fmt: skip
+        lines += [f"- Written {when:%Y-%m-%d %H:%M} India time. {said}."]
+    else:
+        lines += ["- The three signals of this day are MISSING."]
+    lines += [f"- {summary(day, rows)}", f"- Last US day: {last_day(root, 'US')[0]}", "", DISCLAIMER, ""]
+    p = root / LOG.parent / "latest.md"
+    p.write_text("\n".join(lines), encoding="utf-8")
+    return p
+
+
 def save(day: str, root: Path = ROOT) -> str:
     """Commit the log and its run records, nothing else, and push. Returns a problem, or an empty string."""
     git = lambda *a: call(["git", *a], root, 180, QUIET_GIT)  # noqa: E731
@@ -139,6 +159,8 @@ def main() -> int:
         problems = [f"source failed: {k}" for k in res.get("failed", {})]
         if str(res.get("value_signals", "")).startswith("NOT LOGGED"):
             problems.append("the three signals were not logged, next run tries again")
+        if lines:
+            write_latest()
         if lines and (p := save(day)):
             problems.append(p)
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
