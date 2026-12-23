@@ -1,0 +1,7 @@
+{
+  "days": "{'US': 0, 'IN': 0}",
+  "failed_sources": "{'ibja_days': 'FileNotFoundError: pdftotext (poppler or xpdf) is needed to read the IBJA 30-day PDFs'}",
+  "incomplete_days": "{'US': [], 'IN': []}",
+  "lines_written": "0",
+  "value_signals": "nothing to log"
+}
