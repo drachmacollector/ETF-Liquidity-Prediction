@@ -1,0 +1,8 @@
+{
+  "days": "{'US': 0, 'IN': 1}",
+  "failed_sources": "{}",
+  "incomplete_days": "{'US': [], 'IN': []}",
+  "lines_written": "5",
+  "missing": "['metal_or_future 2026-12-23']",
+  "value_signals": "ok"
+}
