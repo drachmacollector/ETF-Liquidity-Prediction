@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 from esw.afternoon.rule import FROZEN, Rule, day_gaps, metal_in_unit, pick
@@ -118,3 +119,35 @@ def summary(o: pd.DataFrame, col: str, seed: int, reps: int = 10000) -> dict:
     lo, hi = ci(mean_boot(e[["v"]].to_numpy(), e["d"].dt.to_period("M").astype(str), reps, seed)[:, 0])
     return {"purchases": len(y), "episodes": len(e), "better": int((e["v"] > 0).sum()), "rupees": e["v"].mean(), "low": lo, "high": hi, "middle": e["v"].median(),
             "worst episode": e["v"].min(), "worst purchase": y["v"].min(), "purchases better": int((y["v"] > 0).sum())}  # fmt: skip
+
+
+def first_look(
+    m: Market, price: pd.DataFrame, buy: pd.DataFrame, start: str, end: str, lim: float = 150.0
+) -> pd.DataFrame:
+    """The rule of the first look (F88), as in notebooks/p23_exploration/same_afternoon.py: price against the fund's own NAV of the
+    day before, other fund = lowest one, cases left out where the NAVs drift apart by more than 3% later."""
+    prem = 1e4 * (m.close / m.nav - 1)
+    usual = prem.rolling(20, min_periods=10).median().shift(1)
+    before, days, rows = m.nav.shift(1), m.close.index, []
+    price, buy = (sane(x.reindex(index=days, columns=m.close.columns), m.close) for x in (price, buy))
+    for i, d in enumerate(days):
+        if not start <= str(d.date()) <= end or i + 21 >= len(days):
+            continue
+        r = 1e4 * np.log(price.iloc[i] / before.iloc[i])
+        r = r.where(m.busy.iloc[i] & buy.iloc[i].notna())
+        if r.notna().sum() < 4:
+            continue
+        dev = (r - r.median()) - (usual.iloc[i] - usual.iloc[i].median())
+        a, c = r.idxmin(), m.cost.iloc[i]
+        for f in dev.index[dev >= lim]:
+            if f == a or r[f] - r[a] < 150:
+                continue
+            n = m.nav
+            drift = 1e4 * (n.iloc[i + 20][a] / n.iloc[i - 1][a] - n.iloc[i + 20][f] / n.iloc[i - 1][f])
+            if abs(drift) > 300:
+                continue
+            b, s0, s1, nx = buy.iloc[i], m.later.iloc[i + 20], m.later.iloc[i + 21], m.close.iloc[i + 1]
+            now, late = 1e4 * (s0[a] / b[a] - s0[f] / b[f]), 1e4 * (s1[a] / nx[a] - s1[f] / nx[f])
+            rows.append({"date": d, "metal": m.metal, "fund": f, "other": a, "dear": dev[f], "less_dear": r[f] - r[a], "gross_20": now,
+                         "now_20": now - 2 * (c[a] - c[f]), "next_20": late - 2 * (c[a] - c[f]), "holder_20": now - 2 * c[a]})  # fmt: skip
+    return pd.DataFrame(rows).dropna(subset=["now_20", "next_20"]) if rows else pd.DataFrame()
