@@ -300,4 +300,5 @@ The 200 bps limit and the 20 days were chosen on these same years, so B-BIG is n
 
 ## Sign-off (MI-11)
 
-- User: ⟨name⟩, ⟨date⟩: "I have read this pre-registration (hash ⟨first 12 characters⟩) and authorise opening the US and India lockboxes."
+- The user, 2026-12-23, in the project chat: "MI-11: I have read the pre-registration (hash 135bb4c8a7b3) and authorise opening the held-out years: US, and India part 1 (January 2024 to June 2025)."
+- India from 2025-07-01 on is not covered and stays closed until a separate written go-ahead (A3, D-061).

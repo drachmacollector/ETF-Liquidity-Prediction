@@ -97,6 +97,13 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - 5 of 10 incidents, against 4 of 10 by always naming the same cause (F41, D-058). Not tuned afterwards, because ten incidents would only teach the rule those ten.
 - To do in P21: word it as a hint ("likely cause"), never as a finding.
 
+### I-017 — The code cannot yet open India only to June 2025 [OPEN, first job of P19]
+- Found: 2026-12-23 while recording MI-11 · Phase: P19 · Severity: **high**
+- `frozen=True` opens every Indian row up to `DATA_CUTOFF` (16 Nov 2026), in `esw.evaluation.dataset`, `esw.evaluation.tasks`, `esw.models.inputs`, `esw.trading.carry` and `gold_switch`; `esw.trading.dear_etf` has no such switch yet. One careless call would open part 2 for good.
+- Constraint: `models/inputs.py`, `gold_switch.py` and `dear_etf.py` are frozen (B6) and must not change.
+- Proposed fix: a capped copy of the curated and derived tables without any Indian row after 2025-06-30 (all date columns, also outcomes, publication dates and futures), and settings that point to it. P19 reads only this copy. Outcomes that reach past 30 June 2025 (up to 21 trading days for trades, 9 for breakdowns) are missing there and are left out of the interim result. Tests: no later Indian row in any table; the full store refuses `frozen=True` for India.
+- Until this is fixed and tested: no call with `frozen=True`.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.

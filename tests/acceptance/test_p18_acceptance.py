@@ -112,8 +112,8 @@ def test_ac_18_5_appendix_drafted_or_frozen_with_its_hash():
     text = pre.read_text(encoding="utf-8")
     frozen = re.search(r"### D-P18-PREREG-EXPL[\s\S]*?SHA-256[^0-9a-f]*([0-9a-f]{64})", dec)
     if frozen:
-        if "MI-11: signed" not in dec:
-            assert frozen.group(1) == sha256(pre)
+        signed = re.search(r"MI-11: signed[\s\S]*?SHA-256 after sign-off: ([0-9a-f]{64})", dec)
+        assert (signed or frozen).group(1) == sha256(pre), "the pre-registration changed after the freeze"
         assert appendix(ST) in text, "explanation code or rules changed after the freeze"
         assert "⟨P18⟩" not in text
         return

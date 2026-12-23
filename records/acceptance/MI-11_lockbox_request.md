@@ -52,10 +52,10 @@ The US years are opened once. No money rule depends on them.
 
 ## 6. How to sign
 
-If you agree, reply with this line:
+**Signed by the user on 23 Dec 2026** (D-063) with this line:
 
 ```
 MI-11: I have read the pre-registration (hash 135bb4c8a7b3) and authorise opening the held-out years: US, and India part 1 (January 2024 to June 2025).
 ```
 
-There is no hurry. Part of the work that follows (daily brief and dashboard, P21) can start without the sign-off.
+India from July 2025 on needs a separate go-ahead.

@@ -472,3 +472,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 
 ### D-062 — Records are part of the work (user rule)
 - Date: 2026-12-23 · **Decided by: user**: status, decisions, issues and findings must be updated after every chat and phase, by every agent, "as that is the best way to transfer context". Written into `CLAUDE.md`, section "Recording work".
+
+### D-063 — MI-11: signed by the user
+- Date: 2026-12-23 · Phase: P18 to P19 · **Decided by: user**, word for word: "MI-11: I have read the pre-registration (hash 135bb4c8a7b3) and authorise opening the held-out years: US, and India part 1 (January 2024 to June 2025)."
+- Covers the US from 2020-01-01 to 2026-11-16 and India from 2024-01-01 to 2025-06-30. **India from 2025-07-01 on stays closed** until a separate written go-ahead.
+- The quoted hash is that of D-P18-PREREG-EXPL and matched the file. Writing the sign-off into the file is the last edit; nothing else changed.
+- SHA-256 after sign-off: ee10d1e19284d7cba5742b411c294539d20b5488bb3b870a9fd5441db60fd64d
+- From now on nothing in the pre-registration can change. No held-out year had been opened when this was recorded.
+- Reversible: no

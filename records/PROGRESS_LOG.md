@@ -182,4 +182,5 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Evidence: run `20261223-063714_explain_dev`. Not to be used: `20261223-061538_explain_dev`, `20261223-062059_explain_dev` (before the fixes).
 - The user approved the freeze and left the choice of one or two steps to the agent: two (D-061). Appendix frozen, hash in D-P18-PREREG-EXPL. **P18 VERIFIED.** The user made record keeping a fixed rule (D-062, `CLAUDE.md`).
 - Tests: 489 unit, 205 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed).
-- Next: MI-11 from the user, then P19; without it P21 on development data.
+- **MI-11 signed by the user** for the US and India part 1 (D-063). While recording it: the code can only open all Indian years at once (I-017); nothing was opened.
+- Next: P19 in a new chat, starting with I-017.
