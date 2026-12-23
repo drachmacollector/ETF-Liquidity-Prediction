@@ -1,0 +1,117 @@
+# P18: every sentence the explanations may use. Filled with numbers by `esw.explain`; nothing else is written freely.
+# Placeholders: v = value of the signal, a = its size without sign, more in `reasons.fill`.
+# Rules: no advice in reasons; "candidate" next to buy, sell, hedge or switch; no banned words (Spec 4.21).
+
+signals:
+  x_age:
+    zero: "The gap is new: yesterday less than half of it was there."
+    text: "At least half of the gap has been there for {v:.0f} {days} already."
+  x_ar20: "Over the last 20 days, {share:.0%} of a gap was usually still there the next day{level}."
+  x_ar60: "Over the last 60 days, {share:.0%} of a gap was usually still there the next day{level}."
+  x_peer_ar60: "Among funds of its kind, {share:.0%} of a gap is usually still there the next day{level}."
+  x_cross20: "The price crossed its usual level on {n20:.0f} of the last 20 days{level}."
+  x_jump_share:
+    all: "The whole gap appeared today."
+    none: "None of the gap is new today."
+    text: "{share:.0%} of the gap appeared today."
+  x_touch1: "A one-day move large enough to halve this gap came on {share:.0%} of the last 60 days{level}."
+  x_touch5: "A move large enough to halve this gap within 5 days came after {share:.0%} of the last 60 days{level}."
+  x_peer_wide: "{share:.0%} of the other funds of its kind have an unusual gap on the same side{level}."
+  x_mkt_absdev20: "Funds of its kind have been about {money} away from their usual level over the last 20 days{level}."
+  x_noise_ratio: "Half of the gap equals {v:.1f} usual daily moves of the premium{level}."
+  x_recent_close: "{share:.0%} of the recent gaps among funds of its kind closed within 5 days{level}."
+  x_abs_dev: "The gap is {money}."
+  x_dear: {one: "The price is above its usual level.", zero: "The price is below its usual level."}
+  x_silver: {one: "This is silver.", zero: "This is gold."}
+  x_dist: "Today's gap is {share:.0%} of the size that counts as a breakdown."
+  x_dist_max5: "The largest gap of the last 5 days was {share:.0%} of the size that counts as a breakdown."
+  x_dist_max60: "The largest gap of the last 60 days was {share:.0%} of the size that counts as a breakdown."
+  x_big_step20: "The largest one-day jump of the premium in 20 days was {share:.0%} of the size that counts as a breakdown."
+  f1_abs_z: "The gap is {a:.1f} times its usual swing."
+  f1_n_absz_gt2_5: "The gap was unusual on {v:.0f} of the last 5 days."
+  s_z_mean5: "The average gap of the last 5 days is {a:.1f} times its usual swing."
+  s_z_slope5: {up: "The gap has been growing over the last 5 days.", down: "The gap has been shrinking over the last 5 days."}
+  s_lp_z:
+    up: "Metal in India is {a:.1f} usual swings {metal_side} than normal against its import cost, the same side as this gap."
+    down: "Metal in India is {a:.1f} usual swings {metal_side} than normal against its import cost, the other side of this gap."
+  s_ret_px5: {up: "The fund's price {rose} {a:.1%} in 5 days.", down: "The fund's price {rose} {a:.1%} in 5 days."}
+  f4_edge_spread21_z:
+    up: "The fund is dearer to trade than usual (estimated cost {a:.1f} usual swings above normal)."
+    down: "The fund is no dearer to trade than usual."
+  f8_us_credit_chg20:
+    up: "Lending to US companies got dearer by {a:.2f} percentage points in 20 days."
+    down: "Lending to US companies did not get dearer in 20 days."
+  f12_gvz_z:
+    up: "The market expects larger gold price swings than usual ({a:.1f} usual swings above normal)."
+    down: "The market expects smaller gold price swings than usual."
+  f8_global_vix_z:
+    up: "World stock markets are more nervous than usual ({a:.1f} usual swings above normal)."
+    down: "World stock markets are calmer than usual."
+level: {high: ", which is high", low: ", which is low"}
+missing: "No figure today for: {name}."
+
+effect:
+  rev: {plus: "speaks for closing", minus: "speaks against closing", none: "hardly matters"}
+  y: {plus: "raises the risk", minus: "lowers the risk", none: "hardly matters"}
+
+tags:
+  CRE: "New units are blocked"
+  STL: "The NAV is out of date"
+  UND: "The metal or market behind the fund is under strain"
+  LIQ: "The fund is hard to trade"
+  DEM: "A rush of buying or selling"
+  MKT: "The whole market is under stress"
+  BAS: "Futures are out of line with the metal"
+  NONE: "No single cause stands out"
+
+headline:
+  rev: "{fund}: the price is {gap} {side} its usual level. Chance that half of this gap closes: {p1} within 1 day, {p3} within 3 days, {p5} within 5 days."
+  y: "{fund}: {level} level for a lasting breakdown. Chance that one starts: {p1} within 1 day, {p3} within 3 days, {p5} within 5 days."
+  dear: "{fund} is {gap} dearer than usual. Sell candidate for holders: change to the {metal} future with T-bills and back after 20 trading days."
+  gold:
+    futures: "Gold fund: futures candidate. The MCX gold future {contract} is {gap} cheaper than metal, T-bill interest included."
+    metal: "Gold fund: stay in metal or go back to it. The MCX gold future {contract} is {gap} dearer than metal, T-bill interest included."
+    no change: "Gold fund: keep what you hold. The MCX gold future {contract} is {gap} cheaper than metal, T-bill interest included, too little to pay for a change."
+
+record:
+  rev: "When the forecast was {band}, the gap closed within 5 days in {hits} of {n} earlier cases ({rate:.0%}). In the 3 years before this day: {late}."
+  late: "{hits} of {n}"
+  late_none: "no such case"
+  y: "Of {n} earlier {level} days, {hits} ({rate:.0%}) had a breakdown start within 5 days. In the 3 years before this day: {late}."
+  y_all: "All earlier days together: {base:.1%}."
+  y_simple: "The simple method shown beside it says {p5} within 5 days."
+  few: "Too few earlier cases to give a record ({n})."
+  dear: "{won} of {n} earlier trades of this kind ended ahead after costs; on average {avg}, order of {size}. In the 3 years before this day: {late}."
+  dear_late: "{won} of {n}, on average {avg}"
+  dear_none: "no trade"
+  gold: "In {won} of {n} earlier contracts for which the rule said futures, the money ended ahead of metal; on average Rs {avg:.0f} lakh per Rs 100 crore. In the 3 years before this day: {late}."
+  gold_late: "{won} of {n}, on average Rs {avg:.0f} lakh"
+  gold_none: "no such contract"
+
+risk:
+  rev: "A gap can also close because the NAV moves to the price. Then nobody earns anything."
+  rev_low: "The gap may stay for weeks. Waiting for it to close can cost more than the gap."
+  y: "Most warnings are not followed by a breakdown, and some breakdowns come without one."
+  dear: "The fund can get even dearer and the gap can stay open. The worst earlier trade lost {worst}. If {metal} falls, the future must be paid in cash the same day."
+  gold: "The saving depends on trading costs. From 2021 to 2023 about 0.8% a year was left at a dealer's list price for metal, and about 0.4% if futures were dear to trade as well. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once."
+  gold_metal: "If the future gets cheap soon after, a fund in metal misses that saving."
+
+case:
+  rev: "Closest past day: {fund}, {date}, {gap} {side} its usual level. It {closed} within 5 days. Of the 20 most similar past days, {similar} closed."
+  y: "Closest past incident: {name} ({date})."
+  y_loose: "No past incident is really similar; the nearest is {name} ({date})."
+  dear: "Closest past trade: {fund}, {date}, {gap} dearer than usual. Result after costs: {net}."
+  gold: "Closest past contract change: {date}, future {gap} {side}. {result}"
+  none: "No comparable case before this day."
+
+waterfall:
+  level: "{fund}, {date}: import cost (world price, rupee and duty) is the base. {metal} in India trades {spot} import cost, the fund's NAV stands {nav} {metal_low} in India, and the fund's price is {etf} its NAV. Together: the price is {total} import cost."
+  future: "The nearest MCX future is {future} {metal_low} in India."
+  week: "In 5 trading days the price {moved}: {parts}. The largest part: {largest}."
+  links:
+    world: "world price"
+    rupee: "rupee"
+    duty: "import duty"
+    india: "{metal_low} in India against import cost"
+    nav: "NAV against {metal_low} in India"
+    etf: "the fund's price against its NAV"

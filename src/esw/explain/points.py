@@ -1,8 +1,8 @@
 """P18: what each signal contributed to every forecast of the development years, and the closest past days.
 
 The cards are frozen (Part B). They are refitted year by year exactly as in `esw models dev`; the forecasts must equal the
-stored ones, otherwise the build stops. Trees are shown beside the cards nowhere (none was adopted), but their
-contributions are kept so that both can be compared: exact tree SHAP values from LightGBM, in points like the card.
+stored ones, otherwise the build stops. No trees were adopted, so no output shows
+them; their contributions are kept so that both can be compared: exact tree SHAP values from LightGBM, in points like the card.
 
 Closest past days: distance = sum of the differences in points, signal by signal, under the card of that year. A past day
 counts only if its outcome window had ended and it lies at least `GAP_DAYS` trading days back, so that it is another gap
@@ -18,6 +18,7 @@ import pandas as pd
 
 from esw.config import Settings, get_settings
 from esw.evaluation.dataset import assert_no_lockbox
+from esw.evaluation.splits import market_days
 from esw.models.scorecard import FACTOR
 from esw.models.train import ID, KEEP, _stack, family_folds, make_card, make_trees, read_configs
 
@@ -68,15 +69,18 @@ def past_cases(card, tr: pd.DataFrame, te: pd.DataFrame, horizon: int) -> pd.Dat
     return out
 
 
-def family_points(name: str, stored: Path, settings: Settings | None = None) -> pd.DataFrame:
-    """One row per fund and day with a forecast: values `v_`, points `pts_`, tree points `tree_`, closest past days."""
+def family_points(
+    name: str, stored: Path, settings: Settings | None = None, years: tuple[int, ...] | None = None
+) -> pd.DataFrame:
+    """One row per fund and day with a forecast: values `v_`, points `pts_`, tree points `tree_`, closest past days.
+    `years`: only these test years (every year has its own card, so parts can be built side by side)."""
     settings = settings or get_settings()
     c = read_configs(settings)[name]
     sig, parts = list(c["card"]["signals"]), []
-    from esw.evaluation.splits import market_days
-
     days = market_days(c["market"], settings)
     for year, hs in family_folds(c, settings).items():
+        if years and year not in years:
+            continue
         rows = [tr for _, tr, _ in hs.values()]
         card = make_card(c).fit(_stack(rows, sig))
         trees = make_trees(c, settings).fit(_stack(rows, c["trees"]["signals"])) if "trees" in c else None
@@ -111,11 +115,24 @@ def family_points(name: str, stored: Path, settings: Settings | None = None) -> 
 def check_stored(o: pd.DataFrame, c: dict, stored: Path) -> None:
     """The refitted card must give the stored forecasts of the frozen run."""
     for h in (1, 3, 5):
-        s = pd.read_parquet(stored / "oof" / f"{c['target']}_h{h}_{c['market']}_{c['pool']}.parquet", columns=[*ID, "p_card"])
+        s = pd.read_parquet(
+            stored / "oof" / f"{c['target']}_h{h}_{c['market']}_{c['pool']}.parquet", columns=[*ID, "p_card"]
+        )
+        s = s[s["date"].dt.year.isin(o["date"].dt.year.unique())]
         m = s.merge(o[[*ID, f"p_h{h}"]], on=ID, how="left", validate="1:1")
         worst = (m["p_card"] - m[f"p_h{h}"]).abs().max()
         if m[f"p_h{h}"].isna().any() or not worst < 1e-6:
-            raise ValueError(f"{c['target']} {c['market']} h{h}: forecasts differ from the frozen run ({worst})")
+            raise ValueError(
+                f"{c['target']} {c['market']} h{h}: forecasts differ from the frozen run ({worst})"
+            )
 
 
-__all__ = ["GAP_DAYS", "NEAREST", "check_stored", "family_points", "nearest_days", "past_cases", "tree_points"]
+__all__ = [
+    "GAP_DAYS",
+    "NEAREST",
+    "check_stored",
+    "family_points",
+    "nearest_days",
+    "past_cases",
+    "tree_points",
+]

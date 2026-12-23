@@ -94,11 +94,11 @@ def largest_z(d: pd.DataFrame) -> pd.Series:
     """The simple rule of the archived plan: the cause whose key indicator is highest in units of its usual swing."""
     key = {"CRE": "f2_so_chg20_z", "STL": "f5_absdiv_mean5_z", "UND": "f6_und_rv20_z", "LIQ": "f4_edge_spread21_z",
            "DEM": "f4_volume_z", "MKT": "f8_global_vix_z"}  # fmt: skip
-    x = pd.DataFrame({f: d[k] if k in d else np.nan for f, k in key.items()}, index=d.index)
+    x = pd.DataFrame({f: d.get(k, np.nan) for f, k in key.items()}, index=d.index)
     x["CRE"] = x["CRE"].where(~d["f3_constraint_active"].eq(1), np.inf)
     return x.fillna(-np.inf).idxmax(axis=1).where(x.max(axis=1) > 0, NONE)
 
 
 def pooled(r: pd.DataFrame) -> pd.Series:
-    """One rarity per cause for several funds and days together: the middle one on the log scale."""
+    """One rarity per cause for several funds and days together: the average on a log scale."""
     return np.exp(np.log(r[FAMILIES]).mean())

@@ -728,5 +728,45 @@ def prereg_b_cmd(
     typer.echo(f"{path}\nSHA-256 {h}")
 
 
+@app.command("prereg-expl")
+def prereg_expl_cmd(
+    approval: str = typer.Option("", "--approval", help="The user's approval; without it only a draft."),
+    two_parts: bool = typer.Option(True, "--two-parts/--one-part", help="Open the Indian held-out years in two parts."),
+) -> None:
+    """P18 T18.5: draft or freeze the appendix of the pre-registration and print the SHA-256."""
+    from esw.evaluation.prereg_expl import build
+
+    path, h = build(get_settings(), two_parts, approval)
+    typer.echo(f"{path}\nSHA-256 {h}")
+
+
+explain_app = typer.Typer(no_args_is_help=True, help="Reasons, records, past cases and risks of every signal (P18).")
+app.add_typer(explain_app, name="explain")
+
+
+@explain_app.command("dev")
+def explain_dev_cmd(
+    models_run: str = typer.Option("20261222-193050_models_dev", "--models-run", help="The frozen forecast run."),
+    reuse_points: bool = typer.Option(False, "--reuse-points", help="Skip the refit of the frozen cards."),
+) -> None:
+    """P18: explain every signal of the development years and check the cause tags against the incident list."""
+    from esw.explain.build import run
+    from esw.explain.reasons import template_hash
+    from esw.explain.report import write_report
+
+    settings = get_settings()
+    with RunContext(phase="P18", purpose="explanations on development data", slug="explain_dev", settings=settings) as r:
+        tab = run(settings, settings.path("runs") / models_run, reuse_points)
+        out = write_report(tab, settings, r.run_id)
+        for k in ("agreement", "closest"):
+            tab[k].to_csv(r.dir / f"{k}.csv", index=False)
+        a = tab["agreement"].iloc[0]
+        r.log_metrics(
+            {"models_run": models_run, "templates": template_hash(), "incidents": int(a["incidents"]), "tags_agree": int(a["agree"]),
+             "last_date_US": str(tab["y_US_all"]["date"].max().date()), "last_date_IN": str(tab["waterfall"]["date"].max().date())}
+        )  # fmt: skip
+    typer.echo(out)
+
+
 if __name__ == "__main__":
     app()
