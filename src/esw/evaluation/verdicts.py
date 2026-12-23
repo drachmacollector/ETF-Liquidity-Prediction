@@ -17,6 +17,7 @@ import pandas as pd
 
 from esw.config import Settings
 from esw.evaluation import events, metrics, splits, tasks
+from esw.evaluation.added_rules import periods
 from esw.evaluation.baselines_run_v2 import QCOLS, score_classifiers
 from esw.evaluation.bootstrap import ci, mean_boot, month_counts, ranking_boot
 from esw.explain import validate
@@ -321,9 +322,7 @@ def cuts(o: pd.DataFrame, market: str) -> dict[str, pd.Series]:
     if market == "US":
         out["without March 2020"] = ~d.dt.strftime("%Y-%m").eq("2020-03")
     else:
-        for name, m in (("October 2025", "2025-10"), ("February 2026", "2026-02")):
-            if d.max() >= pd.Timestamp(f"{m}-01"):
-                out[f"without {name}"] = ~d.dt.strftime("%Y-%m").eq(m)
+        out |= {k: pd.Series(on, index=o.index) for k, on in periods(d).items()}
     return out
 
 
@@ -357,7 +356,7 @@ def slices(market: str, settings: Settings, run_dir: Path) -> pd.DataFrame:
                     for n in ("final", "B1", "B2", "B3"):
                         r[f"pr_auc_{n}"] = metrics.pr_auc(x["y"], x[f"p_{n}"])
                         r[f"roc_auc_{n}"] = metrics.roc_auc(x["y"], x[f"p_{n}"])
-                    if name in ("all", "without March 2020") or name.startswith("without"):
+                    if name in ("all", "without March 2020") or name.startswith(("without", "part ")):
                         b = SIMPLE_BRK[market] if target == "y" else "B2"
                         for m in ("pr_auc", "roc_auc"):
                             a = against(x, "p_final", f"p_{b}", m, settings)

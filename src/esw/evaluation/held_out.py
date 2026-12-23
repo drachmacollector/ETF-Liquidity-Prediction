@@ -8,6 +8,8 @@ on it. It works on a copy in `data/held_out/<name>/` that ends on the last opene
 | `us` | US | 2020 to 2026 | 2026-11-16 | US rows of the normal store; Indian rows are left out entirely |
 | `in_part1` | India | 2024, first half of 2025 | 2025-06-30 | curated tables cut at that day in every date column, all derived tables (prices, chain, labels, features, trades) built again from them |
 
+`in_all` (D-066) holds all Indian held-out months, part 1 and part 2, in one run; it needs the added rules to be frozen.
+
 Outcomes that would need a price after the last day therefore do not exist in the copy, instead of being hidden.
 `rehearsal_us` and `rehearsal_in` do the same inside the development years, to test the whole path without opening anything.
 
@@ -55,6 +57,7 @@ OPENINGS = {
     for o in (
         Opening("us", "US", 2020, "2026-11-16"),
         Opening("in_part1", "IN", 2024, "2025-06-30"),
+        Opening("in_all", "IN", 2024, "2026-11-16"),
         Opening("rehearsal_us", "US", 2018, "2019-12-31", True),
         Opening("rehearsal_in", "IN", 2022, "2023-06-30", True),
     )
@@ -82,6 +85,21 @@ def check_sign_off(settings: Settings, need_clean: bool = True) -> str:
         if dirty:
             raise LockboxError(f"commit src, config and reference first:\n{dirty}")
     return found
+
+
+def check_added_rules(settings: Settings) -> str:
+    """Part 2 opens only with the added rules as written and hashed in the decision log, and with their code unchanged."""
+    from esw.evaluation.prereg import sha256, text_sha256
+
+    p = settings.path("config") / "pre_registration_added_rules.md"
+    log = (settings.path("records") / "DECISIONS.md").read_text(encoding="utf-8")
+    m = re.search(r"Added rules frozen[\s\S]*?SHA-256: ([0-9a-f]{64})", log)
+    if not m or sha256(p) != m.group(1):
+        raise LockboxError(f"{p.name} is not frozen as recorded in the decision log")
+    for f, h in re.findall(r"`(src/[^`]+)`: `([0-9a-f]{64})`", p.read_text(encoding="utf-8")):
+        if text_sha256(settings.root / f) != h:
+            raise LockboxError(f"{f} changed after the added rules were frozen")
+    return m.group(1)
 
 
 def earlier_runs(settings: Settings, slug: str) -> list[str]:

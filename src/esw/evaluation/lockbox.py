@@ -151,11 +151,17 @@ def forecasts(market: str, settings: Settings, run_dir: Path, trades: bool = Tru
 
 def run(name: str, market: str, settings: Settings, run_dir: Path, us_run: Path | None = None) -> dict:
     """All steps. `name`: an opening of `held_out`, or `dev`. `us_run`: folder of the US run, for the incident list."""
-    from esw.evaluation import lockbox_explain, lockbox_money, verdicts
+    from esw.evaluation import added_rules, lockbox_explain, lockbox_money, verdicts
 
     forecasts(market, settings, run_dir)
     if market == "IN":
         lockbox_money.run(settings, run_dir, splits.first_test_day(market, settings))
+        end = pd.Timestamp(
+            settings.params.DATA_CUTOFF
+        )  # the added rules count from part 2 on; in a rehearsal its last year
+        since = added_rules.PART_2 if end > added_rules.PART_2 else pd.Timestamp(f"{end.year}-01-01")
+        if name != "dev":
+            added_rules.run(settings, run_dir, since)
     lockbox_explain.run(market, settings, run_dir, us_run)
     return verdicts.run(market, settings, run_dir, name)
 

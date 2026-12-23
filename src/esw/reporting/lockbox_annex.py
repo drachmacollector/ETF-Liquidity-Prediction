@@ -165,6 +165,13 @@ def write(runs: dict[str, Path], out_dir: Path, since: str) -> Path:
         "",
     ]
     text += ["![Breakdowns warned](figures/lockbox_warnings.png)", ""]
+    if "IN" in runs and (runs["IN"] / "added_rules.csv").exists():
+        text += [
+            "## 1b. The two added rules, judged on part 2 alone (D-065)",
+            "",
+            md(pd.read_csv(runs["IN"] / "added_rules.csv")),
+            "",
+        ]
     n = 2
     if "IN" in runs:
         d = runs["IN"]

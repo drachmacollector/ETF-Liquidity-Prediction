@@ -15,6 +15,7 @@ from esw.trading.gold_switch import load_market
 
 S = load_settings()
 END = pd.Timestamp("2025-06-30")
+CLOSED = f"{ds.IN_OPEN_END + pd.Timedelta(days=1):%Y-%m-%d}"  # first closed Indian day
 
 
 def _rows(*pairs):
@@ -23,7 +24,7 @@ def _rows(*pairs):
 
 # ---------------------------------------------------------------- the normal store refuses India
 def test_frozen_flag_does_not_open_part_2():
-    late = _rows(("IN:Y", "2024-05-02"), ("IN:Y", "2025-07-01"))
+    late = _rows(("IN:Y", "2024-05-02"), ("IN:Y", CLOSED))
     with pytest.raises(ds.LockboxError, match="closed"):
         ds.assert_no_lockbox(late, S, frozen=True)
     for period in ("lockbox", "all"):
@@ -35,10 +36,13 @@ def test_frozen_flag_does_not_open_part_2():
 
 
 def test_studies_of_the_normal_store_refuse_the_flag():
+    s = S.model_copy(
+        update={"params": S.params.model_copy(update={"DATA_CUTOFF": pd.Timestamp(CLOSED).date()})}
+    )
     with pytest.raises(ds.LockboxError):
-        carry.study_end(S, frozen=True)
+        carry.study_end(s, frozen=True)
     with pytest.raises(ds.LockboxError):
-        load_market("gold", S, frozen=True)
+        load_market("gold", s, frozen=True)
     live = S.model_copy(update={"paths": S.paths.model_copy(update={"curated": "data/live/curated"})})
     assert carry.study_end(live, frozen=True) == pd.Timestamp(S.params.DATA_CUTOFF)  # the daily monitors
 
@@ -46,6 +50,8 @@ def test_studies_of_the_normal_store_refuse_the_flag():
 def test_real_store_refuses_india_with_the_flag():
     if not (S.path("derived") / "labels" / "targets_v2.parquet").exists():
         pytest.skip("no data")
+    if pd.Timestamp(S.params.DATA_CUTOFF) <= ds.IN_OPEN_END:
+        pytest.skip("part 2 has been opened (D-066)")
     for t in (tasks.Task("rev", 5, "IN", "core"), tasks.Task("lp_rev", 5, "IN", "metals"), tasks.Task("bas_rev", 1, "IN", "mcx")):  # fmt: skip
         with pytest.raises(ds.LockboxError):
             tasks.load(t, S, "all", True)
@@ -53,14 +59,12 @@ def test_real_store_refuses_india_with_the_flag():
 
 def test_no_setting_moves_the_indian_end_past_the_opened_day():
     s = S.model_copy(
-        update={
-            "params_v2": S.params_v2.model_copy(update={"INDIA_DEV_END": pd.Timestamp("2025-07-01").date()})
-        }
+        update={"params_v2": S.params_v2.model_copy(update={"INDIA_DEV_END": pd.Timestamp(CLOSED).date()})}
     )
     with pytest.raises(ds.LockboxError):
         ds.dev_end("IN", s)
     for o in held_out.OPENINGS.values():
-        assert o.market == "US" or pd.Timestamp(o.end) <= END
+        assert o.market == "US" or pd.Timestamp(o.end) <= max(END, pd.Timestamp("2026-11-16"))
 
 
 def test_no_call_with_the_flag_in_the_package():
@@ -164,6 +168,10 @@ def test_us_copy_holds_no_indian_rows():
 
 @pytest.mark.parametrize("name", list(held_out.OPENINGS))
 def test_every_copy_on_disk_ends_on_its_last_day(name):
+    if held_out.OPENINGS[name].market == "IN" and pd.Timestamp(held_out.OPENINGS[name].end) > ds.IN_OPEN_END:
+        with pytest.raises(ds.LockboxError):
+            held_out.settings_for(name, S)
+        return
     s = held_out.settings_for(name, S)
     if not (s.path("derived") / "labels" / "trade_outcomes.parquet").exists():
         pytest.skip("this copy has not been built")

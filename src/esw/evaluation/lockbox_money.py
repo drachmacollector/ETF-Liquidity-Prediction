@@ -20,7 +20,9 @@ import pandas as pd
 from scipy.stats import t as student
 
 from esw.config import Settings
+from esw.evaluation.added_rules import periods, whole_months
 from esw.evaluation.bootstrap import ci, mean_boot
+from esw.evaluation.splits import market_days
 from esw.trading import buyers, dear_etf
 from esw.trading.carry import Case, compare, holding_cost_advantage
 from esw.trading.carry_study import (
@@ -88,20 +90,24 @@ def carry(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], dict[str
             {"test": "H-CARRY", "case": name, "n": r["periods"], "pct_a_year": r["pct_a_year"], "lo": r["lo"], "hi": r["hi"],
              "lo_983": per_year(x) - wide, "hi_983": per_year(x) + wide, "years_ahead": r["years_ahead"]}
         )  # fmt: skip
-    steps = {}
+    steps, days = {}, market_days("IN", settings)
     for name, kw in PRICE_CASES.items():
         d = compare("gold", settings=settings, **kw)
         for col, version in (("excess", ""), ("rule_excess", ", cheaper route at each contract change")):
-            q = monthly_steps(d[col], max(start, START))
+            q = whole_months(monthly_steps(d[col], max(start, START)), days, d.index[-1])
             steps[f"future against {name}{version}"] = q
             rows.append(_line("H-CARRY prices", f"{name}{version}", q, seed))
+            if name == "GOLDBEES price" and not version:
+                rows += [
+                    _line("H-CARRY prices", f"{name}, {k}", q[on], seed) for k, on in periods(q.index).items()
+                ]
         if name == "GOLDBEES price":
-            y = d.loc[max(start, START) :]
+            y = d.loc[max(start, START) : q.index[-1].end_time]
             by = y.index.year
             route, etf = ((1 + y[k]).groupby(by).prod() - 1 for k in ("ret", "etf"))
             keep["tax"] = tax_table(route, etf, len(q))
     d = compare("silver", "SILVERBEES", settings)
-    q = monthly_steps(d["excess"], max(start, pd.Timestamp("2022-03-01")))
+    q = whole_months(monthly_steps(d["excess"], max(start, pd.Timestamp("2022-03-01"))), days, d.index[-1])
     rows.append(_line("H-CARRY prices", "silver, SILVERBEES price", q, seed))
     keep["gold_months"] = pd.DataFrame(steps)
     return rows, keep
@@ -128,11 +134,11 @@ def _line(test: str, case: str, steps: pd.Series, seed: int, **more) -> dict:
 def fund(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], pd.DataFrame]:
     """H-FUND: the daily rule of B2 against holding metal."""
     seed, rows, m = settings.params.SEED, [], load_market("gold", settings)
-    first, steps = max(start, START), {}
+    first, steps, days = max(start, START), {}, market_days("IN", settings)
 
     def add(case, x):
-        q = monthly_steps(x["excess"], first)
-        y = x.loc[first:]
+        q = whole_months(monthly_steps(x["excess"], first), days, x.index[-1])
+        y = x.loc[first : q.index[-1].end_time]
         years = len(q) / 12
         steps[f"rule: {case}"] = q
         rows.append(
@@ -145,6 +151,9 @@ def fund(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], pd.DataFr
     }
     for name, c in cases.items():
         add(name, spread(m, cost_rule(m, c), c, PARTS))
+        if name == "main case":
+            q = steps["rule: main case"]
+            rows += [_line("H-FUND", f"main case, {k}", q[on], seed) for k, on in periods(q.index).items()]
     always, main = Rule(always=True), Costs()
     add("always futures", simulate(m, always, main))
     idle = replace(m, margin=np.full(len(m.dates), 0.15))
@@ -212,6 +221,11 @@ def dear(size: str, settings: Settings, start: pd.Timestamp) -> tuple[list[dict]
         add("H-TRADE", f"main rule, {metal}", main[main["group"].eq(g)])
     for y in sorted(main["date"].dt.year.unique()):
         add("H-TRADE", f"main rule, {y}", main[main["date"].dt.year.eq(y)])
+    for k, on in periods(main["date"]).items():
+        add("H-TRADE", f"main rule, {k}", main[on])
+        add("H-TRADE", f"main rule, gold, {k}", main[on & main["group"].eq("IN_GOLD")])
+    for k, on in periods(every["date"]).items():
+        add("H-SIMPLE", f"every gap of 2%, {k}", every[on])
     add("H-TRADE", "costs doubled", main.assign(net=main["net"] - main["cost"]))
     add("H-TRADE", "funds costing 10 bps or less", book(DearRule(max_cost_bps=10)))
     once = main.assign(net=main["net"] + main["cost"] / 2)

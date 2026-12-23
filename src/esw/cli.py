@@ -608,7 +608,7 @@ def report_lockbox_cmd(
     from esw.reporting.replays import write_all
 
     done = []
-    for market, name in (("US", "us"), ("IN", "in_part1")):
+    for market, name in (("US", "us"), ("IN", in_run.split("_lockbox_")[1])):
         s, o = held_out.settings_for(name, st), held_out.OPENINGS[name]
         dirs = [runs[market], st.path("derived") / "explain"]  # the days before the first test year
         out = st.path("reports") / "replays"
@@ -696,7 +696,7 @@ def evaluate_baselines_v2_cmd() -> None:
 
 @evaluate_app.command("capped-store")
 def evaluate_capped_store_cmd(
-    name: str = typer.Argument(..., help="us, in_part1, rehearsal_us or rehearsal_in."),
+    name: str = typer.Argument(..., help="us, in_part1, in_all, rehearsal_us or rehearsal_in."),
     variants: bool = typer.Option(
         True, "--variants/--no-variants", help="Also the 27 versions of the breakdown label."
     ),
@@ -707,6 +707,8 @@ def evaluate_capped_store_cmd(
     settings = get_settings()
     if not held_out.OPENINGS[name].rehearsal:
         held_out.check_sign_off(settings, need_clean=False)
+    if name == "in_all":
+        held_out.check_added_rules(settings)
     with RunContext(
         phase="P19", purpose=f"capped data copy {name}", slug=f"store_{name}", settings=settings
     ) as r:
@@ -718,7 +720,7 @@ def evaluate_capped_store_cmd(
 
 @evaluate_app.command("lockbox")
 def evaluate_lockbox_cmd(
-    market: str = typer.Option(..., "--market", help="US or IN (India part 1, to June 2025)."),
+    market: str = typer.Option(..., "--market", help="US or IN (all Indian held-out months, D-066)."),
     frozen: bool = typer.Option(False, "--frozen", help="Open the held-out years. Once per market."),
     rehearse: str = typer.Option("", "--rehearse", help="dev or store: the same code on development years."),
     again: str = typer.Option(
@@ -739,9 +741,12 @@ def evaluate_lockbox_cmd(
     elif not frozen:
         raise typer.BadParameter("the held-out years open only with --frozen (or use --rehearse)")
     else:
-        name = {"US": "us", "IN": "in_part1"}[market]
+        name = {"US": "us", "IN": "in_all"}[market]
         slug = f"lockbox_{name}"
         signed = held_out.check_sign_off(base)
+        extra = (
+            f" Added rules checked: {held_out.check_added_rules(base)} (D-065)." if name == "in_all" else ""
+        )
         earlier = held_out.earlier_runs(base, slug)
         if earlier and not again:
             raise typer.BadParameter(
@@ -750,7 +755,7 @@ def evaluate_lockbox_cmd(
         o = held_out.OPENINGS[name]
         notes = (
             f"Pre-registration checked: SHA-256 {signed} equals the signed hash (D-063). Test years {o.first_year} to {o.end}, "
-            f"data copy ends {o.end}. {('Run again: ' + again) if again else 'First and only run.'}"
+            f"data copy ends {o.end}. {('Run again: ' + again) if again else 'First and only run.'}{extra}"
         )
     if name != "dev":
         settings = held_out.settings_for(name, base)
