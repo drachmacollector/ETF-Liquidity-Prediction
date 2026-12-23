@@ -14,3 +14,4 @@ img{max-width:100%;border:1px solid #d9d9d4;border-radius:6px;padding:6px 8px;di
 code{font:.86em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 pre{background:#f1f1ee;border-radius:6px;padding:.7em .9em;overflow-x:auto}
 em{color:#575751}
+@media print{img{max-height:108mm;max-width:100%;width:auto;margin-left:auto;margin-right:auto}}

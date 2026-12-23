@@ -56,5 +56,5 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 | MI-11 sign-off date | 2026-12-23, US and India part 1 only (D-063) | MANUAL_ACTIONS |
 | Lockbox run IDs (US; India part 1; India all months) | `20261223-084731_lockbox_us`; `20261223-085302_lockbox_in_part1`; `20261223-092953_lockbox_in_all` | P19 |
 | Added rules hash | `d5543e1a830c21054a6d0aa7528a97aa63798ef189cccecc4341d0e57717b249` | D-067 |
-| Business value run | `20261223-122552_value` (exact rupee count, D-076; before: `20261223-104112_value`) | P20, P21 |
+| Business value run | `20261223-161539_value` (loss against the metal price, D-081; all other figures as in `20261223-122552_value`) | P20, P21, P22 |
 | Production models | the frozen cards of P17 (`config/model_configs/`), fitted each January on all earlier years up to 16 Nov 2026; no other model | P21 (D-075) |

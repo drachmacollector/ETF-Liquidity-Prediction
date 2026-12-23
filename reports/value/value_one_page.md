@@ -24,7 +24,7 @@
 - **A premium that comes down does not mean a lower price.** In the 5 days after a call NAV rose 5.0% on average and the ETF 2.4%: the dear ETF fell behind its metal. Its own price was lower in only 43% of cases, so waiting did not pay.
 - **The alarm is young.** Since 2024 it came on 12 times: 3 times a break followed (two of them the same storm), 6 were false, 3 came with or after a break. It missed gold 23 Jul 2024, silver 4 Mar 2026, silver 23 Mar 2026. In 2014 to 2023 the pressure signal came on 8 times and warned of none of 20 breaks. A plain alarm on the gap itself: since 2024 17 times on and 1 right; in the older years it warned of more breaks, with many more false alarms.
 - **While pressure builds, do not count on a quick fall:** the premium came down in 71% of 31 calls, against 95% on calm evenings. TATSILV makes most of the difference: without it 88% of 25.
-- **The loss was real:** 20 trading days later these buyers were Rs 3,950 crore behind metal in India, half of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received.
+- **The loss was real:** 20 trading days later these buyers were Rs 3,190 crore behind metal in India, half of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received.
 - **It is calmer now.** Since the NAV rule of 1 April 2026: Rs 290 crore overpaid and few calls.
 - **Newest days, 17 November to 22 December 2026, used for no rule:** 15 of 15 premium calls came down (all from 25 to 27 November); the pressure signal was wrong 2 times.
 

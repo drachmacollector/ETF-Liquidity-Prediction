@@ -1,6 +1,6 @@
 # Annex: how the numbers of the one page were made
 
-Run `20261223-122552_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
+Run `20261223-161539_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
 
 ## 1. Premium call (G1)
 
@@ -326,12 +326,12 @@ Months with the largest sums:
 
 | days                               | traded    | overpaid   | fund 1% dear the evening before   | market signal on the evening before   | given away   | behind metal 20 days later   |
 |:-----------------------------------|:----------|:-----------|:----------------------------------|:--------------------------------------|:-------------|:-----------------------------|
-| all                                | 1,026,847 | 2,855      | 1,495                             | 1,748                                 | 6,767        | 3,954                        |
-| without 20 and 21 January 2026     | 989,957   | 1,935      | 602                               | 828                                   | 6,767        | 1,899                        |
-| without October 2025               | 960,360   | 2,336      | 1,077                             | 1,232                                 | 6,353        | 3,420                        |
-| without January and February 2026  | 667,542   | 1,557      | 516                               | 553                                   | 1,679        | 2,089                        |
-| without both storms                | 601,055   | 1,039      | 98                                | 37                                    | 1,265        | 1,554                        |
-| since the NAV rule of 1 April 2026 | 279,122   | 292        | 1                                 | 0                                     | 327          | 113                          |
+| all                                | 1,026,847 | 2,855      | 1,495                             | 1,748                                 | 6,767        | 3,187                        |
+| without 20 and 21 January 2026     | 989,957   | 1,935      | 602                               | 828                                   | 6,767        | 1,623                        |
+| without October 2025               | 960,360   | 2,336      | 1,077                             | 1,232                                 | 6,353        | 2,726                        |
+| without January and February 2026  | 667,542   | 1,557      | 516                               | 553                                   | 1,679        | 1,480                        |
+| without both storms                | 601,055   | 1,039      | 98                                | 37                                    | 1,265        | 1,019                        |
+| since the NAV rule of 1 April 2026 | 279,122   | 292        | 1                                 | 0                                     | 327          | 193                          |
 
 "The fund was already 1% dear the evening before" covers 52% of the overpayment, but only 9% outside the two storms.
 
@@ -341,14 +341,14 @@ With the NAV moved to the midday price of MCX the reviewer of P20 found nearly t
 
 | metal   | days   | trading days later   | money   | away from usual   | behind metal   | money with a later price   |
 |:--------|:-------|:---------------------|:--------|:------------------|:---------------|:---------------------------|
-| gold    | dear   | 5                    | 42,103  | 648               | 533            | 41,659                     |
-| silver  | dear   | 5                    | 139,879 | 2,207             | 4,388          | 131,982                    |
-| gold    | cheap  | 5                    | 61,116  | -790              | -452           | 57,853                     |
-| silver  | cheap  | 5                    | 267,405 | -5,977            | -1,376         | 260,657                    |
-| gold    | dear   | 20                   | 42,103  | 648               | 618            | 40,873                     |
-| silver  | dear   | 20                   | 139,879 | 2,207             | 3,336          | 126,815                    |
-| gold    | cheap  | 20                   | 61,116  | -790              | -556           | 56,725                     |
-| silver  | cheap  | 20                   | 267,405 | -5,977            | -6,609         | 257,499                    |
+| gold    | dear   | 5                    | 42,103  | 648               | 479            | 41,935                     |
+| silver  | dear   | 5                    | 139,879 | 2,207             | 3,617          | 139,850                    |
+| gold    | cheap  | 5                    | 61,116  | -790              | -350           | 61,113                     |
+| silver  | cheap  | 5                    | 267,405 | -5,977            | -1,569         | 263,841                    |
+| gold    | dear   | 20                   | 42,103  | 648               | 631            | 41,677                     |
+| silver  | dear   | 20                   | 139,879 | 2,207             | 2,556          | 138,725                    |
+| gold    | cheap  | 20                   | 61,116  | -790              | -387           | 59,826                     |
+| silver  | cheap  | 20                   | 267,405 | -5,977            | -3,160         | 261,165                    |
 
 Against the middle fund of the same metal on the same day, a measure that no old NAV can disturb, the sums are Rs 841 crore overpaid and Rs 1,387 crore given away. The rest was market-wide: all funds were dear or cheap together.
 
@@ -432,7 +432,7 @@ Rs 25 crore rule: SEBI circular of 23 May 2022 on passive funds, in force since 
 
 ## 4. Price chain (G4)
 
-What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the world price used here, the New York close of the evening before, was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
+What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the world price used here, the New York close of the evening before, hardly moved. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
 
 GOLDBEES:
 

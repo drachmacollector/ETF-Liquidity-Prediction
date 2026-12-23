@@ -80,7 +80,7 @@ def high_evenings(d: dict, high: float) -> pd.DataFrame:
         y = x[x["group"].eq(group)]
         for name, on in (("all", y["date"].notna()), ("storms", storm(y["date"])), ("outside", ~storm(y["date"]))):  # fmt: skip
             z = y[on]
-            rows.append({"metal": metal, "days": name, "evenings": len(z), "followed": int(z["y"].sum()), "said": z["p"].mean()})  # fmt: skip
+            rows.append({"metal": metal, "days": name, "evenings": len(z), "followed": int(z["y"].sum()), "said": z["p"].mean(), "dates": z["date"].nunique()})  # fmt: skip
     return pd.DataFrame(rows).set_index(["metal", "days"])
 
 

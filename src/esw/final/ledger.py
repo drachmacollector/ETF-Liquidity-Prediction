@@ -93,7 +93,7 @@ def build(settings: Settings | None = None, d: dict | None = None) -> Ledger:
     _exam(led, d, settings)
     _evenings(led, d, settings)
     _live(led, d, settings)
-    _us(led, d)
+    _us(led, d, settings)
     return led
 
 
@@ -158,10 +158,10 @@ def _rules(led: Ledger, settings: Settings) -> None:
     )
     led.add(
         "rule_liquid",
-        op.LIQUID_CRORE,
-        f"Rs {op.LIQUID_CRORE:g} crore",
+        op.SWITCH_FLOOR,
+        f"Rs {op.SWITCH_FLOOR / 1e7:g} crore",
         OV,
-        "LIQUID_CRORE",
+        "SWITCH_FLOOR",
         "least trading a day of the other fund",
     )
     led.add(
@@ -407,6 +407,42 @@ def _value(led: Ledger, d: dict, settings: Settings) -> None:
         "calls whose NAV came after 8:00 AM of the next trading day, known_at",
     )
 
+    oof = f"runs/{d['meta']['exam_run']}/oof"
+    y_ = pd.read_parquet(
+        settings.root / oof / "rev_h5_IN_core.parquet", columns=["instrument_id", "date", "y"]
+    )
+    v_ = c_.merge(y_, on=["instrument_id", "date"], how="left", validate="1:1")["y"].mean()
+    led.add(
+        "half_any",
+        v_,
+        share(v_),
+        f"{oof}/rev_h5_IN_core.parquet",
+        "the calls, mean of y: half gone on at least one of the next five days",
+    )
+    e_ = pd.read_parquet(settings.root / oof / "dprem_e_h5_IN_core.parquet")
+    a_, b_ = (e_["d"] - e_["q50_final"]).abs().mean(), (e_["d"] - e_["q50_B-AR"]).abs().mean()
+    led.add(
+        "miss_gain",
+        1 - a_ / b_,
+        share(1 - a_ / b_),
+        f"{oof}/dprem_e_h5_IN_core.parquet",
+        "1 minus average miss of q50_final over that of q50_B-AR",
+    )
+    led.add(
+        "miss_ours",
+        a_ / 100,
+        f"{a_ / 100:.1f}",
+        f"{oof}/dprem_e_h5_IN_core.parquet",
+        "average miss of q50_final, points",
+    )
+    led.add(
+        "miss_simple",
+        b_ / 100,
+        f"{b_ / 100:.1f}",
+        f"{oof}/dprem_e_h5_IN_core.parquet",
+        "average miss of q50_B-AR, points",
+    )
+
     # G2, the market alarm
     o, old, simple = f["ours"], f["ours_old"], f["simple"]
     row = "pressure or alarm, 2024 to 2026"
@@ -505,6 +541,11 @@ def _value(led: Ledger, d: dict, settings: Settings) -> None:
     z = t["alarm_score"].set_index(["signal", "years"]).loc[("pressure or alarm", OLD)]
     for key, col in (("on", "times on"), ("right", "right"), ("false", "false"), ("warned", "warned")):
         a(f"both_old_{key}", z[col], whole(z[col]), "alarm_score", f"pressure or alarm, 2014 to 2023, {col}")
+    x = t["alarm_breaks"].set_index(["metal", "first day"])
+    k_ = x.at[("gold", pd.Timestamp("2026-01-20")), "warned days before"]
+    a("alarm_gold_january", k_, whole(k_), "alarm_breaks", "gold, 20 Jan 2026, warned days before")
+    k_ = x.at[("silver", pd.Timestamp("2026-01-20")), "evenings on before"]
+    a("alarm_january_ten", k_, whole(k_), "alarm_breaks", "silver, 20 Jan 2026, evenings on before")
     lim = t["alarm_limits"]
     a(
         "limits_kept",
@@ -593,6 +634,29 @@ def _value(led: Ledger, d: dict, settings: Settings) -> None:
             "data/desk/funds.parquet",
             f"different funds of {metal}, 2024 to 16 Nov 2026",
         )
+    for col, name in (("traded", "traded_storms"), ("given away", "given_storms")):
+        k_ = 1 - w.loc["without both storms", col] / w.loc["all", col]
+        a(name, k_, share(k_), "money_without_storms", f"1 minus without both storms over all, {col}")
+    x = t["money_check"].set_index(["days", "trading days later"]).loc[("cheap", 20), "behind metal"].sum()
+    a(
+        "cheap_ahead",
+        -x,
+        f"Rs {tens(x)} crore",
+        "money_check",
+        "cheap, 20 trading days later, behind metal, both metals, sign turned",
+        "rounded to tens",
+    )
+    x = d["funds"][d["funds"]["date"].eq(pd.Timestamp("2026-02-02")) & d["funds"]["metal"].isin(ev.METALS)]
+    x = x[x["crore"].gt(0) & x["dev_avg"].le(-op.FROM_BPS)]
+    k_ = -op.paid_off_usual(x, x["dev_avg"]).sum()
+    led.add(
+        "given_2feb",
+        k_,
+        f"Rs {tens(k_)} crore",
+        "data/desk/funds.parquet",
+        "2 Feb 2026, sum of crore x nav / avg x dev_avg where at most -50 bps",
+        "rounded to tens",
+    )
     k_ = t["money_other_yardstick"]["overpaid"].iloc[0]
     a(
         "overpaid_other",
@@ -933,7 +997,12 @@ def _exam(led: Ledger, d: dict, settings: Settings) -> None:
     q = pd.read_csv(settings.path("runs") / d["meta"]["exam_run"] / "slices.csv")
     q = q[q["target"].eq("y") & q["horizon"].eq(5) & q["market"].eq("IN")].set_index("slice")
     for name, at in (("all", "all"), ("gold", "fund group IN_GOLD"), ("silver", "fund group IN_SILVER")):
-        for col, who in (("pr_auc_final", "ours"), ("pr_auc_B3", "simple"), ("pr_auc_B1", "gap")):
+        for col, who in (
+            ("pr_auc_final", "ours"),
+            ("pr_auc_B3", "simple"),
+            ("pr_auc_B2", "table"),
+            ("pr_auc_B1", "gap"),
+        ):
             led.add(
                 f"score_{name}_{who}",
                 q.at[at, col],
@@ -941,6 +1010,37 @@ def _exam(led: Ledger, d: dict, settings: Settings) -> None:
                 f"{run}/slices.csv",
                 f"y, IN, 5 days, {at}, {col}",
             )
+    for metal in ev.METALS:
+        led.add(
+            f"high_{metal}_dates",
+            h.at[(metal, "all"), "dates"],
+            whole(h.at[(metal, "all"), "dates"]),
+            R,
+            f"{metal}, 2024 to 2026, at HIGH, different evenings",
+        )
+    b_ = d["breakdowns"].merge(
+        d["funds"].drop_duplicates("instrument_id")[["instrument_id", "metal", "mirae"]], on="instrument_id"
+    )
+    k_ = int((b_["metal"].eq("overseas") & b_["mirae"]).sum())
+    led.add(
+        "overseas_breakdowns",
+        k_,
+        whole(k_),
+        "data/desk/breakdowns.parquet",
+        "Mirae's overseas ETFs, 2024 to 16 Nov 2026, rows",
+    )
+    g_ = pd.read_csv(settings.path("runs") / d["meta"]["exam_run"] / "gold_months.csv").set_index("month")[
+        "rule: main case"
+    ]
+    for year in ("2024", "2025", "2026"):
+        k_ = 100 * g_[g_.index.str.startswith(year)].sum()
+        led.add(
+            f"gold_{year}",
+            k_,
+            signed(k_, 1, "%"),
+            f"{run}/gold_months.csv",
+            f"rule: main case, sum of the months of {year}",
+        )
     u = (
         pd.read_csv(settings.path("runs") / US_RUN / "warnings.csv")
         .query("horizon == 5 and method == 'final' and level == 'HIGH'")
@@ -1162,7 +1262,25 @@ def _live(led: Ledger, d: dict, settings: Settings) -> None:
             )
 
 
-def _us(led: Ledger, d: dict) -> None:
+def _us(led: Ledger, d: dict, settings: Settings) -> None:
+    f = f"runs/{US_RUN}/oof"
+    r = pd.read_parquet(
+        settings.root / f / "rev_h5_US_core.parquet", columns=["instrument_id", "date", "dev_bps"]
+    )
+    r = r.merge(
+        pd.read_parquet(
+            settings.root / f / "dprem_e_h5_US_core.parquet", columns=["instrument_id", "date", "d"]
+        ),
+        on=["instrument_id", "date"],
+    )
+    v = (-r["d"] * np.sign(r["dev_bps"]) >= 0.5 * r["dev_bps"].abs())[r["d"].notna()].mean()
+    led.add(
+        "us_after_five",
+        v,
+        share(v),
+        f"{f}/dprem_e_h5_US_core.parquet",
+        "at least half gone after exactly five trading days",
+    )
     x = d["us_exam"]
     led.add("us_gaps", len(x), whole(len(x)), "data/desk/us_exam.parquet", "rows")
     led.add("us_closed", x["y"].mean(), share(x["y"].mean()), "data/desk/us_exam.parquet", "mean of y")

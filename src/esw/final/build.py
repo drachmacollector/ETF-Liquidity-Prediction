@@ -92,8 +92,16 @@ QUESTIONS = [  # test, market, question; the main tests first
     ),
     ("H-TRADE", "IN", "Main test: you hold a dear ETF, does changing to the future for 20 trading days pay?"),
     ("H-REV", "IN", "Main test: do we tell better than a simple table which gaps close within five days?"),
-    ("H-DPREM", "IN", "Do we say better than a simple method how much an unusual gap changes?"),
-    ("H-BRK", "IN", "Do we warn of lasting breakdowns in India better than the best simple method?"),
+    (
+        "H-DPREM",
+        "IN",
+        "Do we say better than a simple method how much an unusual gap changes? (joint error of a low, a middle and a high forecast)",
+    ),
+    (
+        "H-BRK",
+        "IN",
+        "Do we warn of lasting breakdowns in India better than the simple method that was best before 2024?",
+    ),
     ("H-BRK", "US", "The same in the US"),
     ("H-BASIS", "IN", "Can we tell which MCX mispricing closes the next day?"),
     ("H-BASIS", "US", "The same for COMEX"),

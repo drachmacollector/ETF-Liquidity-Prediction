@@ -37,7 +37,7 @@ Internal use at Mirae: product desk, sales, risk, research. Indian gold and silv
 
 ## Known weaknesses
 
-- The breakdown chance is far too high for gold ETFs. In silver it is right only on average: in the two storms a breakdown followed on 47 of 123 evenings at HIGH, outside them on 3 of 124. For gold and silver alone a lead over a simple method is not proven.
+- The breakdown chance is far too high for gold ETFs. In silver it is right only on average: in the two storms a breakdown followed in 47 of 123 cases at HIGH (one fund on one evening), outside them in 3 of 124. For gold and silver alone a lead over simple methods is not proven; in gold a plain table did slightly better.
 - The size forecast said too little in the storms of 2025 and 2026.
 - In 2024 to 2026 the plainest rule, "all of the premium goes", was a little closer than our size forecast. In 2014 to 2023 it was much worse.
 - The premium call is weakest while PRESSURE is on.

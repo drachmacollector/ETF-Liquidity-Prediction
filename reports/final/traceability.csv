@@ -1,49 +1,49 @@
 document,where,figure,printed,exact,source,place,note
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",calls_right,347,347,runs/20261223-122552_value/call_days_ahead.csv,"row 5, cases x came down",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then? | Two evenings: today's rules, only the data of that evening",calls,368,368,runs/20261223-122552_value/call_days_ahead.csv,"row 5, cases",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",before,2.7%,270.8739253,runs/20261223-122552_value/call_days_ahead.csv,"row 5, dearer by",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",after,0.2%,17.24034261,runs/20261223-122552_value/call_days_ahead.csv,"row 5, dearer by minus fell by",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",mirae_right,18,18,runs/20261223-122552_value/call_mirae.csv,cases x came down,
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",mirae_calls,18,18,runs/20261223-122552_value/call_mirae.csv,cases,
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",calls_right,347,347,runs/20261223-161539_value/call_days_ahead.csv,"row 5, cases x came down",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then? | Two evenings: today's rules, only the data of that evening",calls,368,368,runs/20261223-161539_value/call_days_ahead.csv,"row 5, cases",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",before,2.7%,270.8739253,runs/20261223-161539_value/call_days_ahead.csv,"row 5, dearer by",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",after,0.2%,17.24034261,runs/20261223-161539_value/call_days_ahead.csv,"row 5, dearer by minus fell by",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",mirae_right,18,18,runs/20261223-161539_value/call_mirae.csv,cases x came down,
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",mirae_calls,18,18,runs/20261223-161539_value/call_mirae.csv,cases,
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",rule_call,1%,100,src/esw/value/premium_call.py,CALL_BPS,a premium is called from here on
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",plain_share,87%,0.8689458689,runs/20261223-122552_value/call_or_not.csv,"every 1% dear day, came down",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_october,10,10,runs/20261223-122552_value/alarm_breaks.csv,"silver, 8 Oct 2025, warned days before",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_january,10,10,runs/20261223-122552_value/alarm_spells.csv,"silver evenings on, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_january_of,15,15,runs/20261223-122552_value/alarm_spells.csv,"silver evenings, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_on,12,12,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, times on",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_right,3,3,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, right",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_false,6,6,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, false",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_with,3,3,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, same day plus after a break",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",overpaid,"Rs 2,900 crore",2854.900599,runs/20261223-122552_value/money_total.csv,overpaid,rounded to hundreds
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",traded,Rs 10.3 lakh crore,1026846.731,runs/20261223-122552_value/money_total.csv,crore,
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",storm_share,64%,0.6361744955,runs/20261223-122552_value/money_without_storms.csv,"1 minus without both storms over all, overpaid",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",given,"Rs 6,800 crore",6766.882496,runs/20261223-122552_value/money_total.csv,given_away,rounded to hundreds
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_rs,"Rs 1,060",1059.513191,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, rupees on 1 lakh",rounded to tens
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",plain_share,87%,0.8689458689,runs/20261223-161539_value/call_or_not.csv,"every 1% dear day, came down",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_october,10,10,runs/20261223-161539_value/alarm_breaks.csv,"silver, 8 Oct 2025, warned days before",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_january,10,10,runs/20261223-161539_value/alarm_spells.csv,"silver evenings on, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_january_of,15,15,runs/20261223-161539_value/alarm_spells.csv,"silver evenings, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_on,12,12,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, times on",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_right,3,3,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, right",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_false,6,6,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, false",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",alarm_with,3,3,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, same day plus after a break",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",overpaid,"Rs 2,900 crore",2854.900599,runs/20261223-161539_value/money_total.csv,overpaid,rounded to hundreds
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",traded,Rs 10.3 lakh crore,1026846.731,runs/20261223-161539_value/money_total.csv,crore,
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",storm_share,64%,0.6361744955,runs/20261223-161539_value/money_without_storms.csv,"1 minus without both storms over all, overpaid",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",given,"Rs 6,800 crore",6766.882496,runs/20261223-161539_value/money_total.csv,given_away,rounded to hundreds
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_rs,"Rs 1,060",1059.513191,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, rupees on 1 lakh",rounded to tens
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then? | Two evenings: today's rules, only the data of that evening",rule_switch,2%,200,src/esw/value/overpaid.py,SWITCH_BPS,wanted fund this much dearer than usual
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_better,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_events,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_better,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",other_last,16 Feb 2026,2026-02-16 00:00:00,data/desk/other.parquet,"gold, 2024 to 16 Nov 2026, last date with a result",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",trade_calm_rs,-Rs 340,-340.713,runs/20261223-092953_lockbox_in_all/trades.csv,"H-TRADE, Rs 1 lakh, without October 2025 and February 2026, net x 10",rounded to tens
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_world,24%,-23.98748344,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, world %",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_etf,21%,-20.91248106,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, ETF %",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_global_price,-24.0,-23.98748344,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, World price in dollars",rounded so that the links add up as printed
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_rupee,+3.1,3.051984918,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, Rupee against the dollar",rounded so that the links add up as printed
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_duty,+6.7,6.71302371,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, Import duty",rounded so that the links add up as printed
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_domestic_premium,-6.0,-6.002034844,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, Price in India against import cost",rounded so that the links add up as printed
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_nav_vs_spot,+0.2,0.1625017695,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, NAV against metal in India",rounded so that the links add up as printed
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_etf_premium,-0.9,-0.8504731737,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, ETF price against NAV",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_world,24%,-23.98748344,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, world %",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_etf,21%,-20.91248106,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, ETF %",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_global_price,-24.0,-23.98748344,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, World price in dollars",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_rupee,+3.1,3.051984918,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, Rupee against the dollar",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_duty,+6.7,6.71302371,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, Import duty",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_domestic_premium,-6.0,-6.002034844,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, Price in India against import cost",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_nav_vs_spot,+0.2,0.1625017695,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, NAV against metal in India",rounded so that the links add up as printed
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_etf_premium,-0.9,-0.8504731737,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, ETF price against NAV",rounded so that the links add up as printed
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",book_right,13,13,data/desk/gold_book.parquet,"of these: future below 0 when it said metal, above 0 when it said futures",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",book_n,17,17,data/desk/gold_book.parquet,contract changes since 2024 with a signal and a known result,
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_rule,+0.9%,0.882263,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, pct_a_year",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_low,-0.1,-0.135847,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, lo",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_high,+2.1,2.0948,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, hi",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",direct_route,Rs 25 crore,25,reports/value/value_annex.md,"section 3, SEBI circular of 23 May 2022",to be confirmed by Mirae's compliance
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",after_signal,"Rs 1,700 crore",1747.958184,runs/20261223-122552_value/money_without_storms.csv,"all, market signal on the evening before",rounded to hundreds
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_better,8,8,runs/20261223-122552_value/other_fund.csv,"silver, 2024 to 2026, buyer, better",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_events,13,13,runs/20261223-122552_value/other_fund.csv,"silver, 2024 to 2026, buyer, events",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_rs,Rs 820,816.6047544,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, rupees on 1 lakh",rounded to tens
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_better,9,9,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, better",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_events,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, events",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",after_signal,"Rs 1,700 crore",1747.958184,runs/20261223-161539_value/money_without_storms.csv,"all, market signal on the evening before",rounded to hundreds
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_better,8,8,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, better",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_events,13,13,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, events",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_rs,Rs 820,816.6047544,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, rupees on 1 lakh",rounded to tens
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_better,9,9,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, better",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, events",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",path_09,6%,0.0647855226,data/desk/risk.parquet,"SILVERAG, 9 Oct 2025, p_5",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",path_09_level,WATCH,WATCH,data/desk/risk.parquet,"SILVERAG, 9 Oct 2025, level_5",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",path_10,17%,0.168129365,data/desk/risk.parquet,"SILVERAG, 10 Oct 2025, p_5",
@@ -59,16 +59,16 @@ Summary_2page.html,"Two evenings: today's rules, only the data of that evening",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",next_GOLDETF_price,-7.0%,-7.009968887,data/desk/funds.parquet,"GOLDETF, close 22 Jan 2026 against 21 Jan 2026",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",next_GOLDETF_nav,-1.9%,-1.908401816,data/desk/funds.parquet,"GOLDETF, nav 22 Jan 2026 against 21 Jan 2026",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",eve_GOLDETF_price,+9.0%,8.971998222,data/desk/funds.parquet,"GOLDETF, close 29 Jan 2026 against 21 Jan 2026",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",nav_rose,5.0%,4.994870957,runs/20261223-122552_value/call_price.csv,"NAV, %",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",etf_rose,2.4%,2.402118213,runs/20261223-122552_value/call_price.csv,"ETF price, %",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",price_lower,43%,0.4347826087,runs/20261223-122552_value/call_price.csv,ETF price lower after 5 days,
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",old_warned,none,0,runs/20261223-122552_value/alarm_score.csv,"pressure, 2014 to 2023, warned",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",old_breaks,20,20,runs/20261223-122552_value/alarm_score.csv,"pressure, 2014 to 2023, breaks",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",breaks_missed,3,3,runs/20261223-122552_value/alarm_breaks.csv,rows with no evening on before,
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",breaks,6,6,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, breaks",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",pressure_share,71%,0.7096774194,runs/20261223-122552_value/call_by_stage.csv,"PRESSURE, came down",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",pressure_cases,31,31,runs/20261223-122552_value/call_by_stage.csv,"PRESSURE, cases",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",calm_share,95%,0.9528795812,runs/20261223-122552_value/call_by_stage.csv,"calm, came down",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",nav_rose,5.0%,4.994870957,runs/20261223-161539_value/call_price.csv,"NAV, %",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",etf_rose,2.4%,2.402118213,runs/20261223-161539_value/call_price.csv,"ETF price, %",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",price_lower,43%,0.4347826087,runs/20261223-161539_value/call_price.csv,ETF price lower after 5 days,
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",old_warned,none,0,runs/20261223-161539_value/alarm_score.csv,"pressure, 2014 to 2023, warned",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",old_breaks,20,20,runs/20261223-161539_value/alarm_score.csv,"pressure, 2014 to 2023, breaks",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",breaks_missed,3,3,runs/20261223-161539_value/alarm_breaks.csv,rows with no evening on before,
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",breaks,6,6,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, breaks",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",pressure_share,71%,0.7096774194,runs/20261223-161539_value/call_by_stage.csv,"PRESSURE, came down",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",pressure_cases,31,31,runs/20261223-161539_value/call_by_stage.csv,"PRESSURE, cases",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",calm_share,95%,0.9528795812,runs/20261223-161539_value/call_by_stage.csv,"calm, came down",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_silver_said,22%,0.2235422796,data/desk/exam_risk.parquet,"silver, at HIGH, mean of p",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_silver_storms_hits,47,47,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, storms, followed",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_silver_storms_n,123,123,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, storms, evenings",
@@ -76,10 +76,10 @@ Summary_2page.html,"Two evenings: today's rules, only the data of that evening",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_silver_outside_n,124,124,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, outside, evenings",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_gold_hits,9,9,data/desk/exam_risk.parquet,"gold, 2024 to 2026, at HIGH, all, followed",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_gold_n,236,236,data/desk/exam_risk.parquet,"gold, 2024 to 2026, at HIGH, all, evenings",
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",events,39,39,runs/20261223-122552_value/call_days_ahead.csv,"row 5, events",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",events,39,39,runs/20261223-161539_value/call_days_ahead.csv,"row 5, events",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",calls_storms_share,47%,0.4701086957,data/desk/calls.parquet,the same over all calls,
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",since_april,Rs 290 crore,291.8723699,runs/20261223-122552_value/money_without_storms.csv,"since the NAV rule of 1 April 2026, overpaid",rounded to tens
-Summary_2page.html,"Two evenings: today's rules, only the data of that evening",calls_since_april,5,5,runs/20261223-122552_value/call_spread.csv,calls since April 2026,
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",since_april,Rs 290 crore,291.8723699,runs/20261223-161539_value/money_without_storms.csv,"since the NAV rule of 1 April 2026, overpaid",rounded to tens
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",calls_since_april,5,5,runs/20261223-161539_value/call_spread.csv,calls since April 2026,
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",tests_all,16,16,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,"all tests fixed beforehand, each market counted",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",tests_met,5,5,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,holds,
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",main_met,none,0,reports/evaluation/lockbox_verdicts.csv,"H-CARRY, H-TRADE, H-REV, holds",
@@ -91,57 +91,60 @@ Summary_2page.html,"Two evenings: today's rules, only the data of that evening",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",first_episodes,10,10,src/esw/brief/scorecard.py,LIMITS buy_other_fund,
 Technical_Report.md,Gold and silver ETFs in India: final report | 11. The live log,live_last,22 Dec 2026,2026-12-22 00:00:00,outputs/forward_log/monitors.csv,last complete evening,
 Technical_Report.md,Gold and silver ETFs in India: final report,rule_usual,60,60,config/settings.yaml,BASE_WIN,trading days behind the usual level
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",calls_right,347,347,runs/20261223-122552_value/call_days_ahead.csv,"row 5, cases x came down",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 4. Data",calls,368,368,runs/20261223-122552_value/call_days_ahead.csv,"row 5, cases",
-Technical_Report.md,1. The answers,before,2.7%,270.8739253,runs/20261223-122552_value/call_days_ahead.csv,"row 5, dearer by",
-Technical_Report.md,1. The answers,after,0.2%,17.24034261,runs/20261223-122552_value/call_days_ahead.csv,"row 5, dearer by minus fell by",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",mirae_right,18,18,runs/20261223-122552_value/call_mirae.csv,cases x came down,
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",mirae_calls,18,18,runs/20261223-122552_value/call_mirae.csv,cases,
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",price_lower,43%,0.4347826087,runs/20261223-122552_value/call_price.csv,ETF price lower after 5 days,
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_october,10,10,runs/20261223-122552_value/alarm_breaks.csv,"silver, 8 Oct 2025, warned days before",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_january,10,10,runs/20261223-122552_value/alarm_spells.csv,"silver evenings on, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_january_of,15,15,runs/20261223-122552_value/alarm_spells.csv,"silver evenings, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 10. Limits",alarm_on,12,12,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, times on",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_right,3,3,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, right",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_false,6,6,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, false",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_with,3,3,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, same day plus after a break",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",overpaid_exact,"Rs 2,855 crore",2854.900599,runs/20261223-122552_value/money_total.csv,overpaid,
-Technical_Report.md,1. The answers | 10. Limits,storm_share,64%,0.6361744955,runs/20261223-122552_value/money_without_storms.csv,"1 minus without both storms over all, overpaid",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",buyer_rs,"Rs 1,060",1059.513191,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, rupees on 1 lakh",rounded to tens
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",calls_right,347,347,runs/20261223-161539_value/call_days_ahead.csv,"row 5, cases x came down",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 4. Data",calls,368,368,runs/20261223-161539_value/call_days_ahead.csv,"row 5, cases",
+Technical_Report.md,1. The answers,before,2.7%,270.8739253,runs/20261223-161539_value/call_days_ahead.csv,"row 5, dearer by",
+Technical_Report.md,1. The answers,after,0.2%,17.24034261,runs/20261223-161539_value/call_days_ahead.csv,"row 5, dearer by minus fell by",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",mirae_right,18,18,runs/20261223-161539_value/call_mirae.csv,cases x came down,
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",mirae_calls,18,18,runs/20261223-161539_value/call_mirae.csv,cases,
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",price_lower,43%,0.4347826087,runs/20261223-161539_value/call_price.csv,ETF price lower after 5 days,
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_october,10,10,runs/20261223-161539_value/alarm_breaks.csv,"silver, 8 Oct 2025, warned days before",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_january,10,10,runs/20261223-161539_value/alarm_spells.csv,"silver evenings on, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_january_of,15,15,runs/20261223-161539_value/alarm_spells.csv,"silver evenings, 29 Dec 2025 to 19 Jan 2026",counted in data/derived/value/stages.parquet
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 10. Limits",alarm_on,12,12,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, times on",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_right,3,3,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, right",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_false,6,6,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, false",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",alarm_with,3,3,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, same day plus after a break",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",overpaid_exact,"Rs 2,855 crore",2854.900599,runs/20261223-161539_value/money_total.csv,overpaid,
+Technical_Report.md,1. The answers | 10. Limits,storm_share,64%,0.6361744955,runs/20261223-161539_value/money_without_storms.csv,"1 minus without both storms over all, overpaid",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",buyer_rs,"Rs 1,060",1059.513191,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, rupees on 1 lakh",rounded to tens
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,tests_met,5,5,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,holds,
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,tests_all,16,16,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,"all tests fixed beforehand, each market counted",
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,main_met,none,0,reports/evaluation/lockbox_verdicts.csv,"H-CARRY, H-TRADE, H-REV, holds",
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,main_tests,3,3,reports/evaluation/lockbox_verdicts.csv,"H-CARRY, H-TRADE, H-REV",
-Technical_Report.md,"2. Every claim, its source and its limits | 12. How it was checked",value_run,20261223-122552_value,20261223-122552_value,data/desk/meta.json,value_run,
+Technical_Report.md,"2. Every claim, its source and its limits | 12. How it was checked",value_run,20261223-161539_value,20261223-161539_value,data/desk/meta.json,value_run,
 Technical_Report.md,"2. Every claim, its source and its limits | 7. The tests that were fixed beforehand | 12. How it was checked",exam_run,20261223-092953_lockbox_in_all,20261223-092953_lockbox_in_all,data/desk/meta.json,exam_run,
-Technical_Report.md,"2. Every claim, its source and its limits",right_five,94%,0.9429347826,runs/20261223-122552_value/call_days_ahead.csv,"row 5, came down",
-Technical_Report.md,"2. Every claim, its source and its limits",right_low,89%,0.8895677922,runs/20261223-122552_value/call_range.csv,"came down, low",
-Technical_Report.md,"2. Every claim, its source and its limits",right_high,98%,0.9770147783,runs/20261223-122552_value/call_range.csv,"came down, high",
-Technical_Report.md,"2. Every claim, its source and its limits",events,39,39,runs/20261223-122552_value/call_days_ahead.csv,"row 5, events",
-Technical_Report.md,"2. Every claim, its source and its limits",three_months,65%,0.6494565217,runs/20261223-122552_value/call_spread.csv,share in the three busiest months,
+Technical_Report.md,"2. Every claim, its source and its limits",right_five,94%,0.9429347826,runs/20261223-161539_value/call_days_ahead.csv,"row 5, came down",
+Technical_Report.md,"2. Every claim, its source and its limits",right_low,89%,0.8895677922,runs/20261223-161539_value/call_range.csv,"came down, low",
+Technical_Report.md,"2. Every claim, its source and its limits",right_high,98%,0.9770147783,runs/20261223-161539_value/call_range.csv,"came down, high",
+Technical_Report.md,"2. Every claim, its source and its limits",events,39,39,runs/20261223-161539_value/call_days_ahead.csv,"row 5, events",
+Technical_Report.md,"2. Every claim, its source and its limits",three_months,65%,0.6494565217,runs/20261223-161539_value/call_spread.csv,share in the three busiest months,
 Technical_Report.md,"2. Every claim, its source and its limits | 3. What was fixed when | 6.4 Rupees",rule_call,1%,100,src/esw/value/premium_call.py,CALL_BPS,a premium is called from here on
-Technical_Report.md,"2. Every claim, its source and its limits",plain_share,87%,0.8689458689,runs/20261223-122552_value/call_or_not.csv,"every 1% dear day, came down",
-Technical_Report.md,"2. Every claim, its source and its limits",plain_cases,702,702,runs/20261223-122552_value/call_or_not.csv,"every 1% dear day, cases",
-Technical_Report.md,"2. Every claim, its source and its limits",calls_GOLDETF,7,7,runs/20261223-122552_value/call_by_fund.csv,"GOLDETF, cases",
-Technical_Report.md,"2. Every claim, its source and its limits",events_GOLDETF,3,3,runs/20261223-122552_value/call_by_fund.csv,"GOLDETF, events",
-Technical_Report.md,"2. Every claim, its source and its limits",calls_SILVERAG,11,11,runs/20261223-122552_value/call_by_fund.csv,"SILVERAG, cases",
-Technical_Report.md,"2. Every claim, its source and its limits",events_SILVERAG,8,8,runs/20261223-122552_value/call_by_fund.csv,"SILVERAG, events",
-Technical_Report.md,"2. Every claim, its source and its limits",said_five,2.1,208.7274676,runs/20261223-122552_value/call_days_ahead.csv,"row 5, said",
-Technical_Report.md,"2. Every claim, its source and its limits",went_five,2.5,253.6335827,runs/20261223-122552_value/call_days_ahead.csv,"row 5, fell by",
-Technical_Report.md,"2. Every claim, its source and its limits",error_ours,1.3,133.7828919,runs/20261223-122552_value/call_size_error.csv,"last row, error, now",
-Technical_Report.md,"2. Every claim, its source and its limits",error_all,1.1,113.2510575,runs/20261223-122552_value/call_size_error.csv,"last row, error, all of it goes",
-Technical_Report.md,"2. Every claim, its source and its limits",nav_rose,5.0%,4.994870957,runs/20261223-122552_value/call_price.csv,"NAV, %",
-Technical_Report.md,"2. Every claim, its source and its limits",etf_rose,2.4%,2.402118213,runs/20261223-122552_value/call_price.csv,"ETF price, %",
-Technical_Report.md,"2. Every claim, its source and its limits",old_on,8,8,runs/20261223-122552_value/alarm_score.csv,"pressure, 2014 to 2023, times on",
-Technical_Report.md,"2. Every claim, its source and its limits",old_warned,none,0,runs/20261223-122552_value/alarm_score.csv,"pressure, 2014 to 2023, warned",
-Technical_Report.md,"2. Every claim, its source and its limits | 6.2 The market alarm\*",old_breaks,20,20,runs/20261223-122552_value/alarm_score.csv,"pressure, 2014 to 2023, breaks",
-Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_on,7,7,runs/20261223-122552_value/alarm_spells.csv,"rows of silver, on",
-Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_right,2,2,runs/20261223-122552_value/alarm_spells.csv,"rows of silver, right",
-Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_false,3,3,runs/20261223-122552_value/alarm_spells.csv,"rows of silver, false",
-Technical_Report.md,"2. Every claim, its source and its limits",breaks_missed,3,3,runs/20261223-122552_value/alarm_breaks.csv,rows with no evening on before,
-Technical_Report.md,"2. Every claim, its source and its limits",breaks,6,6,runs/20261223-122552_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, breaks",
-Technical_Report.md,"2. Every claim, its source and its limits",new_alarm_false,2,2,runs/20261223-122552_value/new_alarm.csv,rows with outcome false,
+Technical_Report.md,"2. Every claim, its source and its limits",plain_share,87%,0.8689458689,runs/20261223-161539_value/call_or_not.csv,"every 1% dear day, came down",
+Technical_Report.md,"2. Every claim, its source and its limits",plain_cases,702,702,runs/20261223-161539_value/call_or_not.csv,"every 1% dear day, cases",
+Technical_Report.md,"2. Every claim, its source and its limits",calls_GOLDETF,7,7,runs/20261223-161539_value/call_by_fund.csv,"GOLDETF, cases",
+Technical_Report.md,"2. Every claim, its source and its limits",events_GOLDETF,3,3,runs/20261223-161539_value/call_by_fund.csv,"GOLDETF, events",
+Technical_Report.md,"2. Every claim, its source and its limits",calls_SILVERAG,11,11,runs/20261223-161539_value/call_by_fund.csv,"SILVERAG, cases",
+Technical_Report.md,"2. Every claim, its source and its limits",events_SILVERAG,8,8,runs/20261223-161539_value/call_by_fund.csv,"SILVERAG, events",
+Technical_Report.md,"2. Every claim, its source and its limits",said_five,2.1,208.7274676,runs/20261223-161539_value/call_days_ahead.csv,"row 5, said",
+Technical_Report.md,"2. Every claim, its source and its limits",went_five,2.5,253.6335827,runs/20261223-161539_value/call_days_ahead.csv,"row 5, fell by",
+Technical_Report.md,"2. Every claim, its source and its limits",error_ours,1.3,133.7828919,runs/20261223-161539_value/call_size_error.csv,"last row, error, now",
+Technical_Report.md,"2. Every claim, its source and its limits",error_all,1.1,113.2510575,runs/20261223-161539_value/call_size_error.csv,"last row, error, all of it goes",
+Technical_Report.md,"2. Every claim, its source and its limits",nav_rose,5.0%,4.994870957,runs/20261223-161539_value/call_price.csv,"NAV, %",
+Technical_Report.md,"2. Every claim, its source and its limits",etf_rose,2.4%,2.402118213,runs/20261223-161539_value/call_price.csv,"ETF price, %",
+Technical_Report.md,"2. Every claim, its source and its limits",alarm_january_ten,6,6,runs/20261223-161539_value/alarm_breaks.csv,"silver, 20 Jan 2026, evenings on before",
+Technical_Report.md,"2. Every claim, its source and its limits",alarm_gold_january,2,2,runs/20261223-161539_value/alarm_breaks.csv,"gold, 20 Jan 2026, warned days before",
+Technical_Report.md,"2. Every claim, its source and its limits",old_on,8,8,runs/20261223-161539_value/alarm_score.csv,"pressure, 2014 to 2023, times on",
+Technical_Report.md,"2. Every claim, its source and its limits",old_warned,none,0,runs/20261223-161539_value/alarm_score.csv,"pressure, 2014 to 2023, warned",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.2 The market alarm\*",old_breaks,20,20,runs/20261223-161539_value/alarm_score.csv,"pressure, 2014 to 2023, breaks",
+Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_on,7,7,runs/20261223-161539_value/alarm_spells.csv,"rows of silver, on",
+Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_right,2,2,runs/20261223-161539_value/alarm_spells.csv,"rows of silver, right",
+Technical_Report.md,"2. Every claim, its source and its limits",alarm_silver_false,3,3,runs/20261223-161539_value/alarm_spells.csv,"rows of silver, false",
+Technical_Report.md,"2. Every claim, its source and its limits",breaks_missed,3,3,runs/20261223-161539_value/alarm_breaks.csv,rows with no evening on before,
+Technical_Report.md,"2. Every claim, its source and its limits",breaks,6,6,runs/20261223-161539_value/alarm_score.csv,"pressure or alarm, 2024 to 2026, breaks",
+Technical_Report.md,"2. Every claim, its source and its limits",new_alarm_false,2,2,runs/20261223-161539_value/new_alarm.csv,rows with outcome false,
 Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk screen",path_14,28%,0.2801432452,data/desk/risk.parquet,"SILVERAG, 14 Oct 2025, p_5",
+Technical_Report.md,"2. Every claim, its source and its limits",overseas_breakdowns,19,19,data/desk/breakdowns.parquet,"Mirae's overseas ETFs, 2024 to 16 Nov 2026, rows",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk screen",path_15,12%,0.1239068567,data/desk/risk.parquet,"SILVERAG, 15 Oct 2025, p_5",
 Technical_Report.md,"2. Every claim, its source and its limits",own_high,32,32,data/desk/risk.parquet,"SILVERAG, 2024 to 16 Nov 2026, evenings at HIGH",
 Technical_Report.md,"2. Every claim, its source and its limits",own_high_near,8,8,data/desk/risk.parquet,SILVERAG at HIGH from five evenings before the breakdown to its end,
@@ -153,39 +156,41 @@ Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk sc
 Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk screen",high_silver_storms_n,123,123,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, storms, evenings",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk screen",high_silver_outside_hits,3,3,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, outside, followed",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.3 The risk screen",high_silver_outside_n,124,124,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, outside, evenings",
+Technical_Report.md,"2. Every claim, its source and its limits",high_silver_dates,81,81,data/desk/exam_risk.parquet,"silver, 2024 to 2026, at HIGH, different evenings",
 Technical_Report.md,"2. Every claim, its source and its limits",high_gold_said,22%,0.2215922258,data/desk/exam_risk.parquet,"gold, at HIGH, mean of p",
 Technical_Report.md,"2. Every claim, its source and its limits",high_gold_came,4%,0.03813559322,data/desk/exam_risk.parquet,"gold, at HIGH, mean of y",
 Technical_Report.md,"2. Every claim, its source and its limits",high_gold_hits,9,9,data/desk/exam_risk.parquet,"gold, 2024 to 2026, at HIGH, all, followed",
 Technical_Report.md,"2. Every claim, its source and its limits",high_gold_n,236,236,data/desk/exam_risk.parquet,"gold, 2024 to 2026, at HIGH, all, evenings",
-Technical_Report.md,"2. Every claim, its source and its limits",traded,Rs 10.3 lakh crore,1026846.731,runs/20261223-122552_value/money_total.csv,crore,
-Technical_Report.md,"2. Every claim, its source and its limits",given_exact,"Rs 6,767 crore",6766.882496,runs/20261223-122552_value/money_total.csv,given_away,
-Technical_Report.md,"2. Every claim, its source and its limits",overpaid_other,Rs 841 crore,840.9861022,runs/20261223-122552_value/money_other_yardstick.csv,overpaid,against the middle fund of the same metal and day
-Technical_Report.md,"2. Every claim, its source and its limits",two_days,Rs 920 crore,919.9522857,runs/20261223-122552_value/money_without_storms.csv,"all minus without 20 and 21 January 2026, overpaid",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits",since_april,Rs 290 crore,291.8723699,runs/20261223-122552_value/money_without_storms.csv,"since the NAV rule of 1 April 2026, overpaid",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits",behind,"Rs 3,950 crore",3954.031272,runs/20261223-122552_value/money_without_storms.csv,"all, behind metal 20 days later",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits",behind_days,20,20,src/esw/value/study.py,"_money_tables, op.lost_to_metal(q, chain, 20)",trading days
-Technical_Report.md,"2. Every claim, its source and its limits",behind_two_days,"Rs 2,060 crore",2055.408384,runs/20261223-122552_value/money_without_storms.csv,"all minus without 20 and 21 January 2026, behind metal 20 days later",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_low,Rs 540,536.3132437,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, low",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_high,"Rs 1,740",1744.065819,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, high",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_better,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_events,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_single,65,65,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, single purchases better",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_purchases,76,76,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, fund-days",
+Technical_Report.md,"2. Every claim, its source and its limits",traded,Rs 10.3 lakh crore,1026846.731,runs/20261223-161539_value/money_total.csv,crore,
+Technical_Report.md,"2. Every claim, its source and its limits | 6.4 Rupees",given_exact,"Rs 6,767 crore",6766.882496,runs/20261223-161539_value/money_total.csv,given_away,
+Technical_Report.md,"2. Every claim, its source and its limits",overpaid_other,Rs 841 crore,840.9861022,runs/20261223-161539_value/money_other_yardstick.csv,overpaid,against the middle fund of the same metal and day
+Technical_Report.md,"2. Every claim, its source and its limits",traded_storms,41%,0.4146594777,runs/20261223-161539_value/money_without_storms.csv,"1 minus without both storms over all, traded",
+Technical_Report.md,"2. Every claim, its source and its limits",two_days,Rs 920 crore,919.9522857,runs/20261223-161539_value/money_without_storms.csv,"all minus without 20 and 21 January 2026, overpaid",rounded to tens
+Technical_Report.md,"2. Every claim, its source and its limits",since_april,Rs 290 crore,291.8723699,runs/20261223-161539_value/money_without_storms.csv,"since the NAV rule of 1 April 2026, overpaid",rounded to tens
+Technical_Report.md,"2. Every claim, its source and its limits",behind,"Rs 3,190 crore",3187.383097,runs/20261223-161539_value/money_without_storms.csv,"all, behind metal 20 days later",rounded to tens
+Technical_Report.md,"2. Every claim, its source and its limits | 6.4 Rupees",behind_days,20,20,src/esw/value/study.py,"_money_tables, op.lost_to_metal(q, chain, 20)",trading days
+Technical_Report.md,"2. Every claim, its source and its limits",behind_two_days,"Rs 1,560 crore",1564.41863,runs/20261223-161539_value/money_without_storms.csv,"all minus without 20 and 21 January 2026, behind metal 20 days later",rounded to tens
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_low,Rs 540,536.3132437,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, low",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_high,"Rs 1,740",1744.065819,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, high",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_better,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_single,65,65,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, single purchases better",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_purchases,76,76,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, fund-days",
 Technical_Report.md,"2. Every claim, its source and its limits",other_two,62,62,data/desk/other.parquet,"gold, purchases in the two largest episodes",
 Technical_Report.md,"2. Every claim, its source and its limits",other_last,16 Feb 2026,2026-02-16 00:00:00,data/desk/other.parquet,"gold, 2024 to 16 Nov 2026, last date with a result",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_worst,Rs 5,4.795330821,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, worst event",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_later,Rs 460,462.6146878,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, buyer, bought a day later",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_worst,Rs 5,4.795330821,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, worst event",
+Technical_Report.md,"2. Every claim, its source and its limits",buyer_later,Rs 460,462.6146878,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, bought a day later",
 Technical_Report.md,"2. Every claim, its source and its limits",other_old_nav,6,6,data/desk/other.parquet,"gold, purchases on days with an old NAV (funds.nav_old)",
 Technical_Report.md,"2. Every claim, its source and its limits",other_fresh_better,8,8,data/desk/other.parquet,"gold, buyer, only days with a new NAV, episodes above 0",
 Technical_Report.md,"2. Every claim, its source and its limits",other_fresh_events,8,8,data/desk/other.parquet,"gold, buyer, only days with a new NAV, episodes",
 Technical_Report.md,"2. Every claim, its source and its limits",other_fresh_rs,"Rs 1,240",1235.509774,data/desk/other.parquet,"gold, buyer, only days with a new NAV, average per episode x 10",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits | 8. What did not work",silver_better,8,8,runs/20261223-122552_value/other_fund.csv,"silver, 2024 to 2026, buyer, better",
-Technical_Report.md,"2. Every claim, its source and its limits | 8. What did not work",silver_events,13,13,runs/20261223-122552_value/other_fund.csv,"silver, 2024 to 2026, buyer, events",
-Technical_Report.md,"2. Every claim, its source and its limits",holder_rs,Rs 820,816.6047544,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, rupees on 1 lakh",rounded to tens
-Technical_Report.md,"2. Every claim, its source and its limits",holder_better,9,9,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, better",
-Technical_Report.md,"2. Every claim, its source and its limits",holder_events,11,11,runs/20261223-122552_value/other_fund.csv,"gold, 2024 to 2026, holder, events",
-Technical_Report.md,"2. Every claim, its source and its limits",gold_etf_1,20.9%,-20.9,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, ETF %",
-Technical_Report.md,"2. Every claim, its source and its limits",gold_world_1,24.0%,-23.98748344,runs/20261223-122552_value/chain_GOLDETF.csv,"row 1, world %",
+Technical_Report.md,"2. Every claim, its source and its limits | 8. What did not work",silver_better,8,8,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, better",
+Technical_Report.md,"2. Every claim, its source and its limits | 8. What did not work",silver_events,13,13,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, events",
+Technical_Report.md,"2. Every claim, its source and its limits",holder_rs,Rs 820,816.6047544,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, rupees on 1 lakh",rounded to tens
+Technical_Report.md,"2. Every claim, its source and its limits",holder_better,9,9,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, better",
+Technical_Report.md,"2. Every claim, its source and its limits",holder_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, events",
+Technical_Report.md,"2. Every claim, its source and its limits",gold_etf_1,20.9%,-20.9,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, ETF %",
+Technical_Report.md,"2. Every claim, its source and its limits",gold_world_1,24.0%,-23.98748344,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, world %",
 Technical_Report.md,"2. Every claim, its source and its limits",book_right,13,13,data/desk/gold_book.parquet,"of these: future below 0 when it said metal, above 0 when it said futures",
 Technical_Report.md,"2. Every claim, its source and its limits",book_n,17,17,data/desk/gold_book.parquet,contract changes since 2024 with a signal and a known result,
 Technical_Report.md,"2. Every claim, its source and its limits",book_always_metal,9,9,data/desk/gold_book.parquet,of these: future below 0,
@@ -193,16 +198,20 @@ Technical_Report.md,"2. Every claim, its source and its limits | 6.6 Metal or fu
 Technical_Report.md,"2. Every claim, its source and its limits | 6.6 Metal or future",gold_low,-0.1,-0.135847,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, lo",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.6 Metal or future",gold_high,+2.1,2.0948,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, hi",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.6 Metal or future",gold_months,34,34,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, n",
-Technical_Report.md,"2. Every claim, its source and its limits",change_gain,20%,0.204303,reports/evaluation/lockbox_verdicts.csv,"H-DPREM, IN, diff",
+Technical_Report.md,"2. Every claim, its source and its limits",miss_ours,1.3,1.32507295,runs/20261223-092953_lockbox_in_all/oof/dprem_e_h5_IN_core.parquet,"average miss of q50_final, points",
+Technical_Report.md,"2. Every claim, its source and its limits",miss_simple,1.6,1.604293026,runs/20261223-092953_lockbox_in_all/oof/dprem_e_h5_IN_core.parquet,"average miss of q50_B-AR, points",
+Technical_Report.md,"2. Every claim, its source and its limits",miss_gain,17%,0.1740455587,runs/20261223-092953_lockbox_in_all/oof/dprem_e_h5_IN_core.parquet,1 minus average miss of q50_final over that of q50_B-AR,
 Technical_Report.md,"2. Every claim, its source and its limits",us_closed,99%,0.9888551165,data/desk/us_exam.parquet,mean of y,
 Technical_Report.md,"2. Every claim, its source and its limits",us_gaps,"1,974",1974,data/desk/us_exam.parquet,rows,
+Technical_Report.md,"2. Every claim, its source and its limits",us_after_five,85%,0.8495440729,runs/20261223-084731_lockbox_us/oof/dprem_e_h5_US_core.parquet,at least half gone after exactly five trading days,
 Technical_Report.md,"2. Every claim, its source and its limits",us_breakdowns,29,29,runs/20261223-084731_lockbox_us/warnings.csv,"US, 5 days, final, HIGH, breakdowns",
 Technical_Report.md,3. What was fixed when | 9. What was shown on 16 December and what became of it,rule_watch,5.6%,0.05604,config/settings.yaml,THR_WATCH IN 5 days,WATCH from this chance on
 Technical_Report.md,3. What was fixed when | 9. What was shown on 16 December and what became of it,rule_high,14.7%,0.1468,config/settings.yaml,THR_HIGH IN 5 days,HIGH from this chance on
 Technical_Report.md,3. What was fixed when | 5. Method in short,rule_known_cases,200,200,src/esw/value/premium_call.py,LAST,finished cases used for the size of the fall
 Technical_Report.md,3. What was fixed when,limit_low,0.75%,75,reports/value/value_annex.md,"section 1, other limits tried by the reviewer",
 Technical_Report.md,3. What was fixed when,limit_high,1.5%,150,reports/value/value_annex.md,"section 1, other limits tried by the reviewer",
-Technical_Report.md,3. What was fixed when,half_five,85%,0.8505434783,runs/20261223-122552_value/call_days_ahead.csv,"row 5, half gone",
+Technical_Report.md,3. What was fixed when,half_any,94%,0.9402173913,runs/20261223-092953_lockbox_in_all/oof/rev_h5_IN_core.parquet,"the calls, mean of y: half gone on at least one of the next five days",
+Technical_Report.md,3. What was fixed when,half_five,85%,0.8505434783,runs/20261223-161539_value/call_days_ahead.csv,"row 5, half gone",
 Technical_Report.md,4. Data,spot_diff,0.1 to 0.2%,16 and 20 bps,records/DECISIONS.md,"D-051, IBJA against MCX, gold and silver",
 Technical_Report.md,4. Data,funds_gold,23,23,data/desk/funds.parquet,"different funds of gold, 2024 to 16 Nov 2026",
 Technical_Report.md,4. Data,funds_silver,16,16,data/desk/funds.parquet,"different funds of silver, 2024 to 16 Nov 2026",
@@ -214,13 +223,13 @@ Technical_Report.md,5. Method in short,rule_from,0.5%,50,src/esw/value/overpaid.
 Technical_Report.md,5. Method in short,example_worth,"Rs 90,909",90909.09091,src/esw/value/overpaid.py,Rs 1 lakh divided by 1.10,
 Technical_Report.md,5. Method in short | 8. What did not work,rule_switch,2%,200,src/esw/value/overpaid.py,SWITCH_BPS,wanted fund this much dearer than usual
 Technical_Report.md,5. Method in short,rule_gain,0.5%,50,src/esw/value/overpaid.py,SWITCH_GAIN,other fund at least this much cheaper after costs
-Technical_Report.md,5. Method in short,rule_liquid,Rs 1 crore,1,src/esw/value/overpaid.py,LIQUID_CRORE,least trading a day of the other fund
+Technical_Report.md,5. Method in short,rule_liquid,Rs 1 crore,10000000,src/esw/value/overpaid.py,SWITCH_FLOOR,least trading a day of the other fund
 Technical_Report.md,5. Method in short,rule_hold,20,20,src/esw/value/overpaid.py,SWITCH_HOLD,trading days until the comparison
-Technical_Report.md,6.1 The premium call,call_days_ahead,table,,runs/20261223-122552_value/call_days_ahead.csv,all rows,
-Technical_Report.md,6.1 The premium call,call_by_stage,table,,runs/20261223-122552_value/call_by_stage.csv,all rows,
-Technical_Report.md,6.1 The premium call,pressure_rest,88%,0.88,runs/20261223-122552_value/call_pressure_without_tatsilv.csv,came down,
-Technical_Report.md,6.1 The premium call,pressure_rest_cases,25,25,runs/20261223-122552_value/call_pressure_without_tatsilv.csv,cases,
-Technical_Report.md,6.1 The premium call,calls_wrong,21,21,runs/20261223-122552_value/call_wrong.csv,number of rows,
+Technical_Report.md,6.1 The premium call,call_days_ahead,table,,runs/20261223-161539_value/call_days_ahead.csv,all rows,
+Technical_Report.md,6.1 The premium call,call_by_stage,table,,runs/20261223-161539_value/call_by_stage.csv,all rows,
+Technical_Report.md,6.1 The premium call,pressure_rest,88%,0.88,runs/20261223-161539_value/call_pressure_without_tatsilv.csv,came down,
+Technical_Report.md,6.1 The premium call,pressure_rest_cases,25,25,runs/20261223-161539_value/call_pressure_without_tatsilv.csv,cases,
+Technical_Report.md,6.1 The premium call,calls_wrong,21,21,runs/20261223-161539_value/call_wrong.csv,number of rows,
 Technical_Report.md,6.1 The premium call,no_result,14,14,data/desk/calls.parquet,"5 days ahead, 1% or more, no outcome",
 Technical_Report.md,6.1 The premium call,no_result_diwali,13,13,data/desk/calls.parquet,of these on 14 Oct 2025,
 Technical_Report.md,6.1 The premium call,eve_GOLDETF,5.4%,542.9863372,data/desk/funds.parquet,"GOLDETF, 21 Jan 2026, gap_bps",
@@ -234,14 +243,14 @@ Technical_Report.md,6.1 The premium call,eve_GOLDETF_price,+9.0%,8.971998222,dat
 Technical_Report.md,6.1 The premium call,eve_other,IVZINGOLD,IVZINGOLD,data/desk/other.parquet,"GOLDETF, 21 Jan 2026, other",
 Technical_Report.md,6.1 The premium call,eve_other_rs,"Rs 2,980",2976.587781,data/desk/other.parquet,"GOLDETF, 21 Jan 2026, cheaper by x 10","on metal worth Rs 1 lakh, after costs"
 Technical_Report.md,6.1 The premium call,eve_other_got,Rs 90,86.37941445,data/desk/other.parquet,"GOLDETF, 21 Jan 2026, buyer x 10",on Rs 1 lakh after 20 trading days
-Technical_Report.md,6.2 The market alarm\*,alarm_spells,table,,runs/20261223-122552_value/alarm_spells.csv,all rows,
-Technical_Report.md,6.2 The market alarm\*,alarm_breaks,table,,runs/20261223-122552_value/alarm_breaks.csv,all rows,
-Technical_Report.md,6.2 The market alarm\*,simple_on,17,17,runs/20261223-122552_value/alarm_score.csv,"simple: gap already 1%, 2024 to 2026, times on",
-Technical_Report.md,6.2 The market alarm\*,simple_right,1,1,runs/20261223-122552_value/alarm_score.csv,"simple: gap already 1%, 2024 to 2026, right",
-Technical_Report.md,6.2 The market alarm\*,simple_old_warned,17,17,runs/20261223-122552_value/alarm_score.csv,"simple: gap already 1%, 2014 to 2023, warned",
-Technical_Report.md,6.2 The market alarm\*,simple_old_false,29,29,runs/20261223-122552_value/alarm_score.csv,"simple: gap already 1%, 2014 to 2023, false",
-Technical_Report.md,6.2 The market alarm\*,limits_kept,15,15,runs/20261223-122552_value/alarm_limits.csv,rows with warned 2 or 3,
-Technical_Report.md,6.2 The market alarm\*,limits_all,16,16,runs/20261223-122552_value/alarm_limits.csv,number of rows,
+Technical_Report.md,6.2 The market alarm\*,alarm_spells,table,,runs/20261223-161539_value/alarm_spells.csv,all rows,
+Technical_Report.md,6.2 The market alarm\*,alarm_breaks,table,,runs/20261223-161539_value/alarm_breaks.csv,all rows,
+Technical_Report.md,6.2 The market alarm\*,simple_on,17,17,runs/20261223-161539_value/alarm_score.csv,"simple: gap already 1%, 2024 to 2026, times on",
+Technical_Report.md,6.2 The market alarm\*,simple_right,1,1,runs/20261223-161539_value/alarm_score.csv,"simple: gap already 1%, 2024 to 2026, right",
+Technical_Report.md,6.2 The market alarm\*,simple_old_warned,17,17,runs/20261223-161539_value/alarm_score.csv,"simple: gap already 1%, 2014 to 2023, warned",
+Technical_Report.md,6.2 The market alarm\*,simple_old_false,29,29,runs/20261223-161539_value/alarm_score.csv,"simple: gap already 1%, 2014 to 2023, false",
+Technical_Report.md,6.2 The market alarm\*,limits_kept,15,15,runs/20261223-161539_value/alarm_limits.csv,rows with warned 2 or 3,
+Technical_Report.md,6.2 The market alarm\*,limits_all,16,16,runs/20261223-161539_value/alarm_limits.csv,number of rows,
 Technical_Report.md,6.3 The risk screen,brk_ours_HIGH,26,26,runs/20261223-092953_lockbox_in_all/warnings.csv,"IN, 5 days, final, HIGH, warned",
 Technical_Report.md,6.3 The risk screen,brk_all,65,65,runs/20261223-092953_lockbox_in_all/warnings.csv,"IN, 5 days, final, breakdowns",
 Technical_Report.md,6.3 The risk screen,brk_ours_HIGH_share,12%,0.121154,runs/20261223-092953_lockbox_in_all/warnings.csv,"IN, 5 days, final, HIGH, followed",
@@ -258,6 +267,9 @@ Technical_Report.md,6.3 The risk screen,score_gold_ours,0.033,0.0334724,runs/202
 Technical_Report.md,6.3 The risk screen,score_gold_simple,0.025,0.0254982,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_GOLD, pr_auc_B3",
 Technical_Report.md,6.3 The risk screen,score_silver_ours,0.151,0.15135,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_SILVER, pr_auc_final",
 Technical_Report.md,6.3 The risk screen,score_silver_simple,0.150,0.149905,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_SILVER, pr_auc_B3",
+Technical_Report.md,6.3 The risk screen,score_all_table,0.053,0.0533419,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, all, pr_auc_B2",
+Technical_Report.md,6.3 The risk screen,score_gold_table,0.035,0.0354618,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_GOLD, pr_auc_B2",
+Technical_Report.md,6.3 The risk screen,score_silver_table,0.106,0.106408,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_SILVER, pr_auc_B2",
 Technical_Report.md,6.3 The risk screen,score_all_gap,0.037,0.0368357,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, all, pr_auc_B1",
 Technical_Report.md,6.3 The risk screen,score_gold_gap,0.022,0.0224935,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_GOLD, pr_auc_B1",
 Technical_Report.md,6.3 The risk screen,score_silver_gap,0.089,0.0894388,runs/20261223-092953_lockbox_in_all/slices.csv,"y, IN, 5 days, fund group IN_SILVER, pr_auc_B1",
@@ -274,28 +286,34 @@ Technical_Report.md,6.3 The risk screen,path_15_level,WATCH,WATCH,data/desk/risk
 Technical_Report.md,6.3 The risk screen,own_peak,3.9%,-388.0204561,data/desk/breakdowns.parquet,"SILVERAG, 16 Oct 2025, peak_dev_bps",
 Technical_Report.md,6.3 The risk screen,own_eve_gap,1.8%,179.2442182,data/desk/funds.parquet,"SILVERAG, 14 Oct 2025, gap_bps",
 Technical_Report.md,6.3 The risk screen,own_two_later,3.7%,-374.3528058,data/desk/funds.parquet,"SILVERAG, 16 Oct 2025, gap_bps",below usual
-Technical_Report.md,6.3 The risk screen,then_hits,none,0,data/desk/exam_risk.parquet,"silver, HIGH, outcome known on 14 Oct 2025, sum of y",
-Technical_Report.md,6.3 The risk screen,then_n,33,33,data/desk/exam_risk.parquet,"silver, HIGH, outcome known on 14 Oct 2025, rows",
-Technical_Report.md,6.4 Rupees,money_without_storms,table,,runs/20261223-122552_value/money_without_storms.csv,all rows,
-Technical_Report.md,6.4 Rupees,lakh_GOLDETF,Rs 100,99.15889206,runs/20261223-122552_value/money_funds.csv,"GOLDETF, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,lakh_GOLDBEES,Rs 120,123.771435,runs/20261223-122552_value/money_funds.csv,"GOLDBEES, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,lakh_TATAGOLD,Rs 560,557.1373828,runs/20261223-122552_value/money_funds.csv,"TATAGOLD, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,lakh_SILVERAG,Rs 290,293.1821368,runs/20261223-122552_value/money_funds.csv,"SILVERAG, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,lakh_SILVERBEES,Rs 280,281.7594321,runs/20261223-122552_value/money_funds.csv,"SILVERBEES, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,lakh_TATSILV,Rs 680,677.6480583,runs/20261223-122552_value/money_funds.csv,"TATSILV, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
-Technical_Report.md,6.4 Rupees,against_TATAGOLD,"Rs 1,030",1029.311186,runs/20261223-122552_value/money_mirae_against.csv,"TATAGOLD, rival dear: middle",rounded to tens
-Technical_Report.md,6.4 Rupees,against_SILVERBEES,Rs 60,-58.21904081,runs/20261223-122552_value/money_mirae_against.csv,"SILVERBEES, rival dear: middle",rounded to tens
-Technical_Report.md,6.4 Rupees,own_dear_GOLDBEES,Rs 50,-50.1419963,runs/20261223-122552_value/money_mirae_against.csv,"GOLDBEES, Mirae dear: middle",rounded to tens; below 0: Mirae dearer
-Technical_Report.md,6.4 Rupees,against_all_days,Rs 100,76.4940846,runs/20261223-122552_value/money_mirae_against.csv,"largest of all days: middle, below this",
-Technical_Report.md,6.4 Rupees,other_fund,table,,runs/20261223-122552_value/other_fund.csv,all rows,
-Technical_Report.md,6.5 The price chain,chain_GOLDETF,table,,runs/20261223-122552_value/chain_GOLDETF.csv,all rows,
-Technical_Report.md,6.5 The price chain,chain_SILVERAG,table,,runs/20261223-122552_value/chain_SILVERAG.csv,all rows,
+Technical_Report.md,6.3 The risk screen,then_hits,1,1,data/desk/exam_risk.parquet,"silver, HIGH, outcome known on 14 Oct 2025, sum of y",
+Technical_Report.md,6.3 The risk screen,then_n,34,34,data/desk/exam_risk.parquet,"silver, HIGH, outcome known on 14 Oct 2025, rows",
+Technical_Report.md,6.4 Rupees,money_without_storms,table,,runs/20261223-161539_value/money_without_storms.csv,all rows,
+Technical_Report.md,6.4 Rupees,given_storms,81%,0.8131191436,runs/20261223-161539_value/money_without_storms.csv,"1 minus without both storms over all, given away",
+Technical_Report.md,6.4 Rupees,given_2feb,"Rs 1,670 crore",1673.423059,data/desk/funds.parquet,"2 Feb 2026, sum of crore x nav / avg x dev_avg where at most -50 bps",rounded to tens
+Technical_Report.md,6.4 Rupees,cheap_ahead,"Rs 3,550 crore",3547.038188,runs/20261223-161539_value/money_check.csv,"cheap, 20 trading days later, behind metal, both metals, sign turned",rounded to tens
+Technical_Report.md,6.4 Rupees,lakh_GOLDETF,Rs 100,99.15889206,runs/20261223-161539_value/money_funds.csv,"GOLDETF, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,lakh_GOLDBEES,Rs 120,123.771435,runs/20261223-161539_value/money_funds.csv,"GOLDBEES, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,lakh_TATAGOLD,Rs 560,557.1373828,runs/20261223-161539_value/money_funds.csv,"TATAGOLD, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,lakh_SILVERAG,Rs 290,293.1821368,runs/20261223-161539_value/money_funds.csv,"SILVERAG, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,lakh_SILVERBEES,Rs 280,281.7594321,runs/20261223-161539_value/money_funds.csv,"SILVERBEES, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,lakh_TATSILV,Rs 680,677.6480583,runs/20261223-161539_value/money_funds.csv,"TATSILV, overpaid per Rs 100 times 1,000",on every Rs 1 lakh traded
+Technical_Report.md,6.4 Rupees,against_TATAGOLD,"Rs 1,030",1029.311186,runs/20261223-161539_value/money_mirae_against.csv,"TATAGOLD, rival dear: middle",rounded to tens
+Technical_Report.md,6.4 Rupees,against_SILVERBEES,Rs 60,-58.21904081,runs/20261223-161539_value/money_mirae_against.csv,"SILVERBEES, rival dear: middle",rounded to tens
+Technical_Report.md,6.4 Rupees,own_dear_GOLDBEES,Rs 50,-50.1419963,runs/20261223-161539_value/money_mirae_against.csv,"GOLDBEES, Mirae dear: middle",rounded to tens; below 0: Mirae dearer
+Technical_Report.md,6.4 Rupees,against_all_days,Rs 100,76.4940846,runs/20261223-161539_value/money_mirae_against.csv,"largest of all days: middle, below this",
+Technical_Report.md,6.4 Rupees,other_fund,table,,runs/20261223-161539_value/other_fund.csv,all rows,
+Technical_Report.md,6.5 The price chain,chain_GOLDETF,table,,runs/20261223-161539_value/chain_GOLDETF.csv,all rows,
+Technical_Report.md,6.5 The price chain,chain_SILVERAG,table,,runs/20261223-161539_value/chain_SILVERAG.csv,all rows,
 Technical_Report.md,6.5 The price chain,duty_before,6%,6,reference/duty_india.csv,"gold, before 13 May 2026",
 Technical_Report.md,6.5 The price chain,duty_after,15%,15,reference/duty_india.csv,"gold, from 13 May 2026",
-Technical_Report.md,6.5 The price chain,oct_silver,20.5%,20.51190391,runs/20261223-122552_value/chain_SILVERBEES.csv,"1 Oct to 15 Oct 2025, ETF %",
-Technical_Report.md,6.5 The price chain,oct_india,12.5,12.50382156,runs/20261223-122552_value/chain_SILVERBEES.csv,"1 Oct to 15 Oct 2025, Price in India against import cost",
+Technical_Report.md,6.5 The price chain,oct_silver,20.5%,20.51190391,runs/20261223-161539_value/chain_SILVERBEES.csv,"1 Oct to 15 Oct 2025, ETF %",
+Technical_Report.md,6.5 The price chain,oct_india,12.5,12.50382156,runs/20261223-161539_value/chain_SILVERBEES.csv,"1 Oct to 15 Oct 2025, Price in India against import cost",
 Technical_Report.md,6.6 Metal or future,gold_book,table,,data/desk/gold_book.parquet,"since 2024, result known",
 Technical_Report.md,6.6 Metal or future | 8. What did not work,gold_always,-2.1%,-2.11979,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, always futures, pct_a_year",
+Technical_Report.md,6.6 Metal or future,gold_2024,+2.6%,2.5610261,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2024",
+Technical_Report.md,6.6 Metal or future,gold_2025,-0.1%,-0.05237734,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2025",
+Technical_Report.md,6.6 Metal or future,gold_2026,0.0%,-0.0089052,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2026",
 Technical_Report.md,7. The tests that were fixed beforehand,verdicts,table,,reports/evaluation/lockbox_verdicts.csv,all rows,
 Technical_Report.md,7. The tests that were fixed beforehand | 12. How it was checked,us_run,20261223-084731_lockbox_us,20261223-084731_lockbox_us,records/STATUS.md,key frozen artefacts,
 Technical_Report.md,8. What did not work,trade_rs,+Rs 990,989.24,runs/20261223-092953_lockbox_in_all/trades.csv,"H-TRADE, Rs 1 lakh, all months, net x 10",rounded to tens
@@ -311,9 +329,9 @@ Technical_Report.md,8. What did not work,calm_rule,+0.3%,0.320872,runs/20261223-
 Technical_Report.md,8. What did not work,cause_right,4,4,reports/evaluation/lockbox_verdicts.csv,"H-EXPL, both, events",
 Technical_Report.md,8. What did not work,cause_all,11,11,reports/evaluation/lockbox_verdicts.csv,"H-EXPL, both, rows",
 Technical_Report.md,10. Limits,calls_storms_share,47%,0.4701086957,data/desk/calls.parquet,the same over all calls,
-Technical_Report.md,10. Limits,calls_since_april,5,5,runs/20261223-122552_value/call_spread.csv,calls since April 2026,
-Technical_Report.md,10. Limits,new_calls,15,15,runs/20261223-122552_value/new_calls.csv,rows with a result,
-Technical_Report.md,10. Limits,new_evenings,3,3,runs/20261223-122552_value/new_calls.csv,different days,
+Technical_Report.md,10. Limits,calls_since_april,5,5,runs/20261223-161539_value/call_spread.csv,calls since April 2026,
+Technical_Report.md,10. Limits,new_calls,15,15,runs/20261223-161539_value/new_calls.csv,rows with a result,
+Technical_Report.md,10. Limits,new_evenings,3,3,runs/20261223-161539_value/new_calls.csv,different days,
 Technical_Report.md,11. The live log,live,table,,reports/forward/scorecard.md,written before the outcome,
 Technical_Report.md,11. The live log,first_calls,20,20,src/esw/brief/scorecard.py,LIMITS premium_call,
 Technical_Report.md,11. The live log,first_events,5,5,src/esw/brief/scorecard.py,CALL_EVENTS,
