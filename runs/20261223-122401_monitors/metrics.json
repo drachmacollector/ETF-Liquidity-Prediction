@@ -1,0 +1,8 @@
+{
+  "days": "{'US': 25, 'IN': 25}",
+  "failed_sources": "{}",
+  "incomplete_days": "{'US': [], 'IN': ['2026-12-23']}",
+  "lines_written": "33",
+  "missing": "[]",
+  "value_signals": "ok"
+}
