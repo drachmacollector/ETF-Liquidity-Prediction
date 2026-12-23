@@ -78,7 +78,7 @@ This table matters more than any result. The held-out years were opened on 23 De
 - **Breakdown card.** Its signals: how near the gap is to the limit today, in the last week and the last quarter, trading cost of the fund, expected swings of gold, US credit, metal in India, the last days' price.
 - **Alarm\*.** PRESSURE: ETF trading, measured against its own last weeks, and the price of metal in India against import cost are both in the top 10% of all earlier evenings since 2010. ALARM: half of the funds are at HIGH. Break: the middle fund is 2% or more off its usual premium. Right: a break follows while the alarm is on or within 10 trading days.
 - **Rupees.** At the average price of the day, from 0.5% off usual on, counted on the metal in the units bought: Rs 1 lakh at a premium of a tenth buys metal worth Rs 90,909.
-- **Another fund\*.** Wanted fund 2% dearer than usual and above its NAV, other fund at least 0.5% cheaper after costs ; both trade Rs 1 crore a day; both bought at the next close; compared after 20 trading days.
+- **Another fund\*.** Wanted fund 2% dearer than usual and above its NAV, other fund at least 0.5% cheaper after costs; both trade Rs 1 crore a day; both bought at the next close; compared after 20 trading days.
 - **Test.** Each year is forecast with a card fitted on the years before it. Ranges come from drawing whole months again and again; for the gold signal blocks of three months, for another fund whole episodes.
 
 ## 6. Results
@@ -327,7 +327,7 @@ These are counts, not results. First judgement after 20 calls in 5 events, 5 ala
 - **Reviews by separate AI assistants**, not the one that wrote the code, before each of the last phases was called done. **No person has recomputed the figures yet**; Mirae's quant would be the first. The reviewers worked from the raw tables and found, among others: gaps that were only an old NAV, rupees counted on the money instead of the metal, a comparison that favoured Mirae. All corrected before this report.
 - **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
 - **For this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
-- **From scratch:** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All results came out the same.
+- **From scratch:** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All data tables, forecasts, trades and rupee sums came out the same; only the names of similar past incidents differ on some days (I-034).
 
 To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `20261223-161539_value`, `20261223-092953_lockbox_in_all`, `20261223-084731_lockbox_us`.
 
