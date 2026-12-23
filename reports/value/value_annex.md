@@ -1,6 +1,6 @@
 # Annex: how the numbers of the one page were made
 
-Run `20261223-161539_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
+Run `20261223-161539_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073, D-076, D-081. Checked by independent reviewers who recomputed the figures from the raw tables; the corrections are in D-073, D-076 and D-081.
 
 ## 1. Premium call (G1)
 

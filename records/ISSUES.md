@@ -209,7 +209,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-034 — Two columns of the test-year store are older than a later fix [ACCEPTED 2026-12-23]
 - Found: 2026-12-23 by building everything again in a clean copy · Phase: P22 · Severity: low
 - `data/held_out/in_all` was built before I-018 was fixed (reports of US futures traders published at the same moment). In the new build `f13_cot_mm_net_z` differs on 8,440 fund-days from 31 December 2025 on, by up to 4 usual swings, and `f13_cot_mm_net_chg` on 234. I-018 had said that only shortened tables can differ: this is one.
-- Effect: none on any forecast, trade, call, alarm or rupee; no card and no rule uses the two signs, and the repeated exam gives the same figures. They are one of two marks of the cause tag "a rush of buying or selling", which is not shown anywhere.
+- Effect: none on any forecast, trade, call, alarm or rupee; no card and no rule uses the two signs, and the repeated exam gives the same figures. They are one of two marks of the cause tag "a rush of buying or selling", which is not shown anywhere, and one of many marks behind "closest known incident" on the risk screen: there the name would change on 42 of 7,569 gold and silver fund-days since January 2026, all at WATCH or HIGH. That line is a comparison, not a forecast.
 - Left as it is, so that the store stays the one the exam was run on. The normal store and the live store are right.
 
 ### I-035 — "Another gold ETF" counts days with an old NAV [ACCEPTED 2026-12-23]
@@ -223,6 +223,17 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - 15 must-fix points, see D-080. The worst: "most of the calls" for 47%; a hit rate in silver that comes almost only from two storms; ten days of warning before October 2025 without saying that they come from the part found afterwards.
 - Also corrected: the sentence on the levels WATCH and HIGH on the risk screen (it is one evening at HIGH per fund and quarter on average over all Indian funds, not one false alarm), and "public log" on the page "How it works" (rest of I-033).
 - Lesson: right figures do not make a true sentence. An average over storm and calm hides both.
+
+### I-037 — The buyers' loss was measured with a yardstick that moved with the premium [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the figures reviewer of P22 · Severity: **high** (one printed figure about a quarter too high: Rs 3,950 crore)
+- `esw.value.overpaid.lost_to_metal` used `k` of the price chain as "metal in a unit". Before 1 April 2026 `k` is NAV over import cost: for SILVERBEES it rose 3.3% from 1 October 2025 to 17 February 2026, although a fund's metal per unit can only shrink.
+- Fix: the price of metal in India alone; test `test_the_loss_is_measured_against_the_price_of_metal`. New figure Rs 3,190 crore (D-081). Older reports, notes and runs before `20261223-161539_value` hold the old one.
+- Two earlier reviews had recomputed the figure with the same `k` and found it "right".
+- Lesson: a reviewer who takes a table from us repeats our mistake. Start from the raw files.
+
+### I-038 — The record of the breakdown card counted one day late [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the figures reviewer of P22 · Severity: low (`<` instead of `<=` in `esw.brief.records.breakdown`; the test had the same slip)
+- Effect: on some past evenings one or two cases were missing (14 October 2025: 0 of 33 instead of 1 of 34; 21 January 2026: 20% of 114 instead of 21% of 115). Never a look ahead, no effect on signals or totals.
 
 ## State at the end of P22
 

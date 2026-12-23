@@ -238,3 +238,16 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Tests: 601 unit, 250 acceptance, 15 integration, the rebuild of the data store included (unchanged). **P21 VERIFIED.** Next: P22 in a new chat.
 - The user accepted brief and dashboard (MI-12 part A) and asked whether the daily run always needs the laptop. Checked: a sleeping laptop is not reliable (I-030), guide corrected; the run now keeps the laptop awake while it works. Moving it to the cloud waits for the user's answer (OQ-41).
 - The user made the GitHub project private and wants the cloud move only after the project is finished (D-077). Phone guide rewritten, "public archive" removed from the dashboard (I-033), times with AM and PM wherever people read them. Rehearsal in a separate copy: 0.46 GB are enough for the daily run, results byte for byte the same (F80). Guide `docs/operations/CLOUD_MOVE.md`. Faults of P21 that were only in commit messages written up as I-031 and I-032.
+
+## 2026-12-23 — P22 — session 9
+- Daily log checked at 9 PM: no live evening yet, the first one is written at 11:30 PM. No day missing.
+- All ten dashboard pages looked at. One sentence was outdated ("public log", rest of I-033): corrected.
+- A deck of 13 slides and speaker notes were drafted; the user stopped it (the presentation is weeks to months away). Removed before anything was committed (D-078). The questions to expect moved to `FINDINGS.md` section 5.
+- New package `esw.final`: one list of figures with file and place, two-page summary, final report, pictures of the dashboard, PDF files; command `esw report final`. A typed number stops the build (D-079).
+- Clean copy with a new environment: 8,383 raw files unchanged, 60 of 60 tables, both exams and the value study the same. One old difference without effect found (I-034).
+- Two independent AI reviewers. Figures: about 60 recomputed, all calculations agree, one yardstick wrong (Rs 3,950 -> 3,190 crore, I-037), one record a day late (I-038). Claims: 15 must-fix sentences, all corrected (D-080, I-036).
+- Value study computed again: run `20261223-161539_value`. Not to be quoted any more for the loss against metal: `20261223-122552_value` and all before.
+- Requirements closed (31 rows), specification section 15, user guide, model card, data card, project state, readiness list. Old issues and open questions got a final state.
+- Tests: 621 unit, 261 acceptance, 15 integration. **P22 IMPLEMENTED**; VERIFIED and tagged after the user's sign-off (MI-12 part C).
+- Next: sign-off; then live evenings; the cloud move and the deck only when the user says so.
+

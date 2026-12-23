@@ -272,7 +272,7 @@ def annex(t: dict, run_id: str) -> str:
     wrong = t["call_wrong"].rename(columns={"size": "dearer by"})
     return f"""# Annex: how the numbers of the one page were made
 
-Run `{run_id}`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
+Run `{run_id}`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073, D-076, D-081. Checked by independent reviewers who recomputed the figures from the raw tables; the corrections are in D-073, D-076 and D-081.
 
 ## 1. Premium call (G1)
 

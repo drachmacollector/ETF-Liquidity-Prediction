@@ -2,13 +2,13 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-23 — **P21 VERIFIED.** Daily one-page brief, signal sheet, dashboard with ten pages and a scorecard of the live log, Mirae's two funds on top; two independent reviews, all must-fix points done. Three silent faults of the live system fixed before the first live evening (I-025, I-027, I-028).
-**Look at it:** double-click `scripts/start_dashboard.bat`; brief in `outputs/briefs/`, on the phone `outputs/forward_log/brief.md`. Guide: [`RUNBOOK.md`](../docs/operations/RUNBOOK.md).
-**Read next:** [`value_one_page.md`](../reports/value/value_one_page.md), then [`FINDINGS.md`](FINDINGS.md) F67 to F79.
-**THE GOAL (D-070):** G1 to G6 delivered and visible in brief and dashboard. G7: brief and dashboard done; deck and final report are P22.
-**Current phase:** P22, not started: deck, two-page summary, final report, sign-off. Prompt in [`HANDOFF.md`](HANDOFF.md).
-**Runs by itself (D-074, D-075):** Windows task "ESW forward log", 11:30 PM and 7:15 AM: data, log, commit, then brief, dashboard tables and scorecard. Protocol `logs/daily_log.txt`. First live evening of the new signals: data of 23 December 2026.
-**Waiting on user:** nothing for P22. MI-12 part A is done: brief and dashboard accepted as they are. The GitHub project is private; the daily run moves to the cloud only after P22 (D-077, MI-16). Optional: MI-15 round 2, MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). MI-14 waits until after the second Mirae presentation (D-043).
+**Last updated:** 2026-12-23, 10 PM — **P22 is done except for the user's sign-off.** Everything was built again in a clean copy with the same results; two independent reviewers checked figures and sentences; summary, final report, user guide, cards and project state are written; every requirement has a final state. No deck: postponed by the user (D-078).
+**Read:** [`Summary_2page.pdf`](../reports/final/Summary_2page.pdf), then [`Technical_Report.pdf`](../reports/final/Technical_Report.pdf). For whoever goes on: [`PROJECT_STATE.md`](PROJECT_STATE.md).
+**Look at it:** double-click `scripts/start_dashboard.bat`; brief in `outputs/briefs/`, on the phone `outputs/forward_log/brief.md`. Guides: [`USER_GUIDE.md`](../docs/operations/USER_GUIDE.md), [`RUNBOOK.md`](../docs/operations/RUNBOOK.md).
+**THE GOAL (D-070):** G1 to G7 delivered; the deck part of G7 is made when the user asks.
+**Corrected in P22, do not quote the old figure:** buyers were Rs 3,190 crore behind metal, not 3,950 (D-081). The risk screen works in storms, hardly outside them (F82).
+**Runs by itself (D-074, D-075):** Windows task "ESW forward log", 11:30 PM and 7:15 AM: data, log, commit, then brief, dashboard tables and scorecard. Protocol `logs/daily_log.txt`. First live evening: data of 23 December 2026, written at 11:30 PM that night. Up to 10 PM: 0 evenings written in time, none missing.
+**Waiting on user:** MI-12 part C (sign-off of summary and report) and part B (hosting yes or no; recommendation: no). Then the tag `v2.0-research-complete` is set and P22 becomes VERIFIED. Advice: a backup of the folder `data/` (4 GB), which exists only on this laptop. The daily run moves to the cloud only when the user says so (D-077, MI-16). Optional: MI-15 round 2, 28 January to 4 February 2027. MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -38,7 +38,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | | D-064 to D-068; F45 to F61; opened in two parts |
 | P20 | Business value: premium call, market alarm, rupees overpaid, price chain (was: trading backtest) | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P20](walkthroughs/P20_walkthrough.md) | [P20](acceptance/P20_acceptance.md) | | D-069 to D-073; F62 to F73 |
 | P21 | Daily brief, signal sheet, dashboard, forward log | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P21](walkthroughs/P21_walkthrough.md) | [P21](acceptance/P21_acceptance.md) | | D-075, D-076; F74 to F79; MI-12 part A done |
-| P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
+| P22 | Final validation, summary, report (deck postponed) | IMPLEMENTED | 2026-12-23 | 2026-12-23 | | [P22](walkthroughs/P22_walkthrough.md) | [P22](acceptance/P22_acceptance.md) | | D-078 to D-081; waits only for the user's sign-off (MI-12 part C) |
 
 Superseded plan rows (v1.2 P12–P17: model development, explainability, US lockbox, India transfer, brief/dashboard, final validation) were never started; their documents are archived (D-031).
 

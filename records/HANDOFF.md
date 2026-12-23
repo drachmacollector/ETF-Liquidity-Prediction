@@ -2,38 +2,32 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
-**P21 is verified: daily brief, dashboard and scorecard run. P22 (deck, final report) is the last phase.**
+**The project is built, checked and running. P22 waits only for the user's sign-off (MI-12 part C). The deck is postponed (D-078).**
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are verified. Next is P22, the last phase.
+Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are verified, P22 is done except for my sign-off.
 
-THE GOAL, before anything else: section "THE GOAL" in CLAUDE.md (G1 to G7, D-070). G1 to G7 are built and checked; what is missing is the form for senior management: a short deck and a final report. Every figure must be true: Mirae's quant will check.
+Read first: CLAUDE.md, records/STATUS.md, records/PROJECT_STATE.md, reports/final/Technical_Report.md, records/FINDINGS.md (F67 to F87 and section 5), decisions D-070 to D-081, records/ISSUES.md (I-030, I-034 to I-038), records/walkthroughs/P22_walkthrough.md.
 
-Read first, in this order: CLAUDE.md, records/STATUS.md, reports/value/value_one_page.md, records/FINDINGS.md (F67 to F80 and section 5), decisions D-070 to D-077, open items in records/ISSUES.md, records/walkthroughs/P21_walkthrough.md, docs/operations/RUNBOOK.md, docs/technical/phases/P22_*.md, docs/stakeholder/Pitch_Deck_Summary.md. Then start the dashboard (scripts/start_dashboard.bat) and look at every page once. Then tell me in a few plain lines what you understand and how you will start.
+Start: look at logs/daily_log.txt and reports/forward/scorecard.md. How many evenings were written in time since 23 December 2026, what did they say, is one missing? If a day is missing: `python -m esw daily`, not while the Windows task runs (11:30 PM and 7:15 AM). Tell me in a few plain lines.
 
-Start: look at logs/daily_log.txt and reports/forward/scorecard.md. The first live evening of the three signals is the data of 23 December 2026. How many evenings were written in time, what did they say? If a day is missing: `python -m esw daily`, not while the Windows task runs (11:30 PM and 7:15 AM).
-
-Goal of this chat, P22:
-1. Deck for the panel and senior management, about ten slides, numbers first, no statistics terms: the question of the meeting, the answer, the proof, what to do on Monday. With pictures of the dashboard: Mirae page on 21 January 2026, risk screen of SILVERAG on 14 October 2025 (the pitched mock-up, now real, F74; say also that it was back at WATCH on the 15th, that it gives the chance and not the direction, and that it stood at HIGH on 32 evenings), price chain, alarm history, money.
-2. Two-page summary and a final report that names every claim, its source and its limits; the failures in two lines each.
-3. Live scorecard as it stands on that day, only lines written in time, no claim beyond the counts.
-4. Audit: 20 figures of deck and report recomputed from raw tables by an independent reviewer; requirement table (docs/stakeholder/Requirements_Traceability.md) with a final state for every row.
-5. MI-12 with me: sign-off of deck and report, hosting yes or no (the wording of brief and dashboard is accepted, 23 December 2026).
-6. Readiness checklist, records, tag.
+Then only what I ask for. Possible next steps:
+- My sign-off of summary and report: set P22 to VERIFIED, record it (MI-12), tag `v2.0-research-complete`.
+- Cloud move of the daily run (MI-16, docs/operations/CLOUD_MOVE.md): only when I say "start the cloud move".
+- Deck for the second presentation: only when I ask (D-078). Figures from src/esw/final/ledger.py, pictures from src/esw/final/pictures.py, points and questions in FINDINGS section 5.
+- After the Union Budget (1 February 2027 expected): did the import duty change? The same evening one row in reference/duty_india.csv.
 
 What to know:
-- Figures come from `esw.value.report.facts`, `esw.brief.records` and `esw.brief.exam`; never type one by hand. `esw daily --no-update` rebuilds brief, dashboard tables and scorecard in 20 seconds.
-- Rupee figures of P20 were corrected in D-076 (overpaid Rs 2,855 crore, given away Rs 6,767 crore): older reports and notes hold the first count.
-- Breakdown card: good for silver, far too high for gold (F74). Always show it per metal.
-- Asterisk: the alarm and "another gold ETF" were found after the years had been seen. No asterisk: the premium call's cards and the breakdown card (frozen before the years were opened); its 1% limit and size repair were set later.
+- After any change of a figure: `python -m esw value build`, `desk --base`, `daily --no-update`, `report final`. Never type a figure by hand: the build refuses it.
+- Do not quote: Rs 3,950 crore behind metal (now 3,190, D-081), runs before 20261223-161539_value for that figure.
+- The risk screen works in storms (silver 47 of 123 at HIGH), hardly outside them (3 of 124); in gold it says far too much (9 of 236). Always say it.
+- The ten days of warning before October 2025 come from the part of the alarm found afterwards; the part fixed beforehand came on the day of the break.
+- "Another gold ETF" is a smaller loss, not a profit; the last case was on 16 February 2026.
+- 5 of 16 tests fixed beforehand are met, none of the 3 main ones.
 - Say "less dear", not "cheaper". Holder switch only for those who pay little tax. In silver no fund recommendation. SILVERAG is not cheaper than SILVERBEES.
-- World price in the chain: New York close of the evening before.
-- Do not start new searches for trades or signals.
-- Union Budget 1 February 2027 is expected, not announced (reference/coming_dates_in.csv). After it: check the import duty the same evening (runbook).
-- Some prices are free for research only (IBJA, republished MCX files): Mirae needs its own licences for more. The GitHub project is private (D-077): no link to it for Mirae, send files.
-- The daily run stays on my laptop until the project is finished. Do not start the move to the cloud before I say so; the plan is docs/operations/CLOUD_MOVE.md (MI-16), as the very last step after P22.
-- Write times with AM and PM.
-- Mirae cannot be asked for data until after my second presentation. MI-15 (screenshots 28 Jan to 4 Feb 2027) is optional.
+- No unseen year is left: no new searches for trades or signals. Only live days prove anything.
+- Some prices are free for research only. The GitHub project is private: no link to it for Mirae, send files.
+- Mirae cannot be asked for data until after my second presentation. MI-15 (screenshots 28 January to 4 February 2027) is optional.
 
-How to work: plain words, rupee examples, no statistics terms in questions to me; regular commits; at most 4 workers with 2 threads each (16 GB of memory); an independent review before a phase is called verified; all records updated at the end.
+How to work: plain words, rupee examples, no statistics terms in questions to me; times with AM and PM; regular commits; at most 4 workers with 2 threads each (16 GB of memory); all records updated at the end.
 ```
