@@ -83,6 +83,12 @@ def check_sign_off(settings: Settings, need_clean: bool = True) -> str:
     return found
 
 
+def earlier_runs(settings: Settings, slug: str) -> list[str]:
+    """Runs of this opening in the registry, also failed ones: a held-out year is opened once."""
+    r = pd.read_csv(settings.path("runs") / "registry.csv")
+    return r.loc[r["run_id"].str.fullmatch(rf"\d{{8}}-\d{{6}}_{slug}(_\d+)?"), "run_id"].tolist()
+
+
 # ---------------------------------------------------------------- settings
 def settings_for(name: str, base: Settings | None = None) -> Settings:
     """Settings of a capped copy. Everything the package reads or writes with them stays inside its folder, except the
@@ -130,12 +136,14 @@ def cut(x: pd.DataFrame, table: str, end: pd.Timestamp) -> pd.DataFrame:
         slack = pd.Timedelta(days=10) if c != "date" and "date" in x else pd.Timedelta(0)
         keep &= ~(_naive(x[c]) >= over + slack)
     if table in TEXT_FROM:
-        keep &= ~(pd.to_datetime(x[TEXT_FROM[table]], errors="coerce") >= over)
+        keep &= ~(pd.to_datetime(x[TEXT_FROM[table]], errors="coerce", format="mixed") >= over)
     x = x[keep].copy()
     for c in UNTIL & set(x.columns):
         x.loc[_naive(x[c]) >= over, c] = pd.NaT
     for c in TEXT_UNTIL.get(table, ()):
-        x.loc[pd.to_datetime(x[c], errors="coerce", utc=True) >= over.tz_localize("UTC"), c] = None
+        x.loc[
+            pd.to_datetime(x[c], errors="coerce", utc=True, format="mixed") >= over.tz_localize("UTC"), c
+        ] = None
     return x
 
 

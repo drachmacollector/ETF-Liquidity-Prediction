@@ -588,6 +588,19 @@ def report_evidence_cmd() -> None:
         typer.echo(f"{k}\n{x.head(12).round(3).to_string(index=False)}")
 
 
+@report_app.command("lockbox")
+def report_lockbox_cmd(
+    us_run: str = typer.Option(..., "--us-run", help="Run ID of `esw evaluate lockbox --market US`."),
+    in_run: str = typer.Option(..., "--in-run", help="Run ID of `esw evaluate lockbox --market IN`."),
+) -> None:
+    """P19: annex with every table and figure of the two lockbox runs. Computes nothing new."""
+    from esw.reporting.lockbox_annex import write
+
+    st = get_settings()
+    runs = {"US": st.path("runs") / us_run, "IN": st.path("runs") / in_run}
+    typer.echo(write(runs, st.path("reports") / "evaluation", "January 2024"))
+
+
 @app.command("monitors")
 def monitors_cmd(
     asof: str = typer.Option("", "--asof", help="One day (YYYY-MM-DD); empty = every day not logged yet."),
@@ -661,6 +674,82 @@ def evaluate_baselines_v2_cmd() -> None:
             }
         )
     typer.echo(tab["best"][tab["best"]["horizon"].eq(5)].to_string(index=False))
+
+
+@evaluate_app.command("capped-store")
+def evaluate_capped_store_cmd(
+    name: str = typer.Argument(..., help="us, in_part1, rehearsal_us or rehearsal_in."),
+    variants: bool = typer.Option(
+        True, "--variants/--no-variants", help="Also the 27 versions of the breakdown label."
+    ),
+) -> None:
+    """P19: build the data copy that ends on the last opened day (`data/held_out/<name>/`). Shows no result."""
+    from esw.evaluation import held_out
+
+    settings = get_settings()
+    if not held_out.OPENINGS[name].rehearsal:
+        held_out.check_sign_off(settings, need_clean=False)
+    with RunContext(
+        phase="P19", purpose=f"capped data copy {name}", slug=f"store_{name}", settings=settings
+    ) as r:
+        t = held_out.check_store(held_out.build_store(name, settings, variants))
+        t.to_csv(r.dir / "last_dates.csv", index=False)
+        r.log_metrics({"tables": int(t["table"].nunique()), "last_day": held_out.OPENINGS[name].end})
+    typer.echo(f"{name}: {t['table'].nunique()} tables, none after {held_out.OPENINGS[name].end}")
+
+
+@evaluate_app.command("lockbox")
+def evaluate_lockbox_cmd(
+    market: str = typer.Option(..., "--market", help="US or IN (India part 1, to June 2025)."),
+    frozen: bool = typer.Option(False, "--frozen", help="Open the held-out years. Once per market."),
+    rehearse: str = typer.Option("", "--rehearse", help="dev or store: the same code on development years."),
+    again: str = typer.Option(
+        "", "--again", help="Logged reason (issue number) for a second run after a crash or bug."
+    ),
+    us_run: str = typer.Option(
+        "", "--us-run", help="Run ID of the US run, for the list of incidents (India)."
+    ),
+) -> None:
+    """P19: the frozen system on the held-out years: forecasts, money rules, explanations, verdicts."""
+    from esw.config import use_settings
+    from esw.evaluation import held_out, lockbox
+
+    base, market = get_settings(), market.upper()
+    if rehearse:
+        name = "dev" if rehearse == "dev" else f"rehearsal_{market.lower()}"
+        settings, slug, notes = base, f"rehearsal_{rehearse}_{market.lower()}", "Development years only."
+    elif not frozen:
+        raise typer.BadParameter("the held-out years open only with --frozen (or use --rehearse)")
+    else:
+        name = {"US": "us", "IN": "in_part1"}[market]
+        slug = f"lockbox_{name}"
+        signed = held_out.check_sign_off(base)
+        earlier = held_out.earlier_runs(base, slug)
+        if earlier and not again:
+            raise typer.BadParameter(
+                f"already opened in {earlier}; a second run needs --again with a logged reason"
+            )
+        o = held_out.OPENINGS[name]
+        notes = (
+            f"Pre-registration checked: SHA-256 {signed} equals the signed hash (D-063). Test years {o.first_year} to {o.end}, "
+            f"data copy ends {o.end}. {('Run again: ' + again) if again else 'First and only run.'}"
+        )
+    if name != "dev":
+        settings = held_out.settings_for(name, base)
+        held_out.check_store(settings)
+        use_settings(settings)
+    with RunContext(phase="P19", purpose=f"lockbox {name} {market}", slug=slug, settings=settings, notes=notes,
+                    data_cutoff=str(settings.params.DATA_CUTOFF)) as r:  # fmt: skip
+        tab = lockbox.run(name, market, settings, r.dir, base.path("runs") / us_run if us_run else None)
+        v = tab["verdicts"]
+        r.log_metrics({f"{x.test}_{x.market}": round(float(x.diff), 4) for x in v.itertuples()})
+        if frozen and not rehearse:
+            r.log_metrics({"signed_hash_after_run": held_out.check_sign_off(base)})
+    typer.echo(
+        v[["test", "market", "rows", "events", "value", "reference", "diff", "lo", "hi", "holds"]].to_string(
+            index=False
+        )
+    )
 
 
 models_app = typer.Typer(no_args_is_help=True, help="Forecast models (P17).")

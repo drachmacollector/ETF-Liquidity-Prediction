@@ -45,7 +45,8 @@ def test_held_out_days_need_the_frozen_flag():
     assert study_end(s, end="2020-06-30") == pd.Timestamp("2020-06-30")
     with pytest.raises(LockboxError):
         study_end(s, end="2024-01-01")
-    assert study_end(s, frozen=True) == pd.Timestamp(s.params.DATA_CUTOFF)
+    with pytest.raises(LockboxError):  # India is open to June 2025 only (D-063); see test_held_out.py
+        study_end(s, frozen=True)
 
 
 def test_compare_stops_before_reading_any_data(monkeypatch):

@@ -189,8 +189,6 @@ def difference(a: pd.DataFrame, b: pd.DataFrame, seed: int, n_rep: int = 2000) -
 
 def dear(size: str, settings: Settings, start: pd.Timestamp) -> tuple[list[dict], pd.DataFrame]:
     """H-TRADE, H-SIMPLE and H-SELECT for one order size."""
-    if size == HIGH:  # A7, "the high cost case": 90th percentile of the measured cost, Rs 10 lakh
-        dear_etf.CONTRACTS[HIGH] = ("stress_10L", *dear_etf.CONTRACTS["Rs 10 lakh"][1:])
     seed, days, rows = settings.params.SEED, fund_days(size, METALS, settings), []
 
     def book(rule):
@@ -212,6 +210,8 @@ def dear(size: str, settings: Settings, start: pd.Timestamp) -> tuple[list[dict]
     add("H-TRADE", "funds costing 10 bps or less", book(DearRule(max_cost_bps=10)))
     once = main.assign(net=main["net"] + main["cost"] / 2)
     add("H-TRADE", "changes once and does not go back (half the cost)", once)
+    if size == "Rs 10 lakh":
+        add("H-TRADE", "high cost case", at_high_cost(main, days, settings))
     for h in (5, 10):
         add("H-TRADE", f"back after {h} days", book(DearRule(hold=h)))
     add("H-SIMPLE", "every gap of 2%, both sides", every)
@@ -222,6 +222,15 @@ def dear(size: str, settings: Settings, start: pd.Timestamp) -> tuple[list[dict]
                     | difference(main, every, seed))  # fmt: skip
     kept = pd.concat([main.assign(book="main rule"), every.assign(book="every gap")])
     return rows, kept.assign(order=size)
+
+
+def at_high_cost(book: pd.DataFrame, days: list[dict], settings: Settings) -> pd.DataFrame:
+    """The same trades, with the ETF's trading cost at the 90th percentile of its error range (`stress_10L`)."""
+    dear_etf.CONTRACTS[HIGH] = ("stress_10L", *dear_etf.CONTRACTS["Rs 10 lakh"][1:])
+    high = {f["fund"]: pd.Series(f["one_way"], f["date"]) for f in fund_days(HIGH, METALS, settings)}
+    usual = {f["fund"]: pd.Series(f["one_way"], f["date"]) for f in days}
+    more = [2 * (high[f][d] - usual[f][d]) for f, d in zip(book["fund"], book["date"], strict=True)]
+    return book.assign(cost=book["cost"] + more, net=book["net"] - more)
 
 
 def buyer_tables(settings: Settings, start: pd.Timestamp) -> pd.DataFrame:
@@ -252,7 +261,7 @@ def run(settings: Settings, run_dir: Path, start: pd.Timestamp) -> dict[str, pd.
     from esw.evaluation.lockbox import start_worker
 
     with ProcessPoolExecutor(3, initializer=start_worker, initargs=(settings,)) as pool:
-        sizes = [pool.submit(dear, s, settings, start) for s in ("Rs 1 lakh", "Rs 10 lakh", HIGH)]
+        sizes = [pool.submit(dear, s, settings, start) for s in ("Rs 1 lakh", "Rs 10 lakh")]
         c, f = pool.submit(carry, settings, start), pool.submit(fund, settings, start)
         b = pool.submit(buyer_tables, settings, start)
         sizes, (carry_rows, out), (fund_rows, months), b = (

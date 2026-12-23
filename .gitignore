@@ -32,6 +32,9 @@ runs/*/oof_*.parquet
 runs/*/*.pkl
 runs/*/models/
 runs/*/oof/
+runs/*/baselines/
+runs/*/joined/
+runs/*/explain/
 runs/*/trade_book.parquet
 
 # Logs
