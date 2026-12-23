@@ -67,7 +67,7 @@ def test_probe_files_logged_with_checksums():
     """Every probe download is in the ingestion manifest with a checksum; failures carry an error."""
     log = ROOT / "data" / "manifests" / "ingest_log.jsonl"
     entries = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()]
-    probes = [e for e in entries if "_probes" in e.get("path", "") or e["status"] == "failed"]
+    probes = [e for e in entries if "_probes" in (e.get("path") or "") or e["status"] == "failed"]
     assert probes
     for e in probes:
         if e["status"] == "ok":
