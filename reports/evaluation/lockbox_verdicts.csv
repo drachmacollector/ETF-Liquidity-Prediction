@@ -2,16 +2,16 @@ test,market,what,compared_with,rows,events,value,reference,diff,lo,hi,lo_983,hi_
 H-BRK,US,"PR-AUC, lasting breakdown starts in 5 days",B2,70112,136,0.0729593,0.0308167,0.0421426,-0.00761705,0.0764255,-0.0161463,0.10339,lower end above 0,False,us
 H-BASIS,US,"ROC-AUC, futures mispricing closes in 1 day, comex",B0,187,132,0.663499,0.569284,0.0942149,0.00586039,0.204771,-0.0128778,0.228825,"lower end above 0, and above 0.50",True,us
 "H-EXPL, one market",US,cause tag equals the listed cause (chance by luck 0.64),always the most common cause,7,2,0.285714,0.285714,0,,,,,none: judged on both markets together (E4),False,us
-H-CARRY,IN,"future with T-bills against a gold ETF, % a year",reference: gain against GOLDBEES in prices,8,,2.47707,2.66921,2.47707,-2.53639,7.49052,-6.43532,11.3895,lower end above 0 and gain in prices above 0,False,in_part1
-H-FUND,IN,"metal-or-future rule, % a year",holding metal,18,,1.67137,,1.67137,-0.057968,3.76318,-0.453966,4.29638,lower end above 0,False,in_part1
-H-TRADE,IN,"bps a trade after costs, Rs 1 lakh",,30,,5.00529,,5.00529,-123.713,50.4526,-152.817,56.7636,"lower end above 0, at least 20 trades",False,in_part1
-H-SIMPLE,IN,"bps a trade after costs, Rs 1 lakh",,42,,1.9831,,1.9831,-94.9701,47.6237,-119.893,56.5154,lower end above 0,False,in_part1
-H-SELECT,IN,"bps a trade after costs, Rs 1 lakh",,30,,3.02219,,3.02219,-78.4785,40.9018,-119.657,54.6046,lower end above 0,False,in_part1
-H-REV,IN,"PR-AUC, gap closes in 5 days, gold and silver",B2,430,400,0.951739,0.942217,0.00952196,-0.0131596,0.0235356,-0.0183068,0.026479,lower end above 0,False,in_part1
-H-DPREM,IN,size of the error of the forecast change,B-AR,427,427,23.3622,31.5768,0.260146,0.212492,0.37477,0.205247,0.392056,lower end above 0,True,in_part1
-H-WHERE,IN,"ROC-AUC, gap closes in 5 days",other Indian funds,882,718,0.584667,0.925678,-0.341012,-0.450329,-0.161349,-0.475788,-0.12509,lower end above 0,False,in_part1
-H-L1,IN,"ROC-AUC, Indian premium over import cost closes in 5 days",guessing (0.5),54,19,0.777444,0.5,0.277444,-0.252849,0.447368,-0.325523,0.473379,lower end above 0,False,in_part1
-H-BRK,IN,"PR-AUC, lasting breakdown starts in 5 days",B3,14424,123,0.0436899,0.0155014,0.0281885,0.00855839,0.0578849,0.00636286,0.0628107,lower end above 0,True,in_part1
-H-BASIS,IN,"ROC-AUC, futures mispricing closes in 1 day, mcx",B0,39,28,0.574675,0.522727,0.0519481,-0.0953386,0.198573,-0.126963,0.240239,"lower end above 0, and above 0.50",False,in_part1
-"H-EXPL, one market",IN,cause tag equals the listed cause (chance by luck 1.00),always the most common cause,1,1,1,1,0,,,,,none: judged on both markets together (E4),False,in_part1
-H-EXPL,both,cause tag equals the listed cause (chance by luck 0.32),always the most common cause,8,3,0.375,0.25,0.125,,,,,chance by luck below 0.05,False,
+H-CARRY,IN,"future with T-bills against a gold ETF, % a year",reference: gain against GOLDBEES in prices,16,,-1.52843,-1.35627,-1.52843,-6.63566,3.57881,-8.55,5.49314,lower end above 0 and gain in prices above 0,False,in_all
+H-FUND,IN,"metal-or-future rule, % a year",holding metal,34,,0.882263,,0.882263,-0.135847,2.0948,-0.30524,2.38899,lower end above 0,False,in_all
+H-TRADE,IN,"bps a trade after costs, Rs 1 lakh",,90,,98.924,,98.924,-113.971,498.776,-133.054,594.009,"lower end above 0, at least 20 trades",False,in_all
+H-SIMPLE,IN,"bps a trade after costs, Rs 1 lakh",,195,,60.7567,,60.7567,20.941,81.0012,8.22986,85.5752,lower end above 0,True,in_all
+H-SELECT,IN,"bps a trade after costs, Rs 1 lakh",,90,,38.1673,,38.1673,-175.259,422.771,-202.453,507.849,lower end above 0,False,in_all
+H-REV,IN,"PR-AUC, gap closes in 5 days, gold and silver",B2,1161,1082,0.9559,0.950566,0.00533459,-0.00610396,0.0162493,-0.00817686,0.0184363,lower end above 0,False,in_all
+H-DPREM,IN,size of the error of the forecast change,B-AR,1165,1165,47.3805,59.546,0.204303,0.144265,0.32554,0.135974,0.345622,lower end above 0,True,in_all
+H-WHERE,IN,"ROC-AUC, gap closes in 5 days",other Indian funds,2227,1911,0.616059,0.94256,-0.3265,-0.422794,-0.186601,-0.439159,-0.151258,lower end above 0,False,in_all
+H-L1,IN,"ROC-AUC, Indian premium over import cost closes in 5 days",guessing (0.5),105,41,0.584794,0.5,0.0847942,-0.091511,0.273925,-0.127126,0.308299,lower end above 0,False,in_all
+H-BRK,IN,"PR-AUC, lasting breakdown starts in 5 days",B3,32921,315,0.0769209,0.0417454,0.0351755,0.00898774,0.0691391,0.00677934,0.0756687,lower end above 0,True,in_all
+H-BASIS,IN,"ROC-AUC, futures mispricing closes in 1 day, mcx",B0,89,60,0.629023,0.448563,0.18046,0.0345226,0.323798,0.0029237,0.360866,"lower end above 0, and above 0.50",True,in_all
+"H-EXPL, one market",IN,cause tag equals the listed cause (chance by luck 0.69),always the most common cause,4,2,0.5,0.5,0,,,,,none: judged on both markets together (E4),False,in_all
+H-EXPL,both,cause tag equals the listed cause (chance by luck 0.35),always the most common cause,11,4,0.363636,0.272727,0.0909091,,,,,chance by luck below 0.05,False,

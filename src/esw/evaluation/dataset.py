@@ -36,7 +36,9 @@ MARKETS = ("US", "IN")
 PERIODS = ("dev", "lockbox", "all")
 
 
-IN_OPEN_END = pd.Timestamp("2026-11-16")  # part 1 to 2025-06-30 (D-063), part 2 to the end of the data (D-066)
+IN_OPEN_END = pd.Timestamp(
+    "2026-11-16"
+)  # part 1 to 2025-06-30 (D-063), part 2 to the end of the data (D-066)
 
 
 class LockboxError(RuntimeError):
