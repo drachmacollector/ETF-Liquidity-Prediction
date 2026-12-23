@@ -20,7 +20,13 @@ warnings.filterwarnings("ignore")
 s = held_out.settings_for("in_all", get_settings())
 use_settings(s)
 SEED, days, real, rows = s.params.SEED, market_days("IN", s), buyers._panel, []
-PER = (("2010-23", "2010", "2023-12-31"), ("part 1", "2024", "2025-06-30"), ("part 2", "2025-07-01", "2027"), ("2024 on", "2024", "2027"), ("from Apr 2026", "2026-04-01", "2027"))
+PER = (
+    ("2010-23", "2010", "2023-12-31"),
+    ("part 1", "2024", "2025-06-30"),
+    ("part 2", "2025-07-01", "2027"),
+    ("2024 on", "2024", "2027"),
+    ("from Apr 2026", "2026-04-01", "2027"),
+)
 g = {"gold": "IN_GOLD", "silver": "IN_SILVER"}[sys.argv[1]]
 buyers._panel = lambda st, mk, _: real(st, mk, [g])
 w = buyers.wide_panel(s)
@@ -50,9 +56,15 @@ for dear in (100, 200):
                 continue
             a, b = mean_ci(y["net"], y["date"], 1000, SEED)
             e = y["net"].groupby(episodes(y["date"], days)).mean()
-            r[name] = f"{y['net'].mean():.0f} ({a:.0f} to {b:.0f}) {len(y)} d; per episode {e.mean():.0f}, {(e > 0).sum()}/{len(e)}"
+            r[name] = (
+                f"{y['net'].mean():.0f} ({a:.0f} to {b:.0f}) {len(y)} d; per episode {e.mean():.0f}, {(e > 0).sum()}/{len(e)}"
+            )
         r["better, 2024 on"] = f"{(x.loc[x['date'].ge('2024'), 'net'] > 0).mean():.0%}"
         rows.append(r)
 print(sys.argv[1])
 print(pd.DataFrame(rows).to_string(index=False))
-print("most used alternative, 2024 on:", x.loc[x["date"].ge("2024"), "alt"].value_counts().head(4).to_dict(), np.round(len(x)))
+print(
+    "most used alternative, 2024 on:",
+    x.loc[x["date"].ge("2024"), "alt"].value_counts().head(4).to_dict(),
+    np.round(len(x)),
+)
