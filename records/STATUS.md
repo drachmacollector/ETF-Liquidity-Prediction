@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-23 — **P18 VERIFIED.** Every signal explains itself; the pre-registration is complete, frozen and **signed (MI-11, D-063)** for the US years and India part 1. No held-out year has been opened yet.
+**Last updated:** 2026-12-23 — **P19 VERIFIED for the US years and India part 1 (to June 2025).** Opened once with the frozen rules. The gold rule earned 1.7% a year (-0.1 to 3.8): positive, not proven. India from July 2025 on is still closed.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P19 (not started). First job: I-017, the cap at 30 Jun 2025 for India.
-**Waiting on user:** nothing now. After P19: a go-ahead for India part 2 (July 2025 to November 2026). Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Current phase:** between P19 part 1 and part 2. P20 can start on the results of part 1.
+**Waiting on user:** (1) D-065: add two more rules before part 2 is opened, or keep only the frozen ones; (2) a written go-ahead for India part 2 (July 2025 to November 2026). Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -32,7 +32,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P16 | Evaluation and trading harness v2; pre-registration A v2 | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P16](walkthroughs/P16_walkthrough.md) | [P16](acceptance/P16_acceptance.md) | | D-052 to D-054 |
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | VERIFIED | 2026-12-22 | 2026-12-23 | 2026-12-23 | [P17](walkthroughs/P17_walkthrough.md) | [P17](acceptance/P17_acceptance.md) | | D-055 to D-057, D-P17-PREREG-B |
 | P18 | Explainability: reasons, tags, analogues, narratives | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P18](walkthroughs/P18_walkthrough.md) | [P18](acceptance/P18_acceptance.md) | | D-058 to D-062, D-P18-PREREG-EXPL |
-| P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | NOT_STARTED | | | | | | I-017 first | MI-11 signed; India in two parts (D-061) |
+| P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED (US, India part 1) | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | India part 2 waits for the user | D-064, D-065 (proposed); F45 to F54 |
 | P20 | Trading-signal backtest and business value | NOT_STARTED | | | | | | | |
 | P21 | Daily brief, signal sheet, dashboard, forward log | NOT_STARTED | | | | | | | MI-12 (wording) |
 | P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
@@ -51,6 +51,6 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 | Pre-registration hash after sign-off | `ee10d1e19284d7cba5742b411c294539d20b5488bb3b870a9fd5441db60fd64d` | D-063 |
 | Pre-registration final hash | `135bb4c8a7b3b2852f6737b5cf579736879056de9ef5d2283757d509aabb99aa` | D-P18-PREREG-EXPL |
 | MI-11 sign-off date | 2026-12-23, US and India part 1 only (D-063) | MANUAL_ACTIONS |
-| Lockbox run IDs (US, India) | — | P19 |
+| Lockbox run IDs (US, India part 1) | `20261223-084731_lockbox_us`, `20261223-085302_lockbox_in_part1` | P19 |
 | Trading backtest run IDs | — | P20 |
 | Production model IDs | — | P21 |

@@ -492,8 +492,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 ### D-065 — PROPOSED: two more rules, written down before part 2 is opened
 - Date: 2026-12-23 · Phase: P19 · Proposed by: agent · **Needs the user's decision**
 - Evidence: F53. The frozen rules stay and are judged on all months. The new ones have their own names and are judged on part 2 alone (A3, A9).
-- **H-FUND-2, calm gold rule:** as B2, but back to metal only when the 10-day gap is below minus the entry limit (one change in and one out). Judged with metal at 0.10% and, beside it, at 0.28%.
-- **H-TRADE-2, dear ETF with a check of the future:** as B3, but only while the future costs less than T-bills pay (middle value of 20 days, known the day before).
+- **H-FUND-2, calm gold rule:** as B2, but back to metal only when the 10-day gap is below minus the entry limit (one change in and one out). Judged with metal at 0.10% and, beside it, at 0.28%. Pass: lower end above 0 against metal. "Always futures" is shown beside it: if both are equal, we may only claim "hold the future". In part 1 they were equal.
+- **H-TRADE-2, dear ETF, gold only:** B3 unchanged but without silver, Rs 1 lakh. Pass: lower end above 0, at least 20 trades from at least 6 different months, and still positive without its best episode. Chosen after seeing silver lose; stated openly.
+- The range corrected for two new tests is shown beside both.
 - What the choice costs: nothing for the frozen rules. Part 2 has 17 months, so a good rule may still stay "not proven".
 - Disclosure: the AI knows public news about part 2, among it the silver squeeze of October 2025 and the crash of early 2026.
 

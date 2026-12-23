@@ -2,29 +2,30 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
-**P18 is verified, MI-11 is signed** for the US and India part 1 (D-063). Next phase: P19. No held-out year has been opened yet.
+**P19 is verified for the US years and India part 1.** India from July 2025 on is closed. Fill in the two choices in the first lines.
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository. P00 to P18 are verified and I have signed MI-11 for the US years and India part 1 (D-063). Phase: P19.
+Continue the ETF Arbitrage-Stress project in this repository. P00 to P19 are verified for the US years and India part 1 (January 2024 to June 2025).
 
-Read first, in this order: CLAUDE.md (the rule on records is mandatory), records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md, open items in records/ISSUES.md (I-014 to I-017 are new), records/walkthroughs/P18_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-054 and D-058 to D-063 with D-P18-PREREG-EXPL in records/DECISIONS.md, config/pre_registration.md (frozen and signed), docs/technical/phases/P19_*.md, records/acceptance/MI-11_lockbox_request.md, reports/explain/explain_dev_report_v2.md. Then tell me in a few plain lines what you understand and how you will start.
+My decision on D-065 (two more rules, written down before part 2): <add both / only the calm gold rule / none>.
+My decision on India part 2 (July 2025 to November 2026): <I authorise opening India from 1 July 2025 to 16 November 2026 / not yet>.
+
+Read first, in this order: CLAUDE.md (the rule on records is mandatory), records/STATUS.md, records/HANDOFF.md, records/FINDINGS.md (F45 to F54 are new), open items in records/ISSUES.md, records/walkthroughs/P19_walkthrough.md, the last entries of records/PROGRESS_LOG.md, decisions D-061 and D-063 to D-065 in records/DECISIONS.md, config/pre_registration.md (frozen and signed), reports/evaluation/lockbox_report_v2.md. Then tell me in a few plain lines what you understand and how you will start.
 
 Goal of this chat:
-1. First, before anything is opened: fix I-017. The code can only open all Indian years at once; build and test the cap at 30 June 2025. No call with `frozen=True` before that.
-2. Write the P19 evaluation code and test it on development years (it must repeat the known figures there), have it reviewed independently, commit. Only then open, once.
-3. Complete P19 for the US years and India part 1 (January 2024 to June 2025), and report everything in plain words, good or bad.
-4. Then ask me what to do about part 2: keep the rules and open it, or write a better rule first.
+1. If I chose more rules (D-065): write them down exactly, with pass marks and a hash, in their own file (the signed pre-registration does not change), code and test them on the years already open, show me in plain words, freeze with my approval. Before part 2 is opened.
+2. If I authorised part 2: extend the capped copy to 16 November 2026 (`OPENINGS` and `IN_OPEN_END` in the code), rehearse, have it reviewed, open once. The frozen rules are then judged on all months from January 2024, the added rules on part 2 alone. Add the two Indian incidents and their replays (October 2025, February 2026) as description only.
+3. Then P20: trading results and business value, in rupees.
 
 What to know:
-- India from July 2025 on stays closed until my separate written go-ahead (D-061, D-063). Do not look at it in any table, chart, log or monitor history beyond what `esw monitors` already logs.
-- The frozen rules are judged on all held-out months, after part 2. Part 1 alone gives an interim result, not a verdict. A new rule after part 1 is written down before part 2 is opened and judged on part 2 alone.
-- Rules, models, alert levels and the code named in the pre-registration (B6, E5) do not change without a logged reason, a new hash and my approval. Tests compare them.
-- H-SIMPLE and H-SELECT need the "every 2% gap" trades on the terms of B3: both sides, 20 days, no limit on the trade cost (D-060). `esw.trading.dear_etf.trades` with `max_cost_bps=1e9` and `side` 1 and -1 gives them.
-- A value averaged over days around an event is known only when the last of those days is over (I-014).
-- `esw explain dev` builds all explanations (about 7 minutes; `--reuse-points` about 2). Cause tags are a hint only. US breakdown warnings are background only.
-- The biggest open point is what a large buyer pays for metal (F39). I may add screenshots from 28 Jan to 4 Feb 2027 (MI-15): data/manual_drop/trading_costs/.
+- The results are in runs 20261223-084731_lockbox_us and 20261223-085302_lockbox_in_part1. They are not repeated.
+- Part 2 is read only through `esw.evaluation.held_out`. The normal store refuses Indian rows after 30 June 2025. `esw monitors` is the only exception.
+- Settings for part 2 must judge the frozen rules on all months: test years 2024 to 2026 in one run.
+- The gold rule stands or falls with the price of metal (F46): 0.10% is assumed, one dealer asked 0.28%. I may add screenshots from 28 Jan to 4 Feb 2027 (MI-15): data/manual_drop/trading_costs/.
+- One event is one event: 12 of 20 gold trades came from the duty cut of July 2024.
+- The AI knows public news about part 2 (silver in October 2025, the crash of early 2026). Say so wherever part 2 is reported.
 - Mirae cannot be asked for data until after my second presentation.
 - Run `esw monitors` at the start and commit outputs/forward_log.
 
-How to work: plain words, rupee examples, no statistics terms in questions to me; regular commits; subagents to save time, at most 6 workers with 2 threads each (16 GB of memory); an independent review before a phase is called verified. Stop at a verified phase with all records updated.
+How to work: plain words, rupee examples, no statistics terms in questions to me; regular commits; subagents to save time, at most 4 workers with 2 threads each (two big jobs at once filled the 16 GB of memory); an independent review before anything is opened and before a phase is called verified. Stop at a verified phase with all records updated.
 ```

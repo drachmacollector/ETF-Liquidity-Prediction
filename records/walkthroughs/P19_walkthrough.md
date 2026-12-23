@@ -28,16 +28,16 @@ US final, India interim. Findings F45 to F54.
 | H-TRADE | +5 bps a trade (-124 to 50): gold +77, silver -139 | not yet |
 | H-REV | +0.010 (-0.013 to 0.024) | not yet |
 | H-FUND | +1.7% a year (-0.1 to 3.8) | not yet |
-| H-DPREM | error 26% smaller | yes |
-| H-BRK India / US | +0.028 (0.009 to 0.058) / +0.042 (-0.008 to 0.076) | yes / no |
-| H-BASIS India / US | +0.05 (-0.10 to 0.20) / +0.09 (0.01 to 0.20) | no / yes |
-| H-WHERE, H-SIMPLE, H-SELECT, H-L1, H-EXPL | see report | no |
+| H-DPREM | error 26% smaller | met so far |
+| H-BRK India / US | +0.028 (0.009 to 0.058) / +0.042 (-0.008 to 0.076) | met so far / no (final) |
+| H-BASIS India / US | +0.05 (-0.10 to 0.20) / +0.09 (0.01 to 0.20) | not so far / yes (final) |
+| H-WHERE, H-SIMPLE, H-SELECT, H-L1, H-EXPL | see report | not so far |
 
 ## 3. Surprises
 
 - 93% of Indian gold and silver gaps now close within 5 days (52% before).
 - The gold rule changed six times a year and is as good as its price of metal.
-- Silver lost in 8 of 10 trades, for a reason we knew (F10) and had not built into the rule.
+- Silver lost in 8 of 10 trades. The dearer silver future (F10) explains about a quarter of it.
 - US HIGH warnings were right more often than on the older years, but nearly all in spring 2020.
 
 ## 4. Decisions
@@ -59,7 +59,7 @@ D-064 (capped copy). D-065 proposes two more rules and waits for the user.
 | Alternative | Outcome |
 |---|---|
 | Calm gold rule: leave the future only when it is dearer by one change in and out | Proposed for part 2 (D-065) |
-| Dear-ETF trade only while the future costs less than T-bills | Proposed for part 2 (D-065) |
+| Dear-ETF trade in gold only | Proposed for part 2 (D-065). A check of the future's price gave the same trades |
 | Taking the cost of the silver future off the gap | No help |
 | Gap of 3% instead of 2% | Better before 2024, one single event in part 1 |
 | Averaging the gold signal over 20 days | Weaker |

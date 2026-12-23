@@ -194,4 +194,7 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Results (F45 to F54): gold rule +1.7% a year (-0.1 to 3.8); dear-ETF trade +77 bps in gold, -139 in silver, +5 together; size of the gap change and Indian breakdown warnings met their marks; US breakdown warnings just missed; where it works: the opposite of the panel's claim.
 - Two better rules proposed for part 2 (D-065). India from July 2025 on stays closed.
 - Reports: `reports/evaluation/lockbox_report_v2.md`, annex, 14 replays.
+- A second independent review recomputed the results (all match) and had five wrong and ten unclear statements in the report corrected, among them the reason given for the silver losses.
+- Tests: 519 unit, 214 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed). **P19 VERIFIED** for the US and India part 1.
+- Next: the user decides on D-065 and on opening part 2.
 

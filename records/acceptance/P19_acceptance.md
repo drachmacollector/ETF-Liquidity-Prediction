@@ -22,7 +22,8 @@
 - The new code repeated all 78 development forecast files exactly (largest difference 0) and every known money figure.
 - The capped copy, cut at 30 June 2023, gave the same forecasts as the normal store (1e-16).
 - Independent review, all must-fix points solved (I-019). Both openings rehearsed through the real command.
+- Second independent review after the opening: every recomputed figure matches (H-REV, H-BRK, H-DPREM, H-BASIS, H-EXPL, H-TRADE, H-SELECT, H-CARRY); no Indian row after 30 June 2025 in 342 files; 33 frozen hashes unchanged. Five wrong and ten unclear statements in the report were corrected.
 
 ## 3. Test counts
 
-See the end of `records/PROGRESS_LOG.md`, session 6.
+519 unit, 214 acceptance and 14 integration tests; none failed, lint clean. Not repeated: `test_rebuild_determinism.py` (rebuilds the whole data store; no data code changed).
