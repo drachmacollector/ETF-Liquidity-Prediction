@@ -40,7 +40,7 @@ D-088 to D-091. HistData instead of ten hours of Dukascopy. Ratio between mornin
 
 - True MCX minute prices: only with a paid account (D-084). They would remove the estimate, not the costs.
 - Trading more cheaply: at half of our costs all rules gain before 2024. That is a question for a professional desk.
-- A paper log of rule B: proposed to the user (OQ-44), not built.
+- A paper log of rule B: built afterwards on the user's word (D-092), `docs/operations/PAPER_LOG.md`.
 
 ## 6. Requirements delivered
 
@@ -52,4 +52,4 @@ Open `reports/contra/contra_tests.md`. Again from the start: `python -m esw.cont
 
 ## 8. For the next phase
 
-P27 (put together). New for the dashboard: the contra answer with its table and split, units needed for Mirae's two funds. Rules of units and dates of closed subscriptions are in `reference/creation_rules_in.csv`.
+P26 comes next (D-092). For the dashboard in P27: the contra answer with its table and split, units needed for Mirae's two funds. Rules of units and dates of closed subscriptions are in `reference/creation_rules_in.csv`.

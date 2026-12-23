@@ -6,7 +6,7 @@
 | Decisions behind it | D-082 (reopen the project for better results), D-083 (only the ETFs the Head of ETF Products named; fallback first), D-084 (this plan) |
 | Findings behind it | F88 to F94 in [`records/FINDINGS.md`](../../../records/FINDINGS.md); scratch studies in [`notebooks/p23_exploration/`](../../../notebooks/p23_exploration/README.md) |
 | Way back | [`docs/operations/FALLBACK.md`](../../operations/FALLBACK.md): tag `fallback-2026-12-23` and a checked copy of the tables |
-| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. Next P27; P25 and P26 are open to the user. P28 waits |
+| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. Order from here (D-092): P26, P25, P27. P28 waits |
 
 *Model estimate for internal research. Not investment advice.*
 
@@ -256,7 +256,7 @@ The result of Part B is an earning on paper for a professional. Label it so. The
 - Learn on years to 2019. The years 2020 to 2026 have not been opened for this question: open them once, after the rule is written.
 - Traps: USO changed what it holds in spring 2020; USO and UNG had reverse splits; USL and UNL trade little, so their spread decides; borrowing fees for selling short; the 2020 oil crash is one event.
 - Mispricing against the official spot price cannot be forecast in time, because EIA prices come ten days late (F27). Use futures, not spot.
-- Adding USL and UNL needs the user's word: they are oil and gas ETFs, but not on today's list. Ask at the start of P26.
+- USL and UNL may be used (D-092, on the user's general word of 24 December 2026).
 
 **If it fails:** the explanation (first row) is still worth a page, because it is exact arithmetic.
 

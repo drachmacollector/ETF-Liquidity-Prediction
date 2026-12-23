@@ -5,7 +5,8 @@
 3. If lines were written: commit the log and its run records (nothing else) and push. Only on branch main, never by force.
 4. Only then the brief, the dashboard tables and the scorecard are made (`esw daily --no-update`, 20 seconds) and the text
    version of the brief is committed. If that fails, the log is already safe.
-5. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+5. The paper log of the contra trade (`esw.contra.paper`, D-092) gets the days whose MCX file has come. It can fail without harm.
+6. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
 """
 
 from __future__ import annotations
@@ -27,6 +28,11 @@ LOG = Path("outputs") / "forward_log" / "monitors.csv"
 SAVED = ("outputs/forward_log", "data/manifests/ingest_log.jsonl", "runs/registry.csv")
 BRIEF = Path("outputs") / "forward_log" / "brief.md"  # the newest brief as text, readable on the phone
 SAVED_BRIEF = ("outputs/forward_log/brief.md", "reports/forward", "runs/registry.csv")
+SAVED_PAPER = (
+    "outputs/forward_log/contra_paper.csv",
+    "reports/forward/contra_paper_scorecard.md",
+    "data/manifests/ingest_log.jsonl",
+)
 DISCLAIMER = "Model estimate for internal research. Not investment advice."
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 QUIET_GIT = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}  # never wait for a password window
@@ -164,6 +170,23 @@ def make_brief(root: Path = ROOT) -> str:
     return "; ".join([x for x in (problem, *ask) if x])
 
 
+def paper_log(root: Path = ROOT) -> str:
+    """The paper log of the contra trade (docs/operations/PAPER_LOG.md). Returns a problem or ""."""
+    python = sys.executable.replace("pythonw", "python")
+    r = call([python, "-W", "ignore", "-m", "esw.contra.paper"], root, 300)
+    if r.returncode:
+        note(f"paper log failed:\n{r.stdout[-1000:]}\n{r.stderr[-1500:]}", root)
+        return "the paper log was not written"
+    res = result_of(r.stdout)
+    if not res.get("written"):
+        return ""
+    note(
+        f"Paper log | {res['written']} lines for {', '.join(res['days'])}, {res['paper_trades']} paper trades.",
+        root,
+    )
+    return save(res["days"][-1], root, "Paper log", SAVED_PAPER, "none")
+
+
 def tell(title: str, text: str) -> None:
     note(f"{title} | {text}")
     try:
@@ -202,6 +225,11 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001 - the log is saved; a failing brief is only reported
                 p = f"the brief was not made ({type(e).__name__})"
             problems += [p] if p else []
+        try:
+            p = paper_log()
+        except Exception as e:  # noqa: BLE001 - beside the evening log, never instead of it
+            p = f"the paper log was not written ({type(e).__name__})"
+        problems += [p] if p else []
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         tell("Forward log FAILED", f"{type(e).__name__}: {e}")
         return 1

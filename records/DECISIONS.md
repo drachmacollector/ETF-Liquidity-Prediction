@@ -694,3 +694,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **What we say:** the main test (A, a day later) fails. B and C meet the written mark, but we do not recommend them: nothing gained since 2021 in the choice years, one gain in five episodes since April 2026, more losses than gains in 2024 to 2026, and small changes (future 0.3% dearer, another share for the closing half hour, Rs 10 lakh) bring the range back to 0. No further versions are tried.
 - **What follows:** nothing goes live now. A paper log of rule B beside the afternoon signal would be the only honest proof; the user decides (OQ-44).
 - Rejected: hiding the first run; keeping "all three fail"; calling B a success.
+
+### D-092 — The paper log starts; the order of the next phases; USL and UNL may be used
+- Date: 2026-12-24, about 2:00 AM · Phase: after P24 · **Decided by: agent, on the user's word** ("I'll leave the decisions upto you. go with what you would recommend ... pick whatever path leads to the best and most positive and impactful results").
+- **Paper log: yes** (OQ-44). Rule B of `config/contra_rule.md`, no orders, from 24 December 2026, `docs/operations/PAPER_LOG.md`. It costs nothing, and every day without it is a day of proof lost. Fixed before the first line: a line counts when written before the close of the next trading day; first judgement after 10 episodes. It is recommended to nobody meanwhile.
+- **Order: P26, then P25, then P27.** P26 (US oil and gas ETFs) has the largest possible gain: the Head of ETF Products expects results in the US (28:17) and named "spot against futures" (34:44), nothing of it exists yet, and its explanation part is exact arithmetic, so it gives something useful even if no trade works. P25 is small and makes the chances of the risk screen honest. P27 comes last, because it puts everything together once.
+- This replaces "P27 if P24 fails" in the old prompt and the stop rule of the plan, which applies only if P23 fails as well.
+- **USL and UNL** (US oil and gas ETFs) may be used in P26. The plan asked for the user's word; the general word above is read as covering it, because they are US commodity ETFs. The user is told and can take it back.
+- Rejected: closing the project now (P27); more versions of the contra trade.

@@ -49,7 +49,7 @@ Status: `OPEN` · `RESOLVED` (answered with evidence) · `DEFAULTED` (default ad
 | OQ-41 | Should the daily run move from the user's laptop to the cloud (GitHub's computers)? | after P22 | RESOLVED (yes, after the project is finished) | User, D-077. Still to be tested then, first of all: do NSE, AMFI, IBJA, RBI and the others answer a computer of GitHub? Steps in `docs/operations/CLOUD_MOVE.md` | 2026-12-23 |
 | OQ-42 | Is the laptop usually awake and online at about 2:30 PM on working days? | P23 | OPEN | Default: not always; a day without a line counts as missed |
 | OQ-43 | Can the people Mirae has in mind buy another fund house's ETF, or only Mirae's own? | P23 | OPEN | Default: the message shows Mirae's fund first and the other one as information |
-| OQ-44 | Shall the contra trade of the same day (rule B of P24) run as a paper log beside the afternoon signal? | P24 | OPEN | Default: no. It would be the only honest proof, costs nothing, and needs months or years |
+| OQ-44 | Shall the contra trade of the same day (rule B of P24) run as a paper log beside the afternoon signal? | P24 | RESOLVED (yes, D-092) | Default: no. It would be the only honest proof, costs nothing, and needs months or years |
 
 ## State at the end of P22 (2026-12-23)
 

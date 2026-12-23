@@ -283,3 +283,8 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Final runs: `20261223-200413_contra_choice`, `20261223-200429_contra_second`, `20261223-200321_contra_units`. Not to be quoted: see I-047.
 - One old test (P01) corrected: it broke on a failed download logged without a path.
 - **P24 VERIFIED.** Nothing live was changed. Next: P27 in a new chat, or P25/P26 if the user wants them first.
+
+## 2026-12-24 — after P24 — session 11, third part (about 2:00 AM)
+- The user left the decisions to the agent (D-092): paper log yes; next P26, then P25, then P27.
+- Built: `esw.contra.paper`, called by `scripts/daily_log.py` after the evening log is safe; guide `docs/operations/PAPER_LOG.md`. Rehearsed on 20 October to 22 December 2026 without writing: 39 days with an answer, 5 not possible (holidays, a US holiday), no paper trade. On 16 October to 13 November the live path finds the same gaps as the test code (tested).
+- First lines are due with the first morning run that has MCX's file of 24 December.
