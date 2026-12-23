@@ -622,3 +622,19 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Also said now:** a case at HIGH is one fund on one evening (247 cases in silver fall on 81 evenings); Mirae's overseas ETFs had 19 lasting breakdowns; the whole gain of the gold signal came in 2024; "given away" by sellers is less certain than "overpaid" by buyers, Rs 1,670 of 6,767 crore fall on 2 February 2026, when the NAV stood above metal; a plain table did slightly better than our breakdown card in gold.
 - Not changed: the rounding of the price chain (one link can be off by a tenth so that the links add up; the reviewer's other choice would be further off), 8 of 90 contra trades that began on an old NAV (the test fails with and without them).
 
+### D-082 — Nothing is made for Mirae now; the project is opened again to get better results (proposal P23)
+- Date: 2026-12-23 · Phase: after P22 · **Decided by: user** ("we're not drafting anything for the mirae teams right now ... if these docs are for yourself to give more context for any future chats then great"; "can we do more? or instead can we do better? ... any tweaks, modifications, changes? to anything be it our data, our model, our rules, our testing").
+- **Summary and report** (`reports/final/`) stay as internal memory only. No sign-off is asked for, MI-12 parts B and C rest. P22 stays IMPLEMENTED and is closed when the user calls the project finished. The tag is not set.
+- **The rule "no new searches for trades or signals" is lifted by this question.** What stays: the years 2024 to 2026 are used up. A new rule is judged only on data nobody has looked at.
+- **First looks of the same evening** (F88 to F94, `notebooks/p23_exploration/`). Proposal, waiting for the user's go:
+  1. **Live prices in the afternoon** instead of a signal at 11:30 PM: premium, fund to take and risk at about 2:15 PM, while one can still act (G1, G3).
+  2. **Contra trade tested again with prices of the same minute** (ETF and MCX future both at 2:15 PM). The three main tests compared a 3:30 PM price with an 11:30 PM price. Needs a FYERS account of the user (G3, G5).
+  3. **Earning as fund house or market maker:** create units and sell them dear. Never tested before (G3).
+  4. **Risk screen learned anew:** gold and silver apart, with the storms of 2025 and 2026 among its lessons (G2).
+  5. **Exam:** the same Indian funds with prices by the minute from 2018 to 2023, if FYERS has them, and live days. Rules written down first.
+- Rejected: changing the frozen tests until they pass on 2024 to 2026 (Mirae's quant would find it, and it would not hold live); US metal trusts (F93); forecasting the premium of overseas ETFs (F94).
+
+### D-083 — Only the ETFs the Head of ETF Products named; fallback before anything changes
+- Date: 2026-12-23 · Phase: before P23 · **Decided by: user** ("its better if we consider the etfs that the Product Head mentioned in the meeting only ... Do keep a fallback to this known point ... if you're certain that the overseas etfs are something we should consider and will get us a better result then go for it").
+- **We are not certain, so they stay out.** Funds of the project: Indian gold and silver ETFs (30:26, 41:04), Mirae's two first; US commodity ETFs (31:39, 34:44) as today. Mirae's overseas ETFs: no forecast, no new work; first look hardly better than a coin (F94), and the Head himself named another cause (29:20). ETFs in Japan, China and Korea: not in the product, not in the models, and not as an exam either; an exam there was part of the first draft of D-082 and is dropped (F92 stays as a note, outcomes still not looked at).
+- **Fallback:** tag `fallback-2026-12-23` and a copy of tables and runs; way back in `docs/operations/FALLBACK.md`. P23 builds beside the old system; the three live signals and their log are not changed.

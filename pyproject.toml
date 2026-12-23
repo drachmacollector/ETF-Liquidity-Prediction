@@ -59,6 +59,7 @@ ignore = ["E501"]  # line length is handled by the formatter; long strings are a
 [tool.ruff.lint.per-file-ignores]
 "notebooks/p17_exploration/*" = ["F403", "F405", "F841", "E402", "E731", "E741", "B"]  # scratch studies, kept as a record
 "notebooks/p20_exploration/*" = ["F401", "F821", "B007", "B023"]  # scratch studies, kept as a record
+"notebooks/p23_exploration/*" = ["E", "F", "B", "I", "SIM", "UP"]  # scratch studies, kept as a record
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

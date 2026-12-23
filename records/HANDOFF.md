@@ -2,17 +2,18 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase or group of phases.
 
-**The project is built, checked and running. P22 waits only for the user's sign-off (MI-12 part C). The deck is postponed (D-078).**
+**The project is built, checked and running. The user wants better results before anything goes to Mirae (D-082). Proposed next phase: P23.**
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are verified, P22 is done except for my sign-off.
+Continue the ETF Arbitrage-Stress project in this repository. P00 to P21 are verified, P22 is done (sign-off rests). Next is P23, better results: decision D-082, findings F88 to F94.
 
 Read first: CLAUDE.md, records/STATUS.md, records/PROJECT_STATE.md, reports/final/Technical_Report.md, records/FINDINGS.md (F67 to F87 and section 5), decisions D-070 to D-081, records/ISSUES.md (I-030, I-034 to I-038), records/walkthroughs/P22_walkthrough.md.
 
 Start: look at logs/daily_log.txt and reports/forward/scorecard.md. How many evenings were written in time since 23 December 2026, what did they say, is one missing? If a day is missing: `python -m esw daily`, not while the Windows task runs (11:30 PM and 7:15 AM). Tell me in a few plain lines.
 
 Then only what I ask for. Possible next steps:
-- My sign-off of summary and report: set P22 to VERIFIED, record it (MI-12), tag `v2.0-research-complete`.
+- P23 as proposed in D-082 and D-083, if I have said go. Only Indian gold and silver ETFs, US commodity ETFs as today; no overseas ETFs, no other countries. Build beside the old system, never change the three live signals. Way back: docs/operations/FALLBACK.md.
+- Nothing for Mirae (no summary, report, deck) until I ask. My sign-off (MI-12) and the tag `v2.0-research-complete` come when I call the project finished.
 - Cloud move of the daily run (MI-16, docs/operations/CLOUD_MOVE.md): only when I say "start the cloud move".
 - Deck for the second presentation: only when I ask (D-078). Figures from src/esw/final/ledger.py, pictures from src/esw/final/pictures.py, points and questions in FINDINGS section 5.
 - After the Union Budget (1 February 2027 expected): did the import duty change? The same evening one row in reference/duty_india.csv.
@@ -25,7 +26,7 @@ What to know:
 - "Another gold ETF" is a smaller loss, not a profit; the last case was on 16 February 2026.
 - 5 of 16 tests fixed beforehand are met, none of the 3 main ones.
 - Say "less dear", not "cheaper". Holder switch only for those who pay little tax. In silver no fund recommendation. SILVERAG is not cheaper than SILVERBEES.
-- No unseen year is left: no new searches for trades or signals. Only live days prove anything.
+- No unseen Indian year is left. New rules are judged only on minute prices of 2018 to 2023, if they can be had, or on live days.
 - Some prices are free for research only. The GitHub project is private: no link to it for Mirae, send files.
 - Mirae cannot be asked for data until after my second presentation. MI-15 (screenshots 28 January to 4 February 2027) is optional.
 

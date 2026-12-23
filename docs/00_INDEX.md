@@ -14,7 +14,7 @@
 | 4 | [Documentation, Logging and Phase-Gate Protocol](process/Documentation_Logging_and_Phase_Gates.md) (PR-01) | How progress, decisions, issues, runs and verification are recorded; walkthrough standard; session ritual | Builders, orchestrator |
 | 5 | [Manual interventions](manual/MI-00_Index.md) | Step-by-step guides for everything the user must do | The user |
 | 5a | [Final report](../reports/final/Technical_Report.md), [two-page summary](../reports/final/Summary_2page.pdf), [model card](../reports/final/model_card.md), [data card](../reports/final/data_card.md) | What came out: every claim with source and limits | Everyone at Mirae |
-| 5b | [User guide](operations/USER_GUIDE.md), [runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
+| 5b | [User guide](operations/USER_GUIDE.md), [runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md), [way back to 23 December 2026](operations/FALLBACK.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
 | — | [Source proposals](source/) | The two PDFs that define the revised direction | Context |
 
 ## 2. Phase documents

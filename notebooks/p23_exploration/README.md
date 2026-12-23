@@ -1,0 +1,12 @@
+# First looks of 23 December 2026: what could still make the results better (D-082, F88 to F94)
+
+Scratch studies, not reviewed. The Indian years 2024 to 2026 were already open, so nothing here is proof. Prices by the hour come from Yahoo (free, about 730 trading days back); the scripts read and write their files in the current folder.
+
+| File | Question |
+|---|---|
+| `same_afternoon.py` (first `download_minutes.py 1h 730d`, then `download_hours.py`) | Buy the other fund the same afternoon instead of the next evening |
+| `cost_of_one_day_delay.py` | The same with closing prices, 2010 to 2026 |
+| `create_units_first_look.py` | Create units and sell them dear on the next day |
+| `within_day_gaps.py` | Do gaps appear within the day that the close does not show? |
+| `other_countries_count.py` | How many dear days did ETFs in Japan, China and Korea have? Counts only; what happened afterwards was **not** looked at, and it is not pursued (D-083) |
+| `us_metal_trusts_first_look.py` | Sprott trusts against plain US ETFs, years to 2019 only |

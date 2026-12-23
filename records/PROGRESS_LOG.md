@@ -251,3 +251,9 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Tests: 621 unit, 261 acceptance, 15 integration. **P22 IMPLEMENTED**; VERIFIED and tagged after the user's sign-off (MI-12 part C).
 - Next: sign-off; then live evenings; the cloud move and the deck only when the user says so.
 
+## 2026-12-23 — after P22 — session 9, continued
+- User: nothing for Mirae now, sign-off rests; question whether data, model, rules or tests can be changed to get better results (D-082).
+- Seven first looks in an hour (F88 to F94, `notebooks/p23_exploration/`). Promising: act the same afternoon, prices of the same minute for the contra trade, creating units with such prices. Dropped: US metal trusts, gaps within the day in calm markets, forecasting overseas ETFs.
+- FYERS lists prices by the minute of expired MCX contracts from 11 October 2018, 10 requests a day in the standard plan (read in its documents, not tested). Upstox and Dhan: not for expired MCX contracts, as far as their pages say.
+- User: only the ETFs the Head of ETF Products named, and a fallback to this point (D-083). Tag `fallback-2026-12-23` set, tables and runs copied and checked.
+- Next: the user's go for P23.
