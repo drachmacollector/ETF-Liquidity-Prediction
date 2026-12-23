@@ -97,12 +97,19 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - 5 of 10 incidents, against 4 of 10 by always naming the same cause (F41, D-058). Not tuned afterwards, because ten incidents would only teach the rule those ten.
 - To do in P21: word it as a hint ("likely cause"), never as a finding.
 
-### I-017 — The code cannot yet open India only to June 2025 [OPEN, first job of P19]
+### I-017 — The code could not open India only to June 2025 [RESOLVED 2026-12-23]
 - Found: 2026-12-23 while recording MI-11 · Phase: P19 · Severity: **high**
 - `frozen=True` opens every Indian row up to `DATA_CUTOFF` (16 Nov 2026), in `esw.evaluation.dataset`, `esw.evaluation.tasks`, `esw.models.inputs`, `esw.trading.carry` and `gold_switch`; `esw.trading.dear_etf` has no such switch yet. One careless call would open part 2 for good.
 - Constraint: `models/inputs.py`, `gold_switch.py` and `dear_etf.py` are frozen (B6) and must not change.
 - Proposed fix: a capped copy of the curated and derived tables without any Indian row after 2025-06-30 (all date columns, also outcomes, publication dates and futures), and settings that point to it. P19 reads only this copy. Outcomes that reach past 30 June 2025 (up to 21 trading days for trades, 9 for breakdowns) are missing there and are left out of the interim result. Tests: no later Indian row in any table; the full store refuses `frozen=True` for India.
 - Until this is fixed and tested: no call with `frozen=True`.
+- Fixed 2026-12-23 (`esw.evaluation.held_out`): the curated tables are cut at 30 June 2025 and all derived tables are built again from the cut copy (`data/held_out/in_part1/`), so an outcome that needs a later price does not exist there. `frozen=True` is no longer used for the evaluation. The normal store now refuses every Indian row after that day, with any flag or setting. A rebuild cut at 30 June 2023 gave the same values as the normal store in 508,130 trade outcomes, 78,138 target rows and all prices; only I-018 differs. Tests: `tests/unit/test_held_out.py`.
+
+### I-018 — Futures positions reported together are taken in chance order [OPEN]
+- Found: 2026-12-23 by comparing the capped copy with the normal store · Phase: P19 · Severity: low
+- After a US government shutdown several weekly CFTC reports are published at the same moment. `esw.features.pit.asof_series` sorts by publication time only, so which of them counts as the latest depends on the length of the table. Found in Indian fund-days from March 2019 to March 2020: `f13_cot_mm_net_z` differs on 2,957 fund-days, mostly by less than 0.01, at most 0.25.
+- Effect: no card and no money rule uses it. It is one of two indicators of the cause tag "a rush of buying or selling".
+- Not fixed before the opening, because the tags are frozen. To do in P21: sort by publication time and report date.
 
 ## Resolved
 

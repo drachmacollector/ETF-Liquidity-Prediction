@@ -592,13 +592,30 @@ def report_evidence_cmd() -> None:
 def report_lockbox_cmd(
     us_run: str = typer.Option(..., "--us-run", help="Run ID of `esw evaluate lockbox --market US`."),
     in_run: str = typer.Option(..., "--in-run", help="Run ID of `esw evaluate lockbox --market IN`."),
+    replays: bool = typer.Option(True, "--replays/--no-replays", help="Also the day-by-day replays."),
 ) -> None:
-    """P19: annex with every table and figure of the two lockbox runs. Computes nothing new."""
+    """P19: annex with every table and figure of the two lockbox runs, and the replays. Computes no new result."""
     from esw.reporting.lockbox_annex import write
 
     st = get_settings()
     runs = {"US": st.path("runs") / us_run, "IN": st.path("runs") / in_run}
     typer.echo(write(runs, st.path("reports") / "evaluation", "January 2024"))
+    if not replays:
+        return
+    import pandas as pd
+
+    from esw.evaluation import held_out
+    from esw.reporting.replays import write_all
+
+    done = []
+    for market, name in (("US", "us"), ("IN", "in_part1")):
+        s, o = held_out.settings_for(name, st), held_out.OPENINGS[name]
+        dirs = [runs[market], st.path("derived") / "explain"]  # the days before the first test year
+        out = st.path("reports") / "replays"
+        done.append(write_all(market, s, dirs, f"{o.first_year}-01-01", o.end, out).assign(market=market))
+    t = pd.concat(done, ignore_index=True)
+    t.to_csv(st.path("reports") / "replays" / "index.csv", index=False)
+    typer.echo(t.to_string(index=False))
 
 
 @app.command("monitors")
