@@ -98,9 +98,8 @@ def carry(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], dict[str
         if name == "GOLDBEES price":
             y = d.loc[max(start, START) :]
             by = y.index.year
-            keep["tax"] = tax_table(
-                (1 + y["ret"]).groupby(by).prod() - 1, (1 + y["etf"]).groupby(by).prod() - 1
-            )
+            route, etf = ((1 + y[k]).groupby(by).prod() - 1 for k in ("ret", "etf"))
+            keep["tax"] = tax_table(route, etf, len(q))
     d = compare("silver", "SILVERBEES", settings)
     q = monthly_steps(d["excess"], max(start, pd.Timestamp("2022-03-01")))
     rows.append(_line("H-CARRY prices", "silver, SILVERBEES price", q, seed))
@@ -108,9 +107,14 @@ def carry(settings: Settings, start: pd.Timestamp) -> tuple[list[dict], dict[str
     return rows, keep
 
 
-def tax_table(future: pd.Series, etf: pd.Series) -> pd.DataFrame:
-    y = pd.DataFrame({"future_route": future, "etf": etf})
-    return pd.DataFrame([{"investor": n} | after_tax(y, a, b) for n, a, b in TAX_CASES])
+def tax_table(future: pd.Series, etf: pd.Series, months: int) -> pd.DataFrame:
+    """Percent a year after tax. `after_tax` divides by the number of calendar years; here by the true length."""
+    y, rows = pd.DataFrame({"future_route": future, "etf": etf}), []
+    for name, a, b in TAX_CASES:
+        r = after_tax(y, a, b)
+        f, e = (100 * ((1 + r[k] / 100) ** (len(y) * 12 / months) - 1) for k in ("future_pct", "etf_pct"))
+        rows.append({"investor": name, "future_pct": f, "etf_pct": e, "difference": f - e})
+    return pd.DataFrame(rows)
 
 
 def _line(test: str, case: str, steps: pd.Series, seed: int, **more) -> dict:
@@ -161,10 +165,12 @@ def book_line(b: pd.DataFrame, seed: int, n_rep: int = 2000, col: str = "net") -
     boot = mean_boot(b[col].to_numpy(float), months, n_rep, seed)[:, 0]
     (lo, hi), (lo3, hi3) = ci(boot), ci(boot, THREE_TESTS)
     total = b.sort_values("exit")[col].cumsum()
+    span = pd.PeriodIndex(months, freq="M")
+    years = ((span.max() - span.min()).n + 1) / 12
     return {
         "trades": len(b), "months": pd.Index(months).nunique(), "before_costs": (b["price_gain"] + b["interest"]).mean(),
         "cost": b["cost"].mean(), "net": b[col].mean(), "lo": lo, "hi": hi, "lo_983": lo3, "hi_983": hi3,
-        "won": (b[col] > 0).mean(), "median": b[col].median(), "total": b[col].sum(),
+        "won": (b[col] > 0).mean(), "median": b[col].median(), "trades_a_year": len(b) / years, "total": b[col].sum(),
         "worst_fall": float((total - total.cummax().clip(lower=0)).min()),
     }  # fmt: skip
 

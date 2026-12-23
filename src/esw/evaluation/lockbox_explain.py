@@ -83,7 +83,8 @@ def tag_check(
     d = {market: ev.merge(y[[*ID, "points_tag"]], on=ID, how="left")}
     parts = []
     for window in ("start", "before"):
-        if len(inc):
+        w = [analogues.incident_window(ev, i, days, window) for i in inc.itertuples(index=False)]
+        if any(len(x) for x in w):
             parts.append(validate.incident_tags(d, inc, {market: days}, window).assign(window=window))
     cols = [
         "incident_id",

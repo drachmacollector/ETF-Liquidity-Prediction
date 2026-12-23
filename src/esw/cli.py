@@ -614,6 +614,7 @@ def report_lockbox_cmd(
         out = st.path("reports") / "replays"
         done.append(write_all(market, s, dirs, f"{o.first_year}-01-01", o.end, out).assign(market=market))
     t = pd.concat(done, ignore_index=True)
+    t["file"] = t["file"].map(lambda f: f and str(f).replace("\\", "/").rsplit("/", 1)[-1])
     t.to_csv(st.path("reports") / "replays" / "index.csv", index=False)
     typer.echo(t.to_string(index=False))
 
@@ -761,7 +762,7 @@ def evaluate_lockbox_cmd(
         v = tab["verdicts"]
         r.log_metrics({f"{x.test}_{x.market}": round(float(x.diff), 4) for x in v.itertuples()})
         if frozen and not rehearse:
-            r.log_metrics({"signed_hash_after_run": held_out.check_sign_off(base)})
+            r.log_metrics({"signed_hash_after_run": held_out.check_sign_off(base, need_clean=False)})
     typer.echo(
         v[["test", "market", "rows", "events", "value", "reference", "diff", "lo", "hi", "holds"]].to_string(
             index=False

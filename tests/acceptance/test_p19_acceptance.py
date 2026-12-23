@@ -10,8 +10,8 @@ from esw.evaluation import held_out
 
 ST = load_settings()
 RUNS, REP = ST.path("runs"), ST.path("reports")
-FORECASTS = {"US": ["H-BRK", "H-BASIS", "H-EXPL"],
-             "IN": ["H-CARRY", "H-TRADE", "H-REV", "H-SIMPLE", "H-FUND", "H-SELECT", "H-DPREM", "H-BRK", "H-WHERE", "H-L1", "H-BASIS", "H-EXPL"]}  # fmt: skip
+FORECASTS = {"US": ["H-BRK", "H-BASIS"],
+             "IN": ["H-CARRY", "H-TRADE", "H-REV", "H-SIMPLE", "H-FUND", "H-SELECT", "H-DPREM", "H-BRK", "H-WHERE", "H-L1", "H-BASIS"]}  # fmt: skip
 
 
 def _run(name: str):
@@ -44,7 +44,9 @@ def test_ac_19_3_every_test_has_a_line(name, market):
     v = pd.read_csv(d / "verdicts.csv")
     assert set(FORECASTS[market]) <= set(v["test"])
     assert v["value"].notna().all() and v["rows"].gt(0).all()
-    x = v[~v["test"].eq("H-EXPL")]
+    x = v[~v["test"].str.startswith("H-EXPL")]
+    both = pd.read_csv(REP / "evaluation" / "lockbox_verdicts.csv")
+    assert both["test"].eq("H-EXPL").sum() == 1
     assert x["lo"].notna().all() and (x["lo"] <= x["diff"]).all() and (x["diff"] <= x["hi"]).all()
 
 
@@ -79,6 +81,8 @@ def test_part_2_is_in_no_table_of_the_indian_run():
     end = pd.Timestamp(held_out.OPENINGS["in_part1"].end)
     for p in [*d.rglob("*.parquet")]:
         x = pd.read_parquet(p)
+        if "market" in x:  # the incident library also holds US incidents of the US run
+            x = x[x["market"].ne("US")]
         for c in held_out.date_columns(x):
             last = held_out._naive(x[c]).max()
             assert pd.isna(last) or last <= end + pd.Timedelta(days=1), (p.name, c, last)

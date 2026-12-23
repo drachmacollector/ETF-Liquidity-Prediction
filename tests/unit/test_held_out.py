@@ -207,3 +207,51 @@ def test_auc_draws_agree_with_the_plain_measure():
     assert verdicts.auc_draws(y, p, month, drop)[0] == pytest.approx(
         verdicts.metrics.roc_auc(y[keep], p[keep])
     )
+
+
+# ---------------------------------------------------------------- points of the independent review
+def test_indian_rates_leave_the_us_features():
+    x = pd.DataFrame({"instrument_id": ["US:X"], "market": ["US"], "f12_in_bill": [6.5], "f12_gvz_z": [1.0]})
+    y = held_out.without_india(x, "features_us")
+    assert y["f12_in_bill"].isna().all() and y["f12_gvz_z"].eq(1).all()
+
+
+def test_a_killed_run_counts_as_an_opening(tmp_path):
+    s = S.model_copy(update={"root": tmp_path})
+    for n in (
+        "20270101-101010_lockbox_us",
+        "20270101-101010_rehearsal_dev_us",
+        "20270102-101010_lockbox_in_part1_2",
+    ):
+        (tmp_path / "runs" / n).mkdir(parents=True)
+    assert held_out.earlier_runs(s, "lockbox_us") == ["20270101-101010_lockbox_us"]
+    assert held_out.earlier_runs(s, "lockbox_in_part1") == ["20270102-101010_lockbox_in_part1_2"]
+
+
+def test_cause_tags_are_judged_on_both_markets_together():
+    t = pd.DataFrame(
+        {"cause": ["CRE", "CRE", "STL"], "tag": ["CRE", "NONE", "STL"], "second": "NONE", "points_rule": "NONE",
+         "largest_swing_rule": "CRE", "window": "start"}
+    )  # fmt: skip
+    row, table = verdicts.tag_verdict(t)
+    assert row["test"] == "H-EXPL" and row["events"] == 2 and row["reference"] == pytest.approx(2 / 3)
+    assert table.loc[table["rule"].eq("largest_swing_rule"), "agree"].iloc[0] == 2
+
+
+def test_after_tax_is_a_yearly_rate_for_a_part_year():
+    from esw.evaluation.lockbox_money import tax_table
+
+    t = tax_table(pd.Series([0.12, 0.06]), pd.Series([0.12, 0.06]), 18).set_index("investor")
+    assert t["difference"].iloc[0] == pytest.approx(0)
+    assert t["future_pct"].iloc[0] == pytest.approx(100 * ((1.12 * 1.06) ** (12 / 18) - 1))
+
+
+def test_difference_of_two_books_uses_the_same_months():
+    from esw.evaluation.lockbox_money import difference
+
+    d = pd.to_datetime(["2020-01-05", "2020-02-05", "2020-03-05"])
+    a = pd.DataFrame({"date": d, "net": [10.0, 20.0, 30.0]})
+    r = difference(a, a, 1)
+    assert r["net"] == 0 and r["lo"] == 0 and r["hi"] == 0
+    r = difference(a, a.assign(net=a["net"] - 5), 1)
+    assert r["lo"] == pytest.approx(5) and r["hi"] == pytest.approx(5)

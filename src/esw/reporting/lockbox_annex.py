@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from esw.evaluation.verdicts import tag_verdict
 from esw.plotting import INK, MUTED, NEUTRAL, SERIES, pyplot, save
 from esw.reporting.wording import DISCLAIMER, assert_output_ok
 
@@ -151,7 +152,12 @@ def write(runs: dict[str, Path], out_dir: Path, since: str) -> Path:
         "## 1. Tests",
         "",
     ]
-    v = pd.concat([pd.read_csv(d / "verdicts.csv") for d in runs.values()], ignore_index=True)
+    tags = pd.concat([pd.read_csv(d / "incident_tags.csv") for d in runs.values()], ignore_index=True)
+    both, agreement = tag_verdict(tags)  # E4: the incidents of both markets together
+    v = pd.concat(
+        [*[pd.read_csv(d / "verdicts.csv") for d in runs.values()], pd.DataFrame([both])], ignore_index=True
+    )
+    v.to_csv(out_dir / "lockbox_verdicts.csv", index=False, float_format="%.6g")
     text += [
         md(verdict_table(v)),
         "",
@@ -225,12 +231,20 @@ def write(runs: dict[str, Path], out_dir: Path, since: str) -> Path:
             md(w, 3),
             "",
         ]
+        text += ["**Other measures of the card**", "", md(pd.read_csv(d / "quality.csv"), 3), ""]
+        text += ["**Change of the gap (H-DPREM and beside it)**: `diff` = how much smaller the error is than that of the simple method", "", md(pd.read_csv(d / "changes.csv").drop(columns=["events", "lo_983", "hi_983"]), 3), ""]  # fmt: skip
         text += ["**Breakdown, or new units stopped**", "", md(pd.read_csv(d / "with_stops.csv"), 4), ""]
         if (d / "label_versions.csv").exists():
             text += ["**27 versions of the breakdown label (5 days, refitted)**", "", md(pd.read_csv(d / "label_versions.csv").drop(columns=["lo_983", "hi_983"], errors="ignore"), 4), ""]  # fmt: skip
         n += 1
-    tags = pd.concat([pd.read_csv(d / "incident_tags.csv") for d in runs.values()], ignore_index=True)
-    text += [f"## {n}. Cause tags against the incident list", "", md(tags.replace(np.nan, "")), ""]
+    text += [
+        f"## {n}. Cause tags against the incident list",
+        "",
+        md(tags.replace(np.nan, "")),
+        "",
+        md(agreement),
+        "",
+    ]
     out = out_dir / "lockbox_annex_v2.md"
     body = "\n".join(text)
     assert_output_ok(body)

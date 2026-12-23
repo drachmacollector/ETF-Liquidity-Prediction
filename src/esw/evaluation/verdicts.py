@@ -17,7 +17,7 @@ import pandas as pd
 
 from esw.config import Settings
 from esw.evaluation import events, metrics, splits, tasks
-from esw.evaluation.baselines_run_v2 import QCOLS
+from esw.evaluation.baselines_run_v2 import QCOLS, score_classifiers
 from esw.evaluation.bootstrap import ci, mean_boot, month_counts, ranking_boot
 from esw.explain import validate
 from esw.models.calibrate import alert_levels
@@ -126,7 +126,7 @@ def warnings(o: pd.DataFrame, market: str, h: int, settings: Settings) -> pd.Dat
                 {"market": market, "horizon": h, "method": name, "level": level, "threshold": thr[level], "breakdowns": len(t),
                  "warned": int(t["warned"].sum()), "share_warned": t["warned"].mean() if len(t) else np.nan, "lo": lo, "hi": hi,
                  "days_ahead": t.loc[t["warned"], "lead"].median() if len(t) else np.nan, "alert_days": int(on.sum()),
-                 f"alert_days_per_{per}": events.alert_days_per_unit(o, p, thr[level], per), "followed": o["y"][on].mean() if on.any() else np.nan,
+                 f"alert_days_per_{per}": events.alert_days_per_unit(o, p, thr[level], per), "false_alert_chains_per_period": events.false_alert_rate(o, p, thr[level], per), "followed": o["y"][on].mean() if on.any() else np.nan,
                  "all_days": o["y"].mean()}
             )  # fmt: skip
     return pd.DataFrame(rows)
@@ -402,6 +402,50 @@ def with_stops(market: str, settings: Settings, run_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def quality(market: str, settings: Settings, run_dir: Path) -> pd.DataFrame:
+    """The other measures of A4 for the card and the simple methods: Brier skill, log loss, calibration."""
+    best = pd.read_csv(settings.path("runs") / _baselines() / "best.csv")
+    best = best[best["market"].eq(market) & best["metric"].eq("brier")].set_index(
+        ["target", "horizon", "pool"]
+    )["best"]
+    items = [("rev", "core"), ("rev", "other"), ("y", "all")]
+    items += [("lp_rev", "metals"), ("bas_rev", "mcx")] if market == "IN" else [("bas_rev", "comex")]
+    rows = []
+    for target, pool in items:
+        for h in settings.params_v2.HORIZONS:
+            o, ref = oof(run_dir, target, h, market, pool), best.get((target, h, pool), "B0")
+            t = score_classifiers(o, settings, list(dict.fromkeys(["final", "B1", ref]))).set_index(
+                ["model", "metric"]
+            )["value"]
+            skill = 1 - t["final", "brier"] / t[ref, "brier"] if t[ref, "brier"] > 0 else np.nan
+            rows.append({"market": market, "target": target, "pool": pool, "horizon": h, "rows": len(o), "simple": ref, "brier_skill": skill,
+                         **{k: t["final", k] for k in ("brier", "log_loss", "ece", "cal_slope")}, "log_loss_simple": t[ref, "log_loss"]})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def _baselines() -> str:
+    from esw.evaluation.lockbox import BASELINE_RUN
+
+    return BASELINE_RUN
+
+
+def changes(market: str, settings: Settings, run_dir: Path) -> pd.DataFrame:
+    """H-DPREM for every horizon, group of funds and year; also the share of outcomes inside the 10 to 90% range."""
+    rows = []
+    for pool in ("core", "other"):
+        for h in settings.params_v2.HORIZONS:
+            o = oof(run_dir, "dprem_e", h, market, pool)
+            cut = (
+                {"all": o}
+                | {f"fund group {g}": x for g, x in o.groupby("group")}
+                | {f"year {y}": x for y, x in o.groupby("fold")}
+            )
+            for name, x in cut.items():
+                inside = x["d"].between(x["q10_final"], x["q90_final"]).mean()
+                rows.append({"market": market, "pool": pool, "horizon": h, "slice": name} | pinball(x, "final", "B-AR", settings) | {"inside_range": inside})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- 27 versions of the breakdown label
 def variant_rows(market: str, name: str, settings: Settings) -> dict[int, pd.DataFrame]:
     """Rows and outcomes of one label version, with the signals of the frozen card (signals do not depend on the label)."""
@@ -477,7 +521,7 @@ def run(market: str, settings: Settings, run_dir: Path, name: str, with_variants
         rows = money_verdicts(run_dir) + rows
     tag, agreement = tag_verdict(pd.read_csv(run_dir / "incident_tags.csv"))
     if tag:
-        rows.append(tag | {"market": market})
+        rows.append(tag | {"test": "H-EXPL, one market", "market": market, "pass_mark": "none: judged on both markets together (E4)", "holds": False})  # fmt: skip
     v = pd.DataFrame(rows).reindex(columns=KEYS)
     brk = {h: oof(run_dir, "y", h, market, "all") for h in settings.params_v2.HORIZONS}
     out = {
@@ -488,6 +532,8 @@ def run(market: str, settings: Settings, run_dir: Path, name: str, with_variants
         "slices": slices(market, settings, run_dir),
         "calibration": calibration(market, settings, run_dir),
         "with_stops": with_stops(market, settings, run_dir),
+        "quality": quality(market, settings, run_dir),
+        "changes": changes(market, settings, run_dir),
     }
     if with_variants and (settings.path("derived") / "labels" / "variants").exists():
         out["label_versions"] = variants(market, settings)

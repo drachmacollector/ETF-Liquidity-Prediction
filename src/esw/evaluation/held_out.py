@@ -31,6 +31,7 @@ from esw.evaluation.dataset import IN_OPEN_END, LockboxError
 
 FOLDER = "data/held_out"
 INDIAN_SERIES = ("in_tbill91", "india_vix", "idx_nifty50")
+INDIAN_FEATURES = ("f12_in_bill", "f12_policy_spread")  # in the US feature table; no card uses them there
 # date columns that say until when a row holds: a later end is not known yet and is removed, not the row
 UNTIL = {"effective_to", "valid_to", "delisting_date", "ended_known_at"}
 NOT_CUT = {"calendar"}
@@ -84,9 +85,9 @@ def check_sign_off(settings: Settings, need_clean: bool = True) -> str:
 
 
 def earlier_runs(settings: Settings, slug: str) -> list[str]:
-    """Runs of this opening in the registry, also failed ones: a held-out year is opened once."""
-    r = pd.read_csv(settings.path("runs") / "registry.csv")
-    return r.loc[r["run_id"].str.fullmatch(rf"\d{{8}}-\d{{6}}_{slug}(_\d+)?"), "run_id"].tolist()
+    """Run folders of this opening, also of failed or killed runs: a held-out year is opened once."""
+    name = re.compile(rf"\d{{8}}-\d{{6}}_{slug}(_\d+)?")
+    return sorted(p.name for p in settings.path("runs").iterdir() if name.fullmatch(p.name))
 
 
 # ---------------------------------------------------------------- settings
@@ -176,6 +177,8 @@ def without_india(x: pd.DataFrame, table: str) -> pd.DataFrame:
         keep &= ~x["underlying"].fillna("").astype(str).str.startswith("mcx_")
     if "series_id" in x:
         keep &= ~x["series_id"].isin(INDIAN_SERIES)
+    for c in set(INDIAN_FEATURES) & set(x.columns):
+        x = x.assign(**{c: float("nan")})
     if table == "episodes_v2":
         keep &= ~x["instrument_id"].str.contains("L1:|mcx_")
     return x[keep]
@@ -184,7 +187,7 @@ def without_india(x: pd.DataFrame, table: str) -> pd.DataFrame:
 # ---------------------------------------------------------------- building the copy
 US_DERIVED = (
     "pricing/pricing_panel", "features/features_us", "basis/basis_daily", "waterfall/fairnav_daily", "labels/daily_labels",
-    "labels/episodes", "labels/secondary_triggers", "labels/targets_v2", "labels/targets_basis", "labels/episodes_v2",
+    "labels/episodes", "labels/secondary_triggers", "labels/targets_v2", "labels/targets_basis", "labels/targets_layer1", "labels/episodes_v2",
 )  # fmt: skip
 
 
