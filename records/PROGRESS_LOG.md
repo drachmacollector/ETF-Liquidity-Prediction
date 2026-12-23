@@ -276,7 +276,7 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - T24.6 begun: scheme documents of GOLDETF and SILVERAG downloaded to `data/raw/in_sid/` (not yet in the ingest log); `reference/creation_rules_in.csv` not written.
 - Not done: rule file, all trade results, part B, unit tests, review, acceptance, walkthrough.
 
-## 2026-12-24 — P24 — session 11, second part (1:11 AM to about 1:50 AM)
+## 2026-12-24 — P24 — session 11, second part (1:11 AM to about 1:40 AM)
 - Rules written and committed (D-089, commit `0bb040e`), then the tests. First result: no rule meets the mark.
 - Independent reviewer, own code: every figure reproduced, and two faults found that changed the result: world prices one hour off in summer (I-046), NAV moved from the wrong day after holidays (I-047). Repaired, tested, run again; the reviewer's repaired figures equal ours. Told on the page and in D-091.
 - Final: main test A not met (+276, -193 to +754). B and C meet the written mark, are not firm, not recommended. Creating units: mark not met. Units needed for GOLDETF and SILVERAG per dear day (F108). Creation rules with sources (F109).

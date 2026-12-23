@@ -29,7 +29,7 @@ B and C met the mark only after two faults had been repaired, with the results a
 
 ## 3. Tests
 
-TESTLINE
+651 unit tests passed, 1 skipped (as before P24); 277 acceptance; 21 integration, among them the rebuild of the data store. None failed on the final code. The other 20 integration tests ran before the repair; they do not use the code of P24. Lint clean.
 
 ## 4. Known limits
 
