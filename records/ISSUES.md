@@ -165,7 +165,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Found: 2026-12-23 by the independent review of P21 · Severity: medium to high. The republished file of auction results ends on 23 September 2026 with 5.39%; the auction of 23 December gave 6.11%. The gold signal and the fair value of futures used the old yield: about 0.1% too little interest per contract.
 - Effect: with the right yield the gold signal of 22 December is "no change", not "metal"; all other evenings since 17 November stay "metal". Corrected lines added to the log (late).
 - Fix: the live store reads every later auction from RBI's press releases (`esw.ingest.rates_in.rbi_auctions`); two auctions in both sources agree to the last digit, price and yield are checked against each other. If no auction is newer than 15 days the daily run says so.
-- The frozen store keeps the old value for 1 October to 16 November 2026. The gold rule held metal in these weeks with either yield; "always the future" would look about 0.1% better over that time. Not repeated.
+- The frozen store keeps the old value for 1 October to 16 November 2026. Brief and dashboard take these evenings from the live store, with the right yield (`esw.brief.desk.LAST_BILL`): the signal is "metal" on all of them with either yield, the distance changes by less than 0.05%. The list has no auction between 14 and 28 October 2026 (not looked into; no effect on live days). In the exam "always the future" would look about 0.1% better over that time. The exam is not repeated.
 - Lesson: a source that answers is not yet a source that is up to date. Check the last date of every input, not only failures.
 
 ### I-029 — A surcharge of 2018 to 2021 is missing in the duty table [OPEN, accepted]

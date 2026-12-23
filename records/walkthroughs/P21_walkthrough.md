@@ -27,7 +27,7 @@ One set of tables (`data/desk/`, `esw desk`, 15 seconds) joins the research stor
 - **The live log would have stopped on 1 January 2027**, because the trading calendar ended with the year. The gold signal had already been missing since 14 December (I-025).
 - **The T-bill yield was three months old** (5.39% instead of 6.11%). With the right one the gold signal of 22 December is "no change", not "metal" (I-028).
 - **A changed alarm stage would not have been logged** if its number stayed the same (I-027). All three were fixed before the first live evening.
-- **The pitched risk screen is real now:** SILVERAG stood at HIGH with 28% on 14 October 2025, two trading days before its lasting breakdown (F74). The slide's mock-up said 34%.
+- **The pitched risk screen is real now:** SILVERAG stood at HIGH with 28% on 14 October 2025, two trading days before its lasting breakdown; on the evening between it was back at WATCH, 12% (F74). The slide's mock-up said 34%.
 - For gold the breakdown chance is far too high: at HIGH it says about 22%, in the exam years 4% happened. In silver 20% happened. Now shown per metal.
 
 ## 4. Decisions
@@ -40,6 +40,7 @@ Two reviewers, both before the phase was called done.
 
 1. **Figures:** recomputed prices and premiums of 125 fund evenings, 1,468 alarm states, 1,176 outcomes, 180 purchases, 69,749 chances, without a difference. Nine must-fix points, among them rupees taken on the money spent instead of the metal bought, "Rs nan" for a missing NAV, holidays named before they were announced, one duty change that never happened. All fixed.
 2. **Reading as Mirae would:** the first page did not show what the system can do; the evening of the crash talked about dear funds; every second choice on the risk screen was ignored; overseas funds had a green tick at +47%. All fixed, and the clicks are now tests.
+3. **Figures, second look:** the nine points are right, no look-ahead found. Six new points, all fixed: the headline named the dearest fund among the busier ones without saying so (8 October 2025: GOLD360 stood at 10.1%, TATSILV at 5.9%); "12 alarms, 6 false" was written after "silver" but counts gold and silver; F74 left out the evening of 15 October; the gold page used the old T-bill yield for October and November 2026.
 
 Accepted and not changed: "usual swings" in the reasons (the sentences are frozen; the word is explained on the last page); the duty table of 2018 to 2021 (I-029).
 

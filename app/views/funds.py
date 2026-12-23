@@ -23,7 +23,7 @@ COLUMNS = {
         "Cost, %",
         width="small",
         format="%.2f",
-        help="Estimated cost of one purchase and one sale of Rs 1 lakh, from the costs NSE published up to December 2023 and the fund's trading since",
+        help="Estimated cost of one purchase and one sale of Rs 1 lakh, from NSE's cost figures (the last we have are of December 2023) and the fund's trading since",
     ),
 }
 

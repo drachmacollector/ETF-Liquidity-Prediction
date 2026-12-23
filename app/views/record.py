@@ -38,7 +38,7 @@ def _own(d: dict) -> None:
             w = c["evenings"]
             path = ", ".join(f"{ev.date(t)} {ev.percent(p)} {lev}" for t, p, lev in zip(w.index, w["p_5"], w["level_5"], strict=True))  # fmt: skip
             ui.write(f"{ev.date(c['first'])} to {ev.date(c['last'])}, up to {abs(c['largest']) / 100:.1f}% {'above' if c['largest'] > 0 else 'below'} the usual level. The five evenings before: {path}.")  # fmt: skip
-    ui.quiet("This card was fixed before the exam years were opened. Most evenings at HIGH were not followed by a lasting breakdown: a storm can also be over within two days.")  # fmt: skip
+    ui.quiet("This card was fixed before the exam years were opened. It gives the chance of a breakdown, not its direction, and it can fall back for an evening just before one starts. Most evenings at HIGH were not followed by a lasting breakdown: a storm can also be over within two days.")  # fmt: skip
 
 
 def page() -> None:
@@ -46,7 +46,7 @@ def page() -> None:
     ui.title("Track record", f"{round(f['right'] * f['calls'])} of {f['calls']} called premiums were lower five trading days later, Mirae's two funds {round(f['mirae_right'] * f['mirae_calls'])} of {f['mirae_calls']}.")  # fmt: skip
     ui.quiet(f"Exam years: January 2024 to 16 November 2026. The {f['calls']} calls fall into {f['events']} separate events. The forecasts come from cards that were fixed before these years were opened; the size forecast and the 1% limit were set later.")  # fmt: skip
 
-    ui.fixed_period()
+    ui.fixed_period("The exam results")
     st.header("Premium calls in the exam years")
     ui.chart(figures.path(t["path"].loc[-5:10], int(t["path"].loc[0, "cases"])), "path")
     ui.quiet("After the fifth day the average falls below the usual level: in both storms premiums turned into discounts.")  # fmt: skip

@@ -14,7 +14,7 @@ Read first, in this order: CLAUDE.md, records/STATUS.md, reports/value/value_one
 Start: look at logs/daily_log.txt and reports/forward/scorecard.md. The first live evening of the three signals is the data of 23 December 2026. How many evenings were written in time, what did they say? If a day is missing: `python -m esw daily`, not while the Windows task runs (23:30 and 07:15).
 
 Goal of this chat, P22:
-1. Deck for the panel and senior management, about ten slides, numbers first, no statistics terms: the question of the meeting, the answer, the proof, what to do on Monday. With pictures of the dashboard: Mirae page on 21 January 2026, risk screen of SILVERAG on 14 October 2025 (the pitched mock-up, now real, F74), price chain, alarm history, money.
+1. Deck for the panel and senior management, about ten slides, numbers first, no statistics terms: the question of the meeting, the answer, the proof, what to do on Monday. With pictures of the dashboard: Mirae page on 21 January 2026, risk screen of SILVERAG on 14 October 2025 (the pitched mock-up, now real, F74; say also that it was back at WATCH on the 15th, that it gives the chance and not the direction, and that it stood at HIGH on 32 evenings), price chain, alarm history, money.
 2. Two-page summary and a final report that names every claim, its source and its limits; the failures in two lines each.
 3. Live scorecard as it stands on that day, only lines written in time, no claim beyond the counts.
 4. Audit: 20 figures of deck and report recomputed from raw tables by an independent reviewer; requirement table (docs/stakeholder/Requirements_Traceability.md) with a final state for every row.

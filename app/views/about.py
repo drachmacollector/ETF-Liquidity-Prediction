@@ -60,7 +60,7 @@ def page() -> None:
 <li><b>It is calmer now.</b> Since NAVs are set on the Indian price (1 April 2026) large gaps have become rare.</li>
 <li><b>{lost} more calls have no result,</b> {together} of them of {ev.date(busiest)}: five trading days later NSE held only its one-hour Diwali session, for which no NAV exists. The fifth day of the others lay after the end of the research data.</li>
 <li><b>Not every look was the first.</b> Parts of 2024 to 2026 were known before the exam: public news about both storms, and some of our own early tables. The cards were fixed on older years all the same.</li>
-<li><b>Trading costs are estimates:</b> NSE's published figures end in December 2023; since then they follow each fund's trading.</li>
+<li><b>Trading costs are estimates:</b> the last NSE figures we have are of December 2023; since then the costs follow each fund's trading.</li>
 <li><b>Old NAVs.</b> Days on which the NAV was not renewed are left out; such a gap closes by itself.</li>
 <li><b>Closing prices and daily averages only.</b> Nobody trades exactly at them, and large orders move small funds.</li>
 <li><b>Hours differ.</b> World price: New York close of the evening before. Metal in India: afternoon. MCX future: night.</li>

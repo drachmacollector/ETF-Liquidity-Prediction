@@ -102,6 +102,9 @@ def chain_table(settings: Settings, start: str) -> pd.DataFrame:
     return true_duty(d.dropna(subset=ch.NEED).sort_values(KEY, ignore_index=True))
 
 
+# The research store knows no T-bill auction after this day (I-028). The live store has them all and gives the same gold signal, so the
+# metal-or-future rows of the evenings after it come from there, with the right interest.
+LAST_BILL = pd.Timestamp("2026-09-23")
 # From 2 Feb 2018 to 1 Feb 2021 a surcharge of 3% of the duty was due on gold and silver (notification 12/2018-Customs); the frozen
 # duty table leaves it out (I-029). The cards were fitted with that table, so it stays; only the price chain shown to people is put right.
 SURCHARGE = (("2018-02-02", "2019-07-05", 10.0, 10.3), ("2019-07-06", "2021-02-01", 12.5, 12.875))
@@ -306,7 +309,7 @@ def live_tables(settings: Settings) -> dict[str, pd.DataFrame]:
     basis = pd.read_parquet(live.path("derived") / "basis" / "basis_daily.parquet")
     us = pd.read_parquet(live.path("derived") / "pricing" / "pricing_panel.parquet", filters=[("market", "==", "US")])  # fmt: skip
     us = us.assign(fund=us["instrument_id"].map(inst["ticker"]), underlying=us["instrument_id"].map(inst["underlying"]))  # fmt: skip
-    gold, book = _gold_live(live, out, after)
+    gold, book = _gold_live(live, out, min(after, LAST_BILL))
     parts = {
         "funds": f, "calls": x["calls"], "stages": x["stages"], "other": x["other"], "chain": chain_table(live, "2024-01-01"),
         "gold": gold, "risk": risk, "closing": cards.closing(table, u, store, years, days) if len(u) else None,
@@ -325,6 +328,8 @@ def _join(name: str, base: pd.DataFrame | None, new: pd.DataFrame | None, after:
         return new
     if new is None or not len(new):
         return base
+    if name == "gold":
+        after = min(after, LAST_BILL)
     old = base[base["date"] <= after]
     if name == "chain":  # a split rescales the history of a fund: bring the older prices to today's units
         old = rescaled(old, new, after)

@@ -21,11 +21,11 @@ Changed against the phase plan (D-075): no US brief and signals, no separate `fo
 
 ## 2. Independent reviews
 
-Two reviewers, 9 must-fix points each, all done; see the walkthrough §5. Accepted: frozen sentences with "usual swings", duty table of 2018 to 2021 (I-029).
+Two reviewers, 9 must-fix points each, all done; see the walkthrough §5. The figures reviewer looked again: the nine points are right; six smaller ones found (wrong fund named as the dearest, one number for silver that was for both metals, F74 one evening short) and corrected. Accepted: frozen sentences with "usual swings", duty table of 2018 to 2021 (I-029).
 
 ## 3. Tests
 
-601 unit, 247 acceptance, 15 integration; none failed, 1 skipped (part 2 is open), lint clean. This time with `test_rebuild_determinism.py`, because the calendar code changed: two rebuilds give the data store exactly as before.
+601 unit, 250 acceptance, 15 integration; none failed, 1 skipped (part 2 is open), lint clean. This time with `test_rebuild_determinism.py`, because the calendar code changed: two rebuilds give the data store exactly as before.
 
 ## 4. Checked by hand
 

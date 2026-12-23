@@ -69,7 +69,11 @@ def new_lines(old: pd.DataFrame, rows: pd.DataFrame, not_run: tuple = ()) -> pd.
     prev = last.reindex(ix)
     seen = prev["revision"].notna().to_numpy()
     before = pd.to_numeric(prev["value"]).to_numpy(float)
-    same = seen & np.isclose(before, rows["value"].to_numpy(float), atol=0.005, equal_nan=False)
+    now, drawn = (
+        rows["value"].to_numpy(float),
+        prev["text"].astype(str).str.startswith("Withdrawn").to_numpy(),
+    )
+    same = seen & (np.isclose(before, now, atol=0.005) | (np.isnan(before) & np.isnan(now) & ~drawn))
     same &= prev["name"].eq(rows["name"].to_numpy()).to_numpy()
     # a stage, a signal or the fund to take instead can change while the number stays the same (I-027)
     same &= prev["direction"].fillna("").astype(str).eq(rows["direction"].fillna("").astype(str).to_numpy()).to_numpy()  # fmt: skip

@@ -15,7 +15,7 @@ from esw.value import report
 
 SHOW = {
     "2024-07-22": "22 Jul 2024: before the Budget",
-    "2025-09-23": "23 Sep 2025: first silver warning",
+    "2025-09-23": "23 Sep 2025: silver alarm on",
     "2025-10-08": "8 Oct 2025: silver breaks away",
     "2025-10-14": "14 Oct 2025: SILVERAG at HIGH",
     "2026-01-16": "16 Jan 2026: gold and silver warned",
@@ -159,10 +159,12 @@ def num(x: float, digits: int = 1, tail: str = "", sign: bool = True) -> str:
     return f"{0:.{d}f}{tail}" if r == 0 else f"{r:{'+' if sign else ''},.{d}f}{tail}"
 
 
-def fixed_period() -> None:
+def fixed_period(what: str) -> None:
     """For pages that do not follow the chosen evening."""
     end = pd.Timestamp(data()["meta"]["research_end"])
-    quiet(f"This page covers January 2024 to {ev.date(end)}, whatever evening is chosen on the left.")
+    quiet(
+        f"{what} on this page cover January 2024 to {ev.date(end)}, whatever evening is chosen on the left."
+    )
 
 
 def stat(value: str, label: str) -> None:

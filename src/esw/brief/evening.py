@@ -165,7 +165,7 @@ def chain_sentence(c: dict, fund: str, metal: str) -> str:
     move = "did not move" if abs(c["etf"]) < 0.05 else f"{'rose' if c['etf'] > 0 else 'fell'} {abs(c['etf']):.1f}%"  # fmt: skip
     parts = ", ".join(f"{LINKS[k]} {x:+.1f}" for k, x in v.items() if x)
     big = LINKS[max(c["points"], key=lambda k: abs(c["points"][k]))]
-    world = f" {metal.capitalize()} in the world, in dollars: {c['world']:+.1f}%."
+    world = f" {metal.capitalize()} in the world, in dollars: {signed(100 * c['world'])}."
     return f"{fund} {move} from {date(c['from'])} to {date(c['to'])}.{world}" + (f" Points: {parts}. Largest part: {big}." if parts else "")  # fmt: skip
 
 
@@ -356,9 +356,13 @@ def headline(e: dict) -> str:
             out.append(f"The middle {s['metal']} ETF is {dearer(s['side'])}" + (f", {own[0]['fund']} {pct(own[0]['gap_bps']) if own[0]['gap_bps'] * s['side'] > 0 else dearer(own[0]['gap_bps'])}." if own else "."))  # fmt: skip
     calls = [c for c in e["signals"] if c["kind"] == "premium_call"]
     if calls:
-        top = max([c for c in calls if not c["thin"]] or calls, key=lambda c: c["value"])
+        top = max([c for c in calls if c["mirae"] or not c["thin"]] or calls, key=lambda c: c["value"])
         own = [c for c in calls if c["mirae"] and c is not top]
-        text = f"{_plural(len(calls), 'fund is', 'funds are')} unusually dear, most of all {top['fund']} with {pct(top['value'])}" if len(calls) > 1 else f"One fund is unusually dear: {top['fund']} with {pct(top['value'])}"  # fmt: skip
+        dearest = (
+            max(c["value"] for c in calls) <= top["value"]
+        )  # a fund that hardly trades can stand further out
+        most = "most of all" if dearest else "of the busier ones most of all"
+        text = f"{_plural(len(calls), 'fund is', 'funds are')} unusually dear, {most} {top['fund']} with {pct(top['value'])}" if len(calls) > 1 else f"One fund is unusually dear: {top['fund']} with {pct(top['value'])}"  # fmt: skip
         out.append(text + ("; Mirae's " + " and ".join(f"{c['fund']} {pct(c['value'])}" for c in own) if own else "") + ".")  # fmt: skip
     gap = len(e["no_nav"])
     if not out:
@@ -400,7 +404,7 @@ def todo(e: dict) -> list[tuple[str, str]]:
         out.append(("Mirae, product", f"{' and '.join(under).capitalize()}: tell holders today's fair price, ask market makers to buy units and redeem them{STAR}."))  # fmt: skip
     own = [c for c in e["signals"] if c["kind"] == "premium_call" and c["mirae"]]
     if own:
-        out.append(("Mirae, sales", "Tell buyers: " + " ".join(f"{c['fund']} costs {pct(c['value'])} more than usual tonight, about {c['said'][2] / 100:.1f} points are expected to go within 5 trading days." for c in own) + " Large orders: the direct route."))  # fmt: skip
+        out.append(("Mirae, sales", "Tell buyers: " + " ".join(f"{c['fund']} costs {pct(c['value'])} more than usual tonight, about {c['said'][2] / 100:.1f} points are expected to go within 5 trading days." for c in own) + " Orders above Rs 25 crore: the direct route."))  # fmt: skip
     if not own and not low and not loud and len(rows) == 2 and all(abs(r["gap_bps"]) < 50 for r in rows):
         out.append(("Mirae", "Nothing to do: both funds trade near their usual level."))
     return out

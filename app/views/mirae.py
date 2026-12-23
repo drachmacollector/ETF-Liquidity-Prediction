@@ -51,7 +51,7 @@ def _results(e: dict) -> None:
     with a:
         ui.stat(f"{round(f['right'] * f['calls'])} of {f['calls']}", f"dear gold and silver ETFs were less dear 5 trading days later, as called. Mirae's two funds: {round(f['mirae_right'] * f['mirae_calls'])} of {f['mirae_calls']}")  # fmt: skip
     with b:
-        ui.stat(f"{f['october']} trading days", f"the silver alarm* had been on when silver ETFs broke away on 8 October 2025. Since 2024 it came on {o['times on']} times, {o['false']} of them false")  # fmt: skip
+        ui.stat(f"{f['october']} trading days", f"the silver alarm* had been on when silver ETFs broke away on 8 October 2025. Since 2024 the alarms for gold and silver came on {o['times on']} times, {o['false']} of them false")  # fmt: skip
     with c:
         ui.stat(f"Rs {round(f['overpaid'], -2):,.0f} crore", f"paid too much by buyers of these ETFs, {100 * f['storm_share']:.0f}% of it in two storms")  # fmt: skip
     ui.quiet("January 2024 to 16 November 2026, all gold and silver ETFs on NSE. Proof: pages Track record, Market alarm and Money.")  # fmt: skip

@@ -168,6 +168,24 @@ def test_ac_21_2_missing_navs_and_an_empty_evening_are_no_problem(d, tmp_path):
         assert list(pd.read_csv(files["signals"]).columns) == render.SIGNAL_COLUMNS
 
 
+def test_ac_21_2_the_headline_names_the_dearest_fund(d):
+    """8 October 2025: a fund that hardly trades stood further out than the one named. 23 July 2024: Mirae's own was the dearest."""
+    for day in pd.to_datetime(["2024-07-23", "2025-10-08", "2026-01-21", "2026-11-25"]):
+        e = ev.evening(d, day)
+        calls = {c["fund"]: c["value"] for c in e["signals"] if c["kind"] == "premium_call"}
+        named = re.search(r"most of all (\w+) with", ev.headline(e)).group(1)
+        assert ("busier ones" in ev.headline(e)) == (max(calls.values()) > calls[named])
+        assert all(calls[c["fund"]] <= calls[named] for c in e["signals"] if c["kind"] == "premium_call" and c["mirae"])  # fmt: skip
+
+
+def test_ac_21_2_the_gold_signal_uses_every_auction(d):
+    """I-028: the research store stops at the auction of 23 September 2026 (5.39%); the one of 4 November gave 5.90%."""
+    g = d["gold"].set_index("date")
+    assert g.index.is_unique and g.at[pd.Timestamp("2026-11-16"), "reason_1"].startswith("T-bills pay 5.9%")
+    old = pd.read_parquet(desk.folder(ST) / "base_gold.parquet").set_index("date")
+    assert g.loc[old.index, "signal"].equals(old["signal"])
+
+
 def test_ac_21_2_points_of_the_price_chain_add_up_as_printed(d):
     for day in EVENINGS:
         for c in ev.evening(d, day, None, ST)["chain"]:

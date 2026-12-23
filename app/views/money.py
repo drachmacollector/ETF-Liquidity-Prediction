@@ -49,7 +49,7 @@ def _calculator(d: dict, e: dict) -> None:
 def page() -> None:
     d, e, f, t = ui.data(), ui.current(), ui.facts(), ui.data()["value"]
     ui.title("What premiums cost", "Most of the money is lost in a few storms. A buyer of gold can save a part of it by taking another fund*.")  # fmt: skip
-    ui.fixed_period()
+    ui.fixed_period("The sums")
     a, b, c = st.columns(3, gap="large")
     with a:
         ui.stat(f"Rs {round(f['overpaid'], -2):,.0f} crore", f"paid too much by buyers of gold and silver ETFs, January 2024 to 16 November 2026, on Rs {f['traded'] / 1e5:.1f} lakh crore traded")  # fmt: skip

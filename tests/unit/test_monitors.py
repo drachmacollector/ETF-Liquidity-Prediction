@@ -211,6 +211,14 @@ def test_a_changed_stage_fund_or_forecast_is_logged_although_the_number_is_the_s
         set(r["monitor"]) == {"market_alarm", "buy_other_fund", "premium_call"} and (r["revision"] == 1).all()
     )
     assert r.set_index("monitor").at["market_alarm", "direction"] == "PRESSURE"
+    no_share = pd.DataFrame(
+        [_line("market_alarm", np.nan, "PRESSURE")]
+    )  # no fund with a NAV: no share to give
+    assert L.new_lines(no_share.assign(revision=0), no_share).empty
+    drawn = no_share.assign(
+        revision=1, text="Withdrawn: with today's data this monitor no longer fires for that day."
+    )
+    assert L.new_lines(drawn, no_share)["revision"].tolist() == [2]
     again = old.drop(columns="revision")
     again.loc[2, "text"] = call.format("1.1", 189)  # only the record sentence differs: no new line
     assert L.new_lines(old, again).empty
