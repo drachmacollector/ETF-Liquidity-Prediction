@@ -26,9 +26,17 @@ def wide(group, size):
     p = _panel(s, "IN", [group])
     ok = p["traded_value"].fillna(0).gt(0) & p["lock_class"].ne("confirmed_locked") & p["volume"].gt(0)
     p["one"] = load_model(s).estimate(p["instrument_id"], p["date"], size)["central"].to_numpy()
-    w = {c: p.assign(v=p[c].where(ok)).pivot(index="date", columns="instrument_id", values="v") for c in ("close", "prem_bps", "dev_bps", "b_bps")}
+    w = {
+        c: p.assign(v=p[c].where(ok)).pivot(index="date", columns="instrument_id", values="v")
+        for c in ("close", "prem_bps", "dev_bps", "b_bps")
+    }
     w["one"] = p.pivot(index="date", columns="instrument_id", values="one").ffill(limit=20)
-    w["adv"] = p.pivot(index="date", columns="instrument_id", values="traded_value").fillna(0).rolling(20, min_periods=20).median()
+    w["adv"] = (
+        p.pivot(index="date", columns="instrument_id", values="traded_value")
+        .fillna(0)
+        .rolling(20, min_periods=20)
+        .median()
+    )
     w["fee"] = pd.Series(_fee(_costs(s), "etf", "etf_commodity", w["close"].index) / 2, w["close"].index)
     return w
 
@@ -38,9 +46,18 @@ def rotate(w, start, limit, floor, signal="dev_bps", smooth=1, hold_min=1, first
     ok = (w["adv"] >= floor) & sig.notna()
     d = px.index[px.index >= start]
     lp = np.log(px.ffill(limit=10))
-    S, OK, PX, ONE, FEE, LP = sig.to_numpy(), ok.to_numpy(), px.to_numpy(), w["one"].to_numpy(), w["fee"].to_numpy(), lp.to_numpy()
+    S, OK, PX, ONE, FEE, LP = (
+        sig.to_numpy(),
+        ok.to_numpy(),
+        px.to_numpy(),
+        w["one"].to_numpy(),
+        w["fee"].to_numpy(),
+        lp.to_numpy(),
+    )
     i0 = px.index.get_loc(d[0])
-    held = first if first is not None else int(np.nanargmax(np.where(OK[i0], w["adv"].to_numpy()[i0], np.nan)))
+    held = (
+        first if first is not None else int(np.nanargmax(np.where(OK[i0], w["adv"].to_numpy()[i0], np.nan)))
+    )
     out, want, log, since = [], None, [], 99
     for i in range(i0 + 1, len(px)):
         r = LP[i, held] - LP[i - 1, held]
@@ -58,7 +75,9 @@ def rotate(w, start, limit, floor, signal="dev_bps", smooth=1, hold_min=1, first
             edge = S[i, held] - S[i, j]
             if j != held and edge > limit:
                 want = j
-    return pd.Series(out, px.index[i0 + 1 :]), pd.DataFrame(log, columns=["date", "from", "to", "cost", "edge"])
+    return pd.Series(out, px.index[i0 + 1 :]), pd.DataFrame(
+        log, columns=["date", "from", "to", "cost", "edge"]
+    )
 
 
 def bench(w, start, fund=None, floor=1e6):
@@ -85,12 +104,25 @@ if __name__ == "__main__":
     inst = pd.read_parquet(s.path("curated") / "instrument.parquet").set_index("instrument_id")["ticker"]
     gb = inst[inst.isin(["GOLDBEES", "SILVERBEES"]) & inst.index.isin(w["close"].columns)].index[0]
     rows = []
-    for signal, limit, floor, smooth in itertools.product(("dev_bps", "prem_bps"), (50, 75, 100, 150, 200), (1e6, 1e7), (1, 3)):
+    for signal, limit, floor, smooth in itertools.product(
+        ("dev_bps", "prem_bps"), (50, 75, 100, 150, 200), (1e6, 1e7), (1, 3)
+    ):
         x, log = rotate(w, start, limit, floor, signal, smooth, first=w["close"].columns.get_loc(gb))
         for name, b in (("GOLDBEES/SILVERBEES", bench(w, start, gb)), ("middle fund", bench(w, start))):
             e = (x - b.reindex(x.index)).fillna(0)
             y, lo, hi = yearly(e)
-            r = {"signal": signal, "limit": limit, "floor": floor / 1e6, "smooth": smooth, "against": name, "pct": y, "lo": lo, "hi": hi, "switches/y": len(log) / (len(x) / 248), "cost": log["cost"].mean()}
+            r = {
+                "signal": signal,
+                "limit": limit,
+                "floor": floor / 1e6,
+                "smooth": smooth,
+                "against": name,
+                "pct": y,
+                "lo": lo,
+                "hi": hi,
+                "switches/y": len(log) / (len(x) / 248),
+                "cost": log["cost"].mean(),
+            }
             for a, z in (("2010", "2014"), ("2015", "2019"), ("2020", "2023")):
                 if len(e.loc[a:z]) > 200:
                     r[f"{a}-{z[2:]}"] = yearly(e.loc[a:z])[0]
@@ -98,4 +130,7 @@ if __name__ == "__main__":
     t = pd.DataFrame(rows).round(2)
     t.to_csv(sys.argv[3], index=False)
     print(t[t["against"].str.startswith("GOLD")].to_string(index=False))
-    print("middle fund as benchmark, middle of all settings:", t[t["against"].eq("middle fund")]["pct"].describe().round(2).to_dict())
+    print(
+        "middle fund as benchmark, middle of all settings:",
+        t[t["against"].eq("middle fund")]["pct"].describe().round(2).to_dict(),
+    )

@@ -527,3 +527,12 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Chosen on 2010 to 2023 from 40 settings (`notebooks/p20_exploration/rotation_design.py`): gold, Rs 1 lakh, +1.0% a year against GOLDBEES (0.1 to 1.9), positive in 2010-14, 2015-19 and 2020-23. Silver had too few days before 2024 to choose anything; it gets the same rule.
 - Not a clean exam: the years 2024 to 2026 have been seen for other questions, and F60 already pointed this way. The rule itself has not been run on them.
 
+### D-070 — The goal, restated by the user; success is measured by what Mirae asked for
+- Date: 2026-12-23 · Phase: P20 · **Decided by: user**: "We need to add someting of REAL CONSIDERABLE VALUE. there's no point in this project if i cant deliver what I presented to them and mainly what they asked me to deliver"; "genuinely positive result that is not just plain common sense. something that hadnt been done before this project"; "We NEED to end up with something positive. No matter what it takes and what we have to do."
+- Written into `CLAUDE.md`, section "THE GOAL", as G1 to G7, each tied to the meeting transcript.
+- Mistake corrected: P16 to P19 judged the system almost only by trades after costs. Mirae's first questions were others: will the premium come down, could October 2025 and January-February 2026 have been seen coming, why does India move differently. There the frozen forecasts did well on unseen years (F63 to F66).
+- What stays: figures must be true and checked. That is what makes them worth something to Mirae.
+
+### D-071 — Premium rotation is not a product
+- Date: 2026-12-23 · Phase: P20 · Decided by: agent. The rule of D-069 on 2024 to 2026: gold +3.0% a year (-2.9 to 11.8), silver -0.2 (-3.7 to 4.3), carried by a few weeks. Not recommended as a standing rule. F60 (a single choice for a buyer on a dear day) stays.
+

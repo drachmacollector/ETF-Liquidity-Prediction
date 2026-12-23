@@ -9,6 +9,28 @@ This repository builds the **ETF Arbitrage-Stress Early Warning System**, revise
 
 It is validated on held-out US (2020+) and Indian (2024+) data. Its outputs are internal research, not investment advice to clients.
 
+## THE GOAL (user directive D-070, 23 Dec 2026): read this first, every chat
+
+**The project must end with something genuinely positive and of considerable value for Mirae Asset: what they asked for in the meeting and what was presented to them, new, more than common sense, and shown on years the model had not seen.** A list of failed tests is not a deliverable. The user presents this to the Head of ETF Products, the Quant Analyst, the Head of ETF Sales, and possibly senior management.
+
+What must be delivered (sources: `docs/stakeholder/`, transcript 23:00 to 46:00, D-070):
+
+| # | They asked | Deliverable |
+|---|---|---|
+| G1 | "Premium in gold is running high, it will come down" (42:12) | **Premium call:** how dear, how much of it goes within 1, 3, 5 days, how often such calls were right, for every gold and silver ETF, Mirae's own first |
+| G2 | October 2025 and January-February 2026 "couldn't be predicted enough" (00:55); the pitch | **Market alarm** per metal, with days of warning before both events and every false alarm counted |
+| G3 | "Can I make money out of this?", contra position, average earning (36:24, 37:54) | **Money in rupees:** what buyers overpaid, how much was avoidable the evening before, and an action for holder, buyer and AMC with its average result |
+| G4 | "Globally gold fell 50%, in India 38%, people don't understand" (33:12, 34:07) | **Price-chain explainer:** world price, rupee, duty, India premium, NAV, ETF gap; adds up exactly |
+| G5 | Spot against futures (32:36, 34:44) | **Metal or future?** daily signal and mispricing monitor |
+| G6 | How did you get there? (25:15, 36:49) | Points cards, reasons, record, past case with every signal |
+| G7 | Fit for senior management (41:04) | One dashboard or brief and a short deck, numbers first |
+
+How to work towards it:
+- **Lead with what works.** Judge the system by all of G1 to G7, not only by trades after costs. A finding that fails as a trade can be worth a lot as a warning, a price call or an explanation.
+- **If something does not work, find another way**, and keep looking until each of G1 to G3 has a strong, checked result. Change models, targets, data or the question; no approval needed (D-066), log it.
+- **A positive result must be true.** It is checked by an independent reviewer, beats a simple alternative, states its cases and its limits. Never invent, hide or polish a figure: Mirae's quant will check, and one false number ends the project's credit. Failures go into the annex, short.
+- Results first, in rupees and plain words. No statistics terms in what Mirae sees.
+
 ## Guiding principles (user directive D-034)
 
 - The end goals are (1) to build something that can actually help make money and (2) to have real impact. Results matter more than following the plan. There is no time constraint.

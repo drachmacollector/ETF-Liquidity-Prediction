@@ -4,7 +4,8 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 
 **Last updated:** 2026-12-23 — **P19 VERIFIED, all held-out months are open.** No main test is met. The gold signal earned 0.9% a year (-0.1 to 2.1) and left futures before they became dear. New best lead for buyers: your gold ETF is dear, buy another one today (F60). Course changed in D-068.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** P20 (not started): trading results and business value, on the kept products of D-068.
+**THE GOAL (D-070):** a genuinely positive, checked result for Mirae on G1 to G7 of `CLAUDE.md`. First looks are strong for G1 (premium call), G2 (alarm before October 2025 and January 2026), G3 (Rs 3,100 crore overpaid) and G4 (price chain): F63 to F66.
+**Current phase:** P20, started: check and build out F63 to F66, then the brief, dashboard and deck.
 **Waiting on user:** nothing now. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
@@ -33,7 +34,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | VERIFIED | 2026-12-22 | 2026-12-23 | 2026-12-23 | [P17](walkthroughs/P17_walkthrough.md) | [P17](acceptance/P17_acceptance.md) | | D-055 to D-057, D-P17-PREREG-B |
 | P18 | Explainability: reasons, tags, analogues, narratives | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P18](walkthroughs/P18_walkthrough.md) | [P18](acceptance/P18_acceptance.md) | | D-058 to D-062, D-P18-PREREG-EXPL |
 | P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | | D-064 to D-068; F45 to F61; opened in two parts |
-| P20 | Trading-signal backtest and business value | NOT_STARTED | | | | | | | |
+| P20 | Business value: premium call, market alarm, rupees overpaid, price chain (was: trading backtest) | IN_PROGRESS | 2026-12-23 | | | | | | D-069 to D-071; F62 to F66 are first looks |
 | P21 | Daily brief, signal sheet, dashboard, forward log | NOT_STARTED | | | | | | | MI-12 (wording) |
 | P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
 

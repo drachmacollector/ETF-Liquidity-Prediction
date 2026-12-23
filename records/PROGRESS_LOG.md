@@ -207,3 +207,9 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Tests: 527 unit, 217 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed). **P19 VERIFIED.**
 - Next: P20 (business value, in rupees), then P21 with the live test of F60.
 
+## 2026-12-23 — P20 started — session 6, end
+- The user rejected a result made of failed tests and restated the goal (D-070). It now stands first in `CLAUDE.md` as G1 to G7, tied to the meeting transcript.
+- Premium rotation tried: rule fixed on data to 2023, then run on 2024 to 2026: not robust (F62, D-071).
+- First looks at what Mirae asked for, on unseen years with the frozen forecasts: premium call (F63), market alarm as it would run live (F64), Rs 3,100 crore overpaid (F65), price chain for 2026 (F66). Strong, not yet reviewed.
+- P20 is IN_PROGRESS. Next: check and build out F63 to F66 (`records/HANDOFF.md`).
+
