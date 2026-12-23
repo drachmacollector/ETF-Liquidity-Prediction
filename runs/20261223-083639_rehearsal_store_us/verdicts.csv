@@ -1,0 +1,3 @@
+test,market,what,compared_with,rows,events,value,reference,diff,lo,hi,lo_983,hi_983,pass_mark,holds,opening
+H-BRK,US,"PR-AUC, lasting breakdown starts in 5 days",B2,19996,10,0.00542629,0.00296444,0.00246185,0.000566226,0.0115928,0.000496237,0.0149184,lower end above 0,True,rehearsal_us
+H-BASIS,US,"ROC-AUC, futures mispricing closes in 1 day, comex",B0,54,45,0.612346,0.320988,0.291358,-0.00723178,0.69553,-0.05324,0.774899,"lower end above 0, and above 0.50",False,rehearsal_us

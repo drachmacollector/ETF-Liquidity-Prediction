@@ -1,0 +1,348 @@
+{
+ "tasks": [
+  {
+   "folds": 2,
+   "rows": 2228,
+   "last_date": "2019-12-30",
+   "b3_C": 0.001,
+   "task": "rev_h1|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-30",
+   "b3_C": 0.1,
+   "task": "rev_h1|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2228,
+   "last_date": "2019-12-30",
+   "b3_C": 0.01,
+   "task": "rev_full_h1|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-30",
+   "b3_C": 0.01,
+   "task": "rev_full_h1|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 41894,
+   "last_date": "2019-12-30",
+   "task": "dprem_h1|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 69627,
+   "last_date": "2019-12-30",
+   "task": "dprem_h1|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2228,
+   "last_date": "2019-12-30",
+   "task": "dprem_e_h1|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-30",
+   "task": "dprem_e_h1|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 559,
+   "last_date": "2019-10-25",
+   "b3_C": 1.0,
+   "task": "rev_adj_h1|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 110522,
+   "last_date": "2019-12-23",
+   "b3_C": 0.01,
+   "task": "y_h1|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 110522,
+   "last_date": "2019-12-23",
+   "b3_C": 0.01,
+   "task": "y_comp_h1|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 334,
+   "last_date": "2019-12-13",
+   "b3_C": 0.001,
+   "task": "bas_rev_h1|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 334,
+   "last_date": "2019-12-13",
+   "b3_C": 1.0,
+   "task": "bas_rev_full_h1|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 5648,
+   "last_date": "2019-12-30",
+   "task": "dmispr_h1|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 334,
+   "last_date": "2019-12-13",
+   "task": "dmispr_e_h1|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 2229,
+   "last_date": "2019-12-26",
+   "b3_C": 1.0,
+   "task": "rev_h3|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-26",
+   "b3_C": 0.1,
+   "task": "rev_h3|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2231,
+   "last_date": "2019-12-26",
+   "b3_C": 0.1,
+   "task": "rev_full_h3|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-26",
+   "b3_C": 0.1,
+   "task": "rev_full_h3|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 41856,
+   "last_date": "2019-12-26",
+   "task": "dprem_h3|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 69583,
+   "last_date": "2019-12-26",
+   "task": "dprem_h3|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2229,
+   "last_date": "2019-12-26",
+   "task": "dprem_e_h3|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3049,
+   "last_date": "2019-12-26",
+   "task": "dprem_e_h3|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 564,
+   "last_date": "2019-10-25",
+   "b3_C": 0.001,
+   "task": "rev_adj_h3|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 110418,
+   "last_date": "2019-12-19",
+   "b3_C": 0.01,
+   "task": "y_h3|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 110418,
+   "last_date": "2019-12-19",
+   "b3_C": 0.01,
+   "task": "y_comp_h3|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 331,
+   "last_date": "2019-12-13",
+   "b3_C": 10.0,
+   "task": "bas_rev_h3|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 331,
+   "last_date": "2019-12-13",
+   "b3_C": 1.0,
+   "task": "bas_rev_full_h3|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 4984,
+   "last_date": "2019-12-19",
+   "task": "dmispr_h3|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 297,
+   "last_date": "2019-12-13",
+   "task": "dmispr_e_h3|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 2226,
+   "last_date": "2019-12-12",
+   "b3_C": 1.0,
+   "task": "rev_h5|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3048,
+   "last_date": "2019-12-12",
+   "b3_C": 0.1,
+   "task": "rev_h5|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2226,
+   "last_date": "2019-12-12",
+   "b3_C": 1.0,
+   "task": "rev_full_h5|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3048,
+   "last_date": "2019-12-12",
+   "b3_C": 0.1,
+   "task": "rev_full_h5|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 41818,
+   "last_date": "2019-12-23",
+   "task": "dprem_h5|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 69538,
+   "last_date": "2019-12-23",
+   "task": "dprem_h5|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 2225,
+   "last_date": "2019-12-12",
+   "task": "dprem_e_h5|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 3047,
+   "last_date": "2019-12-12",
+   "task": "dprem_e_h5|US|other"
+  },
+  {
+   "folds": 2,
+   "rows": 564,
+   "last_date": "2019-10-25",
+   "b3_C": 10.0,
+   "task": "rev_adj_h5|US|core"
+  },
+  {
+   "folds": 2,
+   "rows": 110314,
+   "last_date": "2019-12-17",
+   "b3_C": 0.01,
+   "task": "y_h5|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 110314,
+   "last_date": "2019-12-17",
+   "b3_C": 0.01,
+   "task": "y_comp_h5|US|all"
+  },
+  {
+   "folds": 2,
+   "rows": 330,
+   "last_date": "2019-12-13",
+   "b3_C": 1.0,
+   "task": "bas_rev_h5|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 331,
+   "last_date": "2019-12-13",
+   "b3_C": 1.0,
+   "task": "bas_rev_full_h5|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 4322,
+   "last_date": "2019-12-17",
+   "task": "dmispr_h5|US|comex"
+  },
+  {
+   "folds": 2,
+   "rows": 265,
+   "last_date": "2019-12-13",
+   "task": "dmispr_e_h5|US|comex"
+  }
+ ],
+ "families": [
+  {
+   "family": "bas_rev_US_comex",
+   "order_fixed": 0,
+   "rows": {
+    "1": 54,
+    "3": 54,
+    "5": 54
+   }
+  },
+  {
+   "family": "rev_US_core",
+   "order_fixed": 0,
+   "rows": {
+    "1": 574,
+    "3": 573,
+    "5": 568
+   }
+  },
+  {
+   "family": "rev_US_other",
+   "order_fixed": 0,
+   "rows": {
+    "1": 434,
+    "3": 431,
+    "5": 430
+   }
+  },
+  {
+   "family": "y_US_all",
+   "order_fixed": 0,
+   "rows": {
+    "1": 20160,
+    "3": 20078,
+    "5": 19996
+   }
+  },
+  {
+   "family": "rev_adj_US_core",
+   "order_fixed": 0,
+   "rows": {
+    "1": 108,
+    "3": 108,
+    "5": 108
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+window,rule,incidents,agree,share,always the most common,chance of this by luck
+start,tag,1,1,1,1,1
+start,points_rule,1,0,0,1,1
+start,largest_swing_rule,1,1,1,1,1
+start,tag or second cause,1,1,1,,
+before,tag,1,1,1,1,1
+before,points_rule,1,0,0,1,1
+before,largest_swing_rule,1,1,1,1,1
+before,tag or second cause,1,1,1,,

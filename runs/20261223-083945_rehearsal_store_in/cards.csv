@@ -1,0 +1,518 @@
+year,signal,bin,points,share_of_days,yes_rate,family
+2022,f1_abs_z,below 2.591,-1.48229,0.29959,0.84324,bas_rev_IN_mcx
+2022,f1_abs_z,2.591 to 2.833,-0.61917,0.10048,0.85925,bas_rev_IN_mcx
+2022,f1_abs_z,2.833 to 4.028,-0.55562,0.39587,0.86347,bas_rev_IN_mcx
+2022,f1_abs_z,4.028 to 4.933,2.82931,0.10132,0.92982,bas_rev_IN_mcx
+2022,f1_abs_z,4.933 or more,5.4144,0.10274,0.9654,bas_rev_IN_mcx
+2022,f1_n_absz_gt2_5,below 2,4.00401,0.46759,0.9167,bas_rev_IN_mcx
+2022,f1_n_absz_gt2_5,2 to 3,3.51206,0.3222,0.91345,bas_rev_IN_mcx
+2022,f1_n_absz_gt2_5,3 to 4,-7.0722,0.14412,0.741,bas_rev_IN_mcx
+2022,f1_n_absz_gt2_5,4 or more,-8.30514,0.06609,0.67238,bas_rev_IN_mcx
+2022,s_z_mean5,below 0.6561,17.08841,0.29133,0.96949,bas_rev_IN_mcx
+2022,s_z_mean5,0.6561 to 1.957,2.30788,0.49763,0.89235,bas_rev_IN_mcx
+2022,s_z_mean5,1.957 to 2.462,-11.67953,0.10019,0.70789,bas_rev_IN_mcx
+2022,s_z_mean5,2.462 or more,-13.49207,0.10552,0.67688,bas_rev_IN_mcx
+2022,s_z_mean5,missing,2.18985,0.00533,1.0,bas_rev_IN_mcx
+2022,s_z_slope5,below 0.2873,-3.61632,0.165,0.78532,bas_rev_IN_mcx
+2022,s_z_slope5,0.2873 to 0.4437,-0.38994,0.12505,0.86568,bas_rev_IN_mcx
+2022,s_z_slope5,0.4437 to 1.13,0.64608,0.44446,0.88532,bas_rev_IN_mcx
+2022,s_z_slope5,1.13 or more,8.56948,0.08336,1.0,bas_rev_IN_mcx
+2022,s_z_slope5,missing,0.07904,0.18213,0.87574,bas_rev_IN_mcx
+2022,x_recent_close,below 0.9988,-1.25524,0.3946,0.84273,bas_rev_IN_mcx
+2022,x_recent_close,0.9988 or more,1.18143,0.59699,0.89835,bas_rev_IN_mcx
+2022,x_recent_close,missing,-1.8854,0.00841,0.63397,bas_rev_IN_mcx
+2022,x_dear,below 1,1.3691,0.43139,0.90373,bas_rev_IN_mcx
+2022,x_dear,1 or more,-0.89289,0.56861,0.85176,bas_rev_IN_mcx
+2022,x_silver,below 1,-3.06745,0.41817,0.8137,bas_rev_IN_mcx
+2022,x_silver,1 or more,3.11749,0.58183,0.91765,bas_rev_IN_mcx
+2022,x_abs_dev,below 240.2,-1.20102,0.55051,0.84557,bas_rev_IN_mcx
+2022,x_abs_dev,240.2 to 527,1.3499,0.39715,0.90173,bas_rev_IN_mcx
+2022,x_abs_dev,527 or more,3.33957,0.05235,0.96604,bas_rev_IN_mcx
+2023,f1_abs_z,below 2.629,-1.33458,0.29997,0.85154,bas_rev_IN_mcx
+2023,f1_abs_z,2.629 to 2.816,-0.88376,0.09884,0.85801,bas_rev_IN_mcx
+2023,f1_abs_z,2.816 to 3.958,-0.10204,0.40252,0.87775,bas_rev_IN_mcx
+2023,f1_abs_z,3.958 to 4.715,0.91562,0.09401,0.9,bas_rev_IN_mcx
+2023,f1_abs_z,4.715 or more,5.62558,0.10466,0.97006,bas_rev_IN_mcx
+2023,f1_n_absz_gt2_5,below 3,3.8518,0.8053,0.91711,bas_rev_IN_mcx
+2023,f1_n_absz_gt2_5,3 to 4,-7.30025,0.13174,0.75024,bas_rev_IN_mcx
+2023,f1_n_absz_gt2_5,4 or more,-9.08907,0.06296,0.67195,bas_rev_IN_mcx
+2023,s_z_mean5,below 0.2283,12.68804,0.09785,0.96797,bas_rev_IN_mcx
+2023,s_z_mean5,0.2283 to 0.6501,13.40458,0.1957,0.95997,bas_rev_IN_mcx
+2023,s_z_mean5,0.6501 to 1.873,3.10469,0.49778,0.90199,bas_rev_IN_mcx
+2023,s_z_mean5,1.873 or more,-14.59048,0.20397,0.70313,bas_rev_IN_mcx
+2023,s_z_mean5,missing,2.2315,0.0047,1.0,bas_rev_IN_mcx
+2023,s_z_slope5,below 0.4442,-3.63168,0.28858,0.81334,bas_rev_IN_mcx
+2023,s_z_slope5,0.4442 to 1.047,1.30544,0.45475,0.89776,bas_rev_IN_mcx
+2023,s_z_slope5,1.047 or more,10.52809,0.08289,1.0,bas_rev_IN_mcx
+2023,s_z_slope5,missing,0.34359,0.17379,0.88521,bas_rev_IN_mcx
+2023,x_recent_close,below 0.9987,-1.02303,0.44284,0.85524,bas_rev_IN_mcx
+2023,x_recent_close,0.9987 or more,1.14557,0.54975,0.9027,bas_rev_IN_mcx
+2023,x_recent_close,missing,-1.94071,0.00741,0.63397,bas_rev_IN_mcx
+2023,x_dear,below 1,0.87547,0.44607,0.90037,bas_rev_IN_mcx
+2023,x_dear,1 or more,-0.62834,0.55393,0.86303,bas_rev_IN_mcx
+2023,x_silver,below 1,-3.42723,0.43442,0.82028,bas_rev_IN_mcx
+2023,x_silver,1 or more,3.80804,0.56558,0.92532,bas_rev_IN_mcx
+2023,x_abs_dev,below 240.2,-1.64959,0.55021,0.84671,bas_rev_IN_mcx
+2023,x_abs_dev,240.2 to 522.7,2.10092,0.39894,0.91376,bas_rev_IN_mcx
+2023,x_abs_dev,522.7 or more,4.1508,0.05084,0.96918,bas_rev_IN_mcx
+2022,f1_abs_z,below 2.3,8.48343,0.1,0.44444,lp_rev_IN_metals
+2022,f1_abs_z,2.3 to 3.493,1.57907,0.4451,0.26138,lp_rev_IN_metals
+2022,f1_abs_z,3.493 to 3.724,0.85219,0.0549,0.25,lp_rev_IN_metals
+2022,f1_abs_z,3.724 to 4.473,-4.05945,0.14902,0.15789,lp_rev_IN_metals
+2022,f1_abs_z,4.473 to 4.83,-3.66623,0.05098,0.15385,lp_rev_IN_metals
+2022,f1_abs_z,4.83 or more,-6.85665,0.2,0.12092,lp_rev_IN_metals
+2022,f1_n_absz_gt2_5,below 2,0.39694,0.13137,0.29353,lp_rev_IN_metals
+2022,f1_n_absz_gt2_5,2 to 3,0.24284,0.13922,0.26761,lp_rev_IN_metals
+2022,f1_n_absz_gt2_5,3 to 4,0.11624,0.13725,0.24762,lp_rev_IN_metals
+2022,f1_n_absz_gt2_5,4 to 5,0.0971,0.12549,0.24479,lp_rev_IN_metals
+2022,f1_n_absz_gt2_5,5 or more,-0.2936,0.46667,0.19188,lp_rev_IN_metals
+2022,s_z_mean5,below 1.712,1.46428,0.19804,0.29703,lp_rev_IN_metals
+2022,s_z_mean5,1.712 to 3.118,0.63695,0.39412,0.25705,lp_rev_IN_metals
+2022,s_z_mean5,3.118 to 4.019,-0.14988,0.14902,0.22368,lp_rev_IN_metals
+2022,s_z_mean5,4.019 to 4.745,-2.34087,0.09804,0.14,lp_rev_IN_metals
+2022,s_z_mean5,4.745 or more,-3.54527,0.14902,0.10965,lp_rev_IN_metals
+2022,s_z_mean5,missing,3.30226,0.01176,0.55556,lp_rev_IN_metals
+2022,s_z_slope5,below 0.07622,-1.83115,0.24314,0.18548,lp_rev_IN_metals
+2022,s_z_slope5,0.07622 or more,0.23997,0.73333,0.23619,lp_rev_IN_metals
+2022,s_z_slope5,missing,5.83111,0.02353,0.5,lp_rev_IN_metals
+2022,x_recent_close,below 0.2313,-2.72762,0.09608,0.16327,lp_rev_IN_metals
+2022,x_recent_close,0.2313 to 0.5543,-1.4198,0.5902,0.19712,lp_rev_IN_metals
+2022,x_recent_close,0.5543 to 0.5897,1.40425,0.0549,0.27381,lp_rev_IN_metals
+2022,x_recent_close,0.5897 or more,3.20875,0.24706,0.32011,lp_rev_IN_metals
+2022,x_recent_close,missing,1.91158,0.01176,0.33333,lp_rev_IN_metals
+2022,x_dear,below 1,-2.79425,0.60196,0.18893,lp_rev_IN_metals
+2022,x_dear,1 or more,3.60557,0.39804,0.29228,lp_rev_IN_metals
+2022,x_silver,below 1,0.63603,0.52549,0.26866,lp_rev_IN_metals
+2022,x_silver,1 or more,-0.79461,0.47451,0.18733,lp_rev_IN_metals
+2022,x_abs_dev,below 127.6,13.35012,0.2,0.38889,lp_rev_IN_metals
+2022,x_abs_dev,127.6 to 220,7.45491,0.3,0.31155,lp_rev_IN_metals
+2022,x_abs_dev,220 to 264,-5.42479,0.1,0.17647,lp_rev_IN_metals
+2022,x_abs_dev,264 to 308,-14.81519,0.1,0.10458,lp_rev_IN_metals
+2022,x_abs_dev,308 or more,-16.92622,0.3,0.1024,lp_rev_IN_metals
+2023,f1_abs_z,below 2.143,9.37537,0.05027,0.5,lp_rev_IN_metals
+2023,f1_abs_z,2.143 to 3.657,1.33665,0.54937,0.2549,lp_rev_IN_metals
+2023,f1_abs_z,3.657 to 5.353,-3.35839,0.24955,0.16787,lp_rev_IN_metals
+2023,f1_abs_z,5.353 or more,-5.11865,0.15081,0.13889,lp_rev_IN_metals
+2023,f1_n_absz_gt2_5,below 2,0.24263,0.13465,0.26667,lp_rev_IN_metals
+2023,f1_n_absz_gt2_5,2 to 3,0.17473,0.13824,0.25541,lp_rev_IN_metals
+2023,f1_n_absz_gt2_5,3 to 5,0.12037,0.26032,0.24598,lp_rev_IN_metals
+2023,f1_n_absz_gt2_5,5 or more,-0.21522,0.46679,0.19872,lp_rev_IN_metals
+2023,s_z_mean5,below 1.697,0.86737,0.19749,0.2697,lp_rev_IN_metals
+2023,s_z_mean5,1.697 to 3.651,0.50465,0.49372,0.25091,lp_rev_IN_metals
+2023,s_z_mean5,3.651 to 4.276,-0.74552,0.09874,0.19394,lp_rev_IN_metals
+2023,s_z_mean5,4.276 or more,-2.62769,0.19928,0.12913,lp_rev_IN_metals
+2023,s_z_mean5,missing,3.05167,0.01077,0.55556,lp_rev_IN_metals
+2023,s_z_slope5,below 0.07178,-1.91018,0.24417,0.18627,lp_rev_IN_metals
+2023,s_z_slope5,0.07178 to 0.2657,-0.07234,0.19569,0.2263,lp_rev_IN_metals
+2023,s_z_slope5,0.2657 to 1.396,0.21016,0.48833,0.23284,lp_rev_IN_metals
+2023,s_z_slope5,1.396 or more,1.57451,0.05027,0.27381,lp_rev_IN_metals
+2023,s_z_slope5,missing,6.52044,0.02154,0.5,lp_rev_IN_metals
+2023,x_recent_close,below 0.2483,-3.44959,0.09874,0.15758,lp_rev_IN_metals
+2023,x_recent_close,0.2483 to 0.5682,-1.54639,0.64273,0.19739,lp_rev_IN_metals
+2023,x_recent_close,0.5682 or more,4.25536,0.24776,0.33092,lp_rev_IN_metals
+2023,x_recent_close,missing,2.27976,0.01077,0.33333,lp_rev_IN_metals
+2023,x_dear,below 1,-1.4658,0.59246,0.19899,lp_rev_IN_metals
+2023,x_dear,1 or more,1.90196,0.40754,0.27019,lp_rev_IN_metals
+2023,x_silver,below 1,1.12905,0.51167,0.27602,lp_rev_IN_metals
+2023,x_silver,1 or more,-1.37489,0.48833,0.1777,lp_rev_IN_metals
+2023,x_abs_dev,below 128,13.56773,0.19928,0.37838,lp_rev_IN_metals
+2023,x_abs_dev,128 to 229.5,8.11844,0.29982,0.31138,lp_rev_IN_metals
+2023,x_abs_dev,229.5 to 270.8,-9.07478,0.10054,0.14881,lp_rev_IN_metals
+2023,x_abs_dev,270.8 to 288.2,-10.23369,0.05027,0.13095,lp_rev_IN_metals
+2023,x_abs_dev,288.2 to 351.2,-13.92734,0.09874,0.11515,lp_rev_IN_metals
+2023,x_abs_dev,351.2 or more,-17.13671,0.25135,0.10476,lp_rev_IN_metals
+2022,x_age,below 1,8.51188,0.29407,0.73527,rev_IN_core
+2022,x_age,1 to 2,2.35325,0.1566,0.53029,rev_IN_core
+2022,x_age,2 to 3,-1.94567,0.10934,0.37409,rev_IN_core
+2022,x_age,3 to 5,-4.69672,0.15603,0.28508,rev_IN_core
+2022,x_age,5 to 10,-6.55314,0.21252,0.23327,rev_IN_core
+2022,x_age,10 or more,-10.63713,0.07144,0.13468,rev_IN_core
+2022,x_ar20,below 0.2045,26.23026,0.059,0.84621,rev_IN_core
+2022,x_ar20,0.2045 to 0.5479,19.77389,0.11521,0.76362,rev_IN_core
+2022,x_ar20,0.5479 to 0.8127,10.1343,0.21825,0.61762,rev_IN_core
+2022,x_ar20,0.8127 to 0.9072,-1.96737,0.14646,0.41018,rev_IN_core
+2022,x_ar20,0.9072 to 1.004,-11.56939,0.27148,0.26321,rev_IN_core
+2022,x_ar20,1.004 or more,-20.70625,0.17462,0.15705,rev_IN_core
+2022,x_ar20,missing,19.86423,0.01498,0.81383,rev_IN_core
+2022,x_cross20,below 0.05,-13.04145,0.27804,0.16662,rev_IN_core
+2022,x_cross20,0.05 to 0.1,-6.35178,0.07433,0.28548,rev_IN_core
+2022,x_cross20,0.1 to 0.2,0.88757,0.21805,0.46717,rev_IN_core
+2022,x_cross20,0.2 to 0.3,4.38171,0.18242,0.5597,rev_IN_core
+2022,x_cross20,0.3 to 0.4,7.77479,0.13438,0.64696,rev_IN_core
+2022,x_cross20,0.4 or more,12.64277,0.11278,0.75716,rev_IN_core
+2022,x_jump_share,below 0.1808,-6.69846,0.45101,0.28267,rev_IN_core
+2022,x_jump_share,0.1808 to 0.3235,-4.41612,0.14558,0.33253,rev_IN_core
+2022,x_jump_share,0.3235 to 0.4845,0.4932,0.09957,0.45696,rev_IN_core
+2022,x_jump_share,0.4845 to 0.6972,7.84902,0.10796,0.6497,rev_IN_core
+2022,x_jump_share,0.6972 to 0.8594,8.99214,0.05131,0.68354,rev_IN_core
+2022,x_jump_share,0.8594 or more,17.00361,0.11407,0.83446,rev_IN_core
+2022,x_jump_share,missing,10.26097,0.03051,0.7228,rev_IN_core
+2022,x_touch1,below 0.01667,-2.62432,0.23926,0.26273,rev_IN_core
+2022,x_touch1,0.01667 to 0.03571,-0.96334,0.26243,0.37266,rev_IN_core
+2022,x_touch1,0.03571 to 0.05172,-0.41342,0.08447,0.41217,rev_IN_core
+2022,x_touch1,0.05172 to 0.07143,0.52071,0.10282,0.48412,rev_IN_core
+2022,x_touch1,0.07143 to 0.1333,1.87386,0.17039,0.58707,rev_IN_core
+2022,x_touch1,0.1333 or more,3.39371,0.13026,0.69585,rev_IN_core
+2022,x_touch1,missing,3.50084,0.01037,0.76351,rev_IN_core
+2022,x_peer_wide,below 0.1,1.61925,0.26382,0.5511,rev_IN_core
+2022,x_peer_wide,0.1 to 0.2,1.05307,0.07419,0.51542,rev_IN_core
+2022,x_peer_wide,0.2 to 0.4167,0.82945,0.12515,0.49937,rev_IN_core
+2022,x_peer_wide,0.4167 to 0.6,-0.56927,0.09679,0.40621,rev_IN_core
+2022,x_peer_wide,0.6 to 0.9,-0.79428,0.22088,0.39239,rev_IN_core
+2022,x_peer_wide,0.9 or more,-2.11638,0.21252,0.31208,rev_IN_core
+2022,x_peer_wide,missing,4.20158,0.00664,0.81353,rev_IN_core
+2022,x_mkt_absdev20,below 45.17,14.89372,0.21335,0.71565,rev_IN_core
+2022,x_mkt_absdev20,45.17 to 60.67,6.14278,0.12718,0.56249,rev_IN_core
+2022,x_mkt_absdev20,60.67 to 82.67,2.33217,0.11633,0.48894,rev_IN_core
+2022,x_mkt_absdev20,82.67 to 136.9,0.29899,0.1925,0.44954,rev_IN_core
+2022,x_mkt_absdev20,136.9 to 420.8,-11.51245,0.28238,0.24778,rev_IN_core
+2022,x_mkt_absdev20,420.8 or more,-25.25833,0.06826,0.0914,rev_IN_core
+2022,s_lp_z,below 0.2063,1.3519,0.32333,0.59491,rev_IN_core
+2022,s_lp_z,0.2063 to 1.074,0.5425,0.19362,0.50511,rev_IN_core
+2022,s_lp_z,1.074 to 1.682,-0.12054,0.11352,0.43027,rev_IN_core
+2022,s_lp_z,1.682 to 2.677,-0.8097,0.14156,0.35551,rev_IN_core
+2022,s_lp_z,2.677 or more,-2.39284,0.20288,0.21183,rev_IN_core
+2022,s_lp_z,missing,0.13501,0.02509,0.4604,rev_IN_core
+2023,x_age,below 1,8.96341,0.29297,0.72952,rev_IN_core
+2023,x_age,1 to 2,2.50769,0.15931,0.52534,rev_IN_core
+2023,x_age,2 to 3,-1.97738,0.11055,0.37193,rev_IN_core
+2023,x_age,3 to 5,-4.84105,0.15136,0.28459,rev_IN_core
+2023,x_age,5 to 11,-7.524,0.23253,0.21572,rev_IN_core
+2023,x_age,11 or more,-11.4251,0.05328,0.12695,rev_IN_core
+2023,x_ar20,below 0.4285,24.18825,0.11856,0.81365,rev_IN_core
+2023,x_ar20,0.4285 to 0.5517,17.28735,0.05938,0.73222,rev_IN_core
+2023,x_ar20,0.5517 to 0.8182,9.58527,0.21768,0.60425,rev_IN_core
+2023,x_ar20,0.8182 to 0.9313,-3.79223,0.19431,0.37457,rev_IN_core
+2023,x_ar20,0.9313 to 1.004,-12.46674,0.22449,0.246,rev_IN_core
+2023,x_ar20,1.004 or more,-19.6854,0.17207,0.16303,rev_IN_core
+2023,x_ar20,missing,20.00088,0.01351,0.81383,rev_IN_core
+2023,x_cross20,below 0.05,-10.95047,0.27881,0.17249,rev_IN_core
+2023,x_cross20,0.05 to 0.1,-5.10055,0.07433,0.29383,rev_IN_core
+2023,x_cross20,0.1 to 0.2,0.62976,0.21548,0.4573,rev_IN_core
+2023,x_cross20,0.2 to 0.3,3.70184,0.18122,0.54982,rev_IN_core
+2023,x_cross20,0.3 to 0.45,7.61401,0.18762,0.66216,rev_IN_core
+2023,x_cross20,0.45 or more,10.30856,0.06253,0.73855,rev_IN_core
+2023,x_jump_share,below 0.1833,-6.76473,0.45186,0.27655,rev_IN_core
+2023,x_jump_share,0.1833 to 0.3268,-3.97834,0.14495,0.33802,rev_IN_core
+2023,x_jump_share,0.3268 to 0.4817,0.15998,0.09768,0.44277,rev_IN_core
+2023,x_jump_share,0.4817 to 0.6907,7.21399,0.10803,0.62903,rev_IN_core
+2023,x_jump_share,0.6907 to 0.8537,9.05701,0.05356,0.67941,rev_IN_core
+2023,x_jump_share,0.8537 or more,17.14931,0.11516,0.83351,rev_IN_core
+2023,x_jump_share,missing,10.75983,0.02876,0.72993,rev_IN_core
+2023,x_touch1,below 0.01667,-1.76086,0.22799,0.26034,rev_IN_core
+2023,x_touch1,0.01667 to 0.03571,-0.5547,0.26481,0.37813,rev_IN_core
+2023,x_touch1,0.03571 to 0.07143,-0.04482,0.1958,0.43354,rev_IN_core
+2023,x_touch1,0.07143 to 0.08929,0.88628,0.06448,0.54093,rev_IN_core
+2023,x_touch1,0.08929 to 0.1333,1.27891,0.11422,0.58348,rev_IN_core
+2023,x_touch1,0.1333 or more,2.32315,0.12334,0.69309,rev_IN_core
+2023,x_touch1,missing,2.41362,0.00936,0.76351,rev_IN_core
+2023,x_peer_wide,below 0.1,2.37828,0.25369,0.55824,rev_IN_core
+2023,x_peer_wide,0.1 to 0.3077,1.47523,0.15327,0.51328,rev_IN_core
+2023,x_peer_wide,0.3077 to 0.5385,-0.04961,0.10074,0.43603,rev_IN_core
+2023,x_peer_wide,0.5385 to 0.625,-0.72126,0.05487,0.40177,rev_IN_core
+2023,x_peer_wide,0.625 to 0.9091,-0.9245,0.22822,0.39308,rev_IN_core
+2023,x_peer_wide,0.9091 or more,-3.34024,0.20322,0.28386,rev_IN_core
+2023,x_peer_wide,missing,5.60003,0.00599,0.81353,rev_IN_core
+2023,x_mkt_absdev20,below 44.59,12.68493,0.21193,0.70045,rev_IN_core
+2023,x_mkt_absdev20,44.59 to 50.57,6.94107,0.0554,0.59187,rev_IN_core
+2023,x_mkt_absdev20,50.57 to 57.79,4.36897,0.06143,0.53504,rev_IN_core
+2023,x_mkt_absdev20,57.79 to 129.8,1.64631,0.31273,0.47364,rev_IN_core
+2023,x_mkt_absdev20,129.8 to 366.5,-10.63844,0.29079,0.23792,rev_IN_core
+2023,x_mkt_absdev20,366.5 or more,-20.82027,0.06773,0.10523,rev_IN_core
+2023,s_lp_z,below 0.2818,3.63385,0.32927,0.60759,rev_IN_core
+2023,s_lp_z,0.2818 to 0.8389,1.69528,0.12913,0.5189,rev_IN_core
+2023,s_lp_z,0.8389 to 1.11,-0.04704,0.061,0.43628,rev_IN_core
+2023,s_lp_z,1.11 to 1.732,-1.06306,0.11376,0.38934,rev_IN_core
+2023,s_lp_z,1.732 to 2.641,-2.13818,0.139,0.34208,rev_IN_core
+2023,s_lp_z,2.641 or more,-5.75891,0.20521,0.20756,rev_IN_core
+2023,s_lp_z,missing,0.42755,0.02264,0.4604,rev_IN_core
+2022,x_age,below 1,10.36077,0.49489,0.83546,rev_IN_other
+2022,x_age,1 to 2,-0.84151,0.17339,0.636,rev_IN_other
+2022,x_age,2 to 3,-3.88101,0.09978,0.56299,rev_IN_other
+2022,x_age,3 to 4,-5.32795,0.0594,0.52172,rev_IN_other
+2022,x_age,4 to 8,-11.55552,0.10533,0.37481,rev_IN_other
+2022,x_age,8 or more,-28.30976,0.06721,0.06404,rev_IN_other
+2022,x_ar20,below -0.007413,11.57463,0.10104,0.92399,rev_IN_other
+2022,x_ar20,-0.007413 to 0.6337,6.10176,0.38719,0.82078,rev_IN_other
+2022,x_ar20,0.6337 to 0.7882,-1.4991,0.14625,0.60303,rev_IN_other
+2022,x_ar20,0.7882 to 0.9124,-4.88232,0.15575,0.48003,rev_IN_other
+2022,x_ar20,0.9124 to 0.9557,-5.85122,0.05081,0.42606,rev_IN_other
+2022,x_ar20,0.9557 or more,-8.2647,0.15475,0.35829,rev_IN_other
+2022,x_ar20,missing,2.13793,0.00421,0.82532,rev_IN_other
+2022,x_cross20,below 0.1,-14.93986,0.17956,0.27684,rev_IN_other
+2022,x_cross20,0.1 to 0.2,-4.93839,0.16035,0.52813,rev_IN_other
+2022,x_cross20,0.2 to 0.3,3.24105,0.20944,0.72782,rev_IN_other
+2022,x_cross20,0.3 to 0.45,6.67299,0.28929,0.793,rev_IN_other
+2022,x_cross20,0.45 to 0.5325,8.88837,0.11061,0.83561,rev_IN_other
+2022,x_cross20,0.5325 or more,12.89825,0.05075,0.90681,rev_IN_other
+2022,x_jump_share,below 0.3082,-9.93328,0.3951,0.43378,rev_IN_other
+2022,x_jump_share,0.3082 to 0.559,-0.05969,0.14431,0.65342,rev_IN_other
+2022,x_jump_share,0.559 to 0.9134,9.34888,0.19223,0.81999,rev_IN_other
+2022,x_jump_share,0.9134 or more,15.27139,0.23889,0.88829,rev_IN_other
+2022,x_jump_share,missing,-0.16283,0.02948,0.6506,rev_IN_other
+2022,x_touch1,below 0.03333,-4.77299,0.28166,0.43638,rev_IN_other
+2022,x_touch1,0.03333 to 0.08333,0.53336,0.22899,0.67708,rev_IN_other
+2022,x_touch1,0.08333 to 0.1207,1.91747,0.16679,0.73236,rev_IN_other
+2022,x_touch1,0.1207 to 0.1379,3.12523,0.06259,0.78345,rev_IN_other
+2022,x_touch1,0.1379 to 0.1785,3.34575,0.10359,0.78593,rev_IN_other
+2022,x_touch1,0.1785 or more,3.57671,0.15419,0.7908,rev_IN_other
+2022,x_touch1,missing,2.1765,0.00221,1.0,rev_IN_other
+2022,x_peer_wide,below 0.25,1.51304,0.45051,0.77664,rev_IN_other
+2022,x_peer_wide,0.25 or more,1.29849,0.13431,0.7651,rev_IN_other
+2022,x_peer_wide,missing,-1.73208,0.41517,0.48662,rev_IN_other
+2022,x_mkt_absdev20,below 128.7,12.70986,0.62054,0.79275,rev_IN_other
+2022,x_mkt_absdev20,128.7 to 157.8,2.72616,0.05442,0.6916,rev_IN_other
+2022,x_mkt_absdev20,157.8 to 222.3,-3.14249,0.10774,0.61248,rev_IN_other
+2022,x_mkt_absdev20,222.3 to 373.9,-15.95994,0.05451,0.41598,rev_IN_other
+2022,x_mkt_absdev20,373.9 to 609.6,-23.24657,0.10851,0.32871,rev_IN_other
+2022,x_mkt_absdev20,609.6 or more,-55.01394,0.05427,0.01437,rev_IN_other
+2023,x_age,below 1,11.18796,0.48725,0.83249,rev_IN_other
+2023,x_age,1 to 2,0.38034,0.17259,0.65004,rev_IN_other
+2023,x_age,2 to 3,-4.1442,0.10076,0.54805,rev_IN_other
+2023,x_age,3 to 4,-8.058,0.06634,0.45098,rev_IN_other
+2023,x_age,4 to 9,-14.74665,0.11805,0.30857,rev_IN_other
+2023,x_age,9 or more,-31.02783,0.05501,0.04713,rev_IN_other
+2023,x_ar20,below 0.01195,13.61414,0.10246,0.9191,rev_IN_other
+2023,x_ar20,0.01195 to 0.4334,8.98056,0.2496,0.84839,rev_IN_other
+2023,x_ar20,0.4334 to 0.6463,5.10265,0.14119,0.77546,rev_IN_other
+2023,x_ar20,0.6463 to 0.7956,-2.34552,0.14734,0.57084,rev_IN_other
+2023,x_ar20,0.7956 to 0.914,-5.92475,0.15202,0.45758,rev_IN_other
+2023,x_ar20,0.914 or more,-9.73049,0.20405,0.34374,rev_IN_other
+2023,x_ar20,missing,2.6445,0.00335,0.82532,rev_IN_other
+2023,x_cross20,below 0.1,-15.80737,0.19704,0.2696,rev_IN_other
+2023,x_cross20,0.1 to 0.2,-5.16124,0.14924,0.51666,rev_IN_other
+2023,x_cross20,0.2 to 0.3,2.45542,0.2067,0.69599,rev_IN_other
+2023,x_cross20,0.3 to 0.45,7.63886,0.28451,0.79262,rev_IN_other
+2023,x_cross20,0.45 to 0.55,11.76492,0.10867,0.85873,rev_IN_other
+2023,x_cross20,0.55 or more,15.25648,0.05383,0.91137,rev_IN_other
+2023,x_jump_share,below 0.2123,-10.55989,0.34308,0.40362,rev_IN_other
+2023,x_jump_share,0.2123 to 0.3612,-5.28683,0.09539,0.51944,rev_IN_other
+2023,x_jump_share,0.3612 to 0.5382,0.20197,0.09829,0.64642,rev_IN_other
+2023,x_jump_share,0.5382 to 0.9022,9.08264,0.19014,0.80814,rev_IN_other
+2023,x_jump_share,0.9022 to 1.213,16.04292,0.14343,0.89408,rev_IN_other
+2023,x_jump_share,1.213 or more,16.59947,0.09961,0.90335,rev_IN_other
+2023,x_jump_share,missing,-1.0089,0.03007,0.61689,rev_IN_other
+2023,x_touch1,below 0.03333,-4.05855,0.27331,0.42224,rev_IN_other
+2023,x_touch1,0.03333 to 0.06667,-0.37211,0.16196,0.62261,rev_IN_other
+2023,x_touch1,0.06667 to 0.08571,0.1028,0.10658,0.64735,rev_IN_other
+2023,x_touch1,0.08571 to 0.1379,2.05264,0.19126,0.73941,rev_IN_other
+2023,x_touch1,0.1379 to 0.1786,3.35476,0.10751,0.79501,rev_IN_other
+2023,x_touch1,0.1786 or more,3.90729,0.15763,0.81272,rev_IN_other
+2023,x_touch1,missing,1.9137,0.00176,1.0,rev_IN_other
+2023,x_peer_wide,below 0.3333,0.71085,0.51433,0.7472,rev_IN_other
+2023,x_peer_wide,0.3333 or more,-0.13843,0.1532,0.6188,rev_IN_other
+2023,x_peer_wide,missing,-0.88464,0.33246,0.48989,rev_IN_other
+2023,x_mkt_absdev20,below 134.1,11.4908,0.62904,0.77794,rev_IN_other
+2023,x_mkt_absdev20,134.1 to 160.9,5.08012,0.05256,0.71273,rev_IN_other
+2023,x_mkt_absdev20,160.9 to 181.5,-9.07645,0.05333,0.50239,rev_IN_other
+2023,x_mkt_absdev20,181.5 to 276.6,-10.73672,0.09829,0.48293,rev_IN_other
+2023,x_mkt_absdev20,276.6 to 576,-20.45936,0.11096,0.34134,rev_IN_other
+2023,x_mkt_absdev20,576 or more,-47.19038,0.05582,0.05423,rev_IN_other
+2022,x_dist_max5,below 0.1733,-19.59033,0.24951,0.00069,y_IN_all
+2022,x_dist_max5,0.1733 to 0.4738,-5.99011,0.49929,0.00481,y_IN_all
+2022,x_dist_max5,0.4738 to 0.6063,3.76491,0.09976,0.01902,y_IN_all
+2022,x_dist_max5,0.6063 to 0.7088,6.29064,0.04999,0.02705,y_IN_all
+2022,x_dist_max5,0.7088 to 0.8975,10.69764,0.04988,0.04951,y_IN_all
+2022,x_dist_max5,0.8975 or more,11.76107,0.04998,0.05714,y_IN_all
+2022,x_dist_max5,missing,8.52588,0.00159,0.03896,y_IN_all
+2022,x_dist,below 0.08851,-22.29403,0.34999,0.00229,y_IN_all
+2022,x_dist,0.08851 to 0.21,-12.8744,0.3,0.00448,y_IN_all
+2022,x_dist,0.21 to 0.328,-1.96514,0.14999,0.00975,y_IN_all
+2022,x_dist,0.328 to 0.4807,6.81107,0.1,0.01814,y_IN_all
+2022,x_dist,0.4807 to 0.6351,17.98979,0.05001,0.03959,y_IN_all
+2022,x_dist,0.6351 or more,27.65176,0.05001,0.07614,y_IN_all
+2022,x_dist_max60,below 0.4488,-50.47415,0.24701,0.00056,y_IN_all
+2022,x_dist_max60,0.4488 to 0.8816,-13.50895,0.39597,0.00505,y_IN_all
+2022,x_dist_max60,0.8816 to 1.084,4.4367,0.09959,0.01455,y_IN_all
+2022,x_dist_max60,1.084 to 1.247,12.19229,0.04881,0.02289,y_IN_all
+2022,x_dist_max60,1.247 to 1.672,16.05598,0.09956,0.02862,y_IN_all
+2022,x_dist_max60,1.672 or more,20.46379,0.09915,0.03687,y_IN_all
+2022,x_dist_max60,missing,-72.35442,0.00991,0.0,y_IN_all
+2022,f4_edge_spread21_z,below -0.3694,-7.66369,0.42584,0.00782,y_IN_all
+2022,f4_edge_spread21_z,-0.3694 to -0.2731,-3.57669,0.04732,0.00948,y_IN_all
+2022,f4_edge_spread21_z,-0.2731 to -0.05273,-3.41767,0.09464,0.00955,y_IN_all
+2022,f4_edge_spread21_z,-0.05273 to 0.0853,-2.92945,0.04732,0.00977,y_IN_all
+2022,f4_edge_spread21_z,0.0853 to 1.084,0.1698,0.18926,0.0113,y_IN_all
+2022,f4_edge_spread21_z,1.084 or more,5.18366,0.14196,0.01429,y_IN_all
+2022,f4_edge_spread21_z,missing,24.74339,0.05366,0.03535,y_IN_all
+2022,f12_gvz_z,below -0.9831,-14.82667,0.29113,0.00441,y_IN_all
+2022,f12_gvz_z,-0.9831 to -0.08291,-11.56095,0.34002,0.00542,y_IN_all
+2022,f12_gvz_z,-0.08291 to 0.5684,-6.72184,0.14555,0.00735,y_IN_all
+2022,f12_gvz_z,0.5684 to 0.9444,8.79343,0.04863,0.01943,y_IN_all
+2022,f12_gvz_z,0.9444 to 2.04,17.9486,0.09727,0.03418,y_IN_all
+2022,f12_gvz_z,2.04 or more,24.18361,0.04872,0.04999,y_IN_all
+2022,f12_gvz_z,missing,-0.5584,0.02868,0.01082,y_IN_all
+2022,f8_us_credit_chg20,below -0.08,-7.3953,0.28937,0.00696,y_IN_all
+2022,f8_us_credit_chg20,-0.08 to -0.04,-7.16141,0.10352,0.00706,y_IN_all
+2022,f8_us_credit_chg20,-0.04 to 0.06,-2.60838,0.30568,0.00948,y_IN_all
+2022,f8_us_credit_chg20,0.06 to 0.16,1.44296,0.19295,0.0123,y_IN_all
+2022,f8_us_credit_chg20,0.16 to 0.23,8.05284,0.05507,0.01879,y_IN_all
+2022,f8_us_credit_chg20,0.23 or more,20.17761,0.0534,0.04043,y_IN_all
+2022,s_lp_z,below 0.5763,-0.67739,0.38285,0.01043,y_IN_all
+2022,s_lp_z,0.5763 to 1.118,0.2774,0.11771,0.01154,y_IN_all
+2022,s_lp_z,1.118 to 1.331,6.32935,0.0296,0.02191,y_IN_all
+2022,s_lp_z,1.331 to 1.89,12.19953,0.02939,0.04038,y_IN_all
+2022,s_lp_z,1.89 or more,14.32182,0.02955,0.05019,y_IN_all
+2022,s_lp_z,missing,-5.60192,0.41089,0.00618,y_IN_all
+2022,s_ret_px5,below -0.03825,8.1567,0.04977,0.02966,y_IN_all
+2022,s_ret_px5,-0.03825 to -0.02706,3.35863,0.04977,0.01677,y_IN_all
+2022,s_ret_px5,-0.02706 to -0.0103,-0.03743,0.19905,0.01116,y_IN_all
+2022,s_ret_px5,-0.0103 or more,-1.55702,0.69674,0.0093,y_IN_all
+2022,s_ret_px5,missing,11.11557,0.00468,0.04277,y_IN_all
+2023,x_dist_max5,below 0.2586,-11.8339,0.44923,0.00166,y_IN_all
+2023,x_dist_max5,0.2586 to 0.4773,-4.35847,0.29942,0.00542,y_IN_all
+2023,x_dist_max5,0.4773 to 0.6115,3.47504,0.09987,0.01851,y_IN_all
+2023,x_dist_max5,0.6115 to 0.7134,6.26032,0.04992,0.0285,y_IN_all
+2023,x_dist_max5,0.7134 to 0.8984,9.69283,0.04992,0.0481,y_IN_all
+2023,x_dist_max5,0.8984 or more,10.36149,0.04995,0.05319,y_IN_all
+2023,x_dist_max5,missing,6.77992,0.0017,0.03226,y_IN_all
+2023,x_dist,below 0.08735,-23.55145,0.34999,0.00205,y_IN_all
+2023,x_dist,0.08735 to 0.2096,-13.67934,0.3,0.00411,y_IN_all
+2023,x_dist,0.2096 to 0.3307,-2.54507,0.14999,0.009,y_IN_all
+2023,x_dist,0.3307 to 0.4861,8.08978,0.10001,0.01891,y_IN_all
+2023,x_dist,0.4861 to 0.6393,18.38639,0.05,0.03842,y_IN_all
+2023,x_dist,0.6393 or more,27.94235,0.05,0.07283,y_IN_all
+2023,x_dist_max60,below 0.4453,-48.89226,0.24722,0.00054,y_IN_all
+2023,x_dist_max60,0.4453 to 0.6908,-15.82934,0.24714,0.00411,y_IN_all
+2023,x_dist_max60,0.6908 to 0.9721,-2.15076,0.19706,0.00944,y_IN_all
+2023,x_dist_max60,0.9721 to 1.237,8.14298,0.09923,0.01758,y_IN_all
+2023,x_dist_max60,1.237 to 2.164,15.55221,0.14893,0.02739,y_IN_all
+2023,x_dist_max60,2.164 or more,21.41504,0.04952,0.0388,y_IN_all
+2023,x_dist_max60,missing,-73.86501,0.01091,0.0,y_IN_all
+2023,f4_edge_spread21_z,below -0.3829,-8.11442,0.42833,0.00734,y_IN_all
+2023,f4_edge_spread21_z,-0.3829 to -0.1864,-4.06836,0.09518,0.00888,y_IN_all
+2023,f4_edge_spread21_z,-0.1864 to 0.0703,-2.17196,0.09518,0.00971,y_IN_all
+2023,f4_edge_spread21_z,0.0703 to 0.2467,0.4526,0.04759,0.01099,y_IN_all
+2023,f4_edge_spread21_z,0.2467 to 1.067,1.26115,0.14277,0.01141,y_IN_all
+2023,f4_edge_spread21_z,1.067 or more,5.82088,0.14279,0.01414,y_IN_all
+2023,f4_edge_spread21_z,missing,25.13618,0.04817,0.03471,y_IN_all
+2023,f12_gvz_z,below -0.8114,-13.46767,0.34106,0.00438,y_IN_all
+2023,f12_gvz_z,-0.8114 to 0.3827,-10.79501,0.38967,0.00524,y_IN_all
+2023,f12_gvz_z,0.3827 to 0.6588,-1.97208,0.04899,0.00943,y_IN_all
+2023,f12_gvz_z,0.6588 to 0.9678,8.76814,0.04872,0.01922,y_IN_all
+2023,f12_gvz_z,0.9678 to 2.058,14.72855,0.09746,0.02838,y_IN_all
+2023,f12_gvz_z,2.058 or more,25.52791,0.04882,0.0569,y_IN_all
+2023,f12_gvz_z,missing,0.09475,0.02528,0.01082,y_IN_all
+2023,f8_us_credit_chg20,below -0.04,-7.00483,0.39919,0.00634,y_IN_all
+2023,f8_us_credit_chg20,-0.04 to 0.06,-2.41365,0.2923,0.00896,y_IN_all
+2023,f8_us_credit_chg20,0.06 to 0.18,0.71145,0.20735,0.01135,y_IN_all
+2023,f8_us_credit_chg20,0.18 to 0.27,8.21863,0.04877,0.01995,y_IN_all
+2023,f8_us_credit_chg20,0.27 or more,18.7724,0.0524,0.04351,y_IN_all
+2023,s_lp_z,below 0.5714,-1.37468,0.3688,0.00951,y_IN_all
+2023,s_lp_z,0.5714 to 1.134,0.5053,0.11347,0.01125,y_IN_all
+2023,s_lp_z,1.134 to 1.361,7.74477,0.02835,0.02145,y_IN_all
+2023,s_lp_z,1.361 to 1.89,15.42254,0.02835,0.04202,y_IN_all
+2023,s_lp_z,1.89 or more,19.637,0.02842,0.06032,y_IN_all
+2023,s_lp_z,missing,-7.13303,0.4326,0.00568,y_IN_all
+2023,s_ret_px5,below -0.0386,12.81421,0.0498,0.03223,y_IN_all
+2023,s_ret_px5,-0.0386 to -0.0273,5.12597,0.04978,0.01673,y_IN_all
+2023,s_ret_px5,-0.0273 to -0.02099,0.24669,0.0498,0.01099,y_IN_all
+2023,s_ret_px5,-0.02099 to -0.01034,-0.32141,0.14937,0.01046,y_IN_all
+2023,s_ret_px5,-0.01034 or more,-2.51808,0.69708,0.00865,y_IN_all
+2023,s_ret_px5,missing,15.79019,0.00418,0.04221,y_IN_all
+2022,x_age,below 1,6.37306,0.30701,0.72291,rev_adj_IN_core
+2022,x_age,1 to 2,1.96323,0.15607,0.53801,rev_adj_IN_core
+2022,x_age,2 to 3,-1.46979,0.10599,0.38102,rev_adj_IN_core
+2022,x_age,3 to 5,-3.98032,0.1543,0.2791,rev_adj_IN_core
+2022,x_age,5 to 8,-5.18429,0.14581,0.23596,rev_adj_IN_core
+2022,x_age,8 or more,-6.92219,0.13082,0.18146,rev_adj_IN_core
+2022,x_ar20,below 0.3947,26.27261,0.11532,0.83719,rev_adj_IN_core
+2022,x_ar20,0.3947 to 0.5274,15.84188,0.06004,0.71563,rev_adj_IN_core
+2022,x_ar20,0.5274 to 0.8172,8.94939,0.23378,0.59934,rev_adj_IN_core
+2022,x_ar20,0.8172 to 0.9308,-2.97681,0.19524,0.39764,rev_adj_IN_core
+2022,x_ar20,0.9308 to 1.004,-13.71339,0.21318,0.2397,rev_adj_IN_core
+2022,x_ar20,1.004 or more,-20.45556,0.16767,0.16374,rev_adj_IN_core
+2022,x_ar20,missing,18.0684,0.01477,0.79132,rev_adj_IN_core
+2022,x_cross20,below 0.05,-12.12274,0.28307,0.17586,rev_adj_IN_core
+2022,x_cross20,0.05 to 0.1,-5.95424,0.07342,0.29201,rev_adj_IN_core
+2022,x_cross20,0.1 to 0.2,0.30335,0.21442,0.45576,rev_adj_IN_core
+2022,x_cross20,0.2 to 0.3,4.69648,0.17883,0.57618,rev_adj_IN_core
+2022,x_cross20,0.3 to 0.4,7.11042,0.13637,0.64064,rev_adj_IN_core
+2022,x_cross20,0.4 or more,12.86552,0.11388,0.77406,rev_adj_IN_core
+2022,x_jump_share,below 0.2241,-7.14393,0.48904,0.27979,rev_adj_IN_core
+2022,x_jump_share,0.2241 to 0.4107,-2.31818,0.14611,0.38877,rev_adj_IN_core
+2022,x_jump_share,0.4107 to 0.4974,3.46516,0.05525,0.54052,rev_adj_IN_core
+2022,x_jump_share,0.4974 to 0.7036,7.63598,0.11471,0.64356,rev_adj_IN_core
+2022,x_jump_share,0.7036 to 0.8764,11.40736,0.05499,0.73695,rev_adj_IN_core
+2022,x_jump_share,0.8764 or more,15.2413,0.11406,0.80256,rev_adj_IN_core
+2022,x_jump_share,missing,9.21536,0.02585,0.70126,rev_adj_IN_core
+2022,x_touch1,below 0.01667,-0.0,0.21182,0.27688,rev_adj_IN_core
+2022,x_touch1,0.01667 to 0.01786,-0.0,0.12221,0.3102,rev_adj_IN_core
+2022,x_touch1,0.01786 to 0.06897,-0.0,0.29421,0.43887,rev_adj_IN_core
+2022,x_touch1,0.06897 to 0.08621,0.0,0.06371,0.53873,rev_adj_IN_core
+2022,x_touch1,0.08621 to 0.1273,0.0,0.12367,0.60406,rev_adj_IN_core
+2022,x_touch1,0.1273 or more,0.0,0.17404,0.60433,rev_adj_IN_core
+2022,x_touch1,missing,0.0,0.01033,0.73739,rev_adj_IN_core
+2022,x_peer_wide,below 0.09091,1.46625,0.24296,0.57135,rev_adj_IN_core
+2022,x_peer_wide,0.09091 to 0.3636,1.16717,0.2142,0.54646,rev_adj_IN_core
+2022,x_peer_wide,0.3636 to 0.625,-0.23474,0.14537,0.42772,rev_adj_IN_core
+2022,x_peer_wide,0.625 to 0.7273,-0.82908,0.056,0.37654,rev_adj_IN_core
+2022,x_peer_wide,0.7273 to 0.9,-1.19321,0.1278,0.34956,rev_adj_IN_core
+2022,x_peer_wide,0.9 or more,-2.13195,0.20787,0.28136,rev_adj_IN_core
+2022,x_peer_wide,missing,3.82989,0.00579,0.89949,rev_adj_IN_core
+2022,x_mkt_absdev20,below 32.53,16.1842,0.07724,0.76297,rev_adj_IN_core
+2022,x_mkt_absdev20,32.53 to 42.79,12.63558,0.13717,0.69886,rev_adj_IN_core
+2022,x_mkt_absdev20,42.79 to 79.83,5.30171,0.24479,0.55616,rev_adj_IN_core
+2022,x_mkt_absdev20,79.83 to 131.3,0.13229,0.20622,0.4502,rev_adj_IN_core
+2022,x_mkt_absdev20,131.3 to 444.7,-13.07927,0.26436,0.21597,rev_adj_IN_core
+2022,x_mkt_absdev20,444.7 or more,-23.26659,0.07022,0.09443,rev_adj_IN_core
+2022,s_lp_z,below -1.395,6.29026,0.05103,0.72147,rev_adj_IN_core
+2022,s_lp_z,-1.395 to -0.09475,3.93676,0.1821,0.61821,rev_adj_IN_core
+2022,s_lp_z,-0.09475 to 0.8974,2.64439,0.2483,0.56274,rev_adj_IN_core
+2022,s_lp_z,0.8974 to 2.025,-1.19337,0.2153,0.39649,rev_adj_IN_core
+2022,s_lp_z,2.025 to 2.72,-3.01456,0.09379,0.32078,rev_adj_IN_core
+2022,s_lp_z,2.72 or more,-6.93297,0.20265,0.1925,rev_adj_IN_core
+2022,s_lp_z,missing,2.04881,0.00683,0.57458,rev_adj_IN_core
+2023,x_age,below 1,7.94103,0.303,0.71575,rev_adj_IN_core
+2023,x_age,1 to 2,2.52973,0.15847,0.53194,rev_adj_IN_core
+2023,x_age,2 to 3,-1.90356,0.10842,0.36995,rev_adj_IN_core
+2023,x_age,3 to 5,-4.77058,0.15032,0.27731,rev_adj_IN_core
+2023,x_age,5 to 11,-7.29714,0.22952,0.2094,rev_adj_IN_core
+2023,x_age,11 or more,-9.56796,0.05027,0.14725,rev_adj_IN_core
+2023,x_ar20,below 0.4071,26.06332,0.11696,0.83317,rev_adj_IN_core
+2023,x_ar20,0.4071 to 0.5474,16.13913,0.06076,0.71495,rev_adj_IN_core
+2023,x_ar20,0.5474 to 0.7859,9.15295,0.17871,0.59679,rev_adj_IN_core
+2023,x_ar20,0.7859 to 0.8614,2.8032,0.10537,0.48757,rev_adj_IN_core
+2023,x_ar20,0.8614 to 0.9327,-4.57903,0.14244,0.36151,rev_adj_IN_core
+2023,x_ar20,0.9327 or more,-16.15202,0.38253,0.20274,rev_adj_IN_core
+2023,x_ar20,missing,18.21251,0.01324,0.79132,rev_adj_IN_core
+2023,x_cross20,below 0.05,-9.18386,0.28392,0.18121,rev_adj_IN_core
+2023,x_cross20,0.05 to 0.1,-4.66431,0.07291,0.28795,rev_adj_IN_core
+2023,x_cross20,0.1 to 0.2,0.16691,0.21177,0.44408,rev_adj_IN_core
+2023,x_cross20,0.2 to 0.3,3.55958,0.18043,0.56022,rev_adj_IN_core
+2023,x_cross20,0.3 to 0.4,5.44517,0.13819,0.6237,rev_adj_IN_core
+2023,x_cross20,0.4 or more,9.68417,0.11278,0.75082,rev_adj_IN_core
+2023,x_jump_share,below 0.2241,-7.00387,0.49214,0.27093,rev_adj_IN_core
+2023,x_jump_share,0.2241 to 0.4052,-1.97994,0.14586,0.38699,rev_adj_IN_core
+2023,x_jump_share,0.4052 to 0.4882,2.96188,0.05291,0.52002,rev_adj_IN_core
+2023,x_jump_share,0.4882 to 0.6976,6.82887,0.11519,0.61992,rev_adj_IN_core
+2023,x_jump_share,0.6976 to 0.8722,10.47944,0.05554,0.71454,rev_adj_IN_core
+2023,x_jump_share,0.8722 or more,15.85482,0.1152,0.81425,rev_adj_IN_core
+2023,x_jump_share,missing,9.25213,0.02316,0.70126,rev_adj_IN_core
+2023,x_touch1,below 0.01667,-0.0,0.20327,0.27298,rev_adj_IN_core
+2023,x_touch1,0.01667 to 0.01866,-0.0,0.14504,0.34186,rev_adj_IN_core
+2023,x_touch1,0.01866 to 0.06667,-0.0,0.23686,0.41607,rev_adj_IN_core
+2023,x_touch1,0.06667 to 0.08333,0.0,0.08593,0.46357,rev_adj_IN_core
+2023,x_touch1,0.08333 to 0.1207,0.0,0.14094,0.55006,rev_adj_IN_core
+2023,x_touch1,0.1207 or more,0.0,0.1787,0.61904,rev_adj_IN_core
+2023,x_touch1,missing,0.0,0.00925,0.73739,rev_adj_IN_core
+2023,x_peer_wide,below 0.1,3.08096,0.26663,0.5757,rev_adj_IN_core
+2023,x_peer_wide,0.1 to 0.1818,2.48526,0.05846,0.5533,rev_adj_IN_core
+2023,x_peer_wide,0.1818 to 0.4,2.08401,0.12972,0.53249,rev_adj_IN_core
+2023,x_peer_wide,0.4 to 0.5833,0.26065,0.09801,0.45017,rev_adj_IN_core
+2023,x_peer_wide,0.5833 to 0.9091,-2.33082,0.23558,0.33931,rev_adj_IN_core
+2023,x_peer_wide,0.9091 or more,-4.2748,0.20641,0.26543,rev_adj_IN_core
+2023,x_peer_wide,missing,7.37725,0.00519,0.89949,rev_adj_IN_core
+2023,x_mkt_absdev20,below 31.3,12.36338,0.0735,0.74752,rev_adj_IN_core
+2023,x_mkt_absdev20,31.3 to 42.29,9.39126,0.1363,0.67766,rev_adj_IN_core
+2023,x_mkt_absdev20,42.29 to 53.89,5.59596,0.12357,0.58491,rev_adj_IN_core
+2023,x_mkt_absdev20,53.89 to 125.4,1.44131,0.31869,0.47565,rev_adj_IN_core
+2023,x_mkt_absdev20,125.4 to 420.8,-9.88351,0.27984,0.21752,rev_adj_IN_core
+2023,x_mkt_absdev20,420.8 or more,-18.16912,0.0681,0.09387,rev_adj_IN_core
+2023,s_lp_z,below -0.0008965,6.95861,0.23426,0.65813,rev_adj_IN_core
+2023,s_lp_z,-0.0008965 to 0.275,3.84295,0.05918,0.56641,rev_adj_IN_core
+2023,s_lp_z,0.275 to 0.9636,2.55586,0.19375,0.52109,rev_adj_IN_core
+2023,s_lp_z,0.9636 to 1.986,-2.12541,0.20472,0.37204,rev_adj_IN_core
+2023,s_lp_z,1.986 to 2.693,-4.03873,0.09557,0.3142,rev_adj_IN_core
+2023,s_lp_z,2.693 or more,-9.02314,0.20641,0.19414,rev_adj_IN_core
+2023,s_lp_z,missing,2.97411,0.00612,0.57458,rev_adj_IN_core

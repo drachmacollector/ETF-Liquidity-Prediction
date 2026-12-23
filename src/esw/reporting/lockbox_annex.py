@@ -159,7 +159,7 @@ def write(runs: dict[str, Path], out_dir: Path, since: str) -> Path:
     )
     v.to_csv(out_dir / "lockbox_verdicts.csv", index=False, float_format="%.6g")
     text += [
-        md(verdict_table(v)),
+        verdict_table(v).to_markdown(index=False, disable_numparse=True),
         "",
         "![Forecast against what happened](figures/lockbox_calibration.png)",
         "",
