@@ -2,7 +2,7 @@
 
 Model estimate for internal research. Not investment advice.
 
-Checked on 22 Dec 2026. 1 bps = 0.01%, or Rs 1,000 on Rs 1 crore. No gold or fund price or return from 2024 on is used here.
+Checked on 22 Dec 2026; section 3a added on 23 Dec. 1 bps = 0.01%, or Rs 1,000 on Rs 1 crore. Outside section 3a, no gold or fund price or return from 2024 on is used here.
 
 ## 1. Short answer
 
@@ -106,6 +106,21 @@ These are our judgement, guided by the evidence above. They are not measurements
 - Rolling Rs 100 crore, middle case: 2 legs x 5 bps = Rs 10 lakh.
 - Selling Rs 100 crore of metal and buying the future: 10 + 5 bps = Rs 15 lakh, and about the same to come back.
 - A Rs 1,000 crore fund with half in futures: 7 bps on Rs 500 crore = Rs 35 lakh a year saved on custody and insurance.
+
+## 3a. First real quotes (23 Dec 2026, about 11:00 IST)
+
+From the user's screenshots (MI-15): MCX's own quote page, 1 kg contract, and Augmont's published bulk rates excluding GST.
+
+| Quote | Best buy / sell price, Rs per 10 g | Gap | One way, 1 kg | One way, 5 kg |
+|---|---|---:|---:|---:|
+| MCX February 2027 | 1,23,753 / 1,23,777 | Rs 24 | 1.0 bps | 1.6 bps |
+| MCX April 2027 | 1,25,281 / 1,25,358 | Rs 77 | 3.1 bps | 3.4 bps |
+| Augmont, gold 995 | 1,22,366 / 1,23,066 | Rs 700 | 28 bps | not shown |
+
+- The five visible levels hold 9 to 10 kg in February and 5 to 6 kg in April (about Rs 1.2 crore and Rs 0.7 crore). They say nothing about orders of Rs 100 crore.
+- April had traded only 30 lots that morning. It should be easier to trade when holders move there around the end of January.
+- Augmont's figure is a list price. A fund that buys from bullion banks may pay less; we have no figure for that.
+- One moment on one day. The cost cases above and the frozen rule are unchanged. What these quotes do to the result: `notebooks/p17_exploration/gold_switch_quotes.py`.
 
 ## 4. Not found, and how to close the gaps
 

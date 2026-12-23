@@ -12,3 +12,4 @@ date,topic,what_was_tried,settings,best,middle,verdict,file
 2026-12-23,trades,"final code, sizes with fitting contracts",108,-,-,reports/trading/money_rules_dev.md,src/esw/trading/money_rules.py
 2026-12-23,buyers,"cheapest fund: two scores, two liquidity floors, three holding times, four gaps",48,+109 bps,+24 bps,kept: premium plus trading cost,notebooks/p17_exploration/buyer_cheapest.csv
 2026-12-23,buyers,"waiting: five gaps, three waits",15,+127 bps,+63 bps,kept as advice; gold's own move is far larger,notebooks/p17_exploration/buyer_wait.csv
+2026-12-23,gold: metal or futures,"first real quotes in place of assumed costs: seven cost pairs, two kinds of limits, all settings for four pairs",374,,1.72%; from 2021 0.78%,information only: frozen rule and costs unchanged,notebooks/p17_exploration/gold_switch_quotes.csv

@@ -5,7 +5,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Last updated:** 2026-12-23 — **P17 VERIFIED.** Part B and three changed tests of Part A approved by the user and frozen (D-P17-PREREG-B).
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
 **Current phase:** P18 (not started).
-**Waiting on user:** nothing now. Optional: MI-15, screenshots of gold buy and sell prices (F35). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Waiting on user:** nothing now. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-11 (end of P18), MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 

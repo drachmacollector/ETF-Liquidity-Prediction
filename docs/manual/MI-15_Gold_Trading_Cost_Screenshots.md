@@ -8,13 +8,15 @@
 
 ## Part 1: MCX gold (the important one)
 
-1. Open a broker app you can log in to (Zerodha Kite, Groww, Upstox, Dhan, ...) or ask someone who has one. If it does not show MCX contracts or their depth, the commodity segment may have to be switched on.
+**Easiest way, no account needed:** open the GOLD quote page on mcxindia.com in a browser, choose the expiry date, and scroll to the table with Bid Price and Ask Price. A broker app works too:
+
+1. Open a broker app you can log in to (Zerodha Kite, Groww, Upstox, Dhan, ...).
 2. Search `GOLD` and add the two nearest contracts of the **1 kg gold contract** (not GOLDM, GOLDGUINEA, GOLDPETAL or GOLDTEN): **5 Feb 2027** and **5 Apr 2027**.
 3. Open **Market Depth** for each: five buy prices and five sell prices with quantities. In Kite on the web, hover over the contract and click the depth icon, or press D. In the Kite app, tap the contract and scroll up.
 4. Take one screenshot of each contract, within a minute of each other.
 
 **When:** Monday to Friday, around 11:30, 15:30 and 19:00.
-- Round 1: any day now. One round already helps.
+- Round 1: done on 23 Dec 2026 (F39).
 - Round 2, the best one: 28 January to 4 February 2027, on two or three days. That is when holders move from the February to the April contract.
 
 ## Part 2: Dealer price of metal (useful, second)

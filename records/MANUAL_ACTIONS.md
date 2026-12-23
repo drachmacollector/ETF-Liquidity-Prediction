@@ -20,7 +20,7 @@ Statuses: `NOT_NEEDED_YET` · `REQUESTED` · `IN_PROGRESS_USER` · `DONE` · `VE
 | MI-12 | Brief and signal wording review; final sign-off; optional hosting | P21/P22 | Review required | NOT_NEEDED_YET | | | | |
 | MI-13 | MCX futures by hand | P12 | Fallback, not needed any more | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | The user's 2023 export confirmed the public sources exactly (254 of 254 days). Gold and silver are complete from public sources (D-042, D-046) |
 | MI-14 | Mirae input on trades, costs, signal wording, alert budgets | Before the P16 freeze | Optional, recommended | DECLINED (for now) | 2026-12-17 | | | Guide MI-14: eight questions for the Head of ETF Products / Quant Analyst; answers go into Part A v2 | User, 2026-12-22: Mirae can only be asked after the second presentation, once the project is built. Until then every other source and stated assumptions are used (D-043) |
-| MI-15 | Gold trading-cost screenshots | P18, before MI-11 | Optional, recommended | REQUESTED | 2026-12-23 | | | Guide MI-15; details below | |
+| MI-15 | Gold trading-cost screenshots | P18, before MI-11 | Optional, recommended | DONE (round 1); round 2 optional | 2026-12-23 | 2026-12-23 | 2026-12-23 | Guide MI-15; details below | |
 
 ## Item lists
 
@@ -92,6 +92,8 @@ Rows with `verified = n` in `reference/cost_schedule.csv` (C1-C22, C25), `contra
 | C1, C2 | Real brokerage per side: gold/silver ETFs (assumed 5 bps) and MCX futures (assumed 2 bps) | Public tariffs now; Mirae after the second presentation |
 | C3-C25 | Older exchange, SEBI and tax rates, stamp duty before July 2020, MCX margins, US fee assumptions. Each is worth well under 1 bp per trade except margins | Agent, as sources turn up |
 
-### MI-15 — Gold trading-cost screenshots (REQUESTED 2026-12-23; not blocking)
+### MI-15 — Gold trading-cost screenshots (round 1 done 2026-12-23; round 2 optional)
 
 Guide: `docs/manual/MI-15_Gold_Trading_Cost_Screenshots.md`. Files go to `data/manual_drop/trading_costs/`. Round 1 any day, round 2 from 28 Jan to 4 Feb 2027. Checked on 23 Dec 2026: the public pages of Rupeezy and Groww show no buy and sell prices without a login; Kite's depth screen is documented, but not whether MCX needs the commodity segment.
+
+Round 1 received and checked: two screenshots of MCX's own quote page (February and April 2027, 10:58 IST) and Augmont's list price (10:56:03 IST; date from the file). MCX's public page shows five levels without an account, so no broker app is needed. Results: F39. Still useful: the same two MCX screenshots from 28 Jan to 4 Feb 2027, and a price for large amounts of metal.
