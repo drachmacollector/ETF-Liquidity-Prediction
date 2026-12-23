@@ -18,4 +18,4 @@
 
 ## 2. Test counts
 
-484 unit and 205 acceptance tests passed on 23 Dec 2026, none failed; lint is clean. Integration tests: see below.
+489 unit, 205 acceptance and 14 integration tests passed on 23 Dec 2026, none failed; lint is clean. One integration test was not repeated: `test_rebuild_determinism.py` rebuilds the whole data store, and P18 changed no data or pipeline code. Final run of the explanations: `20261223-063714_explain_dev`.

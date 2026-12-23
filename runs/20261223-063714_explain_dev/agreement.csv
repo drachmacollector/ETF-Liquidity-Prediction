@@ -1,0 +1,7 @@
+window,rule,incidents,agree,share,always the most common,chance of this by luck
+first 5 days,rarest evidence (used),10,5,0.5,0.4,0.36689674240000025
+first 5 days,card points (first plan),10,0,0.0,0.4,1.0
+first 5 days,largest swing (simple rule),10,5,0.5,0.4,0.36689674240000025
+5 days before,rarest evidence (used),10,4,0.4,0.4,0.6177193984
+5 days before,card points (first plan),10,0,0.0,0.4,1.0
+5 days before,largest swing (simple rule),10,4,0.4,0.4,0.6177193984

@@ -159,7 +159,7 @@ def write_report(r: dict, settings: Settings, run_id: str) -> Path:
         shown[c] = shown[c].map(say).fillna("macro (not a listed cause)")
     closing, warning, sim = closing_records(r), warning_records(r), similar_days(r)
     gold, dear, story = r["gold"], r["dear"], r["waterfall"]
-    absent = sorted(set(r["incidents"]["name"]) - set(start["name"]))
+    absent = r["incidents"].loc[~r["incidents"]["incident_id"].isin(start["incident_id"]), "name"].tolist()
     ex = pick_examples(r)
     high = warning[warning["level"].eq("HIGH")].set_index("market")["breakdown within 5 days"]
     n_reasons = sum(len(r[k]) for k in r if k.startswith(("rev_", "y_", "lp_", "bas_")))

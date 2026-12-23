@@ -210,3 +210,76 @@ def test_agreement_against_the_most_common_cause():
     a = validate.agreement(c, pd.Series(["CRE", "CRE", "NONE", "STL", "MKT"]))
     assert (a["agree"], a["incidents"], a["always the most common"]) == (3, 5, 0.6)
     assert validate.need(11, 3 / 11) == 7
+
+
+# ---------------------------------------------------------------- found by the independent review
+def test_a_missing_figure_is_never_a_reason():
+    c = CONFIGS["rev_IN_core"]
+    sig = list(c["card"]["signals"])
+    d = pd.DataFrame({f"pts_{s}": [1.0, 1.0] for s in sig} | {f"v_{s}": [0.5, np.nan] for s in sig}).assign(
+        gap_bps=50.0
+    )
+    d.loc[0, ["pts_s_lp_z", "v_s_lp_z"]] = [30.0, np.nan]
+    r = reasons(d, c)
+    assert "s_lp_z" not in r.loc[0, ["signal_1", "signal_2", "signal_3"]].tolist()
+    assert (
+        r.loc[1, "reason_1"].startswith("The figures behind this forecast are missing")
+        and r.loc[1, "reason_2"] == ""
+    )
+
+
+def test_a_contract_counts_two_trading_days_after_its_end():
+    from esw.explain import money as mod
+
+    days = pd.bdate_range("2020-01-01", periods=30)
+
+    class M:
+        dates, interest = days, np.full(30, 0.05)
+
+    table = pd.DataFrame(
+        {"contract change": [days[2].date(), days[10].date(), days[28].date()], "future cheaper by (bps)": 50.0, "signal": "futures",
+         "rule: Rs lakh per 100 crore": 1.0, "always futures: Rs lakh": 1.0}
+    )  # fmt: skip
+    old, mod.per_contract, rule, mod.cost_rule = (
+        mod.per_contract,
+        lambda *a: table,
+        mod.cost_rule,
+        lambda *a: None,
+    )
+    try:
+        b = mod.contract_book(M())
+    finally:
+        mod.per_contract, mod.cost_rule = old, rule
+    assert b["known"].tolist() == [
+        days[12]
+    ]  # the second one ends on day 28 of 30: its result is not known yet
+
+
+def test_expected_contract_changes_follow_the_metal():
+    from esw.explain.money import _changes, _others
+
+    slow, fast = np.arange(300) // 63, np.arange(300) // 21
+    assert _changes({"rolls": slow}, 299, 20) < 1.35 < 1.8 < _changes({"rolls": fast}, 299, 20) < 2.0
+    assert _others(0, 10, "gold").startswith("None of the 10") and _others(1, 10, "gold").startswith(
+        "1 of 10 other gold funds is"
+    )
+
+
+def test_days_without_an_outcome_get_a_past_case_too():
+    n = 200
+    d = pd.DataFrame(
+        {
+            "instrument_id": "IN:X",
+            "day": np.arange(n),
+            "date": pd.bdate_range("2014-01-01", periods=n),
+            "a": np.linspace(-1, 1, n),
+        }
+    )
+    d["dev_bps"], d["y"] = 100.0, (np.arange(n) % 3 == 0).astype(int)
+    card = Scorecard({"a": 1}).fit(d.iloc[:150])
+    x = past_cases(card, d.iloc[:150], d.iloc[150:195], 5, d.iloc[195:].drop(columns="y"))
+    assert len(x) == 5 and x["case_date"].notna().all()
+
+
+def test_texts_never_quote_later_years():
+    assert not [s for s in _strings(templates()) if re.search(r"\b20[12]\d\b", s)]

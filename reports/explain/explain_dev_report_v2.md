@@ -1,6 +1,6 @@
 # Every signal explains itself: check on the development years (P18)
 
-*Model estimate for internal research. Not investment advice.* Development data only: US to 2019, India to 2023. Built by `esw explain dev`, run `20261223-062059_explain_dev`.
+*Model estimate for internal research. Not investment advice.* Development data only: US to 2019, India to 2023. Built by `esw explain dev`, run `20261223-063714_explain_dev`.
 
 ## 1. In short
 
@@ -16,36 +16,36 @@ The last signal of each kind in the development years. Picked by this rule, not 
 
 **Metal or futures?** (28 Dec 2023)
 
-> Gold fund: futures candidate. The MCX gold future 2024-02 is 0.4% (Rs 393 on Rs 1 lakh) cheaper than metal, T-bill interest included.  
+> Gold fund: futures candidate. Over the last 10 days the MCX gold future 2024-02 was on average 0.4% (Rs 393 on Rs 1 lakh) cheaper than metal, T-bill interest included.  
 > Why:  
-> - T-bills pay 6.9% a year, which is 0.9% until this contract ends.  
+> - T-bills pay 6.9% a year, which is 0.9% until this contract ends (average of the last 10 days).  
 > - The future costs 0.5% more than metal.  
 > - One change in and one change out cost about 0.36% (our assumption).  
 > Before: In 27 of 40 earlier contracts for which the rule said futures, the money ended ahead of metal; on average Rs 44 lakh per Rs 100 crore. In the 3 years before this day: 7 of 9, on average Rs 40 lakh.  
 > Compare: Closest past contract change: 27 May 2016, future 0.4% (Rs 398 on Rs 1 lakh) cheaper. Holding the future instead of metal gained Rs 142 lakh per Rs 100 crore.  
-> Risk: The saving depends on trading costs. From 2021 to 2023 about 0.8% a year was left at a dealer's list price for metal, and about 0.4% if futures were dear to trade as well. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once.  
+> Risk: The saving depends on trading costs. If a purchase or sale of metal costs 0.28% instead of the assumed 0.10%, one change in and out costs twice as much. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once.  
 
 **The ETF you hold is dear** (21 Jul 2022)
 
 > SBIGOLD is 2.2% (Rs 2,179 on Rs 1 lakh) dearer than usual. Sell candidate for holders: change to the gold future with T-bills and back after 20 trading days.  
 > Why:  
-> - The gap is above the rule's limit of 2% and 2.7 times what the whole trade costs, about 0.8% (Rs 815 on Rs 1 lakh).  
+> - The gap is above the rule's limit of 2% and 2.7 times what the whole trade costs, about 0.8% (Rs 800 on Rs 1 lakh).  
 > - The sale money earns about 0.4% (Rs 385 on Rs 1 lakh) in T-bills meanwhile.  
-> - 1 of 10 other gold funds are also at least 1% dearer than usual.  
+> - 1 of 10 other gold funds is also at least 1% dearer than usual.  
 > Before: 15 of 21 earlier trades of this kind ended ahead after costs; on average +0.8% (+Rs 822 on Rs 1 lakh), order of Rs 10 lakh. In the 3 years before this day: 7 of 9, on average +0.4% (+Rs 351 on Rs 1 lakh).  
 > Compare: Closest past trade: HDFCGOLD, 14 Nov 2018, 2.2% (Rs 2,191 on Rs 1 lakh) dearer than usual. Result after costs: -2.2% (-Rs 2,153 on Rs 1 lakh).  
 > Risk: The fund can get even dearer and the gap can stay open. The worst earlier trade lost 2.4% (Rs 2,364 on Rs 1 lakh). If gold falls, the future must be paid in cash the same day.  
 
 **Will the gap close?** (03 Oct 2023)
 
-> GOLDBETA: the price is 1.1% (Rs 1,113 on Rs 1 lakh) above its usual level. Chance that half of this gap closes: 24% within 1 day, 57% within 3 days, 72% within 5 days.  
+> GOLDBETA: the price against NAV is 1.1% (Rs 1,113 on Rs 1 lakh) higher than usual. Chance that half of this gap closes: 24% within 1 day, 57% within 3 days, 72% within 5 days.  
 > Why:  
-> - Funds of its kind have been about 0.3% (Rs 261 on Rs 1 lakh) away from their usual level over the last 20 days, which is low: speaks for closing.  
-> - Over the last 20 days, 95% of a gap was usually still there the next day, which is high: speaks against closing.  
+> - Funds of its kind have been about 0.3% (Rs 261 on Rs 1 lakh) away from their usual level over the last 20 days, low for a day with an unusual gap: speaks for closing.  
+> - Over the last 20 days, 95% of a gap was usually still there the next day, high for a day with an unusual gap: speaks against closing.  
 > - Metal in India is 0.3 usual swings dearer than normal against its import cost, the same side as this gap: speaks for closing.  
 > Cause: no single cause stands out.  
 > Before: When the forecast was 70% or more, the gap closed within 5 days in 383 of 460 earlier cases (83%). In the 3 years before this day: 86 of 110.  
-> Compare: Closest past day: QGOLDHALF, 05 May 2022, 1.5% (Rs 1,452 on Rs 1 lakh) above its usual level. It closed by half within 5 days. Of the 20 most similar past days, 18 closed.  
+> Compare: Closest past day: QGOLDHALF, 05 May 2022, 1.5% (Rs 1,452 on Rs 1 lakh) higher than usual. It closed by half within 5 days. Of the 20 most similar past days, 18 closed.  
 > Risk: A gap can also close because the NAV moves to the price. Then nobody earns anything.  
 
 **Is a breakdown coming?** (11 Apr 2023)
@@ -57,8 +57,8 @@ The last signal of each kind in the development years. Picked by this rule, not 
 > - The fund is dearer to trade than usual (estimated cost 1.1 usual swings above normal): raises the risk.  
 > Cause: no single cause stands out.  
 > Before: Of 924 earlier HIGH days, 160 (17%) had a breakdown start within 5 days. In the 3 years before this day: 41 of 307. All earlier days together: 1.5%. The simple method shown beside it says 4% within 5 days.  
-> Compare: Closest past incident: 2013 import curbs and domestic gold premium (Jul 2013).  
-> Risk: Most warnings are not followed by a breakdown, and some breakdowns come without one.  
+> Compare: Closest known incident: 2013 import curbs and domestic gold premium (began Jul 2013).  
+> Risk: Most warnings are not followed by a breakdown, and some breakdowns come without one. A large gap counts as a breakdown only if it lasts at least 3 days.  
 
 ## 3. How often the signals were right
 
@@ -122,9 +122,9 @@ First 5 days, incident by incident:
 | UNG registered-share exhaustion                  | New units are blocked                               | New units are blocked            | No single cause stands out                          | No single cause stands out       |
 | Taper tantrum bond-ETF discounts                 | The NAV is out of date                              | The fund is hard to trade        | The NAV is out of date                              | macro (not a listed cause)       |
 | Athens exchange closure                          | The NAV is out of date                              | The NAV is out of date           | No single cause stands out                          | No single cause stands out       |
-| UNG low registered units, May 2009 (near-miss)   | New units are blocked                               | New units are blocked            | No single cause stands out                          | No single cause stands out       |
+| UNG low registered units, May 2009               | New units are blocked                               | New units are blocked            | No single cause stands out                          | No single cause stands out       |
 | 2013 import curbs and domestic gold premium      | The metal or market behind the fund is under strain | The fund is hard to trade        | No single cause stands out                          | No single cause stands out       |
-| March 2020 Indian ETF gaps (candidate)           | The whole market is under stress                    | The whole market is under stress | The metal or market behind the fund is under strain | macro (not a listed cause)       |
+| March 2020 Indian ETF gaps                       | The whole market is under stress                    | The whole market is under stress | The metal or market behind the fund is under strain | macro (not a listed cause)       |
 | Overseas-cap stop, Feb 2022                      | New units are blocked                               | New units are blocked            | No single cause stands out                          | The fund is hard to trade        |
 | May 2011 silver crash and SLV discount           | The whole market is under stress                    | A rush of buying or selling      | The NAV is out of date                              | No single cause stands out       |
 | Indian gold ETFs 2 to 3% below NAV, 2015 to 2016 | The NAV is out of date                              | No single cause stands out       | No single cause stands out                          | The whole market is under stress |
@@ -150,12 +150,12 @@ Each incident against those the public knew before it began.
 
 | incident                                         | cause   | closest                                          | its cause   |   distance |   choices |   by luck |
 |:-------------------------------------------------|:--------|:-------------------------------------------------|:------------|-----------:|----------:|----------:|
-| UNG registered-share exhaustion                  | CRE     | UNG low registered units, May 2009 (near-miss)   | CRE         |       0.11 |         2 |      0.50 |
+| UNG registered-share exhaustion                  | CRE     | UNG low registered units, May 2009               | CRE         |       0.11 |         2 |      0.50 |
 | Taper tantrum bond-ETF discounts                 | STL     | 2008 credit crisis: bond ETF discounts           | STL         |       0.16 |         4 |      0.25 |
 | Athens exchange closure                          | STL     | 2013 import curbs and domestic gold premium      | UND         |       0.83 |         6 |      0.33 |
-| UNG low registered units, May 2009 (near-miss)   | CRE     | 2008 credit crisis: bond ETF discounts           | STL         |       1.26 |         1 |      0.00 |
+| UNG low registered units, May 2009               | CRE     | 2008 credit crisis: bond ETF discounts           | STL         |       1.26 |         1 |      0.00 |
 | 2013 import curbs and domestic gold premium      | UND     | May 2011 silver crash and SLV discount           | MKT         |       0.90 |         5 |      0.00 |
-| March 2020 Indian ETF gaps (candidate)           | MKT     | Indian gold ETFs 2 to 3% below NAV, 2015 to 2016 | STL         |       0.54 |         8 |      0.12 |
+| March 2020 Indian ETF gaps                       | MKT     | Indian gold ETFs 2 to 3% below NAV, 2015 to 2016 | STL         |       0.54 |         8 |      0.12 |
 | Overseas-cap stop, Feb 2022                      | CRE     | UNG registered-share exhaustion                  | CRE         |       0.28 |         9 |      0.22 |
 | May 2011 silver crash and SLV discount           | MKT     | 2008 credit crisis: bond ETF discounts           | STL         |       0.69 |         3 |      0.00 |
 | Indian gold ETFs 2 to 3% below NAV, 2015 to 2016 | STL     | 2008 credit crisis: bond ETF discounts           | STL         |       0.43 |         6 |      0.33 |

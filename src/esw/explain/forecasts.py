@@ -69,12 +69,12 @@ def explain_rev(d: pd.DataFrame, names: pd.Series, market: str) -> pd.DataFrame:
     late = _late(*known_record(b, d["y"], d["day"].to_numpy(), MAIN, THREE_YEARS))
     rows = []
     for r, k, m, h, u in zip(d.itertuples(index=False), b, n, hits, late, strict=True):
-        side = "above" if r.gap_bps > 0 else "below"
+        side = "higher" if r.gap_bps > 0 else "lower"
         case, risk = t["case"]["none"], t["risk"]["rev"] if r.p_h5 >= 0.5 else t["risk"]["rev_low"]
         if isinstance(r.case_fund, str):
             case = t["case"]["rev"].format(
                 fund=names.get(r.case_fund, r.case_fund), date=_date(r.case_date), gap=money(r.case_gap_bps, market),
-                side="above" if r.case_gap_bps > 0 else "below", similar=int(r.similar_closed),
+                side="higher" if r.case_gap_bps > 0 else "lower", similar=int(r.similar_closed),
                 closed="closed by half" if r.case_closed else "did not close by half",
             )  # fmt: skip
         rec = t["record"]["rev"].format(band=BANDS[k][2], hits=h, n=m, rate=h / m, late=u) if m >= MIN_CASES else t["record"]["few"].format(n=m)  # fmt: skip

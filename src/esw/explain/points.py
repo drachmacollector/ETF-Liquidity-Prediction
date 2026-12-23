@@ -47,10 +47,14 @@ def nearest_days(now: np.ndarray, past: np.ndarray, ok: np.ndarray, n: int = NEA
     return out
 
 
-def past_cases(card, tr: pd.DataFrame, te: pd.DataFrame, horizon: int) -> pd.DataFrame:
+def past_cases(
+    card, tr: pd.DataFrame, te: pd.DataFrame, horizon: int, now: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """Closest earlier days for the rows of a test year: the closest one with its outcome, and how many of the closest
-    `NEAREST` closed. Earlier days: training rows and rows of the same year whose window is over; same side of the gap."""
+    `NEAREST` closed. Earlier days: training rows and rows of the same year whose window is over; same side of the gap. `now`: the rows to explain, if they
+    are not `te` (days without an outcome yet)."""
     past = pd.concat([tr, te], ignore_index=True).drop_duplicates(ID).sort_values("date", ignore_index=True)
+    te = te if now is None else now
     a, b = card.points(te).to_numpy(float), card.points(past).to_numpy(float)
     side_t, side_p = np.sign(te["dev_bps"].to_numpy(float)), np.sign(past["dev_bps"].to_numpy(float))
     back = te["day"].to_numpy()[:, None] - past["day"].to_numpy()[None, :]
@@ -102,9 +106,9 @@ def family_points(
                 o = pd.concat([o, tree_points(trees, te, h).add_prefix("tree_")], axis=1)
             for k in card.horizons:
                 o[f"p_h{k}"] = card.probability(o["points"], k)
-            if "rev" in c["target"] and h == main:
-                at = [x.assign(day=days.searchsorted(x["date"])) for x in (tr, te)]
-                o = o.join(past_cases(card, *at, h))
+            if "rev" in c["target"]:
+                at = [x.assign(day=days.searchsorted(x["date"])) for x in (*hs[main][1:], te)]
+                o = o.join(past_cases(card, *at[:2], main, at[2]))
             parts.append(o)
     out = pd.concat(parts, ignore_index=True)
     assert_no_lockbox(out, settings)

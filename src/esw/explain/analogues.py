@@ -9,6 +9,8 @@ first 5 days were over.
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -63,7 +65,7 @@ def library(r: dict[str, pd.DataFrame], incidents: pd.DataFrame, days: dict[str,
         t = pick((10.0**-s).to_frame().T).iloc[0]
         public = pd.Timestamp(inc.first_public_known_at).tz_localize(None).normalize()
         rows.append(
-            {"incident_id": inc.incident_id, "name": inc.name, "market": inc.market, "group": inc.group,
+            {"incident_id": inc.incident_id, "name": re.sub(r" \((near-miss|candidate)\)$", "", inc.name), "market": inc.market, "group": inc.group,
              "cause": inc.primary_family, "direction": SIDE[inc.direction], "onset": pd.Timestamp(inc.approx_onset),
              "known": max(public, w["date"].max()), "rows": len(w), "funds": w["instrument_id"].nunique(),
              **s.to_dict(), "tag": t["tag"], "tag_rarity": t["tag_rarity"], "second": t["second"]}

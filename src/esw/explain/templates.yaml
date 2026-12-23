@@ -9,7 +9,7 @@ signals:
   x_ar20: "Over the last 20 days, {share:.0%} of a gap was usually still there the next day{level}."
   x_ar60: "Over the last 60 days, {share:.0%} of a gap was usually still there the next day{level}."
   x_peer_ar60: "Among funds of its kind, {share:.0%} of a gap is usually still there the next day{level}."
-  x_cross20: "The price crossed its usual level on {n20:.0f} of the last 20 days{level}."
+  x_cross20: "The price against NAV crossed its usual level on {n20:.0f} of the last 20 days{level}."
   x_jump_share:
     all: "The whole gap appeared today."
     none: "None of the gap is new today."
@@ -21,7 +21,7 @@ signals:
   x_noise_ratio: "Half of the gap equals {v:.1f} usual daily moves of the premium{level}."
   x_recent_close: "{share:.0%} of the recent gaps among funds of its kind closed within 5 days{level}."
   x_abs_dev: "The gap is {money}."
-  x_dear: {one: "The price is above its usual level.", zero: "The price is below its usual level."}
+  x_dear: {one: "The price against NAV is higher than usual.", zero: "The price against NAV is lower than usual."}
   x_silver: {one: "This is silver.", zero: "This is gold."}
   x_dist: "Today's gap is {share:.0%} of the size that counts as a breakdown."
   x_dist_max5: "The largest gap of the last 5 days was {share:.0%} of the size that counts as a breakdown."
@@ -37,18 +37,21 @@ signals:
   s_ret_px5: {up: "The fund's price {rose} {a:.1%} in 5 days.", down: "The fund's price {rose} {a:.1%} in 5 days."}
   f4_edge_spread21_z:
     up: "The fund is dearer to trade than usual (estimated cost {a:.1f} usual swings above normal)."
-    down: "The fund is no dearer to trade than usual."
+    mid: "Trading costs of the fund are about normal."
+    down: "The fund is cheaper to trade than usual."
   f8_us_credit_chg20:
     up: "Lending to US companies got dearer by {a:.2f} percentage points in 20 days."
     down: "Lending to US companies did not get dearer in 20 days."
   f12_gvz_z:
     up: "The market expects larger gold price swings than usual ({a:.1f} usual swings above normal)."
+    mid: "The market expects gold price swings of about the usual size."
     down: "The market expects smaller gold price swings than usual."
   f8_global_vix_z:
     up: "World stock markets are more nervous than usual ({a:.1f} usual swings above normal)."
+    mid: "World stock markets are about as nervous as usual."
     down: "World stock markets are calmer than usual."
-level: {high: ", which is high", low: ", which is low"}
-missing: "No figure today for: {name}."
+level: {high: ", high for a day with an unusual gap", low: ", low for a day with an unusual gap"}
+missing: "The figures behind this forecast are missing today."
 
 effect:
   rev: {plus: "speaks for closing", minus: "speaks against closing", none: "hardly matters"}
@@ -65,13 +68,13 @@ tags:
   NONE: "No single cause stands out"
 
 headline:
-  rev: "{fund}: the price is {gap} {side} its usual level. Chance that half of this gap closes: {p1} within 1 day, {p3} within 3 days, {p5} within 5 days."
+  rev: "{fund}: the price against NAV is {gap} {side} than usual. Chance that half of this gap closes: {p1} within 1 day, {p3} within 3 days, {p5} within 5 days."
   y: "{fund}: {level} level for a lasting breakdown. Chance that one starts: {p1} within 1 day, {p3} within 3 days, {p5} within 5 days."
   dear: "{fund} is {gap} dearer than usual. Sell candidate for holders: change to the {metal} future with T-bills and back after 20 trading days."
   gold:
-    futures: "Gold fund: futures candidate. The MCX gold future {contract} is {gap} cheaper than metal, T-bill interest included."
-    metal: "Gold fund: stay in metal or go back to it. The MCX gold future {contract} is {gap} dearer than metal, T-bill interest included."
-    no change: "Gold fund: keep what you hold. The MCX gold future {contract} is {gap} cheaper than metal, T-bill interest included, too little to pay for a change."
+    futures: "Gold fund: futures candidate. Over the last 10 days the MCX gold future {contract} was on average {gap} cheaper than metal, T-bill interest included."
+    metal: "Gold fund: stay in metal or go back to it. Over the last 10 days the MCX gold future {contract} was on average {gap} dearer than metal, T-bill interest included."
+    no change: "Gold fund: keep what you hold. Over the last 10 days the MCX gold future {contract} was on average {gap} cheaper than metal, T-bill interest included, too little to pay for a change."
 
 record:
   rev: "When the forecast was {band}, the gap closed within 5 days in {hits} of {n} earlier cases ({rate:.0%}). In the 3 years before this day: {late}."
@@ -85,21 +88,22 @@ record:
   dear_late: "{won} of {n}, on average {avg}"
   dear_none: "no trade"
   gold: "In {won} of {n} earlier contracts for which the rule said futures, the money ended ahead of metal; on average Rs {avg:.0f} lakh per Rs 100 crore. In the 3 years before this day: {late}."
+  gold_metal: "In {won} of {n} earlier contracts for which the rule said metal, the future did worse than metal; on average a future would have changed the result by Rs {avg:+.0f} lakh per Rs 100 crore."
   gold_late: "{won} of {n}, on average Rs {avg:.0f} lakh"
   gold_none: "no such contract"
 
 risk:
   rev: "A gap can also close because the NAV moves to the price. Then nobody earns anything."
   rev_low: "The gap may stay for weeks. Waiting for it to close can cost more than the gap."
-  y: "Most warnings are not followed by a breakdown, and some breakdowns come without one."
+  y: "Most warnings are not followed by a breakdown, and some breakdowns come without one. A large gap counts as a breakdown only if it lasts at least 3 days."
   dear: "The fund can get even dearer and the gap can stay open. The worst earlier trade lost {worst}. If {metal} falls, the future must be paid in cash the same day."
-  gold: "The saving depends on trading costs. From 2021 to 2023 about 0.8% a year was left at a dealer's list price for metal, and about 0.4% if futures were dear to trade as well. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once."
+  gold: "The saving depends on trading costs. If a purchase or sale of metal costs 0.28% instead of the assumed 0.10%, one change in and out costs twice as much. If gold falls 5%, a futures position of Rs 100 crore must pay about Rs 5 crore in cash at once."
   gold_metal: "If the future gets cheap soon after, a fund in metal misses that saving."
 
 case:
-  rev: "Closest past day: {fund}, {date}, {gap} {side} its usual level. It {closed} within 5 days. Of the 20 most similar past days, {similar} closed."
-  y: "Closest past incident: {name} ({date})."
-  y_loose: "No past incident is really similar; the nearest is {name} ({date})."
+  rev: "Closest past day: {fund}, {date}, {gap} {side} than usual. It {closed} within 5 days. Of the 20 most similar past days, {similar} closed."
+  y: "Closest known incident: {name} (began {date})."
+  y_loose: "No known incident is really similar; the nearest is {name} (began {date})."
   dear: "Closest past trade: {fund}, {date}, {gap} dearer than usual. Result after costs: {net}."
   gold: "Closest past contract change: {date}, future {gap} {side}. {result}"
   none: "No comparable case before this day."

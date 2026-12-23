@@ -17,6 +17,7 @@ from esw.trading.gold_switch_study import per_contract
 
 MIN_RECORD = 5
 CALENDAR_DAYS = 28  # 20 trading days
+SETTLE_DAYS = 2
 METAL = {"IN_GOLD": "gold", "IN_SILVER": "silver"}
 
 
@@ -36,7 +37,11 @@ def contract_book(m: Market, costs: Costs | None = None) -> pd.DataFrame:
          "rule": c["rule: Rs lakh per 100 crore"], "future": c["always futures: Rs lakh"],
          "bill": bill.reindex(start).to_numpy()}
     )  # fmt: skip
-    return out.dropna(subset=["end", "gap"])
+    out = out.dropna(subset=["end", "gap"])
+    # the result is measured on the week around the contract change, so it is known two trading days after it
+    at = m.dates.get_indexer(out["end"]) + SETTLE_DAYS
+    out = out[at < len(m.dates)]
+    return out.assign(known=m.dates[at[at < len(m.dates)]])
 
 
 def gold_days(m: Market, costs: Costs | None = None, start: str = "2015-01-01") -> pd.DataFrame:
@@ -58,9 +63,9 @@ def gold_days(m: Market, costs: Costs | None = None, start: str = "2015-01-01") 
     for r, i in zip(d.itertuples(index=False), pos, strict=True):
         name = r.text.split("(")[1].split(")")[0]
         over, gap, bill = prem[i, ids.index(name)], r.value, m.interest[i]
-        past = book[book["end"].lt(r.asof_date)]
+        past = book[book["known"].le(r.asof_date)]
         went = past[past["signal"].eq("futures")]
-        rec = gold_record(went, r.asof_date)
+        rec = metal_record(past) if r.direction == "metal" else gold_record(went, r.asof_date)
         case = t["case"]["none"]
         if len(past):
             k = ((past["gap"] - gap).abs() / 40 + (past["bill"] - bill).abs() * 100).idxmin()
@@ -73,7 +78,7 @@ def gold_days(m: Market, costs: Costs | None = None, start: str = "2015-01-01") 
             {
                 "date": r.asof_date, "signal": r.direction, "gap_bps": gap,
                 "headline": t["headline"]["gold"][r.direction].format(contract=name, gap=money(gap)),
-                "reason_1": f"T-bills pay {bill:.1%} a year, which is {(gap + over) / 100:.1f}% until this contract ends.",
+                "reason_1": f"T-bills pay {bill:.1%} a year, which is {(gap + over) / 100:.1f}% until this contract ends (average of the last 10 days).",
                 "reason_2": f"The future costs {abs(over) / 100:.1f}% {'more' if over > 0 else 'less'} than metal.",
                 "reason_3": f"One change in and one change out cost about {rule.enter / 100:.2f}% (our assumption).",
                 "record": rec, "case": case,
@@ -81,6 +86,13 @@ def gold_days(m: Market, costs: Costs | None = None, start: str = "2015-01-01") 
             }
         )  # fmt: skip
     return pd.DataFrame(rows)
+
+
+def metal_record(past: pd.DataFrame) -> str:
+    t, x = templates()["record"], past[past["signal"].eq("metal")]["future"]
+    if len(x) < MIN_RECORD:
+        return t["few"].format(n=len(x))
+    return t["gold_metal"].format(won=int((x < 0).sum()), n=len(x), avg=x.mean())
 
 
 def gold_record(went: pd.DataFrame, day) -> str:
@@ -118,7 +130,7 @@ def dear_days(funds: dict[str, list[dict]], rule: DearRule | None = None) -> pd.
                     case = t["case"]["dear"].format(
                         fund=q.fund, date=_date(q.date), gap=money(q.gap), net=signed_money(q.net)
                     )
-                cost = f["etf_fee"][i] + 2 * f["one_way"][i] + 2 * f["future_turn"][i]
+                cost = f["etf_fee"][i] + 2 * f["one_way"][i] + _changes(f, i, rule.hold) * f["future_turn"][i]
                 cash = 1e4 * f["bill"][i] * CALENDAR_DAYS / 365 * (1 - MARGIN)
                 dear, known = wide[f["group"]].get(day, (0, 1))
                 metal = METAL[f["group"]]
@@ -134,12 +146,25 @@ def dear_days(funds: dict[str, list[dict]], rule: DearRule | None = None) -> pd.
                         "reason_1": f"The gap is above the rule's limit of 2% and {gap / cost:.1f} times what the whole trade costs, "
                         f"about {money(cost)}.",
                         "reason_2": f"The sale money earns about {money(cash)} in T-bills meanwhile.",
-                        "reason_3": f"{dear - 1} of {known - 1} other {metal} funds are also at least 1% dearer than usual."
-                        if known > 1 else f"No other {metal} fund to compare with that day.",
+                        "reason_3": _others(dear - 1, known - 1, metal),
                         "record": dear_record(past, day, size), "case": case, "risk": risk,
                     }
                 )  # fmt: skip
     return pd.DataFrame(rows).sort_values(["date", "fund", "order"], ignore_index=True)
+
+
+def _others(dear: int, known: int, metal: str) -> str:
+    if known < 1:
+        return f"No other {metal} fund to compare with that day."
+    if dear == 0:
+        return f"None of the {known} other {metal} funds is also at least 1% dearer than usual."
+    return f"{dear} of {known} other {metal} funds {'is' if dear == 1 else 'are'} also at least 1% dearer than usual."
+
+
+def _changes(f: dict, i: int, hold: int, look: int = 250) -> float:
+    """Usual number of round trips in the future: one, plus the contract changes of `hold` days at last year's pace."""
+    n = min(i, look)
+    return 1 + ((f["rolls"][i] - f["rolls"][i - n]) / n * (hold - 1) if n >= 60 else (hold - 1) / 42)
 
 
 def _dear_funds(fs: list[dict], group: str) -> dict:

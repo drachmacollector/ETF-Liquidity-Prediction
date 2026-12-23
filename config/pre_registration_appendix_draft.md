@@ -8,11 +8,12 @@
 |---|---|---|---|
 | H-SIMPLE | Trading every Indian gap of 200 bps or more earns money after costs, without a model (B-BIG) | Both sides, on the terms of B3: same contracts, costs, interest, dates and 20 trading days, but no limit on the cost of the trade; Rs 1 lakh. The terms of P16 (1 kg contract, no interest, exit when half the gap has closed) are shown beside it | Lower end above 0 |
 
-Expectation added: On the terms of B3 the development figure of H-SIMPLE is +18 bps at Rs 1 lakh (-51 to 74, 157 trades) and 0 at Rs 10 lakh; on those of P16 it was +43 (10 to 75). We expect it to fail. H-SELECT uses the same B-BIG trades.
+Expectation, replaces the old line on H-SIMPLE: H-SIMPLE: on the terms of B3 the development figure is +18 bps at Rs 1 lakh (-51 to 74, 157 trades) and 0 at Rs 10 lakh; on those of P16 it was +43 (10 to 75). We expect it to fail. H-SELECT uses the same B-BIG trades.
 
-Opening, proposed:
+Opening, proposed (A3, and a line in A9):
 
 - **Opening (P18):** the US years are opened once. The Indian years are opened in two parts: 2024-01-01 to 2025-06-30 first, the rest later, only after the user's written go-ahead. The verdict on every test uses all held-out months and the rules frozen here, whatever part 1 shows. A rule changed after part 1 is a new rule: it is written down before part 2 is opened, judged on part 2 alone and shown beside the frozen one, never in its place.
+- With the opening in two parts (A3) this commitment stands for every rule, model and level frozen here. A new rule written after part 1 is an addition: it has its own name, is judged on part 2 only, and replaces no verdict.
 
 Opening, if the user prefers one step:
 
@@ -48,13 +49,13 @@ Opening, if the user prefers one step:
 - Reported beside it: the 5 days before the incident, the first or second cause, the points rule, the largest-swing rule.
 
 ### E5. Code at the freeze (SHA-256, LF line ends)
-  - `src/esw/explain/templates.yaml`: `9ab1e6cc1eed86408423aebef22530d8be58f5c48ac0a04c8e9f3a99ed4fe741`
-  - `src/esw/explain/reasons.py`: `4770df8a698977de5899d8f0aeda87090cc445b6e2eed9f1b9f0362b4744c04a`
+  - `src/esw/explain/templates.yaml`: `fc3467c229853ebf5d29d20d85113f0a5cf19c86b1cdbe321babc0229c87aa3f`
+  - `src/esw/explain/reasons.py`: `1571df19118fcf9cba580d011cebf0620f99ec38690c1fc2bc00c024619defbe`
   - `src/esw/explain/tags.py`: `1a6595cb937ba8ba3f1bfff4e53241fae5f602dff4338dd42413172a41283069`
-  - `src/esw/explain/analogues.py`: `4399a568336b43219506bd5ac6ec76584c9a530382e81ba0f80b34b2a7fcf005`
-  - `src/esw/explain/points.py`: `017e757f054fd04057ea1669750703466f5575f36ae971bbcf7db41f627b3f20`
-  - `src/esw/explain/forecasts.py`: `f54e65dfe38ea433d1d154d1b3be1ca9e492d1c730d5ed17ce0be949cfda7a42`
-  - `src/esw/explain/money.py`: `d8ed75f38acada5b2cde0196399c4ddcaf50d9070eaf57332d55dfceb60fdd88`
+  - `src/esw/explain/analogues.py`: `506d512282332b0cc34502bb2ccb09a73c5cd109f35bc77dc656af3efe429cca`
+  - `src/esw/explain/points.py`: `e46068337568a03d864ac4af38beae9cad7d3e79d6322ed3f5159b0962b07407`
+  - `src/esw/explain/forecasts.py`: `ec91b06fdc8552da7a121aa0d42ab83d19d016397854d47541f34398dabb1f0d`
+  - `src/esw/explain/money.py`: `ce706b92433cf7390ef047a80b0d3f905272a814330305827344f3c4102b4370`
   - `src/esw/explain/narratives.py`: `a5a852d6985d8c1f0aee5497e2ab028e38e9767c7674993fe8a107cbd727b947`
   - `src/esw/explain/validate.py`: `4f8aaf94149e65186bdbb9e79efd8eeaf7c95bdae38e701780805f3b74f1ce3c`
   - `src/esw/explain/build.py`: `95c41ef5115574d396dea1152b544deb29d3fa1fe199782057879d25d68826c7`

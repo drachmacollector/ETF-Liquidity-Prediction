@@ -23,8 +23,12 @@ SIMPLE = (
     "contract, no interest, exit when half the gap has closed) are shown beside it | Lower end above 0 |"
 )
 EXPECT = (
-    " On the terms of B3 the development figure of H-SIMPLE is +18 bps at Rs 1 lakh (-51 to 74, 157 trades) and 0 at Rs 10 lakh; on those of "
+    "H-SIMPLE: on the terms of B3 the development figure is +18 bps at Rs 1 lakh (-51 to 74, 157 trades) and 0 at Rs 10 lakh; on those of "
     "P16 it was +43 (10 to 75). We expect it to fail. H-SELECT uses the same B-BIG trades."
+)
+COMMITMENT = (
+    "- With the opening in two parts (A3) this commitment stands for every rule, model and level frozen here. A new rule written after part 1 is "
+    "an addition: it has its own name, is judged on part 2 only, and replaces no verdict."
 )
 OPENING_ONCE = "- **Opening (P18):** the US and the Indian held-out years are opened once, together."
 OPENING_TWO = (
@@ -75,10 +79,15 @@ def frozen_text(settings: Settings, two_parts: bool, approval: str) -> str:
     if "### E1." in text:
         raise ValueError("the appendix is already frozen")
     text = _swap(text, r"^\| H-SIMPLE \|.*$", lambda _: SIMPLE)
-    text = _swap(text, r"^(- H-TRADE: development figure .*)$", lambda m: m.group(1) + EXPECT)
+    text = _swap(text, r"H-SIMPLE: as before, about 1 of 3 cases at 40 bps\.$", lambda _: EXPECT)
     opening = OPENING_TWO if two_parts else OPENING_ONCE
     text = _swap(text, r"^(- Until MI-11, models see .*)$", lambda m: f"{opening}\n{m.group(1)}")
     if two_parts:
+        text = _swap(
+            text,
+            r'^(- "Results will be reported whatever they are\..*)$',
+            lambda m: f"{m.group(1)}\n{COMMITMENT}",
+        )
         text = _swap(
             text,
             r" Opened once, after MI-11, with `--frozen`;",
@@ -102,8 +111,8 @@ def build(settings: Settings, two_parts: bool = True, approval: str = "") -> tup
         out = cfg / "pre_registration_appendix_draft.md"
         text = (
             f"# DRAFT: appendix P18 and two changes to Part A (waiting for the user's approval)\n\n*{DISCLAIMER}*\n\n## Changes to Part A\n\n"
-            f"| ID | Claim | Measured on the held-out years | Pass |\n|---|---|---|---|\n{SIMPLE}\n\nExpectation added:{EXPECT}\n\n"
-            f"Opening, proposed:\n\n{OPENING_TWO}\n\nOpening, if the user prefers one step:\n\n{OPENING_ONCE}\n\n"
+            f"| ID | Claim | Measured on the held-out years | Pass |\n|---|---|---|---|\n{SIMPLE}\n\nExpectation, replaces the old line on H-SIMPLE: {EXPECT}\n\n"
+            f"Opening, proposed (A3, and a line in A9):\n\n{OPENING_TWO}\n{COMMITMENT}\n\nOpening, if the user prefers one step:\n\n{OPENING_ONCE}\n\n"
             f"## Appendix: Explainability rules (P18)\n\n{appendix(settings)}\n"
         )
     out.write_text(text, encoding="utf-8", newline="\n")

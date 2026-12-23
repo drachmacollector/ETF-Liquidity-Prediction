@@ -10,11 +10,11 @@ import pandas as pd
 import yaml
 
 from esw.evaluation.prereg import text_sha256
-from esw.models.inputs import EXTRA
 
 PATH = Path(__file__).with_name("templates.yaml")
 SMALL = 0.5  # points below this "hardly matter"
 FULL = 0.995
+NORMAL = 0.5  # usual swings within which a market signal is called normal
 
 
 @lru_cache(1)
@@ -43,7 +43,7 @@ def fill(signal: str, v: float, side: float, market: str, level: int = 0) -> str
     t = templates()
     s = t["signals"][signal]
     if v is None or not np.isfinite(v):
-        return t["missing"].format(name=EXTRA.get(signal, signal))
+        return t["missing"]
     if isinstance(s, dict):
         if signal == "x_jump_share":
             s = s["all"] if v >= FULL else s["none"] if v <= 1 - FULL else s["text"]
@@ -52,7 +52,7 @@ def fill(signal: str, v: float, side: float, market: str, level: int = 0) -> str
         elif "zero" in s:
             s = s["zero"] if v == 0 else s["text"]
         else:
-            s = s["up"] if v > 0 else s["down"]
+            s = s["mid"] if "mid" in s and abs(v) < NORMAL else s["up"] if v > 0 else s["down"]
     raw = v * (side or 1)  # signals named s_ point in the direction of the gap; `raw` undoes that
     return s.format(
         v=v, a=abs(v), share=float(np.clip(v, 0, None)) if signal.startswith("x_dist") or signal == "x_big_step20"
@@ -91,6 +91,7 @@ def reasons(d: pd.DataFrame, config: dict, n: int = 3) -> pd.DataFrame:
     say, market = templates()["effect"][kind], config["market"]
     p, up = d[cols].to_numpy(float), [config["card"]["signals"][s] for s in sig]
     v = d[[f"v_{s}" for s in sig]].to_numpy(float)
+    p = np.where(np.isfinite(v), p, 0.0)  # a missing figure moves the forecast, but it is no reason to show
     # signals named s_ are turned by the side of the gap; for breakdown rows the side is that of the premium's gap
     side = np.sign(d["gap_bps"].to_numpy(float)) if "gap_bps" in d else np.ones(len(d))
     out: dict[str, list] = {f"{k}_{j + 1}": [] for j in range(n) for k in ("signal", "points", "reason")}
