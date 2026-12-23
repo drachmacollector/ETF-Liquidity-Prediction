@@ -1,0 +1,25 @@
+case,days_offered,days,months,saves (bps),range,helped,from 2021,Rs per lakh
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 20 days",0.872279,601,34,-3.33149,-9 to 3,37%,-3.33149,-33.3149
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 20 days, without October 2025 and February 2026",0.872279,560,32,-2.37958,-8 to 5,38%,-2.37958,-23.7958
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 20 days",0.123367,85,20,7.30185,-11 to 23,40%,7.30185,73.0185
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 20 days, without October 2025 and February 2026",0.123367,75,18,10.2799,-9 to 25,44%,10.2799,102.799
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 60 days",0.869029,564,32,1.50739,-3 to 7,49%,1.50739,15.0739
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 60 days, without October 2025 and February 2026",0.869029,523,30,1.61935,-4 to 7,50%,1.61935,16.1935
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 60 days",0.130971,85,20,3.58807,-8 to 16,45%,3.58807,35.8807
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 60 days, without October 2025 and February 2026",0.130971,75,18,6.33504,-5 to 18,47%,6.33504,63.3504
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 250 days",0.864924,397,23,34.2347,27 to 42,78%,34.2347,342.347
+"cheapest fund instead of GOLDBEES, at least 0 bps cheaper, held 250 days, without October 2025 and February 2026",0.864924,377,22,35.3578,29 to 43,78%,35.3578,353.578
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 250 days",0.104575,48,14,44.492,19 to 64,75%,44.492,444.92
+"cheapest fund instead of GOLDBEES, at least 100 bps cheaper, held 250 days, without October 2025 and February 2026",0.104575,43,13,52.2065,32 to 73,81%,52.2065,522.065
+wait 5 days when 100 bps dear,,318,26,109.882,27 to 149,74%,109.882,1098.82
+"wait 5 days when 100 bps dear, without October 2025 and February 2026",,284,24,108.803,21 to 153,75%,108.803,1088.03
+wait 20 days when 100 bps dear,,318,26,116.855,39 to 161,82%,116.855,1168.55
+"wait 20 days when 100 bps dear, without October 2025 and February 2026",,284,24,118.537,34 to 164,82%,118.537,1185.37
+wait 5 days when 200 bps dear,,119,14,192.947,40 to 220,80%,192.947,1929.47
+"wait 5 days when 200 bps dear, without October 2025 and February 2026",,105,12,205.38,42 to 225,83%,205.38,2053.8
+wait 20 days when 200 bps dear,,119,14,169.954,46 to 220,87%,169.954,1699.54
+"wait 20 days when 200 bps dear, without October 2025 and February 2026",,105,12,180.398,47 to 229,88%,180.398,1803.98
+wait 5 days when 300 bps dear,,66,8,238.702,83 to 259,91%,238.702,2387.02
+"wait 5 days when 300 bps dear, without October 2025 and February 2026",,60,6,239.589,48 to 258,90%,239.589,2395.89
+wait 20 days when 300 bps dear,,66,8,185.065,63 to 246,94%,185.065,1850.65
+"wait 20 days when 300 bps dear, without October 2025 and February 2026",,60,6,184.433,41 to 248,93%,184.433,1844.33

@@ -1,0 +1,9 @@
+incident_id,name,market,cause,tag,second,points_rule,largest_swing_rule,funds,rows,window
+INC-IN-2024-INTL,Overseas-ETF inflow stop from 1 Apr 2024,IN,CRE,CRE,NONE,MAC,CRE,6.0,30.0,start
+INC-IN-2025-SILVER,Silver ETF premiums and FoF suspensions,IN,UND,BAS,UND,MAC,STL,16.0,80.0,start
+INC-IN-2026-CRASH,Gold/silver ETF crash and band lock-ups,IN,MKT,STL,UND,MAC,STL,39.0,195.0,start
+INC-IN-2026-INTL,"International ETF premiums ~20-33%, 2025-2026",IN,CRE,CRE,NONE,MAC,CRE,6.0,30.0,start
+INC-IN-2024-INTL,Overseas-ETF inflow stop from 1 Apr 2024,IN,CRE,CRE,NONE,LIQ,CRE,6.0,30.0,before
+INC-IN-2025-SILVER,Silver ETF premiums and FoF suspensions,IN,UND,NONE,NONE,UND,DEM,16.0,80.0,before
+INC-IN-2026-CRASH,Gold/silver ETF crash and band lock-ups,IN,MKT,NONE,NONE,UND,UND,39.0,195.0,before
+INC-IN-2026-INTL,"International ETF premiums ~20-33%, 2025-2026",IN,CRE,CRE,LIQ,MAC,CRE,6.0,30.0,before

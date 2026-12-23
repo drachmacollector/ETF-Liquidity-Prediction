@@ -1,0 +1,44 @@
+test,case,n,pct_a_year,lo,hi,lo_983,hi_983,years_ahead,time_in_futures,changes_a_year
+H-CARRY,main measure,16,-1.52843,-6.63566,3.57881,-8.55,5.49314,1/3,,
+H-CARRY,"main measure, without contracts held in October 2025 or February 2026",14,-1.15638,-7.24727,4.9345,-9.84545,7.53268,1/3,,
+H-CARRY,contract costs doubled,16,-2.52107,-7.62596,2.58383,-9.53943,4.49729,1/3,,
+H-CARRY,15 bps half-spread per leg,16,-2.73337,-7.84061,2.37386,-9.75495,4.2882,1/3,,
+H-CARRY,15% margin that earns nothing,16,-1.98851,-7.02863,3.05161,-8.91781,4.94079,1/3,,
+H-CARRY,without the ETF's yearly cost,16,-2.32897,-7.43588,2.77793,-9.3501,4.69215,1/3,,
+H-CARRY prices,GOLDBEES price,34,-1.35627,-4.74003,1.70544,-5.65047,2.46225,1/3,,
+H-CARRY prices,"GOLDBEES price, part 1 (to June 2025)",18,2.66921,0.640551,4.66401,0.209738,5.08041,2/2,,
+H-CARRY prices,"GOLDBEES price, part 2 (from July 2025)",16,-5.88495,-10.1942,-1.74465,-10.974,-1.16355,0/2,,
+H-CARRY prices,"GOLDBEES price, without October 2025 and February 2026",32,-1.06289,-4.58844,2.11033,-5.56664,2.69818,1/3,,
+H-CARRY prices,"GOLDBEES price, before the NAV change of 1 April 2026",27,0.42521,-2.65753,3.16069,-3.53316,3.64541,1/3,,
+H-CARRY prices,"GOLDBEES price, after the NAV change of 1 April 2026",7,-8.22771,-14.6982,-3.80515,-15.0672,-3.27144,0/1,,
+H-CARRY prices,"GOLDBEES price, after the price-band change of 7 September 2026",2,-3.87653,,,,,0/1,,
+H-CARRY prices,"GOLDBEES price, with the incomplete last month",35,-1.34994,-4.63901,1.66643,-5.52118,2.45294,1/3,,
+H-CARRY prices,"GOLDBEES price, cheaper route at each contract change",34,0.870355,-0.890732,2.59358,-1.40737,2.94121,2/3,,
+H-CARRY prices,"average of GOLDBEES, HDFC, SBI and Kotak",34,-1.38785,-4.76053,1.71888,-5.65928,2.47661,1/3,,
+H-CARRY prices,"average of GOLDBEES, HDFC, SBI and Kotak, cheaper route at each contract change",34,0.913653,-0.791358,2.59617,-1.24018,2.90585,1/3,,
+H-CARRY prices,GOLDBEES NAV,34,-0.871969,-4.15786,2.0322,-5.00607,2.87123,2/3,,
+H-CARRY prices,"GOLDBEES NAV, cheaper route at each contract change",34,1.00564,-0.58945,2.79369,-1.022,3.27519,1/3,,
+H-CARRY prices,"silver, SILVERBEES price",34,-3.86699,-8.4356,1.66159,-9.33062,3.20188,0/3,,
+H-FUND,"main case, with the incomplete last month",35,0.857056,-0.104236,1.97457,-0.262292,2.27935,1/3,,
+H-FUND,main case,34,0.882263,-0.135847,2.0948,-0.30524,2.38899,1/3,0.401918,4.72941
+H-FUND,"main case, part 1 (to June 2025)",18,1.67137,-0.057968,3.76318,-0.453966,4.29638,1/2,,
+H-FUND,"main case, part 2 (from July 2025)",16,-0.00547925,-0.34384,0.312854,-0.405561,0.387513,1/2,,
+H-FUND,"main case, without October 2025 and February 2026",32,0.878474,-0.158851,2.16662,-0.353539,2.46967,1/3,,
+H-FUND,"main case, before the NAV change of 1 April 2026",27,1.1915,-0.0299391,2.61146,-0.233627,2.99536,2/3,,
+H-FUND,"main case, after the NAV change of 1 April 2026",7,-0.310515,-0.677354,9.5162e-15,-0.774919,1.90324e-14,0/1,,
+H-FUND,"main case, after the price-band change of 7 September 2026",2,-0.41038,,,,,0/1,,
+H-FUND,"cheaper trading: 3 bps a futures leg, 5 bps metal",34,0.949115,-0.507844,2.64457,-0.761873,2.9566,2/3,0.487397,5.57647
+H-FUND,dearer trading: 10 bps a futures leg,34,0.487813,-0.547077,1.69561,-0.752209,1.9808,2/3,0.379178,4.02353
+H-FUND,dearer trading: 25 bps metal,34,-0.621879,-2.12351,0.832991,-2.38893,1.1679,0/3,0.307945,4.16471
+H-FUND,both dearer: 10 and 25 bps,34,-0.199474,-1.31582,1.04226,-1.5156,1.32868,1/3,0.240822,2.18824
+H-FUND,cash earns 0.5% a year less,34,0.688243,-0.280072,1.84373,-0.483895,2.12091,1/3,0.401918,4.72941
+H-FUND,T-bills accepted as margin,34,1.07556,-0.00585038,2.34538,-0.17174,2.66429,3/3,0.401918,4.72941
+H-FUND,custody of 7 bps a year saved,34,0.911484,-0.118621,2.13193,-0.27968,2.42736,1/3,0.401918,4.72941
+H-FUND,2 bps a futures leg,34,1.02483,-0.327144,2.5279,-0.629134,2.87456,3/3,0.465205,4.87059
+H-FUND,15 bps a futures leg,34,-0.558573,-1.97353,0.775588,-2.19153,1.04161,0/3,0.333973,4.58824
+H-FUND,always futures,34,-2.11979,-5.32888,0.82062,-5.98314,1.47265,1/3,1,0
+H-FUND,15% margin that earns nothing,34,0.663355,-0.292288,1.80052,-0.508003,2.07566,1/3,0.401918,4.72941
+H-FUND,holder of GOLDBEES,34,0.0294949,-1.52833,1.28609,-1.82074,1.6182,1/3,0.347671,4.58824
+H-FUND,holder of SBIGOLD,34,-0.344697,-2.30447,1.16183,-2.77708,1.45183,2/3,0.347671,4.58824
+H-FUND,holder of HDFCGOLD,34,-0.238382,-2.07959,1.20712,-2.5196,1.53384,2/3,0.347671,4.58824
+H-FUND,silver,34,-0.0127711,-4.14629,4.02842,-4.77041,5.27436,1/3,0.225,4.58824
