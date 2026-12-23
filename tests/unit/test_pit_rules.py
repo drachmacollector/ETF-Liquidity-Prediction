@@ -48,3 +48,17 @@ def test_aum_default_10th_next_month():
 def test_events_use_their_own_known_at():
     k = pit.event_known_at(pd.Series(["2020-04-21T13:00:37Z"]))
     assert str(k.iloc[0]) == "2020-04-21 13:00:37+00:00"
+
+
+def test_reports_published_together_take_the_latest_day_whatever_their_order():
+    """I-018: after a US shutdown several weekly reports carry the same publication time."""
+    import numpy as np
+    import pandas as pd
+
+    from esw.features.pit import asof_series
+
+    out = pd.Timestamp("2019-02-22 20:30", tz="UTC")
+    s = pd.DataFrame({"series_id": "cot", "date": pd.to_datetime(["2019-01-15", "2019-01-22", "2019-01-29"]), "known_at": [out] * 3, "value": [1.0, 2.0, 3.0]})  # fmt: skip
+    tau = pd.Series([out + pd.Timedelta(days=3)])
+    for order in ([0, 1, 2], [2, 0, 1], [1, 2, 0]):
+        assert np.isclose(asof_series(s.iloc[order], ["cot"], tau)["cot"].iloc[0], 3.0), order

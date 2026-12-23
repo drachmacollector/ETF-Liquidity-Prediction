@@ -6,6 +6,7 @@ often that happened."""
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 from esw.config import Settings, get_settings
@@ -15,6 +16,9 @@ NAMES = {
     "holiday": "NSE closed", "expiry_gold": "MCX gold contract ends", "expiry_silver": "MCX silver contract ends",
 }  # fmt: skip
 LOOK = 50  # calendar days
+DUTY_MOVE = (
+    4.0  # percent in one day, both metals the same way: 13 evenings from 2024 to 2026, one of them a new duty
+)
 SAME_BUDGET = 1  # a Budget change is in force the day after the speech
 
 
@@ -45,6 +49,30 @@ def duty_changes(settings: Settings | None = None, metal: str = "gold", since: s
     d = d[d["effective_from"].ge(since) & d["before"].notna() & d["total_pct"].ne(d["before"])]
     near = [bool(((t - budget).days.isin(range(0, SAME_BUDGET + 1))).any()) for t in d["effective_from"]]
     return pd.DataFrame({"metal": metal, "from": d["effective_from"], "before": d["before"], "after": d["total_pct"], "budget": near}).reset_index(drop=True)  # fmt: skip
+
+
+def duty_check(chain: pd.DataFrame, metal: pd.Series, day: pd.Timestamp, settings: Settings | None = None) -> list[str]:  # fmt: skip
+    """Questions for the person who runs the system. The duty table is kept by hand; a change that is missing there would distort the
+    price chain and the alarm. Prices cannot prove a change (2024 to 2026: wild days look the same), so this only asks.
+    `chain`: the desk table; `metal`: instrument_id -> gold or silver."""
+    ref, out = (settings or get_settings()).path("reference"), []
+    duty = pd.read_csv(ref / "duty_india.csv", parse_dates=["effective_from"])["effective_from"]
+    b = _events(ref).query("event == 'union_budget'")["date"]
+    for t in b[(b <= day) & (b > day - pd.Timedelta(days=6))]:
+        if not duty.between(t, day + pd.Timedelta(days=1)).any():
+            out.append(f"Budget of {t:%d %b %Y}: did the import duty change? If so, add it to reference/duty_india.csv")  # fmt: skip
+    x = chain[chain["date"].gt(day - pd.Timedelta(days=12)) & chain["date"].le(day)]
+    lp = (
+        np.log(x["domestic_spot_inr"] / x["parity_inr"])
+        .groupby([x["date"], x["instrument_id"].map(metal)])
+        .median()
+    )
+    move = 100 * lp.unstack().sort_index().diff().tail(1)
+    if len(move) and move.index[0] == day and move.notna().all(axis=None):
+        v = move.iloc[0]
+        if v.abs().min() >= DUTY_MOVE and np.sign(v).nunique() == 1:
+            out.append(f"Gold and silver in India both moved {v.abs().min():.0f}% or more against import cost on {day:%d %b %Y}: a wild day, or a new import duty?")  # fmt: skip
+    return out
 
 
 def duty_now(day: pd.Timestamp, settings: Settings | None = None, metal: str = "gold") -> float:

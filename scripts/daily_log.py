@@ -13,6 +13,7 @@ from __future__ import annotations
 import ast
 import csv
 import datetime as dt
+import json
 import os
 import socket
 import subprocess
@@ -147,7 +148,10 @@ def make_brief(root: Path = ROOT) -> str:
         return "the brief was not made"
     texts = sorted((root / "outputs" / "briefs").glob("brief_IN_*.md"))
     (root / BRIEF).write_text(texts[-1].read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-    return save(texts[-1].stem[-10:], root, "Daily brief", SAVED_BRIEF, "desk")
+    problem = save(texts[-1].stem[-10:], root, "Daily brief", SAVED_BRIEF, "desk")
+    meta = root / "data" / "desk" / "meta.json"
+    ask = json.loads(meta.read_text(encoding="utf-8")).get("check", []) if meta.exists() else []
+    return "; ".join([x for x in (problem, *ask) if x])
 
 
 def tell(title: str, text: str) -> None:

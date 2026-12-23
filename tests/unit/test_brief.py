@@ -129,3 +129,22 @@ def test_small_charts_survive_missing_values():
     assert "GOLDETF" in look.strip_svg(f.assign(gap_bps=[120.0, np.nan]), "GOLDETF")
     h = pd.DataFrame({"date": DAYS[:20], "prem_bps": 10.0, "band_lo_bps": np.nan, "band_hi_bps": np.nan})
     assert "<polyline" in look.band_svg(h) and "not known" in look.meter_svg(np.nan, 0.9)
+
+
+# ---------------------------------------------------------------- the duty table is kept by hand
+def _chain(jump_gold: float, jump_silver: float, last="2026-06-10"):
+    d = pd.bdate_range(end=last, periods=5)
+    rows = [{"instrument_id": i, "date": t, "parity_inr": 100.0, "domestic_spot_inr": 100.0 * (1 + (j if t == d[-1] else 0) / 100)} for i, j in (("g", jump_gold), ("s", jump_silver)) for t in d]  # fmt: skip
+    return pd.DataFrame(rows), pd.Series({"g": "gold", "s": "silver"}), d[-1]
+
+
+@pytest.mark.parametrize("g,s,asks", [(8.0, 8.5, 1), (8.0, 0.5, 0), (6.0, -6.0, 0), (1.0, 1.0, 0)])
+def test_a_common_jump_against_import_cost_asks_for_the_duty(g, s, asks):
+    assert len(dates.duty_check(*_chain(g, s), ST)) == asks
+
+
+def test_after_a_budget_the_duty_is_asked_for_until_the_table_holds_it():
+    c, m, day = _chain(0.0, 0.0, "2025-02-03")
+    assert "Budget of 01 Feb 2025" in dates.duty_check(c, m, day, ST)[0]
+    c, m, day = _chain(0.0, 0.0, "2024-07-24")  # the change of that Budget is in the table
+    assert dates.duty_check(c, m, day, ST) == []

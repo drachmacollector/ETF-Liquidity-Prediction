@@ -260,7 +260,7 @@ def futures_rows(d: dict, day: pd.Timestamp) -> list[dict]:
         r = x.iloc[0]
         interest = 100 * (r["fair"] / r["S"] - 1)
         state = "normal" if not abs(r["mispr_z"]) > 3 else "unusually dear" if r["mispr_z"] > 0 else "unusually cheap"  # fmt: skip
-        out.append({"key": u, "name": name, "date": r["date"], "ends": r["T1"], "over_metal": r["basis_pct"], "interest": interest, "off_fair": r["mispr_bps"], "usual": r["mispr_b"], "state": state})  # fmt: skip
+        out.append({"key": u, "name": name, "date": r["date"], "ends": r["T1"], "over_metal": r["basis_pct"], "interest": interest, "off_fair": r["mispr_bps"], "usual": r["mispr_b"], "state": state, "old": r["date"] < day})  # fmt: skip
     return out
 
 

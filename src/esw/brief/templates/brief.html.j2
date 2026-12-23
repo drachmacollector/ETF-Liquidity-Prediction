@@ -74,7 +74,7 @@
     <h2>Metal or future{% if e.gold %}: {{ e.gold.title.split(": ")[1] }}{% endif %}</h2>
     <table>
       <tr><th>Nearest future</th><th class="n">Over metal</th><th class="n">T-bill interest</th><th>State</th></tr>
-      {% for x in e.futures if x.key.startswith("mcx") %}<tr><td>{{ x.name }}, {{ x.ends.strftime("%b %Y") }}</td><td class="n">{{ "%+.1f"|format(x.over_metal) }}%</td><td class="n">{{ "%.1f"|format(x.interest) }}%</td><td>{{ x.state }}</td></tr>{% endfor %}
+      {% for x in e.futures if x.key.startswith("mcx") %}<tr><td>{{ x.name }}, {{ x.ends.strftime("%b %Y") }}{% if x.old %} (price of {{ d(x.date) }}){% endif %}</td><td class="n">{{ "%+.1f"|format(x.over_metal) }}%</td><td class="n">{{ "%.1f"|format(x.interest) }}%</td><td>{{ x.state }}</td></tr>{% endfor %}
     </table>
     <p class="note">{% if e.gold %}{{ e.gold.text }} {% endif %}Futures: night price; metal: afternoon price.</p>
   </div>

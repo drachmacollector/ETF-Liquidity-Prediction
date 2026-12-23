@@ -329,6 +329,10 @@ def build(settings: Settings | None = None, base: bool = False) -> dict:
         "built_utc": f"{dt.datetime.now(dt.UTC):%Y-%m-%dT%H:%M:%SZ}",
         "cards_fitted_before": int(s["date"].max().year),
     }  # fmt: skip
+    from esw.brief.dates import duty_check
+
+    metal = tab["funds"].drop_duplicates("instrument_id").set_index("instrument_id")["metal"]
+    meta["check"] = duty_check(tab["chain"], metal, s["date"].max(), settings)
     for n, t in tab.items():
         t.to_parquet(out / f"new_{n}.parquet", index=False)
     for n in tab:

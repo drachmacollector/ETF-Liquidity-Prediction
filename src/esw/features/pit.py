@@ -43,12 +43,16 @@ def decision_times(dates: pd.Series, market: str, days: pd.DatetimeIndex) -> pd.
 
 
 def asof_series(series: pd.DataFrame, ids: list[str], tau: pd.Series) -> pd.DataFrame:
-    """For each τ (aligned to rows), the latest value of each series with known_at ≤ τ."""
+    """For each τ (aligned to rows), the latest value of each series with known_at ≤ τ. Of several values published at the
+    same moment (weekly reports after a shutdown) the one for the latest day counts (I-018)."""
     t = pd.to_datetime(tau, utc=True).astype("datetime64[ns, UTC]").reset_index(drop=True)
     left = pd.DataFrame({"tau": t, "_row": range(len(tau))}).sort_values("tau")
     out = pd.DataFrame(index=range(len(tau)))
     for sid in ids:
-        s = series[series["series_id"] == sid][["known_at", "value"]].sort_values("known_at")
+        s = series[series["series_id"] == sid]
+        s = s.sort_values(["known_at", "date"] if "date" in s else "known_at", kind="stable")[
+            ["known_at", "value"]
+        ]
         s = s.assign(known_at=pd.to_datetime(s["known_at"], utc=True).astype("datetime64[ns, UTC]"))
         if s.empty:
             out[sid] = float("nan")

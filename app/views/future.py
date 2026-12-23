@@ -37,7 +37,7 @@ def page() -> None:
     _exam()
 
     st.header("How far are the futures from fair value?")
-    rows = [[x["name"], f"{x['ends']:%b %Y}", ui.num(x["over_metal"]) + "%", f"{x['interest']:.1f}%", ui.num(x["off_fair"] / 100) + "%", ui.num(x["usual"] / 100) + "%", x["state"]] for x in e["futures"]]  # fmt: skip
+    rows = [[x["name"] + (f" (price of {ev.date(x['date'])})" if x["old"] else ""), f"{x['ends']:%b %Y}", ui.num(x["over_metal"]) + "%", f"{x['interest']:.1f}%", ui.num(x["off_fair"] / 100) + "%", ui.num(x["usual"] / 100) + "%", x["state"]] for x in e["futures"]]  # fmt: skip
     ui.table(rows, ["Nearest future", "Ends", "Over metal", "T-bill interest", "Off fair value", "Usual", "State"], right=(2, 3, 4, 5))  # fmt: skip
     a, c = st.columns(2, gap="large")
     with a:
