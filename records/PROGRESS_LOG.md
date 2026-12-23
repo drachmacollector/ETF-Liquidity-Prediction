@@ -236,4 +236,4 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - The Windows task was started for real at 18:11: data, log check, brief, commit and push in 4 min 54 s.
 - Second look by the figures reviewer: nine points right, six smaller ones found and fixed (dearest fund in the headline, alarm count for both metals, F74 with the evening of 15 October, T-bill yield on the gold page for October and November 2026, two labels). The log no longer writes a new line when an alarm without a share of funds is checked again.
 - Tests: 601 unit, 250 acceptance, 15 integration, the rebuild of the data store included (unchanged). **P21 VERIFIED.** Next: P22 in a new chat.
-
+- The user accepted brief and dashboard (MI-12 part A) and asked whether the daily run always needs the laptop. Checked: a sleeping laptop is not reliable (I-030), guide corrected; the run now keeps the laptop awake while it works. Moving it to the cloud waits for the user's answer (OQ-41).

@@ -18,7 +18,8 @@ Goal of this chat, P22:
 2. Two-page summary and a final report that names every claim, its source and its limits; the failures in two lines each.
 3. Live scorecard as it stands on that day, only lines written in time, no claim beyond the counts.
 4. Audit: 20 figures of deck and report recomputed from raw tables by an independent reviewer; requirement table (docs/stakeholder/Requirements_Traceability.md) with a final state for every row.
-5. MI-12 with me: wording of brief and dashboard, sign-off of deck and report, hosting yes or no.
+5. MI-12 with me: sign-off of deck and report, hosting yes or no (the wording of brief and dashboard is accepted, 23 December 2026).
+   Also OQ-41: my answer on moving the daily run from my laptop to the cloud, with a private GitHub project (I-030).
 6. Readiness checklist, records, tag.
 
 What to know:

@@ -173,6 +173,12 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - `reference/duty_india.csv` is not changed: the frozen cards were fitted with it, and the shift of 0.3 to 0.4 points matters for them only in the weeks around three dates. The price chain and the list of duty changes in the dashboard are shown with the right duty (`esw.brief.desk.true_duty`). No chain or figure from 2022 on is affected; chains in older reports that end between 2018 and 2021 show up to 0.4 points under "price in India" instead of "import duty".
 - The change of 17 January 2012 (fixed amount to 2%) was missing in the count: 6 of 10 changes since 2012 came without a Budget.
 
+### I-030 — The daily run may be missed when the laptop sleeps [OPEN]
+- Found: 2026-12-23, on a question of the user · Severity: medium (an evening missed until 08:00 is no evidence any more). Guide and D-074 said that sleep on mains power is fine. That was never tested. The laptop has only "S0" sleep; many users report that timers do not wake such machines, Microsoft's pages do not settle it. Closing the lid puts it to sleep, on mains power too; on battery wake timers are off.
+- Second fault, fixed: after a timed wake-up Windows goes back to sleep after 2 minutes, a run takes about 5. `scripts/daily_log.py` now asks Windows to stay awake during the run (`keep_awake`, with a test).
+- Until solved: mains power, lid open, screen locked. Guide corrected. Lasting solution: run in the cloud (OQ-41).
+- Lesson: "Windows is allowed to wake it" is a setting, not a proof.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.

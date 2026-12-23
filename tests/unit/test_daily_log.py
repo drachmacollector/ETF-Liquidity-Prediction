@@ -1,7 +1,9 @@
 """The unattended daily run: reads the result, tells it in plain words, and commits only the log."""
 
+import ctypes
 import importlib.util
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -115,3 +117,14 @@ def test_a_failing_brief_is_a_problem_not_a_crash(repo, monkeypatch):
     monkeypatch.setattr(dl, "call", lambda a, *k, **q: dl.subprocess.CompletedProcess(a, 1, "", "boom"))
     assert "not made" in dl.make_brief(repo)
     assert not (repo / dl.BRIEF).exists()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows only")
+def test_the_laptop_stays_awake_during_the_run():
+    """After a timed wake-up Windows would go back to sleep after two minutes; a run takes about five."""
+    state = ctypes.windll.kernel32.SetThreadExecutionState
+    assert dl.keep_awake()
+    assert (
+        state(0x80000000) & 0x00000001
+    )  # returns the state before: "system required" was set; now it is cleared
+    assert not state(0x80000000) & 0x00000001

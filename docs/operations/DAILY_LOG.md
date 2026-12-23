@@ -11,7 +11,19 @@ To check it from the phone, with prompts for Claude Duet and the Android app: [P
 
 A line counts as evidence only if it was written before 08:00 on the next trading day (`backfilled` = False). One of the two runs is enough.
 
-**The laptop must be on or asleep on mains power, with you signed in** (a locked screen is fine). On battery Windows does not wake it. A missed run starts by itself when the laptop is on again; after 08:00 its lines are marked as backfilled.
+**What the laptop needs at 23:30 or 07:15** (one of the two is enough):
+
+| State of the laptop | Does the run happen? |
+|---|---|
+| On, signed in, internet; screen off or locked | Yes. No program has to be open, neither this project nor Claude Code |
+| On battery | Yes while it is awake; after 10 minutes without use it goes to sleep |
+| Asleep, also by closing the lid | **Do not count on it.** On mains power Windows is asked to wake it, on battery it never does. This laptop has only the newer kind of sleep ("S0"), for which many users report that timers do not wake it. Not tested here yet |
+| Shut down or signed out | No |
+| No internet | It waits 5 minutes, then reports a failure; the next run tries again |
+
+Safest: mains power, lid open, screen locked (Windows key + L). On mains power this laptop does not fall asleep by itself. During a run the script keeps it awake.
+
+**A missed run is not lost:** it starts by itself when the laptop is on again, and missing days are filled in. But lines written after 08:00 of the next trading day are marked as late and are no evidence.
 
 | To do | How |
 |---|---|

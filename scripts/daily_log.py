@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import ctypes
 import datetime as dt
 import json
 import os
@@ -52,6 +53,14 @@ def note(text: str, root: Path = ROOT) -> None:
     p.parent.mkdir(exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
         f.write(f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} {text}\n")
+
+
+def keep_awake(on: bool = True) -> bool:
+    """Ask Windows not to fall asleep during the run: after a timed wake-up it would do so after two minutes. The screen may go off."""
+    if sys.platform != "win32":
+        return False
+    continuous, system = 0x80000000, 0x00000001
+    return bool(ctypes.windll.kernel32.SetThreadExecutionState(continuous | (system if on else 0)))
 
 
 def wait_for_network(minutes: float = 5) -> bool:
@@ -168,6 +177,7 @@ def tell(title: str, text: str) -> None:
 
 def main() -> int:
     note("start")
+    keep_awake()  # ends by itself with this process
     try:
         if not wait_for_network():
             raise RuntimeError("no internet connection")
