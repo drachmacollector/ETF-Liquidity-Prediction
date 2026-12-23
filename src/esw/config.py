@@ -230,9 +230,22 @@ def load_settings(path: Path | None = None, root: Path | None = None) -> Setting
 
 
 @lru_cache(maxsize=1)
-def get_settings() -> Settings:
-    """Cached settings for the current repository."""
+def _repository_settings() -> Settings:
     return load_settings()
+
+
+_ACTIVE: Settings | None = None
+
+
+def get_settings() -> Settings:
+    """Cached settings for the current repository, or those set by `use_settings`."""
+    return _ACTIVE or _repository_settings()
+
+
+def use_settings(settings: Settings | None) -> None:
+    """Make `get_settings` return these settings in this process (P19: the capped store); None = back to normal."""
+    global _ACTIVE
+    _ACTIVE = settings
 
 
 def secret_status() -> dict[str, bool]:

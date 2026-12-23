@@ -21,6 +21,7 @@ MARKET_FOLDS = {
     "US": ("XNYS", DEV_TEST_YEARS, TUNING_YEARS, 2020),
     "IN": ("XNSE", list(range(2014, 2024)), list(range(2014, 2021)), 2024),
 }
+HELD_OUT = "held-out"
 
 
 @dataclass(frozen=True)
@@ -29,7 +30,7 @@ class Fold:
     train_end: pd.Timestamp  # last training date (first trading day of the year minus EMBARGO)
     test_start: pd.Timestamp
     test_end: pd.Timestamp
-    role: str  # tuning | confirmation | lockbox
+    role: str  # tuning | confirmation | lockbox | held-out
 
 
 def trading_days(settings: Settings, mic: str = "XNYS") -> pd.DatetimeIndex:
@@ -48,12 +49,29 @@ def market_days(market: str, settings: Settings | None = None) -> pd.DatetimeInd
     return trading_days(settings or get_settings(), MARKET_FOLDS[market][0])
 
 
+def opened_years(market: str, settings: Settings) -> list[int]:
+    """Test years of a capped store; empty for the normal store."""
+    o = settings.sources.get("held_out") or {}
+    return list(range(o["first_year"], pd.Timestamp(o["end"]).year + 1)) if o.get("market") == market else []
+
+
+def first_test_day(market: str, settings: Settings) -> pd.Timestamp:
+    years = opened_years(market, settings) or MARKET_FOLDS[market][1]
+    return pd.Timestamp(f"{years[0]}-01-01")
+
+
 def folds_for(market: str, period: str = "dev", settings: Settings | None = None) -> list[Fold]:
     """Annual walk-forward folds of a market: `dev` (tuning and confirmation years) or `lockbox`. The lockbox folds are
-    only dates; their rows need `frozen=True` in `esw.evaluation.dataset`."""
+    only dates; their rows need `frozen=True` in `esw.evaluation.dataset`.
+
+    With the settings of an opened, capped store (`esw.evaluation.held_out`) the test years are the opened ones, so that
+    the frozen code of Part B, which asks for `dev`, runs on them unchanged."""
     settings = settings or get_settings()
     days, e = market_days(market, settings), settings.params.EMBARGO
     _, dev, tuning, first = MARKET_FOLDS[market]
+    opened = opened_years(market, settings)
+    if period == "dev" and opened:
+        return [make_fold(y, days, e, HELD_OUT) for y in opened]
     if period == "dev":
         return [make_fold(y, days, e, "tuning" if y in tuning else "confirmation") for y in dev]
     if period != "lockbox":

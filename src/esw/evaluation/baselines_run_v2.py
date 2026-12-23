@@ -43,8 +43,9 @@ HEADLINE_HOLD, HEADLINE_LAG = 20, 1
 
 
 # ---------------------------------------------------------------- forecasts
-def out_of_fold(task: tasks.Task, settings: Settings) -> tuple[pd.DataFrame, dict]:
-    """Out-of-sample forecasts of all baselines for one task."""
+def out_of_fold(task: tasks.Task, settings: Settings, b3_c: float | None = None) -> tuple[pd.DataFrame, dict]:
+    """Out-of-sample forecasts of all baselines for one task. `b3_c`: penalty of B3, fixed on the tuning years; needed on
+    the held-out years, where nothing may be chosen."""
     d = tasks.load(task, settings)
     assert_no_lockbox(d, settings)
     days = splits.market_days(task.market, settings)
@@ -58,7 +59,9 @@ def out_of_fold(task: tasks.Task, settings: Settings) -> tuple[pd.DataFrame, dic
     info = {"folds": len(parts), "rows": int(len(d)), "last_date": str(d["date"].max().date())}
     if task.binary:
         tuning = [tr for f, tr, _ in parts if f.role == "tuning" and tr["y"].nunique() > 1]
-        info["b3_C"] = C = choose_c(tuning, feats)
+        if b3_c is None and any(f.role == splits.HELD_OUT for f, _, _ in parts):
+            raise ValueError(f"{task.key}: B3 needs its frozen penalty on held-out years")
+        info["b3_C"] = C = choose_c(tuning, feats) if b3_c is None else b3_c
     out = []
     for f, tr, te in parts:
         o = te.assign(fold=f.year, role=f.role)
@@ -157,9 +160,9 @@ def score_alerts(o: pd.DataFrame, settings: Settings, models=CLASSIFIERS) -> pd.
     return pd.DataFrame(rows)
 
 
-def run_task(task: tasks.Task, settings: Settings, oof_dir: Path) -> dict:
+def run_task(task: tasks.Task, settings: Settings, oof_dir: Path, b3_c: float | None = None) -> dict:
     """Forecasts, scores by slice (all rows; for breakdowns also per tier) and by year for one task."""
-    o, info = out_of_fold(task, settings)
+    o, info = out_of_fold(task, settings, b3_c)
     o.to_parquet(oof_dir / (task.key.replace("|", "_") + ".parquet"), index=False)
     score = score_classifiers if task.binary else score_changes
     slices = {"all": o}
@@ -209,8 +212,7 @@ def load_trades(
         raise LockboxError("trade outcomes after the development end need frozen=True")
     keep = [("market", "==", market)] + ([("trade", "in", list(trades))] if trades else [])
     o = pd.read_parquet(settings.path("derived") / "labels" / "trade_outcomes.parquet", filters=keep)
-    if not frozen:
-        assert_no_lockbox(o, settings)
+    assert_no_lockbox(o, settings, frozen)
     o["key"] = o["trade"] + "|" + o["instrument_id"] + "|" + o["peer_id"].fillna(o["route"]).fillna("")
     o["entry_pos"] = o["signal_pos"] + settings.params_v2.ENTRY_LAG
     f = tasks._etf_frame(market, settings)
@@ -254,7 +256,7 @@ def run_trades(market: str, family: str, settings: Settings) -> tuple[pd.DataFra
     """All trade rules for one market and trade family: every order size, holding time and exit rule."""
     o = load_trades(settings, market, FAMILIES[family])
     o = o[tradable(o)]
-    first = pd.Timestamp(f"{splits.MARKET_FOLDS[market][1][0]}-01-01")
+    first = splits.first_test_day(market, settings)
     all_days = splits.market_days(market, settings)
     days = all_days[(all_days >= first) & (all_days <= dev_end(market, settings))]
     rows, books = [], []

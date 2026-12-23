@@ -27,7 +27,7 @@ import pandas as pd
 
 from esw.basis.core import near_next
 from esw.config import Settings, get_settings
-from esw.evaluation.dataset import LockboxError, assert_no_lockbox, dev_end
+from esw.evaluation.dataset import IN_OPEN_END, LockboxError, assert_no_lockbox, dev_end
 from esw.pricing.panel import _cur
 from esw.trading.backtest import mean_ci
 from esw.trading.costs import CostModel
@@ -66,6 +66,11 @@ def study_end(settings: Settings, frozen: bool = False, end=None) -> pd.Timestam
             )
         return dev if end is None else pd.Timestamp(end)
     cutoff = pd.Timestamp(settings.params.DATA_CUTOFF)
+    live = settings.paths.curated.startswith(
+        "data/live"
+    )  # the daily monitors, which log only the signal (D-063)
+    if cutoff > IN_OPEN_END and not live:
+        raise LockboxError(f"India is closed after {IN_OPEN_END:%Y-%m-%d}: use the capped store (D-063)")
     return cutoff if end is None else min(pd.Timestamp(end), cutoff)
 
 

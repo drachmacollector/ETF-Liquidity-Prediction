@@ -173,8 +173,7 @@ def run(
     for col in ("market", "hold_max", "exit_exec_lag"):
         if outcomes[col].nunique() > 1:
             raise ValueError(f"one {col} per backtest")
-    if not frozen:
-        assert_no_lockbox(predictions, settings)
+    assert_no_lockbox(predictions, settings, frozen)
     join = ["instrument_id", "date"] + (["trade"] if "trade" in predictions else [])
     if predictions.duplicated(join).any() or outcomes.duplicated(["key", "date"]).any():
         raise ValueError("duplicate predictions or outcomes")

@@ -17,6 +17,10 @@ Lockbox discipline (CLAUDE.md, Spec §4.22): four splits.
 window [t+1, t+H+PERSIST_MIN+GAP_BRIDGE] reaches past the market's development end, so no development row depends
 on lockbox data. `period="lockbox"` and `period="all"` need `frozen=True` (after MI-11 only).
 
+**India is open only to 30 June 2025 (`IN_OPEN_END`, D-061, D-063).** No setting and no flag of this package gets past
+that day: `frozen=True` on a table with a later Indian row raises, and so does a development end after it. The held-out years
+are opened by `esw.evaluation.held_out`, which works on a copy of the data that ends there.
+
 `market="ALL"` pools both markets. Cross-market rule: each market keeps its own development end, so an Indian
 fold of 2020-2023 trains on US rows up to 2019 only.
 """
@@ -32,14 +36,31 @@ MARKETS = ("US", "IN")
 PERIODS = ("dev", "lockbox", "all")
 
 
+IN_OPEN_END = pd.Timestamp("2025-06-30")  # changes only with the user's written go-ahead for part 2
+
+
 class LockboxError(RuntimeError):
     """Raised when lockbox data are requested, or present, without the frozen flag."""
 
 
+def assert_opened(df: pd.DataFrame) -> None:
+    """No Indian row after the last day the user has opened, whatever the flags say."""
+    late = df["instrument_id"].astype("string").str.startswith("IN:").fillna(False) & (
+        df["date"] > IN_OPEN_END
+    )
+    if late.any():
+        raise LockboxError(
+            f"{int(late.sum())} Indian rows after {IN_OPEN_END:%Y-%m-%d}: closed until the user's go-ahead (D-063)"
+        )
+
+
 def dev_end(market: str, settings: Settings | None = None) -> pd.Timestamp:
-    """Last development date of a market."""
+    """Last date of a market that may be read freely: the development end, or the last opened day of a capped store."""
     s = settings or get_settings()
-    return pd.Timestamp({"US": s.params.DEV_END, "IN": s.params_v2.INDIA_DEV_END}[market])
+    end = pd.Timestamp({"US": s.params.DEV_END, "IN": s.params_v2.INDIA_DEV_END}[market])
+    if market == "IN" and end > IN_OPEN_END:
+        raise LockboxError(f"India is closed after {IN_OPEN_END:%Y-%m-%d} (D-063)")
+    return end
 
 
 def lockbox_start(market: str, settings: Settings | None = None) -> pd.Timestamp:
@@ -64,7 +85,10 @@ def split_of(df: pd.DataFrame, settings: Settings | None = None) -> pd.Series:
 
 def assert_no_lockbox(df: pd.DataFrame, settings: Settings | None = None, frozen: bool = False) -> None:
     """Cross-market rule (§4.22): before MI-11 every row, pooled or not, must be a development row."""
-    if frozen or not len(df):
+    if not len(df):
+        return
+    if frozen:
+        assert_opened(df)
         return
     n = split_of(df, settings).value_counts()
     n = n[n.index.str.endswith("lockbox")]
@@ -90,6 +114,9 @@ def select_period(
         raise ValueError(f"period must be one of {PERIODS}")
     if period != "dev" and not frozen:
         raise LockboxError(f"period {period} needs frozen=True (after MI-11 only)")
+    if period != "dev":
+        assert_opened(df)
+        assert_opened(positions)
     if period == "all":
         return df
     split = split_of(df, settings)

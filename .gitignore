@@ -18,6 +18,7 @@ data/staged/
 data/curated/
 data/derived/
 data/live/
+data/held_out/
 
 # Outputs (samples are committed)
 outputs/*

@@ -1,7 +1,7 @@
 """P14 T14.4: outcomes of every contra trade (Spec §4.19) -> `data/derived/labels/trade_outcomes.parquet`.
 
 Labels: they look ahead and are read only by the evaluation harness. Development period only; the held-out years are
-built in P19 with the frozen flag.
+built in P19 in a capped copy of the data (`esw.evaluation.held_out`).
 
 | trade | condition on day t | legs | markets |
 |---|---|---|---|
@@ -33,6 +33,7 @@ from esw.trading.hedged import _future
 from esw.trading.spread import load_model, study_spreads
 from esw.trading.trades import Leg, TradeData, buyer_outcomes, carry_condition, peer_condition, trade_outcomes
 
+WORKERS = 5  # 16 GB of memory
 SIZES = ("small_1L", "central_10L")
 LIQUID_INR = 1e6  # median 20-day traded value
 METAL = {"IN_GOLD": ("GOLD", "mcx_gold", "GOLDBEES"), "IN_SILVER": ("SILVER", "mcx_silver", "SILVERBEES")}
@@ -206,17 +207,19 @@ def us_hedged(groups, settings: Settings) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)[KEEP]
 
 
-def build_trade_outcomes(settings: Settings | None = None) -> pd.DataFrame:
+def build_trade_outcomes(settings: Settings | None = None, markets=("IN", "US")) -> pd.DataFrame:
     settings = settings or get_settings()
     split = {"IN_GOLD": 8, "IN_SILVER": 1}  # gold has ten times the fund pairs
-    with ProcessPoolExecutor(max_workers=8) as pool:
+    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         jobs = [
             pool.submit(f, g, settings, i, k)
             for f in (india_peer, india_hedged)
             for g, k in split.items()
             for i in range(k)
+            if "IN" in markets
         ]
-        jobs += [pool.submit(us_hedged, (g,), settings) for g in ("US_COMM_FUT", "US_COMM_PHYS")]
+        us = ("US_COMM_FUT", "US_COMM_PHYS") if "US" in markets else ()
+        jobs += [pool.submit(us_hedged, (g,), settings) for g in us]
         parts = [x for j in jobs if len(x := j.result())]
     for x in parts:
         for c in ("liquid", "sign_agrees", "dir_conflict"):
