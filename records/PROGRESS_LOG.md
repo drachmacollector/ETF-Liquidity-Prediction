@@ -258,3 +258,14 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - User: only the ETFs the Head of ETF Products named, and a fallback to this point (D-083). Tag `fallback-2026-12-23` set, tables and runs copied and checked.
 - Plan written for P23 to P28 (D-084); nothing built. FYERS corrected: free plan too short, terms restrictive, not needed. Free minute prices of world gold and silver found (Dukascopy). Hourly prices of 30 funds saved to the raw store.
 - Next: P23 in a new chat.
+
+## 2026-12-23/24 — P23 — session 10
+- Evening log checked: the first live evening (23 December) was written at 11:36 PM, in time; gold and silver calm, no dear fund. None missing. The line "metal or future" comes with the 7:15 AM run.
+- Price store within the day (39 funds), source check, 5-minute "fault" explained (I-041). NSE's own page answers scripts: second source, live fund value, bid and ask (D-085).
+- Afternoon rule written down and committed before any result (D-086, commit `8ef3e10`). E1 and E2 met, E3 met by the reviewer. Result F95 to F101.
+- Independent reviewer with own code: all 197 cases the same; 3 must-fix points, answered in D-087. Two of our sentences were too strong ("2,183 against 1,110", "twice as much").
+- Live run at 2:32 PM, scorecard, guide; rehearsed as the Windows task starts it. The code of the live run gives the same signals as the tests on six past days.
+- Mistake: three full test runs started at once (I-042); one table file with a false date, made again. Evening brief: "-0.0%" corrected (I-043).
+- Runs: `20261223-183615_afternoon` final. Not to be quoted: `20261223-182055_afternoon`, `20261223-183428_afternoon`, `20261223-183515_afternoon`; `20261223-183403_afternoon` failed.
+- Tests on the final code: 636 unit (1 skipped), 266 acceptance, 21 integration, none failed; the rebuild of the data store gives the 18 tables exactly as before; lint clean.
+- **P23 IMPLEMENTED.** VERIFIED after five afternoons in time. Next: P24 in a new chat.

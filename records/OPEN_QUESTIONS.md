@@ -47,6 +47,8 @@ Status: `OPEN` · `RESOLVED` (answered with evidence) · `DEFAULTED` (default ad
 | OQ-39 | Should an Indian ETF close at the band limit that is also the day's low/high count as `confirmed_locked` (no circuit indicator in bhavcopy)? On 1 Feb 2026, 14 of 16 silver ETFs closed exactly at the verified lower limit but are `near_band` under Spec §4.11 because they traded higher earlier | P14 | OPEN | Affects only a few India-lockbox rows; decide (logged) before P16 freezes Part A v2 | 2026-12-17 |
 | OQ-40 | H-SIMPLE is measured "As H-TRADE", but H-TRADE changed in P17. Does H-SIMPLE keep the P16 costs (1 kg contract, no interest) or take those of B3? | P18, before MI-11 | RESOLVED | Proposal: report both, judge by the B3 costs, as H-SELECT does. Approved: terms of B3 (D-060), frozen in D-P18-PREREG-EXPL | 2026-12-23 |
 | OQ-41 | Should the daily run move from the user's laptop to the cloud (GitHub's computers)? | after P22 | RESOLVED (yes, after the project is finished) | User, D-077. Still to be tested then, first of all: do NSE, AMFI, IBJA, RBI and the others answer a computer of GitHub? Steps in `docs/operations/CLOUD_MOVE.md` | 2026-12-23 |
+| OQ-42 | Is the laptop usually awake and online at about 2:30 PM on working days? | P23 | OPEN | Default: not always; a day without a line counts as missed |
+| OQ-43 | Can the people Mirae has in mind buy another fund house's ETF, or only Mirae's own? | P23 | OPEN | Default: the message shows Mirae's fund first and the other one as information |
 
 ## State at the end of P22 (2026-12-23)
 
