@@ -141,6 +141,11 @@ def facts(t: dict) -> dict:
     s = t["alarm_score"].set_index(["signal", "years"])
     o = t["other_fund"].set_index(["metal", "years", "who"])
     new, old = "2024 to 2026", "2014 to 2023"
+    m, br, x = t["money_without_storms"].set_index("days"), t["alarm_breaks"], t["stages"]
+    x = x[
+        x["metal"].eq("silver") & x["date"].between("2025-12-29", "2026-01-19")
+    ]  # 15 evenings before the break of 20 January
+    missed = br[br["evenings on before"].eq(0)]
     return {
         "calls": int(c.loc[5, "cases"]), "events": int(c.loc[5, "events"]), "right": c.loc[5, "came down"], "dear": c.loc[5, "dearer by"], "fell": c.loc[5, "fell by"],
         "range": t["call_range"].loc["came down"].tolist(), "mirae_calls": int(t["call_mirae"]["cases"].iloc[0]), "mirae_right": t["call_mirae"]["came down"].iloc[0],
@@ -149,22 +154,35 @@ def facts(t: dict) -> dict:
         "ours": s.loc[("pressure or alarm", new)], "ours_old": s.loc[("pressure", old)], "simple": s.loc[("simple: gap already 1%", new)], "breaks": t["alarm_breaks"],
         "buyer": o.loc[("gold", new, "buyer")], "holder": o.loc[("gold", new, "holder")], "buyer_old": o.loc[("gold", "2010 to 2023", "buyer")], "holder_old": o.loc[("gold", "2010 to 2023", "holder")],
         "chain": t["chain_GOLDBEES"].iloc[0], "against": t["money_mirae_against"].set_index("rival"), "new": t["new_calls"].dropna(subset=["fell"]), "new_alarm": t["new_alarm"], "new_days": t["new_days"].iloc[0],
+        "october": int(br.set_index(["metal", "first day"]).loc[("silver", pd.Timestamp("2025-10-08")), "warned days before"]),
+        "january": int(x["stage"].ne("calm").sum()), "january_of": len(x), "storm_share": 1 - m.loc["without both storms", "overpaid"] / tot["overpaid"],
+        "missed": [(r["metal"], r["first day"]) for _, r in missed.iterrows()],
     }  # fmt: skip
+
+
+TABLES = "tables.pkl"  # in data/derived/value: written by our own `esw value build`, read by the brief and the dashboard
+
+
+def save_tables(t: dict, settings, run_id: str) -> None:
+    pd.to_pickle({"run_id": run_id, "tables": t}, settings.path("derived") / "value" / TABLES)
+
+
+def load_tables(settings) -> tuple[dict, str]:
+    """The tables behind the one page and the run they come from."""
+    p = settings.path("derived") / "value" / TABLES
+    if not p.exists():
+        raise FileNotFoundError("run `esw value build` first")
+    x = pd.read_pickle(p)
+    return x["tables"], x["run_id"]
 
 
 def one_page(t: dict) -> str:
     f = facts(t)
     g, k, st, m = f["chain"], f["against"], f["stage"], f["storms"]
-    br, ours, b, h = f["breaks"].set_index(["metal", "first day"]), f["ours"], f["buyer"], f["holder"]
-    october = int(br.loc[("silver", pd.Timestamp("2025-10-08")), "warned days before"])
-    x = t["stages"]
-    x = x[x["metal"].eq("silver") & x["date"].between("2025-12-29", "2026-01-19")]
-    january = int(x["stage"].ne("calm").sum())
-    missed = f["breaks"][f["breaks"]["evenings on before"].eq(0)]
-    missed = ", ".join(
-        f"{r['metal']} {r['first day']:%d %b %Y}".replace(" 0", " ") for _, r in missed.iterrows()
-    )
-    storm = 1 - m.loc["without both storms", "overpaid"] / f["overpaid"]
+    ours, b, h = f["ours"], f["buyer"], f["holder"]
+    october, january = f["october"], f["january"]
+    missed = ", ".join(f"{metal} {day:%d %b %Y}".replace(" 0", " ") for metal, day in f["missed"])
+    storm = f["storm_share"]
     IN, new, nd = "Price in India against import cost", f["new"], f["new_days"]
     return f"""# Gold and silver ETFs in India: what the system can do for Mirae
 
@@ -173,7 +191,7 @@ def one_page(t: dict) -> str:
 | Question from our meeting | Answer |
 |---|---|
 | **The premium is high. Will it come down?** | **Yes, in {100 * f["right"]:.0f}% of {f["calls"]} calls** it was lower 5 trading days later, on average {_pct(f["dear"])} before and {_pct(f["dear"] - f["fell"])} after. Mirae's own two funds: {round(f["mirae_right"] * f["mirae_calls"])} of {f["mirae_calls"]}. For comparison, every day a fund was 1% dear, without our filter: {100 * f["plain"]["came down"]:.0f}%. |
-| **Could October 2025 and January 2026 be seen coming?** | The alarm\\* came on **{october} trading days before** silver ETFs broke away on 8 October 2025, and was on {january} of the {len(x)} evenings before they broke away again on 20 January 2026, ahead of the crash of 30 January. |
+| **Could October 2025 and January 2026 be seen coming?** | The alarm\\* came on **{october} trading days before** silver ETFs broke away on 8 October 2025, and was on {january} of the {f["january_of"]} evenings before they broke away again on 20 January 2026, ahead of the crash of 30 January. |
 | **What is it worth?** | Buyers paid about **Rs {_n(f["overpaid"], -2)} crore too much** and sellers gave away about Rs {_n(f["given"], -2)} crore, on Rs {f["traded"] / 1e5:.1f} lakh crore traded. {100 * storm:.0f}% of the overpayment came in two storms: October 2025 and January to February 2026. |
 | **Can I make money out of it?** | The gold ETF you want is 2% dear: **buy another gold ETF\\***. On average Rs {_n(b["rupees on 1 lakh"], -1)} better on Rs 1 lakh after costs, in all {int(b["events"])} episodes, and in {int(b["single purchases better"])} of {int(b["fund-days"])} single purchases. |
 | **Gold fell {-g["world %"]:.0f}% in the world. Why less in India?** | 29 January to 30 October 2026, GOLDBEES {g["ETF %"]:+.1f}%: world {g["World price in dollars"]:+.1f}, rupee {g["Rupee against the dollar"]:+.1f}, import duty {g["Import duty"]:+.1f}, price in India {g[IN]:+.1f}, fund and ETF {g["NAV against metal in India"] + g["ETF price against NAV"]:+.1f}. |
@@ -385,7 +403,7 @@ Rs 25 crore rule: SEBI circular of 23 May 2022 on passive funds, in force since 
 
 ## 4. Price chain (G4)
 
-What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the London price used here was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
+What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the world price used here, the New York close of the evening before, was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
 
 GOLDBEES:
 
@@ -444,6 +462,7 @@ def write(t: dict, settings, run_dir: Path, run_id: str) -> Path:
     for name, text in (("value_one_page.md", one_page(t)), ("value_annex.md", annex(t, run_id))):
         assert_output_ok(text)
         (out / name).write_text(text, encoding="utf-8")
+    save_tables(t, settings, run_id)
     for k, v in t.items():
         if k not in ("stages", "other_fund_rows"):
             v.to_csv(run_dir / f"{k}.csv")

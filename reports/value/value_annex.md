@@ -1,6 +1,6 @@
 # Annex: how the numbers of the one page were made
 
-Run `20261223-104112_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
+Run `20261223-114129_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
 
 ## 1. Premium call (G1)
 
@@ -432,7 +432,7 @@ Rs 25 crore rule: SEBI circular of 23 May 2022 on passive funds, in force since 
 
 ## 4. Price chain (G4)
 
-What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the London price used here was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
+What each link did to Rs 100, one after the other from the world price to the exchange; the links add up to the ETF's return exactly. The size of a link depends on its place in the chain: the duty went from 6 to 15%, which adds 8.5% to the price, and that is 6.7 points of the smaller amount left after the fall. The first day matters too: from 30 January to 30 October GOLDBEES lost 12.1% against 24.2% in the world, because it fell 10.5% on 30 January itself, a day on which the world price used here, the New York close of the evening before, was unchanged. Any two dates: `esw value chain GOLDBEES 2026-01-29 2026-10-30`.
 
 GOLDBEES:
 

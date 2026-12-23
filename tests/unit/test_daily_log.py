@@ -89,3 +89,29 @@ def test_status_for_the_phone(repo, late, word):
 def test_status_says_when_the_signals_are_missing(repo):
     (repo / dl.LOG).write_text(HEAD + "2026-12-24,IN,run_summary,IN:ALL,A,,x\n2026-12-23,US,run_summary,US:ALL,A,,x\n", encoding="utf-8")  # fmt: skip
     assert "MISSING" in dl.write_latest(repo).read_text(encoding="utf-8")
+
+
+def test_the_brief_is_committed_apart_from_the_log(repo, monkeypatch):
+    real = dl.call
+
+    def fake(args, root=repo, timeout=900, env=None):
+        if args[0] == "git":
+            return real(args, root, timeout, env)
+        p = root / "outputs" / "briefs"
+        p.mkdir(parents=True, exist_ok=True)
+        (p / "brief_IN_2026-12-23.md").write_text("old\n", encoding="utf-8")
+        (p / "brief_IN_2026-12-24.md").write_text("new\n", encoding="utf-8")
+        return dl.subprocess.CompletedProcess(args, 0, "", "")
+
+    monkeypatch.setattr(dl, "call", fake)
+    assert dl.make_brief(repo) == ""
+    assert (repo / dl.BRIEF).read_text(encoding="utf-8") == "new\n"
+    log = real(["git", "log", "-1", "--name-only", "--format=%s"], repo).stdout.split("\n")
+    assert log[0] == "Daily brief: 2026-12-24" and "outputs/forward_log/brief.md" in log
+    assert not any("monitors.csv" in x for x in log)
+
+
+def test_a_failing_brief_is_a_problem_not_a_crash(repo, monkeypatch):
+    monkeypatch.setattr(dl, "call", lambda a, *k, **q: dl.subprocess.CompletedProcess(a, 1, "", "boom"))
+    assert "not made" in dl.make_brief(repo)
+    assert not (repo / dl.BRIEF).exists()

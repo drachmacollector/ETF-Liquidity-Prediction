@@ -3,7 +3,9 @@
 1. `esw monitors --refresh`: newest data, new lines in `outputs/forward_log/monitors.csv`.
 2. Between 05:00 and 08:00 the last Indian day is checked again, because some NAVs come out after the evening run.
 3. If lines were written: commit the log and its run records (nothing else) and push. Only on branch main, never by force.
-4. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+4. Only then the brief, the dashboard tables and the scorecard are made (`esw daily --no-update`, 20 seconds) and the text
+   version of the brief is committed. If that fails, the log is already safe.
+5. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
 """
 
 from __future__ import annotations
@@ -21,6 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOG = Path("outputs") / "forward_log" / "monitors.csv"
 SAVED = ("outputs/forward_log", "data/manifests/ingest_log.jsonl", "runs/registry.csv")
+BRIEF = Path("outputs") / "forward_log" / "brief.md"  # the newest brief as text, readable on the phone
+SAVED_BRIEF = ("outputs/forward_log/brief.md", "reports/forward", "runs/registry.csv")
 DISCLAIMER = "Model estimate for internal research. Not investment advice."
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 QUIET_GIT = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}  # never wait for a password window
@@ -115,15 +119,15 @@ def write_latest(root: Path = ROOT) -> Path:
     return p
 
 
-def save(day: str, root: Path = ROOT) -> str:
+def save(day: str, root: Path = ROOT, what: str = "Forward log", saved=SAVED, runs: str = "monitors") -> str:
     """Commit the log and its run records, nothing else, and push. Returns a problem, or an empty string."""
     git = lambda *a: call(["git", *a], root, 180, QUIET_GIT)  # noqa: E731
     if git("branch", "--show-current").stdout.strip() != "main":
         return "not saved to GitHub: the project is not on branch main"
-    paths = [p for p in SAVED if (root / p).exists()]
-    paths += [f"runs/{p.name}" for p in (root / "runs").glob("*_monitors") if p.is_dir() and any(p.iterdir())]
+    paths = [p for p in saved if (root / p).exists()]
+    paths += [f"runs/{p.name}" for p in (root / "runs").glob(f"*_{runs}") if p.is_dir() and any(p.iterdir())]
     git("add", "--", *paths)
-    r = git("commit", "-m", f"Forward log: {day}", "--", *paths)
+    r = git("commit", "-m", f"{what}: {day}", "--", *paths)
     if r.returncode:
         note(f"commit: {r.stdout[-500:]} {r.stderr[-500:]}", root)
         return "commit failed"
@@ -132,6 +136,18 @@ def save(day: str, root: Path = ROOT) -> str:
         note(f"push: {r.stderr[-500:]}", root)
         return "saved here, but the push to GitHub failed"
     return ""
+
+
+def make_brief(root: Path = ROOT) -> str:
+    """Desk tables, brief and scorecard of the last evening; the text version is committed. Returns a problem or ""."""
+    python = sys.executable.replace("pythonw", "python")
+    r = call([python, "-W", "ignore", "-m", "esw", "daily", "--no-update"], root, 600)
+    if r.returncode:
+        note(f"brief failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}", root)
+        return "the brief was not made"
+    texts = sorted((root / "outputs" / "briefs").glob("brief_IN_*.md"))
+    (root / BRIEF).write_text(texts[-1].read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    return save(texts[-1].stem[-10:], root, "Daily brief", SAVED_BRIEF, "desk")
 
 
 def tell(title: str, text: str) -> None:
@@ -165,6 +181,12 @@ def main() -> int:
             write_latest()
         if lines and (p := save(day)):
             problems.append(p)
+        if lines or not (ROOT / BRIEF).exists():
+            try:
+                p = make_brief()
+            except Exception as e:  # noqa: BLE001 - the log is saved; a failing brief is only reported
+                p = f"the brief was not made ({type(e).__name__})"
+            problems += [p] if p else []
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         tell("Forward log FAILED", f"{type(e).__name__}: {e}")
         return 1

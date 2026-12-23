@@ -934,5 +934,64 @@ def value_chain_cmd(fund: str, start: str, end: str, picture: str = typer.Option
         ch.picture(c, f"{fund}, {c['from']:%d %b %Y} to {c['to']:%d %b %Y}", Path(picture))
 
 
+# ---------------------------------------------------------------- P21: brief, dashboard, scorecard
+@app.command("desk")
+def desk_cmd(
+    base: bool = typer.Option(False, "--base", help="Also rebuild the research part (up to DATA_CUTOFF)."),
+) -> None:
+    """P21: tables behind the brief and the dashboard (`data/desk/`) from the research and the live store. Downloads nothing."""
+    from esw.brief import desk
+
+    settings = get_settings()
+    with RunContext(phase="P21", purpose="desk tables", slug="desk", settings=settings) as run:
+        meta = desk.build(settings, base)
+        run.log_metrics(meta)
+    typer.echo(meta)
+
+
+@app.command("brief")
+def brief_cmd(
+    day: str = typer.Option("", "--day", help="Evening (YYYY-MM-DD); empty = the last one."),
+    since: str = typer.Option(
+        "", "--since", help="Start of the second price chain; empty = end of last year."
+    ),
+    out: str = typer.Option("", "--out", help="Folder; empty = outputs/briefs and outputs/signals."),
+) -> None:
+    """P21: one-page brief, signal sheet and signal table of an evening, from the desk tables (`esw desk`)."""
+    from pathlib import Path
+
+    from esw.brief import desk, render
+
+    settings = get_settings()
+    files = render.write(desk.load(settings), day or None, since or None, settings, Path(out) if out else None)  # fmt: skip
+    for p in files.values():
+        typer.echo(p)
+
+
+@app.command("daily")
+def daily_cmd(
+    update: bool = typer.Option(
+        True, "--update/--no-update", help="Download the newest data and write the log first."
+    ),  # fmt: skip
+) -> None:
+    """P21: everything of an evening: newest data and forward log, desk tables, brief, scorecard. The Windows task does the
+    same through `scripts/daily_log.py`; do not start this while the task runs."""
+    if update:
+        monitors_cmd(asof="", update=True, rerun=False, refresh=True)
+    desk_cmd(base=False)
+    brief_cmd(day="", since="", out="")
+    report_forward_cmd()
+
+
+@report_app.command("forward")
+def report_forward_cmd() -> None:
+    """P21: how the lines of the live log did -> `reports/forward/scorecard.md`."""
+    from esw.brief import desk, scorecard
+
+    settings = get_settings()
+    path, _ = scorecard.write(desk.load(settings), settings)
+    typer.echo(path)
+
+
 if __name__ == "__main__":
     app()

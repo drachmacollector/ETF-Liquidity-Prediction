@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold and silver ETF brief, {{ d(e.day) }}</title>
+<style>{{ css }}</style>
+</head>
+<body{% if calls|length > rows %} class="busy full"{% elif e.signals|length > 2 %} class="busy"{% endif %}>
+<header class="top">
+  <h1>Gold and silver ETFs in India</h1>
+  <div class="when">Evening of <b>{{ e.day.strftime("%A") }}, {{ d(e.day) }}</b>, for {{ d(e.next) }}<br>All closing prices and NAVs of the day</div>
+</header>
+<p class="lead">{{ e.headline }}</p>
+{% if e.before_rules %}<p class="late">Drawn up afterwards, only from what was known on that evening. The rules marked * were written down on 23 Dec 2026 and did not exist yet.</p>{% endif %}
+
+<section class="two block">
+{% for m in e.mirae %}{% set r = m.row %}
+  <div>
+    <h2><span class="own-name">{{ r.fund }}</span> (Mirae)</h2>
+    <p class="big">{{ up(dearer(r.gap_bps)) }}</p>
+    <div class="own"><div>
+    <p>Price Rs {{ "%.2f"|format(r.close) }}, NAV Rs {{ "%.2f"|format(r.nav) }}: {{ "%+.1f"|format(r.prem_bps / 100) }}%, usual {{ "%+.1f"|format(r.b_bps / 100) }}%.
+    {% if r.call %}<b>Should be gone: {{ "%.1f"|format(r.said_1 / 100) }} points in 1 day, {{ "%.1f"|format(r.said_3 / 100) }} in 3, {{ "%.1f"|format(r.said_5 / 100) }} in 5.</b>{% endif %}</p>
+    <p>{{ against(m) }}</p>
+    <p>Risk of a lasting breakdown, 5 days: {{ risk(r) }}</p>
+    </div><div>{{ band[r.fund] }}</div></div>
+  </div>
+{% endfor %}
+</section>
+
+<section class="two block">
+{% for k, s in e.stage.items() if s %}
+  <div>
+    <h2>{{ k|capitalize }} ETFs, market alarm*: {{ chip(s.stage) }}</h2>
+    <table>
+      <tr><td>Trading, {{ "%.1f"|format(s.busy) }} times normal</td><td>{{ meter(s.busy_place, 0.9) }}</td><td class="n">{{ share(s.busy_place) }}</td></tr>
+      <tr><td>{{ k|capitalize }} dear in India</td><td>{{ meter(s.india_place, 0.9) }}</td><td class="n">{{ share(s.india_place) }}</td></tr>
+      <tr><td>Funds at HIGH</td><td>{{ meter(s.share_high, 0.5) }}</td><td class="n">{{ share(s.share_high) }}</td></tr>
+    </table>
+    {{ strip[k] }}
+  </div>
+{% endfor %}
+</section>
+<p class="note block">Lines: price against NAV, last 60 evenings; shaded: the fund's usual range. Bars: share of all evenings since 2010 that were lower; dashed: limit. PRESSURE when both upper bars pass 90%, ALARM when half of the funds are at HIGH. Dots: all {{ e.funds|length }} funds, distance from their own usual level, Mirae in orange. Lasting breakdown: 2% or more and 3 usual swings off, for 3 days or longer.</p>
+
+{% if calls %}<section class="block">
+  <h2>Unusually dear tonight</h2>
+  <div class="wide"><table>
+    <tr><th>Fund</th><th class="n">Dearer than usual</th><th class="n">On Rs 1 lakh</th><th class="n">Should be gone in 1 day</th><th class="n">3 days</th><th class="n">5 days</th><th class="n">Half gone in 5 days: chance</th></tr>
+    {% for c in calls[:rows] %}<tr{% if c.mirae %} class="sum"{% endif %}><td>{{ c.fund }}{% if c.mirae %} (Mirae){% elif c.thin %} (hardly traded){% endif %}</td><td class="n">{{ pct(c.value) }}</td><td class="n">{{ rs(c.value) }}</td>{% for s in c.said %}<td class="n">{{ pct(s) }}</td>{% endfor %}<td class="n">{{ chance(c) }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% if calls|length > rows %}<p class="note">And {{ calls|length - rows }} more: see the signal sheet.</p>{% endif %}
+  {% if calls|selectattr("care")|list %}<p class="note"><b>Careful:</b> pressure is building in this market, premiums can rise first.</p>{% endif %}
+</section>{% endif %}
+
+<section class="block">
+  <h2>What to do</h2>
+  <table>{% for who, what in e.todo %}<tr><td style="width:27mm"><b>{{ who }}</b></td><td>{{ what }}</td></tr>{% endfor %}</table>
+</section>
+
+<section class="block">
+  <h2>Why the price moved: points of the ETF's return, from the world price to the exchange</h2>
+  <div class="wide"><table>
+    <tr><th>Fund</th><th>From</th><th class="n">World price</th><th class="n">Rupee</th><th class="n">Import duty</th><th class="n">Price in India</th><th class="n">NAV</th><th class="n">ETF gap</th><th class="n">ETF price</th></tr>
+    {% for c in e.chain %}<tr><td>{{ c.fund }}</td><td>{{ d(c["from"]) }}</td>{% for k in links %}<td class="n">{{ sign(c.points[k]) }}</td>{% endfor %}<td class="n"><b>{{ sign(c.etf) }}%</b></td></tr>{% endfor %}
+  </table></div>
+  <p class="note">World price: New York close of the evening before; later moves appear under "Price in India" (against import cost). Duty today: gold {{ "%g"|format(e.duty.gold) }}%, silver {{ "%g"|format(e.duty.silver) }}%.</p>
+</section>
+
+<section class="two block">
+  <div>
+    <h2>Metal or future{% if e.gold %}: {{ e.gold.title.split(": ")[1] }}{% endif %}</h2>
+    <table>
+      <tr><th>Nearest future</th><th class="n">Over metal</th><th class="n">T-bill interest</th><th>State</th></tr>
+      {% for x in e.futures if x.key.startswith("mcx") %}<tr><td>{{ x.name }}, {{ x.ends.strftime("%b %Y") }}</td><td class="n">{{ "%+.1f"|format(x.over_metal) }}%</td><td class="n">{{ "%.1f"|format(x.interest) }}%</td><td>{{ x.state }}</td></tr>{% endfor %}
+    </table>
+    <p class="note">{% if e.gold %}{{ e.gold.text }} {% endif %}Futures: night price; metal: afternoon price.</p>
+  </div>
+  <div>
+    <h2>Coming dates</h2>
+    <table>{% for x in e.dates.itertuples() if x.event != "holiday" or x.trading_days < 8 %}<tr><td style="width:20mm">{{ d(x.date) }}</td><td>{{ x.name }}{% if x.status == "expected" %} (expected, not announced yet){% endif %}{% if x.event == "union_budget" %}: import duty can change overnight{% endif %}</td></tr>{% endfor %}</table>
+    <p class="note">{{ duty_note }}</p>
+  </div>
+</section>
+
+{% if overseas %}<p class="note block"><b>Mirae's overseas ETFs</b> (watched, nothing forecast: new units are limited, so the gap can stay for years): {{ overseas }}.</p>{% endif %}
+
+<footer class="foot">
+  <table>
+    <tr><th style="width:36mm">Record to this evening</th><th></th></tr>
+    <tr><td>Premium calls</td><td>{{ e.record_text.calls }} <b>Mirae's two funds:</b> {{ up(e.record_text.mirae) }}</td></tr>
+    <tr><td>Market alarm*</td><td>{{ e.record_text.alarm }}</td></tr>
+    <tr><td>Another gold ETF*</td><td>{{ e.record_text.other }}</td></tr>
+  </table>
+  <p class="note" style="margin-top:1.2mm">A premium that goes does not mean a lower price: the ETF can also just fall behind its metal. * Rule found after 2024 to 2026 had been looked at; its proof is the live log since 23 Dec 2026{{ live }}. Reasons, points and past cases: signal sheet. {{ disclaimer }}</p>
+</footer>
+</body>
+</html>

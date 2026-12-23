@@ -143,7 +143,8 @@ def _cost_model(store: Settings, live: Settings, after: pd.Timestamp):
 
 
 def compute(live: Settings, base: Settings | None = None) -> dict:
-    """Everything the log and the report need for the days after DATA_CUTOFF: `stages`, `calls` (with history), `other`, `p`."""
+    """Everything the log, the report and the brief need for the days after DATA_CUTOFF: `stages`, `calls` (with history),
+    `other`, `p`, `signals`."""
     from esw.evaluation import held_out
     from esw.evaluation.splits import market_days
 
@@ -165,6 +166,7 @@ def compute(live: Settings, base: Settings | None = None) -> dict:
             "other": pd.DataFrame(),
             "p": p,
             "days": days,
+            "signals": signals,
         }
     # market alarm: places among all evenings since 2010, history plus new days
     raw = ["metal", "date", "funds", "gap", "side", "traded", "india_z", "busy"]
@@ -178,7 +180,7 @@ def compute(live: Settings, base: Settings | None = None) -> dict:
     if new["unusual"].any():
         calls = live_calls(p, signals, {y: change_cards(store, y) for y in years}, history, days)
     o = op.other_fund(p, live, days, model=_cost_model(store, live, after))
-    return {"after": after, "stages": d, "calls": calls, "other": o, "p": p, "days": days}
+    return {"after": after, "stages": d, "calls": calls, "other": o, "p": p, "days": days, "signals": signals}  # fmt: skip
 
 
 def value_rows(live: Settings, base: Settings | None = None) -> pd.DataFrame:
