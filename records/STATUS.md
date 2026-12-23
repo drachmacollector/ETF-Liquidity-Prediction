@@ -7,8 +7,8 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Read next:** [`value_one_page.md`](../reports/value/value_one_page.md), then [`FINDINGS.md`](FINDINGS.md) F67 to F79.
 **THE GOAL (D-070):** G1 to G6 delivered and visible in brief and dashboard. G7: brief and dashboard done; deck and final report are P22.
 **Current phase:** P22, not started: deck, two-page summary, final report, sign-off. Prompt in [`HANDOFF.md`](HANDOFF.md).
-**Runs by itself (D-074, D-075):** Windows task "ESW forward log", 23:30 and 07:15: data, log, commit, then brief, dashboard tables and scorecard. Protocol `logs/daily_log.txt`. First live evening of the new signals: data of 23 December 2026.
-**Waiting on user:** two answers (OQ-41): should the daily run move from the laptop to a computer in the cloud, and may the GitHub project become private for that? MI-12 part A is done: brief and dashboard accepted as they are. Optional: MI-15 round 2, MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). MI-14 waits until after the second Mirae presentation (D-043).
+**Runs by itself (D-074, D-075):** Windows task "ESW forward log", 11:30 PM and 7:15 AM: data, log, commit, then brief, dashboard tables and scorecard. Protocol `logs/daily_log.txt`. First live evening of the new signals: data of 23 December 2026.
+**Waiting on user:** nothing for P22. MI-12 part A is done: brief and dashboard accepted as they are. The GitHub project is private; the daily run moves to the cloud only after P22 (D-077, MI-16). Optional: MI-15 round 2, MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 

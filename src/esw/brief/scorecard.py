@@ -1,6 +1,6 @@
 """How the lines of the forward log did. `esw report forward` -> `reports/forward/scorecard.md`.
 
-**What counts.** For every evening, signal and fund the last line written before 08:00 of the next trading day (`backfilled` = False).
+**What counts.** For every evening, signal and fund the last line written before 8:00 AM of the next trading day (`backfilled` = False).
 A line changed after that is ignored; a signal withdrawn in time is no signal. Lines written late are judged beside them, never together:
 they show what the system would have said, not what it did say.
 

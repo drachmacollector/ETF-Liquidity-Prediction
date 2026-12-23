@@ -1,5 +1,5 @@
 # Creates (or replaces) the Windows task "ESW forward log" for the current user. No administrator rights, no stored password.
-# Evening 23:30 Monday to Friday, morning 07:15 Monday to Saturday; a missed run is made up for when the laptop is on again.
+# Evening 11:30 PM Monday to Friday, morning 7:15 AM Monday to Saturday; a missed run is made up for when the laptop is on again.
 $root = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $root '.venv\Scripts\pythonw.exe'
 if (-not (Test-Path $python)) { throw "not found: $python" }

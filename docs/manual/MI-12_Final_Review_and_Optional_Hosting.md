@@ -16,6 +16,8 @@
 
 ## Part B — Optional dashboard hosting
 
+The GitHub project is private since 23 December 2026 (D-077). Look first at [`CLOUD_MOVE.md`](../operations/CLOUD_MOVE.md); hosting and that move belong together.
+
 Hosting makes the dashboard viewable by link. It requires the repository on GitHub (MI-01, Step 2) and a free Streamlit Community Cloud account. **Hosted apps can expose data**; only host if the app runs on derived, non-redistributable-safe outputs (the agent prepares a "demo data" bundle of aggregated predictions without raw vendor data) and you are comfortable with the visibility settings.
 
 1. Go to https://share.streamlit.io and sign in with GitHub.

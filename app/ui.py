@@ -108,7 +108,7 @@ def side_bar() -> None:
             if days[0] <= pd.Timestamp(day) <= last:
                 st.button(text, on_click=_go, args=(day,), width="stretch")
         built = pd.Timestamp(d["meta"]["built_utc"]).tz_convert("Asia/Kolkata")
-        st.caption(f"Tables made {built:%d %b %Y, %H:%M} India time.")
+        st.caption(f"Tables made {built:%d %b %Y}, {ev.clock(built)} India time.")
 
 
 def current() -> dict:

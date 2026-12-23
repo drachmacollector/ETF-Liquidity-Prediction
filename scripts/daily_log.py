@@ -1,7 +1,7 @@
 """Unattended daily run of the forward log, started by the Windows task "ESW forward log" (see docs/operations/DAILY_LOG.md).
 
 1. `esw monitors --refresh`: newest data, new lines in `outputs/forward_log/monitors.csv`.
-2. Between 05:00 and 08:00 the last Indian day is checked again, because some NAVs come out after the evening run.
+2. Between 5:00 and 8:00 AM the last Indian day is checked again, because some NAVs come out after the evening run.
 3. If lines were written: commit the log and its run records (nothing else) and push. Only on branch main, never by force.
 4. Only then the brief, the dashboard tables and the scorecard are made (`esw daily --no-update`, 20 seconds) and the text
    version of the brief is committed. If that fails, the log is already safe.
@@ -52,7 +52,7 @@ def note(text: str, root: Path = ROOT) -> None:
     p = root / "logs" / "daily_log.txt"
     p.parent.mkdir(exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
-        f.write(f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} {text}\n")
+        f.write(f"{dt.datetime.now():%Y-%m-%d %I:%M:%S %p} {text}\n")
 
 
 def keep_awake(on: bool = True) -> bool:
@@ -119,8 +119,9 @@ def write_latest(root: Path = ROOT) -> Path:
         when = dt.datetime.strptime(max(r["logged_at_utc"] for r in alarm), "%Y-%m-%dT%H:%M:%SZ")
         when += dt.timedelta(hours=5, minutes=30)
         late = any(r["backfilled"] == "True" for r in alarm)
-        said = "LATE: after 08:00 of the next trading day, no evidence" if late else "ON TIME: before 08:00 of the next trading day"  # fmt: skip
-        lines += [f"- Written {when:%Y-%m-%d %H:%M} India time. {said}."]
+        said = "LATE: after 8:00 AM of the next trading day, no evidence" if late else "ON TIME: before 8:00 AM of the next trading day"  # fmt: skip
+        clock = when.strftime("%I:%M %p").lstrip("0")
+        lines += [f"- Written {when:%d %b %Y}, {clock} India time. {said}."]
     else:
         lines += ["- The three signals of this day are MISSING."]
     lines += [f"- {summary(day, rows)}", f"- Last US day: {last_day(root, 'US')[0]}", "", DISCLAIMER, ""]

@@ -2,7 +2,7 @@
 
 ## Every day
 
-Nothing. The Windows task **ESW forward log** (23:30 and 07:15) downloads the data, writes the log, commits it, and then makes the brief, the dashboard tables and the scorecard. A notification says what happened. Details: [`DAILY_LOG.md`](DAILY_LOG.md), protocol `logs/daily_log.txt`.
+Nothing. The Windows task **ESW forward log** (11:30 PM and 7:15 AM) downloads the data, writes the log, commits it, and then makes the brief, the dashboard tables and the scorecard. A notification says what happened. Details: [`DAILY_LOG.md`](DAILY_LOG.md), protocol `logs/daily_log.txt`.
 
 | To see | Open |
 |---|---|
@@ -14,7 +14,7 @@ Nothing. The Windows task **ESW forward log** (23:30 and 07:15) downloads the da
 
 ## By hand
 
-All commands start with `.venv\Scripts\python.exe -m esw`. Do not run the first two while the Windows task runs (about 5 minutes from 23:30 and 07:15).
+All commands start with `.venv\Scripts\python.exe -m esw`. Do not run the first two while the Windows task runs (about 5 minutes from 11:30 PM and 7:15 AM).
 
 | Command | What it does | Time |
 |---|---|---|

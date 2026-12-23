@@ -42,6 +42,11 @@ def signed(bps: float, digits: int = 1) -> str:
     return f"{0:.{digits}f}%" if r == 0 else f"{r:+.{digits}f}%"
 
 
+def clock(t) -> str:
+    """ "6:16 PM"."""
+    return f"{t:%I:%M %p}".lstrip("0")
+
+
 def metal_for(prem_bps: float) -> float:
     """Rupees of metal (NAV) that Rs 1 lakh buys at this premium."""
     return 1e5 / (1 + prem_bps / 1e4)

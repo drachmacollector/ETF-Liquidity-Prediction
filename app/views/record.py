@@ -17,7 +17,7 @@ def _live(d: dict) -> None:
     else:
         st.write(f"Since {ev.date(scorecard.START)}: {v.get('in time', 0)} evenings written in time, {v.get('late', 0)} late, {v.get('missing', 0)} missing.")  # fmt: skip
     _summary(scorecard.summary(r, True))
-    ui.quiet("Every evening the signals are written into a file that is then sent to a public archive. Only lines written before 08:00 of the next trading day count here; the archive shows when they arrived. First judgement after 20 calls in 5 events, 5 alarms, 10 episodes; until then these are counts.")  # fmt: skip
+    ui.quiet("Every evening the signals are written into a file and sent to GitHub, which notes the time of arrival itself. Only lines written before 8:00 AM of the next trading day count here. First judgement after 20 calls in 5 events, 5 alarms, 10 episodes; until then these are counts.")  # fmt: skip
     st.header("17 November to 22 December 2026: written late")
     st.write("The rules were not chosen on these days, but the lines were written when the outcome could have been known. They are no proof.")  # fmt: skip
     _summary(scorecard.summary(r, False))

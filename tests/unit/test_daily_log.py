@@ -79,7 +79,7 @@ def test_status_for_the_phone(repo, late, word):
     ]
     (repo / dl.LOG).write_text(head + "\n".join([*rows, "2026-12-23,US,run_summary,US:ALL,A,,x,,False"]) + "\n", encoding="utf-8")  # fmt: skip
     text = dl.write_latest(repo).read_text(encoding="utf-8")
-    assert "last Indian day 2026-12-24" in text and "Written 2026-12-24 23:33 India time" in text
+    assert "last Indian day 2026-12-24" in text and "Written 24 Dec 2026, 11:33 PM India time" in text
     assert (
         word in text
         and "gold calm, silver calm" in text

@@ -176,8 +176,24 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-030 — The daily run may be missed when the laptop sleeps [OPEN]
 - Found: 2026-12-23, on a question of the user · Severity: medium (an evening missed until 08:00 is no evidence any more). Guide and D-074 said that sleep on mains power is fine. That was never tested. The laptop has only "S0" sleep; many users report that timers do not wake such machines, Microsoft's pages do not settle it. Closing the lid puts it to sleep, on mains power too; on battery wake timers are off.
 - Second fault, fixed: after a timed wake-up Windows goes back to sleep after 2 minutes, a run takes about 5. `scripts/daily_log.py` now asks Windows to stay awake during the run (`keep_awake`, with a test).
-- Until solved: mains power, lid open, screen locked. Guide corrected. Lasting solution: run in the cloud (OQ-41).
+- Until solved: mains power, lid open, screen locked. Guide corrected. Lasting solution: run in the cloud after P22 (D-077, MI-16, `docs/operations/CLOUD_MOVE.md`).
 - Lesson: "Windows is allowed to wake it" is a setting, not a proof.
+
+### I-031 — Faults of the first dashboard, found by clicking and looking [RESOLVED 2026-12-23]
+- Found: 2026-12-23 while building P21, by looking at every page in a browser, by a click test and by the second reviewer · Severity: medium; none reached Mirae.
+- What was wrong and is fixed: the charts of the alarm history were empty; the risk screen ignored every second choice of a fund; the buttons for the price chain did not set the dates; a fund without a NAV showed "Rs nan"; an evening without signals crashed the table; new data did not appear until a restart (Streamlit leaves arguments that begin with `_` out of its memory key; the time stamp had such a name in `app/ui.py`); several sentences held typed figures instead of computed ones.
+- Tests in `tests/acceptance/test_p21_acceptance.py` cover choices, buttons, missing NAV, an empty evening and new tables without a restart. The charts were checked by eye only.
+- Lesson: a page that opens without an error is not yet a page that works. Look at it and click everything.
+
+### I-032 — Sentences that were true by the letter but misleading [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the figures reviewer in a second look · Severity: medium, two of them stood on the first page.
+- The headline named the dearest fund among the busier ones without saying so (8 October 2025: TATSILV 5.9%, while GOLD360 stood at 10.1%), and passed over Mirae's own fund when that was the dearest (23 July 2024, 4.7%). "12 times, 6 false" stood behind "silver alarm" but counts gold and silver. F74 left out that the card had fallen back to WATCH on the evening before the breakdown. "NSE's figures end in December 2023" said more than we know: the last ones we have are of that month. "First silver warning" for 23 September 2025: there had been two before.
+- Also fixed: an alarm without a share of funds would have written a new log line at every check of the same day.
+- Tests for headline, gold yield and log. Lesson: a reviewer must also check what a sentence leaves out.
+
+### I-033 — Private project: public link and "public archive" no longer true [RESOLVED 2026-12-23]
+- Found: 2026-12-23 when the user made the project private (D-077) · Severity: medium (one untrue sentence for Mirae, one dead phone check).
+- Changed: Track record page ("sent to GitHub, which notes the time of arrival itself"), phone guide, records. Data sources on GitHub that the code reads belong to others and stay public; the daily run does not read this project's own links.
 
 ## Resolved
 

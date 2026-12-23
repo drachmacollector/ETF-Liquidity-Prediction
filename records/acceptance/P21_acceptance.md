@@ -25,7 +25,7 @@ Two reviewers, 9 must-fix points each, all done; see the walkthrough §5. The fi
 
 ## 3. Tests
 
-601 unit, 250 acceptance, 15 integration; none failed, 1 skipped (part 2 is open), lint clean. This time with `test_rebuild_determinism.py`, because the calendar code changed: two rebuilds give the data store exactly as before.
+602 unit, 250 acceptance, 15 integration; none failed, 1 skipped (part 2 is open), lint clean. This time with `test_rebuild_determinism.py`, because the calendar code changed: two rebuilds give the data store exactly as before.
 
 ## 4. Checked by hand
 

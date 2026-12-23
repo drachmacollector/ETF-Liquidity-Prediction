@@ -44,6 +44,14 @@ Two reviewers, both before the phase was called done.
 
 Accepted and not changed: "usual swings" in the reasons (the sentences are frozen; the word is explained on the last page); the duty table of 2018 to 2021 (I-029).
 
+## 5a. After the phase was verified (same evening)
+
+- The user accepted brief and dashboard (MI-12 part A).
+- **Sleeping laptop:** the guide promised that a sleeping laptop is woken; that was never tested and is doubtful on this machine (I-030). Guide corrected; the run now keeps the laptop awake while it works.
+- **Private project (D-077):** phone check rewritten, one sentence on the Track record page corrected (I-033). Upload from the laptop still works.
+- **Run in the cloud:** measured which 0.46 GB of the 4 GB the run needs and proved it in a separate copy (F80). Plan with steps, costs and draft in `docs/operations/CLOUD_MOVE.md`; to be done after P22.
+- All faults of this phase in one place: I-025 to I-033.
+
 ## 6. Better alternatives considered (D-034)
 
 | Alternative | Outcome |
@@ -53,6 +61,7 @@ Accepted and not changed: "usual swings" in the reasons (the sentences are froze
 | Detecting a new import duty from prices | Not possible, wild days look the same (11 of 733 evenings); the system asks instead |
 | Overnight moves of the world price as a sign of one-day breaks | No help: 55 silver nights of 5% or more since 2024, one break (F77) |
 | Hosting the dashboard | Left to the user (MI-12, part B) |
+| Daily run on GitHub's computers | Yes, but after P22 (D-077) |
 
 ## 7. Requirements delivered
 

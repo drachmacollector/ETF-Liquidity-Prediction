@@ -2,7 +2,7 @@
 
 `monitors.csv` records, day by day, what the rule-based monitors said **before** the outcome was known. It starts on 17 November 2026, the first trading day after the research data end. No machine learning is involved. Model estimate for internal research. Not investment advice.
 
-**Read the `backfilled` column first.** `False` means the line was written before 08:00 (local time of the market) on the next trading day, so it is real forward evidence. `True` means it was written later, from data of that day. The days from 17 November to 21 December 2026 were filled in on 22 December 2026: they show what the monitors would have said, not what they did say.
+**Read the `backfilled` column first.** `False` means the line was written before 8:00 AM (local time of the market) on the next trading day, so it is real forward evidence. `True` means it was written later, from data of that day. The days from 17 November to 21 December 2026 were filled in on 22 December 2026: they show what the monitors would have said, not what they did say.
 
 ## Monitors
 
@@ -35,11 +35,11 @@ Funds covered: US commodity ETFs, Indian gold, silver and international ETFs. "L
 
 ## How to run
 
-`update_live()` in `src/esw/monitors/live.py` downloads the new days into `data/live/`; `run_all()` in `src/esw/monitors/log.py` adds every complete day not yet logged. The frozen research store is not touched. **It runs by itself at 23:30 and 07:15 (Windows task, `docs/operations/DAILY_LOG.md`). By hand: `esw monitors --refresh` before 08:00 IST, then commit the file**: Indian NAVs are published late in the evening and US NAVs overnight. A day is skipped until at least half of the funds have both price and NAV.
+`update_live()` in `src/esw/monitors/live.py` downloads the new days into `data/live/`; `run_all()` in `src/esw/monitors/log.py` adds every complete day not yet logged. The frozen research store is not touched. **It runs by itself at 11:30 PM and 7:15 AM (Windows task, `docs/operations/DAILY_LOG.md`). By hand: `esw monitors --refresh` before 8:00 AM India time, then commit the file**: Indian NAVs are published late in the evening and US NAVs overnight. A day is skipped until at least half of the funds have both price and NAV.
 
 ## Limits
 
-- MCX does not let scripts download its spot price. After the last MCX export in `data/manual_drop/in_spot/`, the price comes from the IBJA midday and afternoon rates, blended to 15:15 and moved to MCX's level; on days without them, from the NAVs of Indian gold and silver ETFs (D-051). No manual step is needed.
+- MCX does not let scripts download its spot price. After the last MCX export in `data/manual_drop/in_spot/`, the price comes from the IBJA midday and afternoon rates, blended to 3:15 PM and moved to MCX's level; on days without them, from the NAVs of Indian gold and silver ETFs (D-051). No manual step is needed.
 - COMEX backwardation is not covered: only one COMEX contract is free, and comparing it with the London price, set hours earlier, gave false alarms on a third of the days up to 2019.
 - On the day a US fund pays a distribution its published NAV may still include it. Such a day looks like a discount of a few percent; the fund is left out and named in `run_summary`.
 - Oil and gas basis is not covered: the free futures curve ended in April 2024.
