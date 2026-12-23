@@ -159,6 +159,8 @@ def main() -> int:
         problems = [f"source failed: {k}" for k in res.get("failed", {})]
         if str(res.get("value_signals", "")).startswith("NOT LOGGED"):
             problems.append("the three signals were not logged, next run tries again")
+        if res.get("missing"):
+            problems.append("no line yet for " + ", ".join(res["missing"][-4:]))
         if lines:
             write_latest()
         if lines and (p := save(day)):

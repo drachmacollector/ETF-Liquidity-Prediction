@@ -138,6 +138,16 @@ One column `date`: days with Athens General Index (`GD.AT`, yfinance) data, used
 
 Built in P01; see `reports/data/source_probe_report.md`.
 
+## calendar_holidays_in.csv — NSE trading holidays after the library's last year (I-025)
+
+Weekday holidays from the exchange's yearly circular. Used for Indian days after 31 December 2026, which `exchange_calendars` does not know. **Add the new list every December**, when NSE publishes it; without it such days count as Monday to Friday, and past days are corrected from the daily price files.
+
+| Column | Meaning |
+|---|---|
+| `date`, `name` | The holiday |
+| `source_url`, `second_source` | NSE circular and BSE notice |
+| `notes` | Muhurat trading and similar |
+
 ## calendar_events_in.csv — Indian gold-buying days and Union Budgets (P15 T15.4)
 
 `event (akshaya_tritiya|dhanteras|union_budget), date, known_at, known_basis (almanac|custom|announced|assumed), verified, source_url, second_source, notes`. Festival dates come from almanacs, known years ahead, and are stamped 1 January of their year. Budget dates on the customary day (last working day of February to 2016, 1 February from 2018) are stamped 1 January too; the others carry the day they were announced (`announced`) or 14 days before the speech (`assumed`). Where the festival spans two days, the day on which the exchanges and the gold trade marked it is stored. Sources and doubts: `reports/data/india_calendar_sources.md`.

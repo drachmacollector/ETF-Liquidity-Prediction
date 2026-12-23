@@ -194,7 +194,10 @@ def _run(want, settings: Settings, rerun: bool, path: Path | None) -> dict:
     done = {(r.market, r.asof_date) for r in old[old["monitor"].eq("run_summary")].itertuples()}
     # an Indian day counts as done only with its P20 signals, so that a failure is made up for at the next run
     signals = set(old.loc[old["monitor"].eq("market_alarm"), "asof_date"])
-    done = {(m, d) for m, d in done if m != "IN" or d in signals}
+    # nor does a day whose gold signal can be computed now but was never logged (futures file late, I-025)
+    gold = set(old.loc[old["monitor"].eq("metal_or_future"), "asof_date"])
+    late = set() if tab["switch"] is None else set(tab["switch"]["asof_date"].dt.strftime("%Y-%m-%d")) - gold
+    done = {(m, d) for m, d in done if m != "IN" or (d in signals and d not in late)}
     cut = pd.Timestamp(settings.params.DATA_CUTOFF)
     days, incomplete = {}, {}
     for market, (code, _) in MARKETS.items():
@@ -216,7 +219,15 @@ def _run(want, settings: Settings, rerun: bool, path: Path | None) -> dict:
     n = append(path, rows, failed) if len(rows) else 0
     return {
         "days": {k: len(v) for k, v in days.items()}, "incomplete_days": incomplete, "lines_written": n, "value_signals": value,
+        "missing": missing_daily(rows),
     }  # fmt: skip
+
+
+def missing_daily(rows: pd.DataFrame) -> list[str]:
+    """Indian days of this run without one of the signals that belong to every day."""
+    x = rows[rows["market"].eq("IN")] if len(rows) else rows
+    have = set(zip(x["asof_date"], x["monitor"], strict=True)) if len(x) else set()
+    return [f"{m} {d}" for d in sorted({d for d, _ in have}) for m in EVERY_DAY if (d, m) not in have]
 
 
 def run_monitors(
