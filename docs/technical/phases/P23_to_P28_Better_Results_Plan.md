@@ -6,7 +6,7 @@
 | Decisions behind it | D-082 (reopen the project for better results), D-083 (only the ETFs the Head of ETF Products named; fallback first), D-084 (this plan) |
 | Findings behind it | F88 to F94 in [`records/FINDINGS.md`](../../../records/FINDINGS.md); scratch studies in [`notebooks/p23_exploration/`](../../../notebooks/p23_exploration/README.md) |
 | Way back | [`docs/operations/FALLBACK.md`](../../operations/FALLBACK.md): tag `fallback-2026-12-23` and a checked copy of the tables |
-| State | **P23 is built and tested** (24 December 2026, results in F95 to F101 and `reports/afternoon/afternoon_tests.md`); five live afternoons are still to come. P24 to P28 planned |
+| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. Next P27; P25 and P26 are open to the user. P28 waits |
 
 *Model estimate for internal research. Not investment advice.*
 
@@ -187,6 +187,8 @@ Honest label for E1: the neighbouring evening rule was seen on these years (+Rs 
 ---
 
 ### P24. Same-clock contra trade, and creating units
+
+*Done. The frozen rule is `config/contra_rule.md`, the result `reports/contra/contra_tests.md`.*
 
 **Purpose.** Answer Mirae's central question (37:54: "this is trading at a premium, futures are available, I take a contra position: what is my possible earning?") with prices of the same hour. And answer it for the only ones who can do the real arbitrage: the fund house and its market makers.
 

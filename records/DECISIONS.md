@@ -682,3 +682,15 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - `config/contra_rule.md`, sha256 `e95c3b57c943ac1a2a95e32b224f96d796d151ecd08ecde1dd9a63e4cffea5c2`. Before it only signals were counted (A 68 trades in 37 episodes, B 120 in 50, C 155 in 54; 2015 to 2023). With night prices the copy gives the 71 trades of H-TRADE exactly.
 - Stricter than the plan: B and C must pass a 98.3% range, because three rules are tried.
 - The notices of June 2026 (no direct gold ETF purchases above Rs 25 crore) did not apply to market makers, those of October 2026 concern funds of funds (`reference/creation_rules_in.csv`). Only silver, 9 to 27 October 2025, is shown apart.
+
+### D-090 — Creating units: a second reading, added after the result
+- Date: 2026-12-24 · Phase: P24 · Decided by: agent (D-066, D-070).
+- The rule takes Indian metal as the cost of a unit. In 2024 and 2025 Indian metal was often cheaper than import cost, while the fund takes only bars of the London standard. So the page also shows the dearer of NAV and metal value as cost (as in F90), marked as added after the result. The verdict of the written rule stays: mark not met.
+
+### D-091 — What the review of P24 changed, and what we say about the contra trade
+- Date: 2026-12-24 · Phase: P24 · Decided by: agent (D-066, D-070), after one independent reviewer with own code from the raw files.
+- **Two faults repaired, rule unchanged:** the stored world prices came from an older version of our clock (I-046); after holidays the NAV was moved from MCX's last day instead of its own day, against the text of the rule (I-047). Added at the same time, found by the reviewer in prices and confirmed in the press: MCX opened at 10:00 AM until the end of 2018 and closed at 5:00 PM from 30 March to 22 April 2020.
+- **Result before and after the repair, 2015 to 2023, Rs on Rs 1 lakh:** A +332, then +276; B +380, then +717; C +207, then +543. The reviewer had +276, +717 and +543 with own code. Before it no rule met the mark, afterwards B and C do. The years 2024 to 2026 were therefore run again; this is said on the page.
+- **What we say:** the main test (A, a day later) fails. B and C meet the written mark, but we do not recommend them: nothing gained since 2021 in the choice years, one gain in five episodes since April 2026, more losses than gains in 2024 to 2026, and small changes (future 0.3% dearer, another share for the closing half hour, Rs 10 lakh) bring the range back to 0. No further versions are tried.
+- **What follows:** nothing goes live now. A paper log of rule B beside the afternoon signal would be the only honest proof; the user decides (OQ-44).
+- Rejected: hiding the first run; keeping "all three fail"; calling B a success.

@@ -72,13 +72,13 @@ def fund_value_move(
     return now.reindex(day).to_numpy(float) - at_nav.reindex(base).to_numpy(float) - k1
 
 
-def early_signal(p: pd.DataFrame, move) -> pd.DataFrame:
+def early_signal(p: pd.DataFrame, move, share: float = CLOSING_SHARE) -> pd.DataFrame:
     """Adds `gap_early`: gap before 3:00 PM = day's average price without the closing half hour, against the fund's last NAV moved with the
     future from that NAV's own day (`move(day, base)`), less the usual premium. Missing when that NAV was old or MCX closed on one of
     the days."""
     p = p.sort_values(KEY, ignore_index=True)
     g = p.groupby("instrument_id")
-    price = (p["avg"] - CLOSING_SHARE * p["close"]) / (1 - CLOSING_SHARE)
+    price = (p["avg"] - share * p["close"]) / (1 - share)
     nav, stale = g["nav"].shift(1), g["nav_old"].shift(1).eq(True)
     value = nav * np.exp(move(p["date"], g["date"].shift(1)))
     ok = (price > 0) & (price / g["close"].shift(1)).between(0.7, 1.4) & ~stale
@@ -88,7 +88,9 @@ def early_signal(p: pd.DataFrame, move) -> pd.DataFrame:
     return p.assign(gap_early=dev.where(prem > 0), value_early=value, adv=adv)
 
 
-def markets(size: str, settings: Settings, tables: dict, fut: pd.DataFrame) -> list[dict]:
+def markets(
+    size: str, settings: Settings, tables: dict, fut: pd.DataFrame, share: float = CLOSING_SHARE
+) -> list[dict]:
     """The dictionaries of `dear_etf.fund_days`, with the price of the future at 3:00 to 3:30 PM and the early signal."""
     funds, p = dear_etf.fund_days(size, tuple(METAL), settings), fund_days(settings, "2014-01-01")
     raw = pd.read_parquet(settings.path("curated") / "px_daily.parquet", columns=[*KEY, "n_trades"])
@@ -96,7 +98,7 @@ def markets(size: str, settings: Settings, tables: dict, fut: pd.DataFrame) -> l
     parts = []
     for group, metal in METAL.items():
         w, r = tables[metal]
-        parts.append(early_signal(p[p["group"].eq(group)], partial(fund_value_move, fut, w, r, metal)))
+        parts.append(early_signal(p[p["group"].eq(group)], partial(fund_value_move, fut, w, r, metal), share))
     by_fund = dict(list(pd.concat(parts).groupby("fund")))
     fac = {
         (m, how): factor(tables[m][1], tables[m][0], how=how)

@@ -51,6 +51,14 @@ def part(period: str, size: str) -> pd.DataFrame:
             if kind == "main":
                 o = T.add_other_fund(o, funds)
             out.append(T.with_events(o, days).assign(rule=name, kind=kind, size=size, period=period))
+    if (
+        size == SIZES[0]
+    ):  # added after the review (D-091): half of the day's money instead of 35% in the closing half hour
+        half = T.markets(size, s, tables, fut, share=0.5)
+        for name in ("B", "C"):
+            o = T.trades(half, T.RULES[name])
+            o = T.with_events(o[o["date"].between(*PERIOD[period])], days)
+            out.append(o.assign(rule=name, kind="closing half hour 50%", size=size, period=period))
     return pd.concat(out, ignore_index=True)
 
 

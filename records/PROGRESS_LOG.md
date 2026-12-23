@@ -275,3 +275,11 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - T24.1 to T24.3: minute prices (HistData 2014 to November 2026, Dukascopy as check), future at 3:15 PM, error measured (D-088, F102, I-044, I-045). The two world sources differ by 0.03% (gold) and 0.08% (silver) in the middle.
 - T24.6 begun: scheme documents of GOLDETF and SILVERAG downloaded to `data/raw/in_sid/` (not yet in the ingest log); `reference/creation_rules_in.csv` not written.
 - Not done: rule file, all trade results, part B, unit tests, review, acceptance, walkthrough.
+
+## 2026-12-24 — P24 — session 11, second part (1:11 AM to about 1:50 AM)
+- Rules written and committed (D-089, commit `0bb040e`), then the tests. First result: no rule meets the mark.
+- Independent reviewer, own code: every figure reproduced, and two faults found that changed the result: world prices one hour off in summer (I-046), NAV moved from the wrong day after holidays (I-047). Repaired, tested, run again; the reviewer's repaired figures equal ours. Told on the page and in D-091.
+- Final: main test A not met (+276, -193 to +754). B and C meet the written mark, are not firm, not recommended. Creating units: mark not met. Units needed for GOLDETF and SILVERAG per dear day (F108). Creation rules with sources (F109).
+- Final runs: `20261223-200413_contra_choice`, `20261223-200429_contra_second`, `20261223-200321_contra_units`. Not to be quoted: see I-047.
+- One old test (P01) corrected: it broke on a failed download logged without a path.
+- **P24 VERIFIED.** Nothing live was changed. Next: P27 in a new chat, or P25/P26 if the user wants them first.

@@ -2,15 +2,14 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-24, after midnight — **P23, the afternoon signal, is built, tested and reviewed; five live afternoons are still to come.** When a gold ETF was 1.5% dearer than usual against the others, another gold ETF did better over 20 trading days in 53 of 56 episodes of 2010 to 2023, by about Rs 1,100 (bought a day later) to Rs 2,000 (same day) on Rs 1 lakh (F95). Silver is unproven; no such day since 4 February 2026.
-**Read:** [`afternoon_tests.md`](../reports/afternoon/afternoon_tests.md) (P23), then the older [`Summary_2page.pdf`](../reports/final/Summary_2page.pdf) and [`PROJECT_STATE.md`](PROJECT_STATE.md). Summary and report are internal memory and do not hold P23 yet (P27).
+**Last updated:** 2026-12-24, about 1:50 AM. **P24 is done and reviewed: the contra trade ETF against future does not pay a day later** (+Rs 276 on Rs 1 lakh in 2015 to 2023, range -193 to +754; -Rs 7 since 2024). On the same day it met the written mark (+Rs 717), but only after a repair, and it has gained nothing since 2021 in the choice years: not recommended. Creating units: no reliable earning on paper; on most dear days one block of 1 kg would have calmed GOLDETF. **P23, the afternoon signal,** is live from 24 December 2026, 2:32 PM; five afternoons are still to come. Its result (F95): another gold ETF did better in 53 of 56 episodes of 2010 to 2023, by about Rs 1,100 (a day later) to Rs 2,000 (same day) on Rs 1 lakh.
+**Read:** [`contra_tests.md`](../reports/contra/contra_tests.md) (P24), [`afternoon_tests.md`](../reports/afternoon/afternoon_tests.md) (P23), then the older [`Summary_2page.pdf`](../reports/final/Summary_2page.pdf) and [`PROJECT_STATE.md`](PROJECT_STATE.md). Summary and report are internal memory and do not hold P23 yet (P27).
 **Look at it:** afternoon signal in `outputs/forward_log/afternoon.md`; dashboard with `scripts/start_dashboard.bat`; brief in `outputs/forward_log/brief.md`. Guides: [`AFTERNOON.md`](../docs/operations/AFTERNOON.md), [`USER_GUIDE.md`](../docs/operations/USER_GUIDE.md), [`RUNBOOK.md`](../docs/operations/RUNBOOK.md).
 **THE GOAL (D-070):** G1 to G7 delivered; the deck part of G7 is made when the user asks.
-**Do not quote:** Rs 1,980 or Rs 2,183 for the afternoon signal, or "twice as much as a day later" (D-087); Rs 3,950 crore (D-081).
+**Do not quote:** the same-day contra trade (Rs 717, Rs 1,163) as a success, or the loss of creating units after costs (D-091); Rs 1,980 or Rs 2,183 for the afternoon signal, or "twice as much as a day later" (D-087); Rs 3,950 crore (D-081).
 **Runs by itself:** Windows task "ESW forward log", 11:30 PM and 7:15 AM (D-074, D-075), and new "ESW afternoon", 2:32 PM Monday to Friday, first run 24 December 2026. Protocol of both `logs/daily_log.txt`. Evening log: 1 evening written in time (23 December 2026), none missing.
-**P24 is half done (24 December 2026, usage limit reached):** prices by the minute are here and the price of the future at 3:15 PM is good enough (F102). No rule is written and **no trade result has been looked at**. Go on with [`HANDOFF.md`](HANDOFF.md).
-**Next:** P24 in a new chat (contra trade with prices of the same hour; creating units), prompt in [`HANDOFF.md`](HANDOFF.md). That chat first reads the live afternoons and sets P23 to VERIFIED when five in a row were written in time (AC-23.4; earliest 31 December 2026). Only the ETFs named in the meeting (D-083). Nothing is made for Mirae until the user asks.
-**Waiting on user:** nothing that blocks. Two open questions (OQ-42, OQ-43): is the laptop awake at 2:30 PM, and can Mirae's people buy another house's ETF? Advice: a backup of `data/raw` on another disk. Cloud move only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
+**Next:** P27 in a new chat (put together, checked, closed), because the main test of P24 failed; prompt in [`HANDOFF.md`](HANDOFF.md). P25 (right-sized chances of the risk screen) and P26 (US oil and gas ETFs) stay possible if the user wants them first. That chat first reads the live afternoons and sets P23 to VERIFIED when five in a row were written in time (AC-23.4; earliest 31 December 2026). Only the ETFs named in the meeting (D-083). Nothing is made for Mirae until the user asks.
+**Waiting on user:** nothing that blocks. Three open questions: is the laptop awake at 2:30 PM (OQ-42), can Mirae's people buy another house's ETF (OQ-43), shall the same-day contra trade run as a paper log (OQ-44)? Advice: a backup of `data/raw` on another disk. Cloud move only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -42,7 +41,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P21 | Daily brief, signal sheet, dashboard, forward log | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P21](walkthroughs/P21_walkthrough.md) | [P21](acceptance/P21_acceptance.md) | | D-075, D-076; F74 to F79; MI-12 part A done |
 | P22 | Final validation, summary, report (deck postponed) | IMPLEMENTED | 2026-12-23 | 2026-12-23 | | [P22](walkthroughs/P22_walkthrough.md) | [P22](acceptance/P22_acceptance.md) | | D-078 to D-082; sign-off rests until the user calls the project finished |
 | P23 | Afternoon signal | IMPLEMENTED | 2026-12-23 | 2026-12-24 | | [P23](walkthroughs/P23_walkthrough.md) | [P23](acceptance/P23_acceptance.md) | five live afternoons (AC-23.4) | D-085 to D-087; F95 to F101 |
-| P24 | Contra trade with prices of the same hour; creating units | IN_PROGRESS | 2026-12-24 | | | | | | F57, F90 |
+| P24 | Contra trade with prices of the same hour; creating units | VERIFIED | 2026-12-24 | 2026-12-24 | 2026-12-24 | [P24](walkthroughs/P24_walkthrough.md) | [P24](acceptance/P24_acceptance.md) | | D-088 to D-091; F102 to F109. Main test of the trade not met |
 | P25 | Risk screen and alarm, second version | NOT_STARTED | | | | | | | F74, F82 |
 | P26 | US oil and gas ETFs: spot against future | NOT_STARTED | | | | | | user's word on USL, UNL | Not looked at yet |
 | P27 | Put together, reviewed, closed | NOT_STARTED | | | | | | | Closes MI-12 and P22 |
@@ -65,6 +64,8 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 | Lockbox run IDs (US; India part 1; India all months) | `20261223-084731_lockbox_us`; `20261223-085302_lockbox_in_part1`; `20261223-092953_lockbox_in_all` | P19 |
 | Added rules hash | `d5543e1a830c21054a6d0aa7528a97aa63798ef189cccecc4341d0e57717b249` | D-067 |
 | Afternoon rule hash | `8248287e03ce60e953a814943db7fc0369c66f48a5ab7e29f717b2744af716b4` | D-086 |
+| Contra rule hash | `e95c3b57c943ac1a2a95e32b224f96d796d151ecd08ecde1dd9a63e4cffea5c2` | D-089 |
+| Contra runs (final) | `20261223-200413_contra_choice`, `20261223-200429_contra_second`, `20261223-200321_contra_units` | P24 |
 | Afternoon test run | `20261223-183615_afternoon` | P23 |
 | Business value run | `20261223-161539_value` (loss against the metal price, D-081; all other figures as in `20261223-122552_value`) | P20, P21, P22 |
 | Production models | the frozen cards of P17 (`config/model_configs/`), fitted each January on all earlier years up to 16 Nov 2026; no other model | P21 (D-075) |

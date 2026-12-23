@@ -66,6 +66,15 @@ def trade_table(o: pd.DataFrame, seed: int) -> pd.DataFrame:
         rows.append(
             key | {"what": "another big ETF instead, same cases"} | summary(both, "net_other", seed, lv)
         )
+        m["halved"] = m["net"] + m["cost"] / 2
+        rows.append(key | {"what": "costs halved"} | summary(m, "halved", seed, lv))
+        for where, z in (("", m), (", without the storms", m[~storm(m)])):
+            best = z.groupby("event")["net"].mean().nlargest(3).index
+            rows.append(
+                key
+                | {"what": f"without the three best episodes{where}"}
+                | summary(z[~z["event"].isin(best)], "net", seed, lv)
+            )
         calm = both[~storm(both)] if period == "second" else both.iloc[:0]
         if len(calm):
             rows.append(

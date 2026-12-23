@@ -2,141 +2,188 @@
 
 Internal. Made by `python -m esw.contra.report` from `data/derived/contra/`. Rules and pass marks: `config/contra_rule.md`, committed before any result. All rupees are on Rs 1 lakh, per episode (signals of one metal within 5 trading days count once), after trading costs and before tax, unless it says otherwise.
 
-## 1. The answer: no rule holds. The contra trade with futures does not pay reliably
+## 1. The answer: the main test fails. Trading on the same day meets the written mark, but not firmly enough to recommend it
 
-"This ETF is dear, futures are available, I sell it, buy the future and change back: what is my possible earning?" On average +332 rupees on Rs 1 lakh in 2015 to 2023 and -156 in 2024 to 2026 (rule A). Both ranges reach from a loss to a gain. By the rule written before, that is a no: rule A missed the mark on 2015 to 2023; rule B missed the mark on 2015 to 2023; rule C missed the mark on 2015 to 2023.
+"This ETF is dear, futures are available, I sell it, buy the future and change back: what is my possible earning?"
+
+- **Main test, rule A** (signal in the evening, trade at the next close): +276 on Rs 1 lakh in 2015 to 2023 and -7 in 2024 to 2026. Mark **not met**: the range reaches below 0.
+- **Rule B** (signal and trade on the same day): +717 in 2015 to 2023, +1,163 in 2024 to 2026 without the storm months. Written mark met.
+- **Rule C** (as B, out when half of the gap is gone): +543 and +203. Written mark met.
+
+**Why we do not call B or C a success:**
+1. The first run had two faults (world prices one hour off in summer; the NAV moved from the wrong day after holidays). With them, all three rules missed the mark. The independent reviewer found both. The rule was not changed, but the repair came after the results had been seen, and 2024 to 2026 was therefore run again (D-091).
+2. All of the gain of the choice years is from before 2021. 2021 to 2023: B -40, C -373. Since 1 April 2026: B -711 in 5 episodes.
+3. In 2024 to 2026 without the storms, B gained in 13 of 27 episodes; without its three best it averages -11.
+4. It does not survive small changes: the range includes 0 again if the future is 0.3% dearer, if the closing half hour is taken as half of the day's money, or at Rs 10 lakh.
+
+So: **about Rs 300 to 700 on Rs 1 lakh on average before 2024, mostly before 2021, with a loss in many cases. An idea worth watching live, not a trade to recommend.**
 
 | rule   | years        |                                      | trades   | episodes   | with a gain   | Rs on Rs 1 lakh   | range            | worst episode   |
 |:-------|:-------------|:-------------------------------------|:---------|:-----------|:--------------|:------------------|:-----------------|:----------------|
-| A      | 2015 to 2023 | both metals                          | 68       | 37         | 20            | +332              | -144 to +814     | -2,143          |
-| A      | 2015 to 2023 | gold                                 | 52       | 29         | 18            | +464              | -26 to +957      | -2,143          |
-| A      | 2015 to 2023 | silver                               | 16       | 8          | 2             | -147              | -1,169 to +1,291 | -1,968          |
-| A      | 2024 to 2026 | both metals                          | 90       | 27         | 11            | -156              | -1,708 to +1,361 | -8,380          |
-| A      | 2024 to 2026 | gold                                 | 48       | 13         | 7             | -46               | -1,191 to +917   | -3,174          |
-| A      | 2024 to 2026 | silver                               | 42       | 14         | 4             | -258              | -2,492 to +2,432 | -8,380          |
-| A      | 2024 to 2026 | both, without the three storm months | 44       | 22         | 9             | -115              | -1,428 to +1,240 | -4,149          |
-| A      | 2024 to 2026 | gold, without them                   | 25       | 11         | 6             | -58               | -1,286 to +970   | -3,174          |
-| A      | 2024 to 2026 | silver, without them                 | 19       | 11         | 3             | -172              | -1,914 to +2,339 | -4,149          |
-| A      | 2024 to 2026 | both, since 1 April 2026             | 2        | 2          | 0             | -2,094            |                  | -3,133          |
-| B      | 2015 to 2023 | both metals                          | 119      | 49         | 27            | +380              | -124 to +966     | -2,901          |
-| B      | 2015 to 2023 | gold                                 | 89       | 38         | 23            | +569              | -40 to +1,242    | -2,901          |
-| B      | 2015 to 2023 | silver                               | 30       | 11         | 4             | -274              | -1,102 to +442   | -1,633          |
-| B      | 2024 to 2026 | both metals                          | 248      | 38         | 18            | +267              | -891 to +2,040   | -5,761          |
-| B      | 2024 to 2026 | gold                                 | 100      | 15         | 9             | +264              | -682 to +1,249   | -3,402          |
-| B      | 2024 to 2026 | silver                               | 148      | 23         | 9             | +270              | -1,495 to +3,016 | -5,761          |
-| B      | 2024 to 2026 | both, without the three storm months | 203      | 31         | 16            | +408              | -677 to +2,344   | -5,761          |
-| B      | 2024 to 2026 | gold, without them                   | 77       | 12         | 8             | +633              | -296 to +1,542   | -1,379          |
-| B      | 2024 to 2026 | silver, without them                 | 126      | 19         | 8             | +265              | -1,429 to +3,211 | -5,761          |
-| B      | 2024 to 2026 | both, since 1 April 2026             | 82       | 5          | 2             | -799              | -1,264 to +251   | -3,225          |
-| C      | 2015 to 2023 | both metals                          | 155      | 53         | 26            | +207              | -86 to +533      | -1,346          |
-| C      | 2015 to 2023 | gold                                 | 114      | 41         | 23            | +353              | +12 to +747      | -1,346          |
-| C      | 2015 to 2023 | silver                               | 41       | 12         | 3             | -294              | -680 to +68      | -981            |
-| C      | 2024 to 2026 | both metals                          | 532      | 41         | 16            | +0                | -332 to +400     | -2,135          |
-| C      | 2024 to 2026 | gold                                 | 137      | 18         | 8             | +203              | -309 to +827     | -1,116          |
-| C      | 2024 to 2026 | silver                               | 395      | 23         | 8             | -159              | -656 to +422     | -2,135          |
-| C      | 2024 to 2026 | both, without the three storm months | 304      | 35         | 13            | +4                | -357 to +480     | -2,135          |
-| C      | 2024 to 2026 | gold, without them                   | 95       | 15         | 7             | +172              | -290 to +888     | -813            |
-| C      | 2024 to 2026 | silver, without them                 | 209      | 20         | 6             | -121              | -708 to +500     | -2,135          |
-| C      | 2024 to 2026 | both, since 1 April 2026             | 156      | 9          | 5             | +130              | -118 to +421     | -2,135          |
+| A      | 2015 to 2023 | both metals                          | 68       | 37         | 20            | +276              | -193 to +754     | -2,334          |
+| A      | 2015 to 2023 | gold                                 | 52       | 29         | 16            | +390              | -98 to +890      | -2,334          |
+| A      | 2015 to 2023 | silver                               | 16       | 8          | 4             | -137              | -1,122 to +1,234 | -1,968          |
+| A      | 2024 to 2026 | both metals                          | 90       | 27         | 11            | -7                | -1,548 to +1,478 | -8,380          |
+| A      | 2024 to 2026 | gold                                 | 48       | 13         | 7             | +85               | -993 to +1,005   | -2,900          |
+| A      | 2024 to 2026 | silver                               | 42       | 14         | 4             | -92               | -2,340 to +2,558 | -8,380          |
+| A      | 2024 to 2026 | both, without the three storm months | 44       | 22         | 9             | +88               | -1,225 to +1,436 | -3,474          |
+| A      | 2024 to 2026 | gold, without them                   | 25       | 11         | 6             | +97               | -1,028 to +1,068 | -2,900          |
+| A      | 2024 to 2026 | silver, without them                 | 19       | 11         | 3             | +79               | -1,694 to +2,602 | -3,474          |
+| A      | 2024 to 2026 | both, since 1 April 2026             | 2        | 2          | 0             | -1,645            |                  | -2,319          |
+| B      | 2015 to 2023 | both metals                          | 88       | 38         | 26            | +717              | +91 to +1,514    | -1,795          |
+| B      | 2015 to 2023 | gold                                 | 67       | 31         | 22            | +882              | +193 to +1,793   | -1,795          |
+| B      | 2015 to 2023 | silver                               | 21       | 7          | 4             | -16               | -1,032 to +1,018 | -1,633          |
+| B      | 2024 to 2026 | both metals                          | 178      | 33         | 15            | +740              | -667 to +2,552   | -6,069          |
+| B      | 2024 to 2026 | gold                                 | 68       | 13         | 8             | +1,122            | -526 to +3,801   | -3,402          |
+| B      | 2024 to 2026 | silver                               | 110      | 20         | 7             | +492              | -1,105 to +3,158 | -6,069          |
+| B      | 2024 to 2026 | both, without the three storm months | 138      | 27         | 13            | +1,163            | -432 to +3,220   | -6,069          |
+| B      | 2024 to 2026 | gold, without them                   | 44       | 9          | 7             | +2,081            | +140 to +5,265   | -728            |
+| B      | 2024 to 2026 | silver, without them                 | 94       | 18         | 6             | +704              | -870 to +3,577   | -6,069          |
+| B      | 2024 to 2026 | both, since 1 April 2026             | 41       | 5          | 1             | -711              | -1,208 to -410   | -1,440          |
+| C      | 2015 to 2023 | both metals                          | 118      | 45         | 26            | +543              | +76 to +1,246    | -1,097          |
+| C      | 2015 to 2023 | gold                                 | 87       | 36         | 23            | +775              | +243 to +1,559   | -1,062          |
+| C      | 2015 to 2023 | silver                               | 31       | 9          | 3             | -386              | -702 to +5       | -1,097          |
+| C      | 2024 to 2026 | both metals                          | 349      | 34         | 11            | +141              | -484 to +997     | -2,008          |
+| C      | 2024 to 2026 | gold                                 | 97       | 14         | 4             | +624              | -528 to +2,506   | -1,113          |
+| C      | 2024 to 2026 | silver                               | 252      | 20         | 7             | -198              | -652 to +298     | -2,008          |
+| C      | 2024 to 2026 | both, without the three storm months | 192      | 27         | 9             | +203              | -512 to +1,280   | -1,448          |
+| C      | 2024 to 2026 | gold, without them                   | 54       | 10         | 3             | +855              | -518 to +3,313   | -813            |
+| C      | 2024 to 2026 | silver, without them                 | 138      | 17         | 6             | -181              | -729 to +396     | -1,448          |
+| C      | 2024 to 2026 | both, since 1 April 2026             | 45       | 7          | 2             | -422              | -1,017 to +145   | -1,448          |
 
-Ranges: 95% for A; 98.3% for B and C, because they are extra tries. The three storm months are October 2025, January and February 2026. The years 2024 to 2026 were known before: a second look with better prices, no proof. A positive figure for B or C there does not rescue them, because they missed the mark on the years on which the choice is made.
+Ranges: 95% for A; 98.3% for B and C, because they are extra tries. The three storm months are October 2025, January and February 2026. The years 2024 to 2026 were known before: a second look with better prices, no proof.
 
 Mirae's own two funds (too few cases to judge):
 
-| rule   | years        |          | trades   | episodes   | with a gain   | Rs on Rs 1 lakh   | range            | worst episode   |
-|:-------|:-------------|:---------|:---------|:-----------|:--------------|:------------------|:-----------------|:----------------|
-| A      | 2024 to 2026 | GOLDETF  | 2        | 2          | 2             | +368              |                  | +273            |
-| A      | 2024 to 2026 | SILVERAG | 2        | 2          | 1             | -1,778            |                  | -3,920          |
-| B      | 2024 to 2026 | GOLDETF  | 4        | 4          | 4             | +398              | +88 to +745      | +33             |
-| B      | 2024 to 2026 | SILVERAG | 12       | 12         | 5             | +164              | -1,306 to +1,968 | -2,970          |
-| C      | 2024 to 2026 | GOLDETF  | 4        | 4          | 3             | +1,917            | -165 to +4,901   | -257            |
-| C      | 2024 to 2026 | SILVERAG | 28       | 14         | 4             | -363              | -1,087 to +417   | -2,055          |
+| rule   | years        |          | trades   | episodes   | with a gain   | Rs on Rs 1 lakh   | range          | worst episode   |
+|:-------|:-------------|:---------|:---------|:-----------|:--------------|:------------------|:---------------|:----------------|
+| A      | 2024 to 2026 | GOLDETF  | 2        | 2          | 2             | +434              |                | +405            |
+| A      | 2024 to 2026 | SILVERAG | 2        | 2          | 1             | -1,361            |                | -3,086          |
+| B      | 2024 to 2026 | GOLDETF  | 3        | 3          | 3             | +380              | +286 to +470   | +286            |
+| B      | 2024 to 2026 | SILVERAG | 8        | 8          | 4             | +1,128            | -700 to +3,479 | -1,394          |
+| C      | 2024 to 2026 | GOLDETF  | 3        | 3          | 2             | +2,591            | -80 to +5,895  | -80             |
+| C      | 2024 to 2026 | SILVERAG | 17       | 8          | 4             | +320              | -684 to +1,336 | -1,269          |
 
 ## 2. Where the money goes
 
 | Rs on Rs 1 lakh                      | A, 2015 to 2023   | A, 2024 to 2026   | B, 2015 to 2023   | B, 2024 to 2026   | C, 2015 to 2023   | C, 2024 to 2026   |
 |:-------------------------------------|:------------------|:------------------|:------------------|:------------------|:------------------|:------------------|
-| gap at the signal                    | +2,801            | +3,457            | +2,707            | +2,934            | +2,647            | +2,761            |
-| of it gone when the trade ends       | +1,196            | +1,118            | +1,045            | +689              | +755              | +330              |
-| future against the metal in the fund | -377              | -897              | -205              | -97               | +88               | +292              |
-| T-bill interest on the cash          | +417              | +447              | +418              | +453              | +95               | +38               |
-| all trading costs                    | -905              | -817              | -903              | -841              | -743              | -711              |
-| left                                 | +332              | -156              | +380              | +267              | +207              | +0                |
+| gap at the signal                    | +2,801            | +3,457            | +2,844            | +2,973            | +2,740            | +2,822            |
+| of it gone when the trade ends       | +1,196            | +1,118            | +1,228            | +1,098            | +1,136            | +684              |
+| future against the metal in the fund | -433              | -748              | -80               | +42               | +57               | +126              |
+| T-bill interest on the cash          | +417              | +447              | +413              | +446              | +103              | +39               |
+| all trading costs                    | -905              | -817              | -907              | -852              | -737              | -726              |
+| left                                 | +276              | -7                | +717              | +740              | +543              | +141              |
 
-Only part of the gap goes away while the trade is open: by the time one can sell, some of it is already gone, and a fund that was dear often stays a little dear. The interest is earned mostly to pay for the future, because the next contracts cost more. The trading costs take most of the rest: four trades in and out, plus a change of the contract.
+Only part of the gap goes away while the trade is open: by the time one can sell, some of it is already gone, and a fund that was dear often stays a little dear. In rule A the future takes back what the cash earns, because the next contracts cost more. The trading costs take most of the rest: four trades in and out, plus a change of the contract.
 
-## 3. How firm is the no?
+## 3. How firm is it?
 
-Average, range, and episodes with a gain.
+Average, range, and episodes with a gain. \* = added after the result was seen, on the advice of the reviewer.
 
 **Rule A**
 
-|                                                       | 2015 to 2023                   | 2024 to 2026                      |
-|:------------------------------------------------------|:-------------------------------|:----------------------------------|
-| main result                                           | +332 (-144 to +814), 20 of 37  | -156 (-1,708 to +1,361), 11 of 27 |
-| without March to May 2020                             | +234 (-256 to +729), 17 of 34  |                                   |
-| only days with 50 trades in the ETF                   | +332 (-144 to +814), 20 of 37  | -167 (-1,714 to +1,349), 11 of 27 |
-| costs doubled                                         | -572 (-1,052 to -88), 12 of 37 | -973 (-2,526 to +552), 10 of 27   |
-| future 0.3% dearer in and 0.3% lower out              | -268 (-744 to +214), 13 of 37  | -756 (-2,308 to +761), 11 of 27   |
-| price of the future from the morning only             | +314 (-168 to +804), 21 of 37  | -347 (-1,942 to +1,079), 11 of 27 |
-| price of the future from the night only               | +357 (-125 to +850), 18 of 37  | +117 (-1,475 to +1,880), 11 of 27 |
-| same trades at the night price (old clock)            | +484 (+19 to +930), 22 of 37   | +872 (-705 to +3,190), 12 of 27   |
-| another big ETF instead of the future, there and back | +225 (-96 to +565), 19 of 37   | -262 (-517 to +58), 6 of 27       |
+|                                                       | 2015 to 2023                    | 2024 to 2026                      |
+|:------------------------------------------------------|:--------------------------------|:----------------------------------|
+| main result                                           | +276 (-193 to +754), 20 of 37   | -7 (-1,548 to +1,478), 11 of 27   |
+| without March to May 2020                             | +176 (-311 to +667), 17 of 34   |                                   |
+| only days with 50 trades in the ETF                   | +276 (-193 to +754), 20 of 37   | -18 (-1,553 to +1,460), 11 of 27  |
+| 2015 to 2020                                          | +549 (-22 to +1,097), 14 of 24  |                                   |
+| 2021 to 2023                                          | -229 (-884 to +635), 6 of 13    |                                   |
+| without the three storm months                        |                                 | +88 (-1,225 to +1,436), 9 of 22   |
+| since 1 April 2026                                    |                                 | -1,645, 0 of 2                    |
+| without the three best episodes *                     | +0 (-400 to +410), 17 of 34     | -845 (-2,096 to +305), 8 of 24    |
+| closing half hour taken as half of the day's money *  |                                 |                                   |
+| costs doubled                                         | -629 (-1,100 to -156), 10 of 37 | -823 (-2,364 to +660), 10 of 27   |
+| costs halved *                                        | +728 (+261 to +1,210), 26 of 37 | +402 (-1,132 to +1,893), 13 of 27 |
+| future 0.3% dearer in and 0.3% lower out              | -324 (-793 to +154), 11 of 37   | -607 (-2,148 to +878), 11 of 27   |
+| price of the future from the morning only             | +282 (-191 to +755), 19 of 37   | -196 (-1,798 to +1,233), 14 of 27 |
+| price of the future from the night only               | +296 (-179 to +781), 19 of 37   | +263 (-1,286 to +1,975), 11 of 27 |
+| same trades at the night price (old clock)            | +484 (+19 to +930), 22 of 37    | +872 (-705 to +3,190), 12 of 27   |
+| another big ETF instead of the future, there and back | +225 (-96 to +565), 19 of 37    | -262 (-517 to +58), 6 of 27       |
 
 **Rule B**
 
-|                                                       | 2015 to 2023                   | 2024 to 2026                      |
-|:------------------------------------------------------|:-------------------------------|:----------------------------------|
-| main result                                           | +380 (-124 to +966), 27 of 49  | +267 (-891 to +2,040), 18 of 38   |
-| without March to May 2020                             | +316 (-212 to +924), 25 of 46  |                                   |
-| only days with 50 trades in the ETF                   | +381 (-124 to +966), 27 of 49  | +267 (-891 to +2,040), 18 of 38   |
-| costs doubled                                         | -523 (-1,022 to +67), 14 of 49 | -573 (-1,743 to +1,226), 11 of 38 |
-| future 0.3% dearer in and 0.3% lower out              | -220 (-724 to +366), 17 of 49  | -333 (-1,491 to +1,440), 12 of 38 |
-| price of the future from the morning only             | +555 (-23 to +1,241), 25 of 49 | +591 (-377 to +2,085), 20 of 38   |
-| price of the future from the night only               | +156 (-347 to +696), 23 of 49  | -148 (-1,708 to +2,074), 11 of 37 |
-| same trades at the night price (old clock)            | +289 (-240 to +881), 25 of 49  | -398 (-1,358 to +654), 11 of 38   |
-| another big ETF instead of the future, there and back | +80 (-308 to +567), 16 of 49   | -351 (-596 to -22), 7 of 38       |
+|                                                       | 2015 to 2023                      | 2024 to 2026                      |
+|:------------------------------------------------------|:----------------------------------|:----------------------------------|
+| main result                                           | +717 (+91 to +1,514), 26 of 38    | +740 (-667 to +2,552), 15 of 33   |
+| without March to May 2020                             | +652 (+23 to +1,480), 24 of 36    |                                   |
+| only days with 50 trades in the ETF                   | +715 (+88 to +1,514), 26 of 38    | +740 (-667 to +2,552), 15 of 33   |
+| 2015 to 2020                                          | +1,329 (+528 to +2,447), 17 of 21 |                                   |
+| 2021 to 2023                                          | -40 (-708 to +817), 9 of 17       |                                   |
+| without the three storm months                        |                                   | +1,163 (-432 to +3,220), 13 of 27 |
+| since 1 April 2026                                    |                                   | -711 (-1,208 to -410), 1 of 5     |
+| without the three best episodes *                     | +356 (-94 to +868), 23 of 35      | -241 (-1,240 to +676), 12 of 30   |
+| closing half hour taken as half of the day's money *  | +410 (-130 to +1,128), 25 of 44   | -67 (-1,026 to +1,504), 17 of 41  |
+| costs doubled                                         | -191 (-827 to +597), 13 of 38     | -112 (-1,554 to +1,751), 10 of 33 |
+| costs halved *                                        | +1,170 (+545 to +1,974), 28 of 38 | +1,166 (-228 to +2,949), 20 of 33 |
+| future 0.3% dearer in and 0.3% lower out              | +117 (-509 to +914), 16 of 38     | +140 (-1,267 to +1,952), 10 of 33 |
+| price of the future from the morning only             | +928 (+305 to +1,703), 26 of 38   | +1,253 (+75 to +2,757), 20 of 33  |
+| price of the future from the night only               | +492 (-265 to +1,363), 25 of 38   | +92 (-1,785 to +2,478), 9 of 32   |
+| same trades at the night price (old clock)            | +665 (-12 to +1,486), 21 of 38    | -81 (-1,555 to +1,488), 12 of 33  |
+| another big ETF instead of the future, there and back | +375 (-172 to +1,144), 16 of 38   | -133 (-644 to +775), 7 of 33      |
 
-At Rs 10 lakh the picture is the same (`trade_table.csv`). The same hour did not turn the trade into a gain: in 2024 to 2026 the good average of the old night prices came from the clock itself.
+**Rule C**
+
+|                                                       | 2015 to 2023                      | 2024 to 2026                    |
+|:------------------------------------------------------|:----------------------------------|:--------------------------------|
+| main result                                           | +543 (+76 to +1,246), 26 of 45    | +141 (-484 to +997), 11 of 34   |
+| without March to May 2020                             | +507 (+23 to +1,228), 24 of 43    |                                 |
+| only days with 50 trades in the ETF                   | +550 (+81 to +1,255), 26 of 45    | +141 (-484 to +997), 11 of 34   |
+| 2015 to 2020                                          | +1,275 (+681 to +2,273), 22 of 25 |                                 |
+| 2021 to 2023                                          | -373 (-540 to -151), 4 of 20      |                                 |
+| without the three storm months                        |                                   | +203 (-512 to +1,280), 9 of 27  |
+| since 1 April 2026                                    |                                   | -422 (-1,017 to +145), 2 of 7   |
+| without the three best episodes *                     | +252 (-45 to +602), 23 of 42      | -266 (-613 to +140), 8 of 31    |
+| closing half hour taken as half of the day's money *  | +293 (-121 to +855), 24 of 49     | -331 (-723 to +10), 13 of 43    |
+| costs doubled                                         | -194 (-657 to +497), 16 of 45     | -585 (-1,233 to +303), 8 of 34  |
+| costs halved *                                        | +911 (+439 to +1,626), 33 of 45   | +503 (-109 to +1,347), 18 of 34 |
+| future 0.3% dearer in and 0.3% lower out              | -57 (-524 to +646), 16 of 45      | -459 (-1,084 to +397), 8 of 34  |
+| price of the future from the morning only             | +703 (+210 to +1,426), 29 of 45   | +537 (-120 to +1,386), 17 of 34 |
+| price of the future from the night only               | +366 (-138 to +1,096), 24 of 44   | -395 (-1,201 to +622), 6 of 33  |
+| same trades at the night price (old clock)            | +438 (-99 to +1,145), 30 of 45    | +214 (-505 to +1,179), 16 of 34 |
+| another big ETF instead of the future, there and back | +185 (-267 to +876), 17 of 45     | -251 (-667 to +506), 3 of 34    |
+
+At Rs 10 lakh: B +386 (-199 to +961) and C +288 (-175 to +844) in 2015 to 2023; the ranges include 0. The result hangs on the costs: at half of them all three rules would have gained in 2015 to 2023. Whoever trades much more cheaply than Rs 1 lakh orders do gets another answer.
 
 "Another big ETF" here means: the holder leaves the dear fund for the most traded other one and comes back 20 days later, paying four times. This is another question than P23, where a buyer simply chooses the other fund, or a holder changes once.
 
 ## 4. How good is the price of the future at 3:15 PM?
 
-| metal   | years              | test                                                           | days   | middle error   | 9 of 10 days below   |
-|:--------|:-------------------|:---------------------------------------------------------------|:-------|:---------------|:---------------------|
-| gold    | 2015 to 2023       | last night's price moved to 9:00 AM, against the true opening  | 2038   | 0.13%          | 0.46%                |
-| gold    | 2015 to 2023       | ratio of the nights before and after, against the true opening | 2018   | 0.13%          | 0.43%                |
-| gold    | 2015 to 2023       | highest price of the early afternoon, against the true one     | 285    | 0.09%          | 0.29%                |
-| gold    | 2015 to 2023       | lowest price of the early afternoon, against the true one      | 264    | 0.11%          | 0.27%                |
-| gold    | 2015 to 2023       | against MCX's polled metal price of 3:15 PM                    | 1026   | 0.23%          | 0.67%                |
-| gold    | 2024 to 2026       | last night's price moved to 9:00 AM, against the true opening  | 696    | 0.16%          | 0.59%                |
-| gold    | 2024 to 2026       | ratio of the nights before and after, against the true opening | 695    | 0.17%          | 0.59%                |
-| gold    | 2024 to 2026       | highest price of the early afternoon, against the true one     | 89     | 0.13%          | 0.32%                |
-| gold    | 2024 to 2026       | lowest price of the early afternoon, against the true one      | 96     | 0.12%          | 0.40%                |
-| gold    | 2024 to 2026       | against MCX's polled metal price of 3:15 PM                    | 340    | 0.29%          | 0.74%                |
-| gold    | three storm months | last night's price moved to 9:00 AM, against the true opening  | 58     | 0.23%          | 1.23%                |
-| gold    | three storm months | ratio of the nights before and after, against the true opening | 58     | 0.27%          | 1.24%                |
-| gold    | three storm months | highest price of the early afternoon, against the true one     | 5      | 0.05%          | 0.30%                |
-| gold    | three storm months | lowest price of the early afternoon, against the true one      | 5      | 0.11%          | 0.29%                |
-| gold    | three storm months | against MCX's polled metal price of 3:15 PM                    | 25     | 0.42%          | 1.35%                |
-| silver  | 2015 to 2023       | last night's price moved to 9:00 AM, against the true opening  | 2055   | 0.22%          | 0.77%                |
-| silver  | 2015 to 2023       | ratio of the nights before and after, against the true opening | 2034   | 0.21%          | 0.68%                |
-| silver  | 2015 to 2023       | highest price of the early afternoon, against the true one     | 306    | 0.15%          | 0.48%                |
-| silver  | 2015 to 2023       | lowest price of the early afternoon, against the true one      | 277    | 0.18%          | 0.51%                |
-| silver  | 2015 to 2023       | against MCX's polled metal price of 3:15 PM                    | 1195   | 0.38%          | 0.96%                |
-| silver  | 2024 to 2026       | last night's price moved to 9:00 AM, against the true opening  | 694    | 0.31%          | 1.21%                |
-| silver  | 2024 to 2026       | ratio of the nights before and after, against the true opening | 691    | 0.31%          | 1.20%                |
-| silver  | 2024 to 2026       | highest price of the early afternoon, against the true one     | 101    | 0.18%          | 0.72%                |
-| silver  | 2024 to 2026       | lowest price of the early afternoon, against the true one      | 86     | 0.23%          | 0.77%                |
-| silver  | 2024 to 2026       | against MCX's polled metal price of 3:15 PM                    | 398    | 0.55%          | 1.67%                |
-| silver  | three storm months | last night's price moved to 9:00 AM, against the true opening  | 56     | 0.48%          | 2.07%                |
-| silver  | three storm months | ratio of the nights before and after, against the true opening | 56     | 0.74%          | 3.11%                |
-| silver  | three storm months | highest price of the early afternoon, against the true one     | 10     | 0.72%          | 2.57%                |
-| silver  | three storm months | lowest price of the early afternoon, against the true one      | 6      | 0.20%          | 0.97%                |
-| silver  | three storm months | against MCX's polled metal price of 3:15 PM                    | 48     | 1.74%          | 4.92%                |
+| metal   | years              | test                                                                    | days   | middle error   | 9 of 10 days below   |
+|:--------|:-------------------|:------------------------------------------------------------------------|:-------|:---------------|:---------------------|
+| gold    | 2015 to 2023       | last night's price moved to the opening, against the true opening price | 2025   | 0.10%          | 0.39%                |
+| gold    | 2015 to 2023       | ratio of the nights before and after, against the true opening          | 1988   | 0.12%          | 0.40%                |
+| gold    | 2015 to 2023       | highest price of the early afternoon, against the true one              | 274    | 0.09%          | 0.29%                |
+| gold    | 2015 to 2023       | lowest price of the early afternoon, against the true one               | 250    | 0.10%          | 0.26%                |
+| gold    | 2015 to 2023       | against MCX's polled metal price of 3:15 PM                             | 1022   | 0.23%          | 0.65%                |
+| gold    | 2024 to 2026       | last night's price moved to the opening, against the true opening price | 693    | 0.12%          | 0.52%                |
+| gold    | 2024 to 2026       | ratio of the nights before and after, against the true opening          | 689    | 0.12%          | 0.48%                |
+| gold    | 2024 to 2026       | highest price of the early afternoon, against the true one              | 82     | 0.12%          | 0.30%                |
+| gold    | 2024 to 2026       | lowest price of the early afternoon, against the true one               | 105    | 0.11%          | 0.37%                |
+| gold    | 2024 to 2026       | against MCX's polled metal price of 3:15 PM                             | 340    | 0.26%          | 0.75%                |
+| gold    | three storm months | last night's price moved to the opening, against the true opening price | 58     | 0.23%          | 1.23%                |
+| gold    | three storm months | ratio of the nights before and after, against the true opening          | 58     | 0.25%          | 1.23%                |
+| gold    | three storm months | highest price of the early afternoon, against the true one              | 6      | 0.15%          | 0.29%                |
+| gold    | three storm months | lowest price of the early afternoon, against the true one               | 6      | 0.10%          | 0.27%                |
+| gold    | three storm months | against MCX's polled metal price of 3:15 PM                             | 25     | 0.42%          | 1.35%                |
+| silver  | 2015 to 2023       | last night's price moved to the opening, against the true opening price | 2029   | 0.16%          | 0.62%                |
+| silver  | 2015 to 2023       | ratio of the nights before and after, against the true opening          | 1990   | 0.17%          | 0.60%                |
+| silver  | 2015 to 2023       | highest price of the early afternoon, against the true one              | 285    | 0.16%          | 0.45%                |
+| silver  | 2015 to 2023       | lowest price of the early afternoon, against the true one               | 270    | 0.15%          | 0.49%                |
+| silver  | 2015 to 2023       | against MCX's polled metal price of 3:15 PM                             | 1194   | 0.38%          | 0.95%                |
+| silver  | 2024 to 2026       | last night's price moved to the opening, against the true opening price | 692    | 0.23%          | 1.10%                |
+| silver  | 2024 to 2026       | ratio of the nights before and after, against the true opening          | 687    | 0.24%          | 1.05%                |
+| silver  | 2024 to 2026       | highest price of the early afternoon, against the true one              | 99     | 0.23%          | 0.58%                |
+| silver  | 2024 to 2026       | lowest price of the early afternoon, against the true one               | 87     | 0.23%          | 0.75%                |
+| silver  | 2024 to 2026       | against MCX's polled metal price of 3:15 PM                             | 398    | 0.54%          | 1.63%                |
+| silver  | three storm months | last night's price moved to the opening, against the true opening price | 56     | 0.44%          | 2.13%                |
+| silver  | three storm months | ratio of the nights before and after, against the true opening          | 56     | 0.66%          | 3.13%                |
+| silver  | three storm months | highest price of the early afternoon, against the true one              | 10     | 0.72%          | 2.57%                |
+| silver  | three storm months | lowest price of the early afternoon, against the true one               | 8      | 0.36%          | 1.84%                |
+| silver  | three storm months | against MCX's polled metal price of 3:15 PM                             | 48     | 1.74%          | 4.24%                |
 
-The mark was a middle error clearly below the gap of 2%, target 0.3%. Gold is below it in all years, silver until 2023; silver from 2024 on is at the mark and in the storms far above it. World prices from two sources differ by 0.02% (gold, 57 days) and 0.07% (silver, 55 days) in the middle.
+The mark was a middle error clearly below the gap of 2%, target 0.3%. Gold and silver are below it in all years; in the three storm months silver is not, and single silver trades of those weeks can be wrong by 2% and more. Dukascopy and HistData show the same prices minute by minute (112 metal-days, middle difference 0.00%). That proves the clock, not the price: the two probably come from the same place. COMEX by the hour (from August 2024) moves with them.
 
 ## 5. Creating units: what a market maker could have earned on paper
 
@@ -144,60 +191,60 @@ Signal before 3:00 PM at least 1% above the metal in the unit; units sold at the
 
 | cost of a unit            | result                            | years                                       | metal   | fund-days   | episodes   | with a gain   | Rs on Rs 1 lakh   | range            | worst episode   |
 |:--------------------------|:----------------------------------|:--------------------------------------------|:--------|:------------|:-----------|:--------------|:------------------|:-----------------|:----------------|
-| metal (rule)              | before costs                      | 2015 to 2023                                | both    | 173         | 26         | 17            | +381              | -12 to +794      | -1,046          |
-| metal (rule)              | before costs                      | 2015 to 2023                                | gold    | 111         | 15         | 9             | +453              | -10 to +981      | -686            |
-| metal (rule)              | before costs                      | 2015 to 2023                                | silver  | 62          | 11         | 8             | +282              | -239 to +785     | -1,046          |
-| metal (rule)              | before costs                      | 2024 to 2026                                | both    | 1435        | 47         | 35            | +214              | -114 to +555     | -3,346          |
-| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | both    | 1374        | 44         | 33            | +260              | -39 to +593      | -2,830          |
-| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | gold    | 874         | 25         | 23            | +602              | +399 to +815     | -241            |
-| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | silver  | 500         | 19         | 10            | -189              | -790 to +432     | -2,830          |
+| metal (rule)              | before costs                      | 2015 to 2023                                | both    | 169         | 25         | 15            | +263              | -284 to +768     | -3,822          |
+| metal (rule)              | before costs                      | 2015 to 2023                                | gold    | 110         | 16         | 9             | +251              | -558 to +926     | -3,822          |
+| metal (rule)              | before costs                      | 2015 to 2023                                | silver  | 59          | 9          | 6             | +285              | -248 to +823     | -1,046          |
+| metal (rule)              | before costs                      | 2024 to 2026                                | both    | 1261        | 47         | 34            | +236              | -120 to +614     | -3,346          |
+| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | both    | 1200        | 44         | 32            | +284              | -64 to +661      | -2,830          |
+| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | gold    | 795         | 27         | 25            | +659              | +454 to +895     | -321            |
+| metal (rule)              | before costs                      | 2024 to 2026 without the three storm months | silver  | 405         | 17         | 7             | -313              | -1,007 to +454   | -2,830          |
 | metal (rule)              | before costs                      | three storm months, days with units         | both    | 61          | 3          | 2             | -463              | -3,346 to +1,095 | -3,346          |
-| metal (rule)              | before costs                      | since 1 April 2026                          | both    | 265         | 19         | 12            | -85               | -369 to +151     | -1,191          |
-| metal (rule)              | before costs                      | silver, 9 to 27 October 2025, no proof      | both    | 49          | 1          | 1             | +1,410            |                  | +1,410          |
-| metal (rule)              | after costs                       | 2015 to 2023                                | both    | 173         | 26         | 4             | -573              | -954 to -199     | -2,443          |
-| metal (rule)              | after costs                       | 2015 to 2023                                | gold    | 111         | 15         | 2             | -613              | -1,140 to -79    | -2,443          |
-| metal (rule)              | after costs                       | 2015 to 2023                                | silver  | 62          | 11         | 2             | -519              | -1,033 to -28    | -1,718          |
-| metal (rule)              | after costs                       | 2024 to 2026                                | both    | 1435        | 47         | 12            | -860              | -1,279 to -440   | -5,816          |
-| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | both    | 1374        | 44         | 12            | -773              | -1,158 to -357   | -5,816          |
-| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | gold    | 874         | 25         | 10            | -323              | -569 to -78      | -1,440          |
-| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | silver  | 500         | 19         | 2             | -1,364            | -2,170 to -604   | -5,816          |
+| metal (rule)              | before costs                      | since 1 April 2026                          | both    | 153         | 16         | 9             | -72               | -430 to +175     | -1,828          |
+| metal (rule)              | before costs                      | silver, 9 to 27 October 2025, no proof      | both    | 48          | 1          | 1             | +1,368            |                  | +1,368          |
+| metal (rule)              | after costs                       | 2015 to 2023                                | both    | 169         | 25         | 4             | -801              | -1,367 to -303   | -4,738          |
+| metal (rule)              | after costs                       | 2015 to 2023                                | gold    | 110         | 16         | 2             | -925              | -1,782 to -229   | -4,738          |
+| metal (rule)              | after costs                       | 2015 to 2023                                | silver  | 59          | 9          | 2             | -579              | -1,055 to -39    | -1,718          |
+| metal (rule)              | after costs                       | 2024 to 2026                                | both    | 1261        | 47         | 11            | -868              | -1,321 to -405   | -5,816          |
+| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | both    | 1200        | 44         | 11            | -781              | -1,224 to -318   | -5,816          |
+| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | gold    | 795         | 27         | 10            | -293              | -527 to -36      | -1,414          |
+| metal (rule)              | after costs                       | 2024 to 2026 without the three storm months | silver  | 405         | 17         | 1             | -1,556            | -2,458 to -610   | -5,816          |
 | metal (rule)              | after costs                       | three storm months, days with units         | both    | 61          | 3          | 0             | -2,147            | -5,327 to -8     | -5,327          |
-| metal (rule)              | after costs                       | since 1 April 2026                          | both    | 265         | 19         | 0             | -1,083            | -1,414 to -795   | -2,419          |
-| metal (rule)              | after costs                       | silver, 9 to 27 October 2025, no proof      | both    | 49          | 1          | 0             | -343              |                  | -343            |
-| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | both    | 158         | 25         | 7             | -421              | -787 to -126     | -2,905          |
-| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | gold    | 100         | 14         | 3             | -565              | -1,064 to -184   | -2,905          |
-| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | silver  | 58          | 11         | 4             | -239              | -685 to +190     | -1,505          |
-| metal (rule)              | metal a day later, hedged         | 2024 to 2026                                | both    | 1339        | 44         | 11            | -648              | -1,035 to -301   | -5,768          |
-| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | both    | 1279        | 41         | 10            | -568              | -853 to -276     | -4,805          |
-| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | gold    | 811         | 23         | 9             | -237              | -456 to -20      | -1,117          |
-| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | silver  | 468         | 18         | 1             | -991              | -1,627 to -368   | -4,805          |
+| metal (rule)              | after costs                       | since 1 April 2026                          | both    | 153         | 16         | 0             | -1,106            | -1,567 to -781   | -3,124          |
+| metal (rule)              | after costs                       | silver, 9 to 27 October 2025, no proof      | both    | 48          | 1          | 0             | -370              |                  | -370            |
+| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | both    | 151         | 23         | 5             | -575              | -1,010 to -192   | -3,109          |
+| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | gold    | 98          | 14         | 2             | -825              | -1,447 to -326   | -3,109          |
+| metal (rule)              | metal a day later, hedged         | 2015 to 2023                                | silver  | 53          | 9          | 3             | -186              | -511 to +217     | -1,038          |
+| metal (rule)              | metal a day later, hedged         | 2024 to 2026                                | both    | 1149        | 43         | 10            | -783              | -1,183 to -384   | -5,768          |
+| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | both    | 1089        | 40         | 9             | -711              | -1,042 to -336   | -4,805          |
+| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | gold    | 729         | 24         | 8             | -216              | -486 to +79      | -1,787          |
+| metal (rule)              | metal a day later, hedged         | 2024 to 2026 without the three storm months | silver  | 360         | 16         | 1             | -1,454            | -2,176 to -652   | -4,805          |
 | metal (rule)              | metal a day later, hedged         | three storm months, days with units         | both    | 60          | 3          | 1             | -1,737            | -5,768 to +825   | -5,768          |
-| metal (rule)              | metal a day later, hedged         | since 1 April 2026                          | both    | 264         | 18         | 1             | -867              | -1,074 to -647   | -2,274          |
-| metal (rule)              | metal a day later, hedged         | silver, 9 to 27 October 2025, no proof      | both    | 49          | 1          | 0             | -577              |                  | -577            |
-| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | both    | 86          | 16         | 6             | +163              | -391 to +705     | -1,517          |
-| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | gold    | 64          | 10         | 5             | +359              | -131 to +878     | -483            |
-| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | silver  | 22          | 6          | 1             | -164              | -995 to +857     | -1,517          |
-| dearer of NAV and metal * | before costs                      | 2024 to 2026                                | both    | 605         | 47         | 32            | +37               | -267 to +328     | -3,346          |
-| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | both    | 567         | 45         | 31            | +93               | -184 to +368     | -2,830          |
-| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | gold    | 317         | 24         | 22            | +483              | +286 to +727     | -356            |
-| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | silver  | 250         | 21         | 9             | -353              | -849 to +72      | -2,830          |
+| metal (rule)              | metal a day later, hedged         | since 1 April 2026                          | both    | 143         | 15         | 1             | -1,138            | -1,468 to -858   | -3,084          |
+| metal (rule)              | metal a day later, hedged         | silver, 9 to 27 October 2025, no proof      | both    | 48          | 1          | 0             | -1,097            |                  | -1,097          |
+| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | both    | 81          | 16         | 9             | +404              | -108 to +911     | -1,046          |
+| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | gold    | 60          | 11         | 6             | +506              | -29 to +1,013    | -483            |
+| dearer of NAV and metal * | before costs                      | 2015 to 2023                                | silver  | 21          | 5          | 3             | +179              | -649 to +1,289   | -1,046          |
+| dearer of NAV and metal * | before costs                      | 2024 to 2026                                | both    | 463         | 46         | 31            | +36               | -344 to +410     | -3,346          |
+| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | both    | 425         | 44         | 30            | +92               | -265 to +459     | -2,830          |
+| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | gold    | 283         | 24         | 22            | +469              | +257 to +719     | -451            |
+| dearer of NAV and metal * | before costs                      | 2024 to 2026 without the three storm months | silver  | 142         | 20         | 8             | -360              | -1,056 to +277   | -2,830          |
 | dearer of NAV and metal * | before costs                      | three storm months, days with units         | both    | 38          | 2          | 1             | -1,207            |                  | -3,346          |
-| dearer of NAV and metal * | before costs                      | since 1 April 2026                          | both    | 211         | 17         | 8             | -218              | -528 to +30      | -1,603          |
-| dearer of NAV and metal * | before costs                      | silver, 9 to 27 October 2025, no proof      | both    | 46          | 1          | 1             | +1,647            |                  | +1,647          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | both    | 86          | 16         | 5             | -319              | -865 to +214     | -2,023          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | gold    | 64          | 10         | 4             | -129              | -605 to +373     | -1,006          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | silver  | 22          | 6          | 1             | -636              | -1,473 to +386   | -2,023          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026                                | both    | 605         | 47         | 13            | -441              | -744 to -152     | -3,844          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | both    | 567         | 45         | 12            | -385              | -661 to -111     | -3,366          |
-| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | gold    | 317         | 24         | 10            | +29               | -168 to +273     | -813            |
-| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | silver  | 250         | 21         | 2             | -858              | -1,348 to -436   | -3,366          |
+| dearer of NAV and metal * | before costs                      | since 1 April 2026                          | both    | 101         | 13         | 6             | -422              | -926 to -71      | -1,965          |
+| dearer of NAV and metal * | before costs                      | silver, 9 to 27 October 2025, no proof      | both    | 48          | 1          | 1             | +1,340            |                  | +1,340          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | both    | 81          | 16         | 5             | -112              | -602 to +377     | -1,488          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | gold    | 60          | 11         | 4             | -32               | -530 to +455     | -1,006          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2015 to 2023                                | silver  | 21          | 5          | 1             | -287              | -1,124 to +828   | -1,488          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026                                | both    | 463         | 46         | 15            | -449              | -826 to -77      | -3,844          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | both    | 425         | 44         | 14            | -392              | -746 to -26      | -3,366          |
+| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | gold    | 283         | 24         | 10            | +8                | -202 to +256     | -893            |
+| dearer of NAV and metal * | after costs, sold in small orders | 2024 to 2026 without the three storm months | silver  | 142         | 20         | 4             | -872              | -1,563 to -236   | -3,366          |
 | dearer of NAV and metal * | after costs, sold in small orders | three storm months, days with units         | both    | 38          | 2          | 1             | -1,712            |                  | -3,844          |
-| dearer of NAV and metal * | after costs, sold in small orders | since 1 April 2026                          | both    | 211         | 17         | 0             | -695              | -997 to -455     | -2,069          |
-| dearer of NAV and metal * | after costs, sold in small orders | silver, 9 to 27 October 2025, no proof      | both    | 46          | 1          | 1             | +1,147            |                  | +1,147          |
+| dearer of NAV and metal * | after costs, sold in small orders | since 1 April 2026                          | both    | 101         | 13         | 0             | -891              | -1,402 to -530   | -2,491          |
+| dearer of NAV and metal * | after costs, sold in small orders | silver, 9 to 27 October 2025, no proof      | both    | 48          | 1          | 1             | +840              |                  | +840            |
 
 \* Added after the result was seen (D-090). Indian metal was often cheaper than import cost, but the fund takes only bars of the London standard. So a unit costs the dearer of the two, and most "gaps" of 2024 and 2025 were no premium.
 
-- **By the written mark this is a no as well.** On the days with a signal, on average little was left at the close, and selling a tenth of a day's trading in one order costs more than that. That cost is scaled up from orders of Rs 1 lakh and uncertain; the lines "sold in small orders" show the kind case, and they are not positive either.
+- **By the written mark this is a no as well.** On the days with a signal, on average little was left at the close, and selling a tenth of a day's trading in one order costs more than that. That cost is scaled up from orders of Rs 1 lakh and uncertain, so do not quote the loss. The no does not depend on it: the lines "sold in small orders" show the kind case, and they are not reliably positive either.
 - **October 2025, silver:** the one large and lasting gap. There is no proof that units could be created then: the fund houses said metal was hard to get. It is not counted.
 - These are public prices, not a dealer's screen. A market maker who sees both prices live may do better; we cannot show it.
 
@@ -229,12 +276,12 @@ Days on which the fund closed at least 1% above the dearer of NAV and metal valu
 | SILVERAG | October 2025   | 1           | 09 Oct, 1.5% above | 120 to 180              | 1.9 to 2.8       | 120 to 180            | 22.7               | 34.3                        |
 | SILVERAG | January 2026   | 1           | 21 Jan, 1.9% above | 240 to 270              | 7.5 to 8.5       | 240 to 270            | 48.4               | 92.6                        |
 
-One block is 1 kg of gold (GOLDETF) or 30 kg of silver (SILVERAG). The range comes from two rough ways, the order book and a whole day's trading; a crowd that goes on buying needs more. **On 31 of 40 dear days of GOLDETF up to 2024 a single block of 1 kg was enough by both ways.** On 23 July 2024 the import duty was cut during the day, so price and value of that day (and the days around it) do not describe the same moment. So the dear days of a quiet market were not a shortage of metal but of somebody who sold one block. January 2026 was another matter.
+One block is 1 kg of gold (GOLDETF) or 30 kg of silver (SILVERAG). The range comes from two rough ways, the order book and a whole day's trading; a crowd that goes on buying needs more. **On 31 of 40 dear days of GOLDETF up to 2024 a single block of 1 kg was enough by both ways.** On 23 July 2024 the import duty was cut during the day, so price and value of that day (and the days around it) do not describe the same moment. The dear days of a quiet market point to a missing seller of one block, not to missing metal. January 2026 was another matter.
 
 ## 7. What is left for whoever asks "can I make money from this?"
 
 - **Buyers:** choose the other fund (P23, `reports/afternoon/afternoon_tests.md`).
-- **Holders of a dear fund:** the future does not pay reliably. Changing the fund once does better than going there and back.
+- **Holders of a dear fund:** changing into the future is not proven to pay. If at all, on the same day and in gold, not a day later. Watch it live before anybody trades it.
 - **The fund house:** no trading gain to promise, but in quiet markets very few blocks keep the price at its value.
 
 Model estimate for internal research. Not investment advice.
