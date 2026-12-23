@@ -95,6 +95,10 @@ def _call_tables(
     t["call_by_size"] = many(five.assign(b=size).sort_values("b"), "b")
     t["call_by_stage"] = many(five.sort_values("stage"), "stage")
     t["call_by_metal"] = many(five, "metal")
+    other = five["stage"].eq("PRESSURE") & five["fund"].ne("TATSILV")
+    t["call_pressure_without_tatsilv"] = pd.DataFrame(
+        {"pressure, without TATSILV": pc.summary(five[other])}
+    ).T
     t["call_by_fund"] = many(five, "fund").join(five.groupby("fund")[["metal", "mirae"]].first())
     t["call_by_fund"] = t["call_by_fund"].sort_values(["mirae", "cases"], ascending=False)
     t["call_mirae"] = pd.DataFrame({"Mirae's two funds": pc.summary(five[five["mirae"]])}).T
@@ -184,7 +188,7 @@ def _money_tables(p: pd.DataFrame, d: pd.DataFrame, chain: pd.DataFrame, setting
     t = {"money_total": op.sums(z, "inside"), "money_by_metal": op.sums(z, "metal"), "money_by_year": op.sums(z, ["year", "metal"]),
          "money_by_month": op.sums(z, "month").sort_values("overpaid", ascending=False), "money_check": op.behind_metal(q, chain), "money_funds": op.fund_table(z),
          "money_mirae_against": op.mirae_against(z, RIVALS)}  # fmt: skip
-    v = z["crore"] * z["over_mid"] / 1e4
+    v = op.paid_off_usual(z, z["over_mid"])
     t["money_other_yardstick"] = pd.DataFrame([{"yardstick": "against the middle fund of the metal that day", "overpaid": v[z["over_mid"] >= op.FROM_BPS].sum(), "given away": -v[z["over_mid"] <= -op.FROM_BPS].sum()}])  # fmt: skip
     lost = op.lost_to_metal(q, chain, 20)
     day = z["date"]

@@ -574,3 +574,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **The text version of the brief is committed every evening** (`outputs/forward_log/brief.md`), after the log. The repository is public.
 - Rejected: automatic detection of a new import duty (it looks like any wild day; the system asks instead); one record over exam and live days together; showing the 5-day forecast for funds below the 1% limit.
 
+### D-076 — Rupees are counted on the metal bought, not on the money spent (corrects D-073)
+- Date: 2026-12-23 · Phase: P21 · Decided by: agent after the independent review of P21. A premium is measured from NAV. Rs 1 lakh at a 10% premium buys metal worth Rs 90,909 and overpays Rs 9,091; until now the money spent was multiplied by the premium, which gives Rs 10,000.
+- Changed everywhere: sums of P20, Mirae against rivals, the comparison in the brief, the calculator. A call now says "for metal worth Rs 1 lakh a buyer pays Rs 2,650 more than usual".
+- Effect: buyers overpaid Rs 2,855 crore (before 2,938), sellers gave away Rs 6,767 crore (before 6,476), after a market signal Rs 1,748 crore (before 1,798). GOLDETF against TATAGOLD after a dear day Rs 1,030 (before 1,060). No conclusion changes; "about Rs 2,900 crore" stays, "about Rs 6,500 crore" becomes 6,800. The gain from another gold ETF (Rs 1,060) comes from traded prices and does not change.
+- Also decided after the review: breakdown records are shown per metal (at HIGH the card said 22% and 20% happened in silver, but 4% in gold); the closest incident only at WATCH or HIGH; holidays only on evenings from 22 December 2026 on, because we do not know when older ones were announced; the metal-or-future line judged is the one of the evening before the contract change.
+

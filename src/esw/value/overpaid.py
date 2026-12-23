@@ -25,10 +25,17 @@ LIQUID_CRORE = 1.0  # a day, middle of 10 days: funds that count when funds are 
 SWITCH_BPS, SWITCH_HOLD, SWITCH_GAIN, SWITCH_FLOOR = 200.0, 20, 50.0, 1e7
 
 
+def paid_off_usual(p: pd.DataFrame, bps: pd.Series) -> pd.Series:
+    """Rs crore paid above (+) or below (-) the usual price, for the money traded on each row. `bps` is measured from NAV, so it
+    applies to the NAV of the units bought, not to the money spent: Rs 1 lakh at a 10% premium buys units worth Rs 90,909 and
+    overpays Rs 9,091, not Rs 10,000 (D-076)."""
+    return p["crore"] * p["nav"] / p["avg"] * bps / 1e4
+
+
 def sums(p: pd.DataFrame, by) -> pd.DataFrame:
     """Rs crore. `p` with `dev_avg`, `dev_bps`, `crore`; rows need money traded and an average price."""
     x = p[p["crore"].gt(0) & p["dev_avg"].notna()].copy()
-    v = x["crore"] * x["dev_avg"] / 1e4
+    v = paid_off_usual(x, x["dev_avg"])
     dear, cheap = x["dev_avg"] >= FROM_BPS, x["dev_avg"] <= -FROM_BPS
     x["overpaid"], x["given_away"] = v.where(dear, 0.0), -v.where(cheap, 0.0)
     x["overpaid_known"] = x["overpaid"].where(x["dev_before"] >= KNOWN_BPS, 0.0)
@@ -93,7 +100,7 @@ def behind_metal(p: pd.DataFrame, chain: pd.DataFrame, days_later=(5, 20)) -> pd
             on &= x["crore"].gt(0) & x["inside"]
             for m, i in x[on].groupby("metal").groups.items():
                 rows.append({"metal": m, "days": name, "trading days later": h, "money": x.loc[i, "crore"].sum(),
-                             "away from usual": (x.loc[i, "crore"] * x.loc[i, "dev_avg"] / 1e4).sum(), "behind metal": lost[i].sum(),
+                             "away from usual": paid_off_usual(x.loc[i], x.loc[i, "dev_avg"]).sum(), "behind metal": lost[i].sum(),
                              "money with a later price": x.loc[i, "crore"][lost[i].notna()].sum()})  # fmt: skip
     return pd.DataFrame(rows)
 
@@ -118,8 +125,8 @@ def fund_table(p: pd.DataFrame) -> pd.DataFrame:
 
 
 def mirae_against(p: pd.DataFrame, rivals: dict[str, list[str]], least: float = KNOWN_BPS) -> pd.DataFrame:
-    """Was Mirae's fund the better buy? Difference of the premiums of the day's average prices, in rupees on Rs 1 lakh
-    (above 0: Mirae cheaper). Three groups of days, because each one alone would favour somebody: after the rival closed at least 1% dearer than
+    """Was Mirae's fund the better buy? How much more metal Rs 1 lakh bought in Mirae's fund at the day's average
+    prices, in rupees (above 0: Mirae was the better buy). Three groups of days, because each one alone would favour somebody: after the rival closed at least 1% dearer than
     usual, after Mirae's fund did, and all days."""
     rows = []
     for m, names in rivals.items():
@@ -127,7 +134,7 @@ def mirae_against(p: pd.DataFrame, rivals: dict[str, list[str]], least: float = 
         prem = 1e4 * (w["avg"] / w["nav"] - 1).where(w["dev_avg"].notna())
         own = p.loc[p["metal"].eq(m) & p["mirae"], "fund"].iloc[0]
         for f in names:
-            d = 10 * (prem[f] - prem[own])
+            d = 1e5 * (1 / (1 + prem[own] / 1e4) - 1 / (1 + prem[f] / 1e4))
             r = {"metal": m, "Mirae": own, "rival": f}
             for name, on in (("rival dear", w["gap_bps"][f].shift(1) >= least), ("Mirae dear", w["gap_bps"][own].shift(1) >= least), ("all days", d.notna())):  # fmt: skip
                 x = d[on].dropna()

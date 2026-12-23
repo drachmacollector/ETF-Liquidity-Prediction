@@ -157,6 +157,22 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-026 — The annex named the wrong city for the world price [RESOLVED 2026-12-23]
 - Found: 2026-12-23 · Phase: P21 · Severity: low (one sentence). `value_annex.md` §4 spoke of "the London price used here"; the price chain uses the New York close of the evening before. Corrected; no figure changes. The hour matters: on a single wild day moves after that close appear under "price in India". Brief and dashboard say so.
 
+### I-027 — A changed alarm stage was not logged when its number stayed the same [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the independent review of P21 · Severity: **high**. `esw.monitors.log.new_lines` compared only value and name. The value of `market_alarm` is the share of funds at HIGH, which can be 0 for calm and for PRESSURE. If the morning run had seen PRESSURE after "calm" in the evening, the log would have kept "calm". The same for another fund in `buy_other_fund` and the 1- and 3-day figures of a call.
+- Fix before the first live evening: direction and the three figures count too. No line of the log was wrong because of it. Test in `test_monitors.py`.
+
+### I-028 — The T-bill yield stopped in September [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the independent review of P21 · Severity: medium to high. The republished file of auction results ends on 23 September 2026 with 5.39%; the auction of 23 December gave 6.11%. The gold signal and the fair value of futures used the old yield: about 0.1% too little interest per contract.
+- Effect: with the right yield the gold signal of 22 December is "no change", not "metal"; all other evenings since 17 November stay "metal". Corrected lines added to the log (late).
+- Fix: the live store reads every later auction from RBI's press releases (`esw.ingest.rates_in.rbi_auctions`); two auctions in both sources agree to the last digit, price and yield are checked against each other. If no auction is newer than 15 days the daily run says so.
+- The frozen store keeps the old value for 1 October to 16 November 2026. The gold rule held metal in these weeks with either yield; "always the future" would look about 0.1% better over that time. Not repeated.
+- Lesson: a source that answers is not yet a source that is up to date. Check the last date of every input, not only failures.
+
+### I-029 — A surcharge of 2018 to 2021 is missing in the duty table [OPEN, accepted]
+- Found: 2026-12-23 by the independent review of P21 · Severity: low. Notification 12/2018-Customs (read) sets a surcharge of 3% of the duty on gold and silver from 2 February 2018. The duty stayed 10.30% instead of falling to 10%, and was 12.875% instead of 12.5% from 6 July 2019 to 1 February 2021 (3% of 12.5%; the notes to Budget 2021 say the surcharge was then set at 10%).
+- `reference/duty_india.csv` is not changed: the frozen cards were fitted with it, and the shift of 0.3 to 0.4 points matters for them only in the weeks around three dates. The price chain and the list of duty changes in the dashboard are shown with the right duty (`esw.brief.desk.true_duty`). No chain or figure from 2022 on is affected; chains in older reports that end between 2018 and 2021 show up to 0.4 points under "price in India" instead of "import duty".
+- The change of 17 January 2012 (fixed amount to 2%) was missing in the count: 6 of 10 changes since 2012 came without a Budget.
+
 ## Resolved
 
 I-003 and I-008 are resolved and kept above in order.

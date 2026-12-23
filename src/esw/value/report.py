@@ -156,6 +156,7 @@ def facts(t: dict) -> dict:
         "chain": t["chain_GOLDBEES"].iloc[0], "against": t["money_mirae_against"].set_index("rival"), "new": t["new_calls"].dropna(subset=["fell"]), "new_alarm": t["new_alarm"], "new_days": t["new_days"].iloc[0],
         "october": int(br.set_index(["metal", "first day"]).loc[("silver", pd.Timestamp("2025-10-08")), "warned days before"]),
         "january": int(x["stage"].ne("calm").sum()), "january_of": len(x), "storm_share": 1 - m.loc["without both storms", "overpaid"] / tot["overpaid"],
+        "pressure_rest": t["call_pressure_without_tatsilv"].iloc[0],
         "missed": [(r["metal"], r["first day"]) for _, r in missed.iterrows()],
     }  # fmt: skip
 
@@ -209,7 +210,7 @@ def one_page(t: dict) -> str:
 
 - **A premium that comes down does not mean a lower price.** In the 5 days after a call NAV rose {f["price"]["NAV, %"]:.1f}% on average and the ETF {f["price"]["ETF price, %"]:.1f}%: the dear ETF fell behind its metal. Its own price was lower in only {100 * f["price"]["ETF price lower after 5 days"]:.0f}% of cases, so waiting did not pay.
 - **The alarm is young.** Since 2024 it came on {ours["times on"]} times: {ours["right"]} times a break followed (two of them the same storm), {ours["false"]} were false, {ours["same day"] + ours["after a break"]} came with or after a break. It missed {missed}. In 2014 to 2023 the pressure signal came on {f["ours_old"]["times on"]} times and warned of none of {f["ours_old"]["breaks"]} breaks. A plain alarm on the gap itself: since 2024 {f["simple"]["times on"]} times on and {f["simple"]["right"]} right; in the older years it warned of more breaks, with many more false alarms.
-- **While pressure builds, do not count on a quick fall:** the premium came down in {100 * st.loc["PRESSURE", "came down"]:.0f}% of {int(st.loc["PRESSURE", "cases"])} calls, against {100 * st.loc["calm", "came down"]:.0f}% on calm evenings. TATSILV in early October 2025 makes most of the difference.
+- **While pressure builds, do not count on a quick fall:** the premium came down in {100 * st.loc["PRESSURE", "came down"]:.0f}% of {int(st.loc["PRESSURE", "cases"])} calls, against {100 * st.loc["calm", "came down"]:.0f}% on calm evenings. TATSILV makes most of the difference: without it {100 * f["pressure_rest"]["came down"]:.0f}% of {int(f["pressure_rest"]["cases"])}.
 - **The loss was real:** 20 trading days later these buyers were Rs {_n(m.loc["all", "behind metal 20 days later"], -1)} crore behind metal in India, half of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received.
 - **It is calmer now.** Since the NAV rule of 1 April 2026: Rs {_n(m.loc["since the NAV rule of 1 April 2026", "overpaid"], -1)} crore overpaid and few calls.
 - **Newest days, {nd["first day"]:%d %B} to {nd["last day"]:%d %B %Y}, used for no rule:** {int((new["fell"] > 0).sum())} of {len(new)} premium calls came down (all from {new["date"].min():%d} to {new["date"].max():%d %B}); the pressure signal was wrong {int(f["new_alarm"]["outcome"].eq("false").sum())} times.
@@ -361,7 +362,7 @@ Tested and left out: flows into US silver funds, positions of US futures traders
 
 ## 3. Rupees (G3)
 
-Day's average price = money traded / units traded on NSE. "Overpaid": bought 0.5% or more above NAV plus the fund's usual premium. "Given away": sold 0.5% or more below it.
+Day's average price = money traded / units traded on NSE. "Overpaid": bought 0.5% or more above NAV plus the fund's usual premium. "Given away": sold 0.5% or more below it. Counted in full on the units bought: Rs 1 lakh at a 10% premium buys units worth Rs 90,909 and overpays Rs 9,091 (D-076; before: Rs 10,000).
 
 {money("money_total")}
 
@@ -379,7 +380,7 @@ Months with the largest sums:
 
 "The fund was already 1% dear the evening before" covers {100 * f["storms"].loc["all", "fund 1% dear the evening before"] / f["overpaid"]:.0f}% of the overpayment, but only {100 * f["storms"].loc["without both storms", "fund 1% dear the evening before"] / f["storms"].loc["without both storms", "overpaid"]:.0f}% outside the two storms.
 
-The reviewer measured the same sums with the NAV moved to the midday price of MCX: Rs 2,860 crore overpaid, Rs 6,240 crore given away.
+With the NAV moved to the midday price of MCX the reviewer of P20 found nearly the same: 3% less overpaid, 4% less given away.
 
 **Was it real?** What the same money had lost against metal in India later (minus = gained):
 

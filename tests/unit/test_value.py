@@ -134,8 +134,17 @@ def _funds():
     d = list(DAYS[:3])
     return pd.DataFrame(
         {"instrument_id": ["a"] * 3 + ["b"] * 3, "date": d * 2, "metal": "gold", "crore": 100.0, "gap_bps": [150.0, 20, 0, 0, 0, 0],
-         "dev_avg": [100.0, 200, 10, -100, 0, -40]}
+         "dev_avg": [100.0, 200, 10, -100, 0, -40], "nav": 10.0, "avg": 10.0}
     )  # fmt: skip
+
+
+def test_overpaid_is_counted_on_the_units_bought_not_on_the_money_spent():
+    """Rs 1,00,000 at a premium of 10% (usual: none) buys units worth Rs 90,909: overpaid Rs 9,091 (D-076)."""
+    p = pd.DataFrame(
+        {"crore": [0.01, 0.01], "nav": [100.0, 100.0], "avg": [110.0, 90.0], "dev_avg": [1000.0, -1000.0]}
+    )
+    v = 1e7 * op.paid_off_usual(p, p["dev_avg"])
+    assert v.round().tolist() == [9091, -11111]
 
 
 def test_overpaid_sums_and_what_was_known_the_evening_before():
@@ -200,8 +209,8 @@ def test_mirae_comparison_shows_both_sides():
     r = op.mirae_against(
         pd.concat([own, rival], ignore_index=True).assign(metal="gold"), {"gold": ["R"]}
     ).iloc[0]
-    assert r["rival dear: days"] == 1 and r["rival dear: middle"] == pytest.approx(2000)
-    assert r["Mirae dear: days"] == 1 and r["Mirae dear: middle"] == pytest.approx(-1000)
+    assert r["rival dear: days"] == 1 and r["rival dear: middle"] == pytest.approx(1e5 * (1 - 1 / 1.02))
+    assert r["Mirae dear: days"] == 1 and r["Mirae dear: middle"] == pytest.approx(1e5 * (1 - 1 / 0.99))
     assert r["all days: days"] == n
 
 
@@ -275,6 +284,7 @@ def _line(monitor, value=1.0):
     return {
         "asof_date": "2026-11-26",
         "market": "IN",
+        "direction": "",
         "monitor": monitor,
         "id": "x",
         "name": "X",

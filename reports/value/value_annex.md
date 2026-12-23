@@ -1,6 +1,6 @@
 # Annex: how the numbers of the one page were made
 
-Run `20261223-114129_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
+Run `20261223-122552_value`. Amounts in Rs crore, premiums in bps (100 bps = 1%). Code: `esw.value`. Decisions: D-072, D-073. Checked by an independent reviewer who recomputed the figures from the raw tables; the corrections are in D-073.
 
 ## 1. Premium call (G1)
 
@@ -289,131 +289,131 @@ Tested and left out: flows into US silver funds, positions of US futures traders
 
 ## 3. Rupees (G3)
 
-Day's average price = money traded / units traded on NSE. "Overpaid": bought 0.5% or more above NAV plus the fund's usual premium. "Given away": sold 0.5% or more below it.
+Day's average price = money traded / units traded on NSE. "Overpaid": bought 0.5% or more above NAV plus the fund's usual premium. "Given away": sold 0.5% or more below it. Counted in full on the units bought: Rs 1 lakh at a 10% premium buys units worth Rs 90,909 and overpays Rs 9,091 (D-076; before: Rs 10,000).
 
 | inside   | traded    | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:---------|:----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| True     | 1,026,847 | 2,938.50   | 6,476.08     | 1,561.78                                    | 1,818.95                                        | 5,022.62                                          | 0.29                         |
+| True     | 1,026,847 | 2,854.90   | 6,766.88     | 1,494.61                                    | 1,747.96                                        | 5,291                                             | 0.28                         |
 
 | metal   | traded   | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:--------|:---------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| gold    | 385,523  | 668.40     | 773.09       | 471.50                                      | 495.08                                          | 453.93                                            | 0.17                         |
-| silver  | 641,323  | 2,270.09   | 5,702.99     | 1,090.29                                    | 1,323.87                                        | 4,568.68                                          | 0.35                         |
+| gold    | 385,523  | 647.83     | 790.16       | 452.99                                      | 476.74                                          | 468.76                                            | 0.17                         |
+| silver  | 641,323  | 2,207.08   | 5,976.72     | 1,041.62                                    | 1,271.21                                        | 4,822.25                                          | 0.34                         |
 
 |                  | traded     | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:-----------------|:-----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| (2024, 'gold')   | 23,558.73  | 34.06      | 10.12        | 20.71                                       | 1.03                                            | 0.08                                              | 0.14                         |
-| (2024, 'silver') | 17,934.88  | 18.21      | 20.85        | 2.74                                        | 0.10                                            | 0.00                                              | 0.10                         |
-| (2025, 'gold')   | 106,901.12 | 63.82      | 140.43       | 5.38                                        | 6.03                                            | 53.22                                             | 0.06                         |
-| (2025, 'silver') | 142,233.25 | 824.88     | 622.70       | 472.55                                      | 575.07                                          | 409.25                                            | 0.58                         |
-| (2026, 'gold')   | 255,063.50 | 570.52     | 622.55       | 445.40                                      | 488.02                                          | 400.63                                            | 0.22                         |
-| (2026, 'silver') | 481,155.25 | 1,427.01   | 5,059.44     | 615.00                                      | 748.69                                          | 4,159.44                                          | 0.30                         |
+| (2024, 'gold')   | 23,558.73  | 33.22      | 10.16        | 20.16                                       | 1.02                                            | 0.08                                              | 0.14                         |
+| (2024, 'silver') | 17,934.88  | 17.94      | 21.01        | 2.68                                        | 0.10                                            | 0.00                                              | 0.10                         |
+| (2025, 'gold')   | 106,901.12 | 62.95      | 141.88       | 5.20                                        | 5.95                                            | 54.09                                             | 0.06                         |
+| (2025, 'silver') | 142,233.25 | 787.10     | 633.79       | 440.73                                      | 540.60                                          | 418.13                                            | 0.55                         |
+| (2026, 'gold')   | 255,063.50 | 551.66     | 638.12       | 427.63                                      | 469.77                                          | 414.58                                            | 0.22                         |
+| (2026, 'silver') | 481,155.25 | 1,402.03   | 5,321.93     | 598.21                                      | 730.51                                          | 4,404.12                                          | 0.29                         |
 
 Months with the largest sums:
 
 | month   | traded     | overpaid   | given away   | overpaid, fund 1% dear the evening before   | overpaid, market signal on the evening before   | given away, market signal on the evening before   | overpaid per Rs 100 traded   |
 |:--------|:-----------|:-----------|:-------------|:--------------------------------------------|:------------------------------------------------|:--------------------------------------------------|:-----------------------------|
-| 2026-01 | 221,220.65 | 1,161.91   | 2,158.62     | 1,003.24                                    | 1,154.87                                        | 1,972.42                                          | 0.53                         |
-| 2025-10 | 66,486.77  | 552.68     | 405.44       | 449.50                                      | 549.47                                          | 373.44                                            | 0.83                         |
-| 2026-03 | 97,791.46  | 368.99     | 532.20       | 46.77                                       | 4.92                                            | 134.45                                            | 0.38                         |
-| 2025-12 | 68,300.58  | 217.07     | 218.62       | 13.63                                       | 0.00                                            | 80.09                                             | 0.32                         |
-| 2026-02 | 138,084.30 | 172.50     | 2,668.25     | 9.29                                        | 76.90                                           | 2,452.63                                          | 0.12                         |
-| 2026-04 | 44,969.62  | 103.37     | 22.89        | 1.05                                        | 0.00                                            | 0.00                                              | 0.23                         |
-| 2026-05 | 46,524.11  | 97.95      | 125.01       | 0.06                                        | 0.03                                            | 0.57                                              | 0.21                         |
-| 2025-09 | 27,450.71  | 57.13      | 19.27        | 11.51                                       | 31.54                                           | 7.30                                              | 0.21                         |
+| 2026-01 | 221,220.65 | 1,126.36   | 2,248.98     | 969.16                                      | 1,119.51                                        | 2,059.47                                          | 0.51                         |
+| 2025-10 | 66,486.77  | 518.59     | 413.97       | 417.96                                      | 515.52                                          | 381.74                                            | 0.78                         |
+| 2026-03 | 97,791.46  | 364.19     | 545.21       | 46.32                                       | 4.93                                            | 137.68                                            | 0.37                         |
+| 2025-12 | 68,300.58  | 214.09     | 221.59       | 13.52                                       | 0.00                                            | 81.48                                             | 0.31                         |
+| 2026-02 | 138,084.30 | 171.27     | 2,839.33     | 9.25                                        | 75.81                                           | 2,620.98                                          | 0.12                         |
+| 2026-04 | 44,969.62  | 102.77     | 23.05        | 1.04                                        | 0.00                                            | 0.00                                              | 0.23                         |
+| 2026-05 | 46,524.11  | 96.96      | 126.80       | 0.06                                        | 0.03                                            | 0.58                                              | 0.21                         |
+| 2025-09 | 27,450.71  | 56.20      | 19.38        | 11.20                                       | 30.94                                           | 7.36                                              | 0.20                         |
 
 **How much hangs on the storms:**
 
 | days                               | traded    | overpaid   | fund 1% dear the evening before   | market signal on the evening before   | given away   | behind metal 20 days later   |
 |:-----------------------------------|:----------|:-----------|:----------------------------------|:--------------------------------------|:-------------|:-----------------------------|
-| all                                | 1,026,847 | 2,938      | 1,562                             | 1,819                                 | 6,476        | 3,954                        |
-| without 20 and 21 January 2026     | 989,957   | 1,986      | 636                               | 867                                   | 6,476        | 1,899                        |
-| without October 2025               | 960,360   | 2,386      | 1,112                             | 1,269                                 | 6,071        | 3,420                        |
-| without January and February 2026  | 667,542   | 1,604      | 549                               | 587                                   | 1,649        | 2,089                        |
-| without both storms                | 601,055   | 1,051      | 100                               | 38                                    | 1,244        | 1,554                        |
-| since the NAV rule of 1 April 2026 | 279,122   | 294        | 1                                 | 0                                     | 323          | 113                          |
+| all                                | 1,026,847 | 2,855      | 1,495                             | 1,748                                 | 6,767        | 3,954                        |
+| without 20 and 21 January 2026     | 989,957   | 1,935      | 602                               | 828                                   | 6,767        | 1,899                        |
+| without October 2025               | 960,360   | 2,336      | 1,077                             | 1,232                                 | 6,353        | 3,420                        |
+| without January and February 2026  | 667,542   | 1,557      | 516                               | 553                                   | 1,679        | 2,089                        |
+| without both storms                | 601,055   | 1,039      | 98                                | 37                                    | 1,265        | 1,554                        |
+| since the NAV rule of 1 April 2026 | 279,122   | 292        | 1                                 | 0                                     | 327          | 113                          |
 
-"The fund was already 1% dear the evening before" covers 53% of the overpayment, but only 9% outside the two storms.
+"The fund was already 1% dear the evening before" covers 52% of the overpayment, but only 9% outside the two storms.
 
-The reviewer measured the same sums with the NAV moved to the midday price of MCX: Rs 2,860 crore overpaid, Rs 6,240 crore given away.
+With the NAV moved to the midday price of MCX the reviewer of P20 found nearly the same: 3% less overpaid, 4% less given away.
 
 **Was it real?** What the same money had lost against metal in India later (minus = gained):
 
 | metal   | days   | trading days later   | money   | away from usual   | behind metal   | money with a later price   |
 |:--------|:-------|:---------------------|:--------|:------------------|:---------------|:---------------------------|
-| gold    | dear   | 5                    | 42,103  | 668               | 533            | 41,659                     |
-| silver  | dear   | 5                    | 139,879 | 2,270             | 4,388          | 131,982                    |
-| gold    | cheap  | 5                    | 61,116  | -773              | -452           | 57,853                     |
-| silver  | cheap  | 5                    | 267,405 | -5,703            | -1,376         | 260,657                    |
-| gold    | dear   | 20                   | 42,103  | 668               | 618            | 40,873                     |
-| silver  | dear   | 20                   | 139,879 | 2,270             | 3,336          | 126,815                    |
-| gold    | cheap  | 20                   | 61,116  | -773              | -556           | 56,725                     |
-| silver  | cheap  | 20                   | 267,405 | -5,703            | -6,609         | 257,499                    |
+| gold    | dear   | 5                    | 42,103  | 648               | 533            | 41,659                     |
+| silver  | dear   | 5                    | 139,879 | 2,207             | 4,388          | 131,982                    |
+| gold    | cheap  | 5                    | 61,116  | -790              | -452           | 57,853                     |
+| silver  | cheap  | 5                    | 267,405 | -5,977            | -1,376         | 260,657                    |
+| gold    | dear   | 20                   | 42,103  | 648               | 618            | 40,873                     |
+| silver  | dear   | 20                   | 139,879 | 2,207             | 3,336          | 126,815                    |
+| gold    | cheap  | 20                   | 61,116  | -790              | -556           | 56,725                     |
+| silver  | cheap  | 20                   | 267,405 | -5,977            | -6,609         | 257,499                    |
 
-Against the middle fund of the same metal on the same day, a measure that no old NAV can disturb, the sums are Rs 862 crore overpaid and Rs 1,337 crore given away. The rest was market-wide: all funds were dear or cheap together.
+Against the middle fund of the same metal on the same day, a measure that no old NAV can disturb, the sums are Rs 841 crore overpaid and Rs 1,387 crore given away. The rest was market-wide: all funds were dear or cheap together.
 
 By fund:
 
 | metal   | fund       | traded     | overpaid   | given away   | overpaid per Rs 100   | days   | usual distance from the middle fund, bps   | days 1% or more off   | mirae   |
 |:--------|:-----------|:-----------|:-----------|:-------------|:----------------------|:-------|:-------------------------------------------|:----------------------|:--------|
-| gold    | EGOLD      | 1,632.99   | 1.16       | 1.29         | 0.07                  | 685    | 19.47                                      | 0.02                  | False   |
-| gold    | GOLD1      | 14,218.52  | 11.76      | 28.78        | 0.08                  | 687    | 11.51                                      | 0.01                  | False   |
-| gold    | GOLDADD    | 4,358.91   | 3.71       | 7.39         | 0.09                  | 691    | 15.43                                      | 0.01                  | False   |
-| gold    | SBIGOLD    | 34,054.55  | 32.96      | 53.51        | 0.10                  | 683    | 7.72                                       | 0.00                  | False   |
-| gold    | GOLDETF    | 8,929.21   | 9.11       | 17.15        | 0.10                  | 691    | 15.05                                      | 0.02                  | True    |
-| gold    | QGOLDHALF  | 932.45     | 0.97       | 0.85         | 0.10                  | 691    | 21.98                                      | 0.02                  | False   |
-| gold    | HDFCGOLD   | 30,395.06  | 35.64      | 58.46        | 0.12                  | 691    | 17.80                                      | 0.02                  | False   |
-| gold    | GOLDBEES   | 183,945.53 | 234.76     | 421.08       | 0.13                  | 691    | 7.22                                       | 0.00                  | False   |
-| gold    | GOLDCASE   | 9,381.89   | 13.50      | 17.04        | 0.14                  | 611    | 10.54                                      | 0.00                  | False   |
-| gold    | BSLGOLDETF | 3,198.78   | 4.85       | 6.14         | 0.15                  | 691    | 18.58                                      | 0.01                  | False   |
-| gold    | GOLDIETF   | 37,639.37  | 65.38      | 66.21        | 0.17                  | 682    | 9.79                                       | 0.00                  | False   |
-| gold    | GOLDAXIS   | 10,295.98  | 17.99      | 29.45        | 0.17                  | 691    | 21.00                                      | 0.02                  | False   |
-| gold    | CHOICEGOLD | 132.68     | 0.30       | 0.57         | 0.22                  | 210    | 19.72                                      | 0.02                  | False   |
-| gold    | BBNPPGOLD  | 248.04     | 0.57       | 0.54         | 0.23                  | 658    | 23.51                                      | 0.02                  | False   |
-| gold    | MOGOLD     | 1,677.65   | 3.96       | 0.91         | 0.24                  | 273    | 19.48                                      | 0.01                  | False   |
-| gold    | GOLDBETA   | 4,497.79   | 10.75      | 9.31         | 0.24                  | 691    | 29.66                                      | 0.03                  | False   |
-| gold    | IVZINGOLD  | 697.19     | 1.89       | 1.41         | 0.27                  | 690    | 31.72                                      | 0.03                  | False   |
-| gold    | UNIONGOLD  | 169.08     | 0.47       | 0.16         | 0.28                  | 377    | 26.65                                      | 0.03                  | False   |
-| gold    | GROWWGOLD  | 2,203.08   | 6.27       | 4.83         | 0.28                  | 456    | 12.82                                      | 0.00                  | False   |
-| gold    | AONEGOLD   | 299.05     | 1.10       | 0.58         | 0.37                  | 246    | 14.50                                      | 0.01                  | False   |
-| gold    | LICMFGOLD  | 2,101.74   | 11.27      | 6.91         | 0.54                  | 691    | 50.41                                      | 0.10                  | False   |
-| gold    | TATAGOLD   | 34,155.31  | 197.13     | 38.22        | 0.58                  | 640    | 32.64                                      | 0.05                  | False   |
-| gold    | GOLD360    | 358.51     | 2.90       | 2.29         | 0.81                  | 364    | 28.78                                      | 0.03                  | False   |
-| silver  | SILVER1    | 10,179.71  | 18.43      | 87.20        | 0.18                  | 686    | 18.62                                      | 0.02                  | False   |
-| silver  | ESILVER    | 2,106.89   | 4.09       | 6.53         | 0.19                  | 675    | 28.24                                      | 0.03                  | False   |
-| silver  | SILVERADD  | 6,120.42   | 12.39      | 49.08        | 0.20                  | 690    | 19.88                                      | 0.02                  | False   |
-| silver  | SILVERIETF | 61,047.11  | 143.54     | 621.42       | 0.24                  | 681    | 13.21                                      | 0.01                  | False   |
-| silver  | SILVERBEES | 358,557.25 | 1,028.01   | 2,802.89     | 0.29                  | 690    | 11.06                                      | 0.00                  | False   |
-| silver  | SILVERAG   | 4,186.42   | 12.55      | 29.40        | 0.30                  | 690    | 19.83                                      | 0.02                  | True    |
-| silver  | SBISILVER  | 20,641.67  | 64.36      | 180.72       | 0.31                  | 524    | 14.37                                      | 0.01                  | False   |
-| silver  | SILVER     | 20,570.92  | 72.77      | 190.49       | 0.35                  | 690    | 12.76                                      | 0.01                  | False   |
-| silver  | SILVERAXIS | 7,720.56   | 27.66      | 50.51        | 0.36                  | 690    | 32.88                                      | 0.08                  | False   |
-| silver  | HDFCSILVER | 45,648.07  | 165.12     | 356.95       | 0.36                  | 690    | 36.22                                      | 0.11                  | False   |
-| silver  | SILVERCASE | 12,285.48  | 48.34      | 91.79        | 0.39                  | 359    | 15.53                                      | 0.02                  | False   |
-| silver  | MOSILVER   | 1,239.29   | 6.77       | 4.65         | 0.55                  | 263    | 27.94                                      | 0.04                  | False   |
-| silver  | SILVERBETA | 10,618.29  | 65.23      | 87.13        | 0.61                  | 690    | 51.38                                      | 0.15                  | False   |
-| silver  | TATSILV    | 74,978.99  | 535.24     | 1,104.37     | 0.71                  | 639    | 58.59                                      | 0.14                  | False   |
-| silver  | SILVER360  | 700.90     | 8.14       | 5.02         | 1.16                  | 353    | 42.43                                      | 0.08                  | False   |
-| silver  | GROWWSLVR  | 4,721.41   | 57.47      | 34.82        | 1.22                  | 322    | 24.88                                      | 0.04                  | False   |
+| gold    | EGOLD      | 1,632.99   | 1.14       | 1.30         | 0.07                  | 685    | 19.47                                      | 0.02                  | False   |
+| gold    | GOLD1      | 14,218.52  | 11.49      | 29.51        | 0.08                  | 687    | 11.51                                      | 0.01                  | False   |
+| gold    | GOLDADD    | 4,358.91   | 3.63       | 7.49         | 0.08                  | 691    | 15.43                                      | 0.01                  | False   |
+| gold    | SBIGOLD    | 34,054.55  | 32.08      | 54.40        | 0.09                  | 683    | 7.72                                       | 0.00                  | False   |
+| gold    | GOLDETF    | 8,929.21   | 8.85       | 17.52        | 0.10                  | 691    | 15.05                                      | 0.02                  | True    |
+| gold    | QGOLDHALF  | 932.45     | 0.95       | 0.87         | 0.10                  | 691    | 21.98                                      | 0.02                  | False   |
+| gold    | HDFCGOLD   | 30,395.06  | 34.38      | 59.87        | 0.11                  | 691    | 17.80                                      | 0.02                  | False   |
+| gold    | GOLDBEES   | 183,945.53 | 227.67     | 430.96       | 0.12                  | 691    | 7.22                                       | 0.00                  | False   |
+| gold    | GOLDCASE   | 9,381.89   | 13.13      | 17.40        | 0.14                  | 611    | 10.54                                      | 0.00                  | False   |
+| gold    | BSLGOLDETF | 3,198.78   | 4.68       | 6.22         | 0.15                  | 691    | 18.58                                      | 0.01                  | False   |
+| gold    | GOLDIETF   | 37,639.37  | 63.60      | 67.46        | 0.17                  | 682    | 9.79                                       | 0.00                  | False   |
+| gold    | GOLDAXIS   | 10,295.98  | 17.52      | 30.34        | 0.17                  | 691    | 21.00                                      | 0.02                  | False   |
+| gold    | CHOICEGOLD | 132.68     | 0.29       | 0.59         | 0.22                  | 210    | 19.72                                      | 0.02                  | False   |
+| gold    | BBNPPGOLD  | 248.04     | 0.55       | 0.56         | 0.22                  | 658    | 23.51                                      | 0.02                  | False   |
+| gold    | MOGOLD     | 1,677.65   | 3.90       | 0.94         | 0.23                  | 273    | 19.48                                      | 0.01                  | False   |
+| gold    | GOLDBETA   | 4,497.79   | 10.48      | 9.48         | 0.23                  | 691    | 29.66                                      | 0.03                  | False   |
+| gold    | IVZINGOLD  | 697.19     | 1.85       | 1.44         | 0.27                  | 690    | 31.72                                      | 0.03                  | False   |
+| gold    | UNIONGOLD  | 169.08     | 0.46       | 0.16         | 0.27                  | 377    | 26.65                                      | 0.03                  | False   |
+| gold    | GROWWGOLD  | 2,203.08   | 6.14       | 4.96         | 0.28                  | 456    | 12.82                                      | 0.00                  | False   |
+| gold    | AONEGOLD   | 299.05     | 1.07       | 0.58         | 0.36                  | 246    | 14.50                                      | 0.01                  | False   |
+| gold    | LICMFGOLD  | 2,101.74   | 10.89      | 6.97         | 0.52                  | 691    | 50.41                                      | 0.10                  | False   |
+| gold    | TATAGOLD   | 34,155.31  | 190.29     | 38.72        | 0.56                  | 640    | 32.64                                      | 0.05                  | False   |
+| gold    | GOLD360    | 358.51     | 2.77       | 2.41         | 0.77                  | 364    | 28.78                                      | 0.03                  | False   |
+| silver  | SILVER1    | 10,179.71  | 18.18      | 92.44        | 0.18                  | 686    | 18.62                                      | 0.02                  | False   |
+| silver  | ESILVER    | 2,106.89   | 3.97       | 6.76         | 0.19                  | 675    | 28.24                                      | 0.03                  | False   |
+| silver  | SILVERADD  | 6,120.42   | 12.22      | 51.25        | 0.20                  | 690    | 19.88                                      | 0.02                  | False   |
+| silver  | SILVERIETF | 61,047.11  | 141.10     | 651.66       | 0.23                  | 681    | 13.21                                      | 0.01                  | False   |
+| silver  | SILVERBEES | 358,557.25 | 1,010.27   | 2,919.09     | 0.28                  | 690    | 11.06                                      | 0.00                  | False   |
+| silver  | SILVERAG   | 4,186.42   | 12.27      | 30.82        | 0.29                  | 690    | 19.83                                      | 0.02                  | True    |
+| silver  | SBISILVER  | 20,641.67  | 62.99      | 188.76       | 0.31                  | 524    | 14.37                                      | 0.01                  | False   |
+| silver  | SILVER     | 20,570.92  | 70.98      | 199.58       | 0.35                  | 690    | 12.76                                      | 0.01                  | False   |
+| silver  | SILVERAXIS | 7,720.56   | 26.93      | 52.43        | 0.35                  | 690    | 32.88                                      | 0.08                  | False   |
+| silver  | HDFCSILVER | 45,648.07  | 160.54     | 374.83       | 0.35                  | 690    | 36.22                                      | 0.11                  | False   |
+| silver  | SILVERCASE | 12,285.48  | 47.24      | 95.77        | 0.38                  | 359    | 15.53                                      | 0.02                  | False   |
+| silver  | MOSILVER   | 1,239.29   | 6.62       | 4.83         | 0.53                  | 263    | 27.94                                      | 0.04                  | False   |
+| silver  | SILVERBETA | 10,618.29  | 63.14      | 92.74        | 0.59                  | 690    | 51.38                                      | 0.15                  | False   |
+| silver  | TATSILV    | 74,978.99  | 508.09     | 1,173.96     | 0.68                  | 639    | 58.59                                      | 0.14                  | False   |
+| silver  | SILVER360  | 700.90     | 7.73       | 5.20         | 1.10                  | 353    | 42.43                                      | 0.08                  | False   |
+| silver  | GROWWSLVR  | 4,721.41   | 54.80      | 36.61        | 1.16                  | 322    | 24.88                                      | 0.04                  | False   |
 
 Mirae's fund against a rival, in Rs on Rs 1 lakh (above 0: Mirae cheaper), day's average prices. "Rival dear": the day after the rival closed 1% dear, which favours Mirae. "Mirae dear": the day after Mirae's fund did, which favours the rival. Middle = the typical day; the averages are pulled by October 2025:
 
 | metal   | Mirae    | rival      | rival dear: days   | rival dear: middle   | rival dear: average   | Mirae dear: days   | Mirae dear: middle   | Mirae dear: average   | all days: days   | all days: middle   | all days: average   |
 |:--------|:---------|:-----------|:-------------------|:---------------------|:----------------------|:-------------------|:---------------------|:----------------------|:-----------------|:-------------------|:--------------------|
-| gold    | GOLDETF  | GOLDBEES   | 11                 | 138                  | 366                   | 7                  | -51                  | 234                   | 691              | -9                 | -37                 |
-| gold    | GOLDETF  | TATAGOLD   | 34                 | 1,061                | 1,416                 | 7                  | 1,165                | 1,524                 | 640              | 58                 | 132                 |
-| gold    | GOLDETF  | HDFCGOLD   | 16                 | 578                  | 722                   | 7                  | 195                  | 511                   | 691              | -5                 | -49                 |
-| gold    | GOLDETF  | GOLDIETF   | 11                 | 370                  | 358                   | 7                  | 370                  | 209                   | 682              | 65                 | 47                  |
-| gold    | GOLDETF  | SBIGOLD    | 10                 | 244                  | 613                   | 7                  | 211                  | 403                   | 683              | 55                 | 30                  |
-| gold    | GOLDETF  | LICMFGOLD  | 42                 | 877                  | 1,445                 | 7                  | 1,920                | 2,342                 | 691              | 68                 | 56                  |
-| gold    | GOLDETF  | GOLDBETA   | 23                 | 1,012                | 1,149                 | 7                  | 1,012                | 1,297                 | 691              | -77                | -158                |
-| silver  | SILVERAG | SILVERBEES | 14                 | -59                  | -123                  | 14                 | -113                 | -220                  | 690              | -68                | -90                 |
-| silver  | SILVERAG | TATSILV    | 41                 | 596                  | 2,329                 | 14                 | 8                    | 2,393                 | 639              | -24                | -1                  |
-| silver  | SILVERAG | SILVERIETF | 12                 | -85                  | -98                   | 14                 | -139                 | -594                  | 681              | 10                 | -11                 |
-| silver  | SILVERAG | HDFCSILVER | 57                 | 848                  | 959                   | 14                 | 58                   | 410                   | 690              | -31                | -31                 |
-| silver  | SILVERAG | SBISILVER  | 15                 | 33                   | 318                   | 11                 | 7                    | 196                   | 524              | -10                | -15                 |
-| silver  | SILVERAG | SILVERBETA | 83                 | 957                  | 942                   | 14                 | 963                  | 799                   | 690              | -74                | -29                 |
-| silver  | SILVERAG | SILVER     | 17                 | 57                   | 494                   | 14                 | 49                   | 443                   | 690              | -4                 | -9                  |
+| gold    | GOLDETF  | GOLDBEES   | 11                 | 137                  | 346                   | 7                  | -50                  | 219                   | 691              | -9                 | -37                 |
+| gold    | GOLDETF  | TATAGOLD   | 34                 | 1,029                | 1,363                 | 7                  | 1,142                | 1,426                 | 640              | 58                 | 127                 |
+| gold    | GOLDETF  | HDFCGOLD   | 16                 | 567                  | 698                   | 7                  | 193                  | 480                   | 691              | -5                 | -49                 |
+| gold    | GOLDETF  | GOLDIETF   | 11                 | 340                  | 346                   | 7                  | 340                  | 200                   | 682              | 65                 | 47                  |
+| gold    | GOLDETF  | SBIGOLD    | 10                 | 236                  | 584                   | 7                  | 202                  | 380                   | 683              | 55                 | 30                  |
+| gold    | GOLDETF  | LICMFGOLD  | 42                 | 866                  | 1,385                 | 7                  | 1,831                | 2,201                 | 691              | 68                 | 49                  |
+| gold    | GOLDETF  | GOLDBETA   | 23                 | 922                  | 1,100                 | 7                  | 922                  | 1,229                 | 691              | -76                | -160                |
+| silver  | SILVERAG | SILVERBEES | 14                 | -58                  | -115                  | 14                 | -110                 | -211                  | 690              | -68                | -89                 |
+| silver  | SILVERAG | TATSILV    | 41                 | 595                  | 2,121                 | 14                 | 10                   | 2,048                 | 639              | -24                | -21                 |
+| silver  | SILVERAG | SILVERIETF | 12                 | -84                  | -87                   | 14                 | -141                 | -577                  | 681              | 10                 | -10                 |
+| silver  | SILVERAG | HDFCSILVER | 57                 | 832                  | 934                   | 14                 | 58                   | 400                   | 690              | -31                | -35                 |
+| silver  | SILVERAG | SBISILVER  | 15                 | 32                   | 314                   | 11                 | 7                    | 195                   | 524              | -10                | -13                 |
+| silver  | SILVERAG | SILVERBETA | 83                 | 940                  | 915                   | 14                 | 955                  | 764                   | 690              | -75                | -36                 |
+| silver  | SILVERAG | SILVER     | 17                 | 56                   | 482                   | 14                 | 49                   | 431                   | 690              | -4                 | -8                  |
 
 **Buy another fund / switch** (rule of D-068: own fund 2% dearer than usual and above NAV, other fund at least 0.5% cheaper after costs, trades at least Rs 1 crore a day (D-073); next close, 20 trading days, order of Rs 1 lakh, measured costs). Average per event, in Rs on Rs 1 lakh, 95% range over events. "Better" counts episodes by their average; "single purchases better" counts every fund and day. Before tax: a sale at a gain costs 12.5% of the gain after 12 months, the slab rate before. Good for gold, not proven for silver:
 

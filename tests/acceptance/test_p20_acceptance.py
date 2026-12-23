@@ -54,7 +54,7 @@ def test_ac_20_3_rupees_from_the_price_table(page, panel):
     ok = panel["date"].ge("2024") & panel["volume"].gt(0) & panel["prem_bps"].notna() & ~_old_nav(panel)
     x = panel[ok]
     dev = 1e4 * (x["traded_value"] / x["volume"] / x["nav"] - 1) - x["b_bps"]
-    crore = x["traded_value"] / 1e7 * dev / 1e4
+    crore = x["volume"] * x["nav"] / 1e7 * dev / 1e4  # units bought times their NAV times the distance
     assert f"Rs {round(crore[dev >= 50].sum(), -2):,.0f} crore too much" in page
     assert f"gave away about Rs {round(-crore[dev <= -50].sum(), -2):,.0f} crore" in page
 
