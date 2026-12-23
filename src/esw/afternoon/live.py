@@ -79,10 +79,10 @@ def record(settings: Settings) -> dict[str, str]:
     """Track record of the rule in one sentence per metal, from the tests."""
     t = pd.read_csv(settings.path("derived") / "afternoon" / "table.csv")
     t = t[t["test"].eq("E1") & t["cases"].eq("all")].set_index(["metal", "result"])
-    g, n = t.loc[("gold", "now_20")], t.loc[("gold", "next_20")]
+    g, n = t.loc[("gold", "now_same_20")], t.loc[("gold", "next_20")]
     s = int(t.loc[("silver", "now_20"), "episodes"])
     return {
-        "gold": f"Tested on 2010 to 2023: the other fund was better after 20 trading days in {int(g['better'])} of {int(g['episodes'])} episodes, on average Rs {round(g['rupees'], -1):,.0f} on Rs 1 lakh bought the same afternoon, Rs {round(n['rupees'], -1):,.0f} at the next close.",
+        "gold": f"Tested with day files of 2010 to 2023: the other fund did better over 20 trading days in {int(g['better'])} of {int(g['episodes'])} episodes, by Rs {round(n['rupees'], -1):,.0f} (bought a day later) to Rs {round(g['rupees'], -1):,.0f} (same day) on Rs 1 lakh.",
         "silver": f"In silver this is not proven: only {s} episodes in the test years.",
     }
 
@@ -102,6 +102,13 @@ def say(metal: str, g: pd.DataFrame, picks: list[dict], rec: dict[str, str]) -> 
             t += " No other fund is clearly less dear."
         out.append(t + ("" if x["fund"] == m else f" {own}"))
     return out
+
+
+def thin(minutes: pd.DataFrame, day: pd.Timestamp, least: float = 1e6) -> dict[str, float]:
+    """Funds of which less than Rs 10 lakh changed hands between 1:15 and 2:15 PM, with that sum."""
+    x = minutes[minutes["date"].eq(day) & minutes["hm"].ge(OLDEST) & minutes["hm"].lt(SIGNAL)]
+    v = (x["volume"] * x["close"]).groupby(x["fund"]).sum()
+    return v[v < least].to_dict()
 
 
 def lines(store: Store, price: dict[str, float], at: str, source: str, day: pd.Timestamp, now: dt.datetime, extra: dict, rec: dict, code: str) -> pd.DataFrame:  # fmt: skip
@@ -124,6 +131,8 @@ def lines(store: Store, price: dict[str, float], at: str, source: str, day: pd.T
             r = base | {"kind": "dear" if x else "nothing dear", "text": t}
             if x:
                 r |= {"fund": x["fund"], "dearer_pct": round(x["dear"] / 100, 2), "price": price[x["fund"]]}
+                if x["other"] in extra.get("thin", {}):
+                    r["text"] += f" Careful: only Rs {extra['thin'][x['other']] / 1e5:.1f} lakh of {x['other']} traded in the hour before."  # fmt: skip
                 if x["other"]:
                     r |= {"other": x["other"], "less_dear_pct": round(x["less_dear"] / 100, 2), "price_other": price[x["other"]]}  # fmt: skip
             rows.append(r)
@@ -188,9 +197,11 @@ def write_page(settings: Settings, last: pd.DataFrame, now_prices: pd.DataFrame 
         p, n, i, e = (pd.to_numeric(v, errors="coerce") for v in (r.mirae_price, r.mirae_price_nse, r.mirae_inav, r.mirae_value_est))  # fmt: skip
         t = []
         if n > 0 and i > 0:
-            t.append(f"{100 * (n / i - 1):+.1f}% against NSE's live fund value when this was written")
+            t.append(
+                f"{round(100 * (n / i - 1), 1) + 0:+.1f}% against NSE's live fund value when this was written"
+            )
         if p > 0 and e > 0:
-            t.append(f"{100 * (p / e - 1):+.1f}% against our estimate of its value at 2:15 PM{off.get(r.metal, '')}")  # fmt: skip
+            t.append(f"{round(100 * (p / e - 1), 1) + 0:+.1f}% against our estimate of its value at 2:15 PM{off.get(r.metal, '')}")  # fmt: skip
         if t:
             rows.append(f"- {r.mirae_fund}: {'; '.join(t)}.")
     rows += ["", DISCLAIMER, ""]
@@ -237,6 +248,8 @@ def run(now: dt.datetime | None = None) -> dict:
             if f.exists():
                 price, at = prices_at(tidy_minutes(pd.read_parquet(f), live), day)
             source, extra, page = "Yahoo 5 minutes", {}, None
+            if price:
+                extra["thin"] = thin(tidy_minutes(pd.read_parquet(f), live), day)
             try:
                 page = NsePage(s)
                 if len(price) < 2 * FROZEN.funds:

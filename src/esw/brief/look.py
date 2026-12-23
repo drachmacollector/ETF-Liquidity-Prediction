@@ -65,7 +65,9 @@ def strip_svg(funds: pd.DataFrame, own: str, width: int = 340, call: float = 1.0
             out.append(
                 f'<circle cx="{p:.1f}" cy="{mid}" r="6" fill="{ORANGE}" stroke="#fff" stroke-width="2"/>'
             )
-            out.append(f'<text x="{p:.1f}" y="10" text-anchor="{side}" class="own">{f} {q:+.1f}%</text>')
+            out.append(
+                f'<text x="{p:.1f}" y="10" text-anchor="{side}" class="own">{f} {round(q, 1) + 0:+.1f}%</text>'
+            )
     return "".join(out) + "</svg>"
 
 
@@ -95,7 +97,9 @@ def band_svg(h: pd.DataFrame, width: int = 340, height: int = 64) -> str:
     out.append(
         f'<circle cx="{px[-1]:.1f}" cy="{y(v[-1, 0]):.1f}" r="4" fill="{ORANGE}" stroke="#fff" stroke-width="2"/>'
     )
-    out.append(f'<text x="{right + 7}" y="{y(v[-1, 0]) + 3:.1f}" class="own">{v[-1, 0]:+.1f}%</text>')
+    out.append(
+        f'<text x="{right + 7}" y="{y(v[-1, 0]) + 3:.1f}" class="own">{round(v[-1, 0], 1) + 0:+.1f}%</text>'
+    )
     out.append(f'<text x="{left}" y="{height - 3}" class="ax">{h["date"].iloc[0]:%d %b}</text><text x="{right}" y="{height - 3}" text-anchor="end" class="ax">{h["date"].iloc[-1]:%d %b}</text>')  # fmt: skip
     return "".join(out) + "</svg>"
 

@@ -24,23 +24,33 @@ def table(o: pd.DataFrame, seed: int) -> pd.DataFrame:
         groups = {"all": y["date"].notna()}
         if old:
             groups |= {
+                "clean": ~y["special"] & ~y["split"],
+                "without price limits": ~y["at_limit"],
+                "without March to May 2020": ~f.between("2020-03-01", "2020-05-31"),
                 "at least 50 trades": y["trades"].ge(50),
                 "2010 to 2016": f.lt("2017"),
                 "2017 to 2023": f.ge("2017"),
             }
         else:
-            groups |= {"without the three storm months": ~S.is_storm(f), "since April 2026": f.ge(APRIL)}
+            groups |= {
+                "without the three storm months": ~S.is_storm(f),
+                "since April 2026": y["date"].ge(APRIL),
+            }
         for metal, k in (("both", y["metal"].notna()), ("gold", y["metal"].eq("gold")), ("silver", y["metal"].eq("silver"))):  # fmt: skip
             for g, i in groups.items():
                 z = y[k & i].copy()
                 z["faster_20"] = z["now_20"] - z["next_20"]
-                z["double_costs_20"] = 2 * z["now_20"] - z["gross_20"]
+                z["now_same_20"] = z["now_20"].where(z["next_20"].notna())
+                z["holder_double_20"] = 2 * z["holder_20"] - z["gross_20"]  # trading costs twice as high
                 for col in (
                     "now_20",
+                    "now_same_20",
                     "next_20",
                     "faster_20",
                     "holder_20",
-                    "double_costs_20",
+                    "holder_double_20",
+                    "open_20",
+                    "avg_20",
                     "now_1",
                     "now_5",
                     "big_20",

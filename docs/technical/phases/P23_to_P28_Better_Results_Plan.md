@@ -6,7 +6,7 @@
 | Decisions behind it | D-082 (reopen the project for better results), D-083 (only the ETFs the Head of ETF Products named; fallback first), D-084 (this plan) |
 | Findings behind it | F88 to F94 in [`records/FINDINGS.md`](../../../records/FINDINGS.md); scratch studies in [`notebooks/p23_exploration/`](../../../notebooks/p23_exploration/README.md) |
 | Way back | [`docs/operations/FALLBACK.md`](../../operations/FALLBACK.md): tag `fallback-2026-12-23` and a checked copy of the tables |
-| State | **Planned. Nothing is built.** |
+| State | **P23 is built and tested** (24 December 2026, results in F95 to F101 and `reports/afternoon/afternoon_tests.md`); five live afternoons are still to come. P24 to P28 planned |
 
 *Model estimate for internal research. Not investment advice.*
 
@@ -139,6 +139,8 @@ P23 afternoon signal ──┬─→ P25 risk screen v2 ─┐
 ## 6. The phases
 
 ### P23. The afternoon signal
+
+*Built and tested. The frozen rule is `config/afternoon_rule.md`; it differs from the text below (price per gram, choice of the other fund, D-085).*
 
 **Purpose.** Say at about 2:35 PM which gold or silver ETF is dear right now, which fund of the same metal is less dear, and how much that has been worth, while the market is open until 3:30 PM.
 

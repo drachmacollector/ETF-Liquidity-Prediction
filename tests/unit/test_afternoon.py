@@ -141,13 +141,13 @@ class FakeStore:
 def test_live_lines_put_mirae_first_and_name_every_metal():
     now = dt.datetime(2026, 12, 24, 14, 37)
     price = {"A": 1.0, "B": 2.0, "C": 3.0, "GOLDETF": 4.0}
-    r = L.lines(FakeStore(), price, "2:15 PM", "x", pd.Timestamp("2026-12-24"), now, {}, {"gold": "Record.", "silver": ""}, "c")  # fmt: skip
+    r = L.lines(FakeStore(), price, "2:15 PM", "x", pd.Timestamp("2026-12-24"), now, {"thin": {"B": 2e5}}, {"gold": "Record.", "silver": ""}, "c")  # fmt: skip
     assert r["fund"].tolist()[:2] == ["GOLDETF", "A"] and r["kind"].tolist() == [
         "dear",
         "dear",
         "not possible",
     ]
-    assert r["in_time"].all() and "Buy candidate instead: B, 1.8% less dear after costs. Record." in r["text"].iloc[0]  # fmt: skip
+    assert r["in_time"].all() and "Buy candidate instead: B, 1.8% less dear after costs. Record. Careful: only Rs 2.0 lakh of B traded" in r["text"].iloc[0]  # fmt: skip
 
 
 def test_the_first_run_of_a_day_counts(tmp_path, monkeypatch):

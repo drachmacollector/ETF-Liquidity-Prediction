@@ -53,12 +53,13 @@ def signals(m: Market, price: pd.DataFrame, start: str, end: str, rule: Rule | N
 
 def outcomes(m: Market, s: pd.DataFrame, buy: pd.DataFrame, holds=HOLD) -> pd.DataFrame:
     """Gain in bps of whoever bought the other fund instead of the dear one: `now_h` at `buy` of the day, `next_h` at the
-    next close, each sold at the close h trading days later. Also the biggest fund instead (`big_h`), and the holder who switches."""
+    next close, each sold at the close h trading days later. `open_20`, `avg_20`: bought at the opening or average price of the next day, which
+    share no price with the signal, sold like `now_20`. Also the biggest other fund instead (`big_h`), and the holder who switches."""
     days, rows = m.close.index, []
     buy = sane(buy.reindex(index=days, columns=m.close.columns), m.close).where(~m.locked)
     for x in s.dropna(subset=["other"]).itertuples():
         i, f, a = days.get_loc(x.date), x.fund, x.other
-        big = m.usual_value.iloc[i].idxmax()
+        big = m.usual_value.iloc[i].drop(f).idxmax()
         c = m.cost.iloc[i]
         row = {"big": big}
 
@@ -77,6 +78,9 @@ def outcomes(m: Market, s: pd.DataFrame, buy: pd.DataFrame, holds=HOLD) -> pd.Da
             if i + 1 + h < len(days):
                 n = gain(m.close.iloc[i + 1], m.later.iloc[i + 1 + h], a)
                 row |= {f"next_{h}": n - 2 * (c[a] - c[f]), f"holder_next_{h}": n - 2 * c[a]}
+        if i + 20 < len(days):
+            for k, b in (("open_20", m.open), ("avg_20", m.avg)):
+                row[k] = gain(b.iloc[i + 1], m.later.iloc[i + 20], a) - 2 * (c[a] - c[f])
         rows.append(row)
     return pd.concat(
         [s.dropna(subset=["other"]).reset_index(drop=True), pd.DataFrame(rows, dtype=object)], axis=1
@@ -122,7 +126,13 @@ def summary(o: pd.DataFrame, col: str, seed: int, reps: int = 10000) -> dict:
 
 
 def first_look(
-    m: Market, price: pd.DataFrame, buy: pd.DataFrame, start: str, end: str, lim: float = 150.0
+    m: Market,
+    price: pd.DataFrame,
+    buy: pd.DataFrame,
+    start: str,
+    end: str,
+    lim: float = 150.0,
+    drift_guard: bool = True,
 ) -> pd.DataFrame:
     """The rule of the first look (F88), as in notebooks/p23_exploration/same_afternoon.py: price against the fund's own NAV of the
     day before, other fund = lowest one, cases left out where the NAVs drift apart by more than 3% later."""
@@ -144,7 +154,7 @@ def first_look(
                 continue
             n = m.nav
             drift = 1e4 * (n.iloc[i + 20][a] / n.iloc[i - 1][a] - n.iloc[i + 20][f] / n.iloc[i - 1][f])
-            if abs(drift) > 300:
+            if drift_guard and abs(drift) > 300:
                 continue
             b, s0, s1, nx = buy.iloc[i], m.later.iloc[i + 20], m.later.iloc[i + 21], m.close.iloc[i + 1]
             now, late = 1e4 * (s0[a] / b[a] - s0[f] / b[f]), 1e4 * (s1[a] / nx[a] - s1[f] / nx[f])

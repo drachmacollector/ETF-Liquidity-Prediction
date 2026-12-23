@@ -21,7 +21,7 @@ LAST_HALF_HOUR = {
     "E1 less 20% at the close": 0.2,
     "E1 less 35% at the close": 0.35,
 }  # added after the result (D-087)
-PARTS = [(k, m) for k in (*LAST_HALF_HOUR, "E1", "E1 opening price", "E1 Rs 1 crore", "E1 first look", "hours", "hours first look") for m in ("gold", "silver")]  # fmt: skip
+PARTS = [(k, m) for k in (*LAST_HALF_HOUR, "E1", "E1 opening price", "E1 Rs 1 crore", "E1 first look", "hours", "hours first look", "hours first look, nothing left out") for m in ("gold", "silver")]  # fmt: skip
 
 
 def _limit() -> None:
@@ -52,14 +52,29 @@ def part(what: str, metal: str) -> pd.DataFrame:
         price, buy = S.hour_prices(pd.read_parquet(S_hours(s)), metal)
     span = OLD if old else NEW
     if "first look" in what:
-        o = S.first_look(m, price, buy, *span)
+        o = S.first_look(m, price, buy, *span, drift_guard="nothing" not in what)
     else:
         o = S.outcomes(m, S.signals(m, price, *span), buy)
     if o.empty:
         return pd.DataFrame()
     t = [min(m.trades.at[d, f], m.trades.at[d, a]) for d, f, a in zip(o["date"], o["fund"], o["other"], strict=True)]  # fmt: skip
     o = S.add_events(o.assign(trades=t), m.close.index)
-    return o.assign(test=what)
+    return odd_days(o, p, s).assign(test=what)
+
+
+def odd_days(o: pd.DataFrame, p: pd.DataFrame, s) -> pd.DataFrame:
+    """Marks found necessary by the review (D-087): `special` = evening session or other special day without a normal afternoon;
+    `split` = unit split of one of the funds in the week before; `at_limit` = one of them touched its price limit that day (within 0.3%)."""
+    c = pd.read_parquet(s.path("curated") / "calendar.parquet")
+    special = c.loc[c["market"].eq("XNSE") & c["session_type"].eq("special"), "date"]
+    a = pd.read_parquet(s.path("curated") / "corporate_action.parquet")
+    a = a[a["type"].eq("unit_split")].merge(p[["instrument_id", "fund"]].drop_duplicates(), on="instrument_id")  # fmt: skip
+    q = p.sort_values("date")
+    n2 = q.groupby("instrument_id")["nav"].shift(2)  # the exchange allowed 20% around this NAV
+    lim = (q["high"] >= 0.997 * 1.2 * n2) | (q["low"] <= 1.003 * 0.8 * n2)
+    lim = set(zip(q["date"][lim], q["fund"][lim], strict=True))
+    splits = [any(r.date - pd.Timedelta(days=7) <= e <= r.date for e in a.loc[a["fund"].isin([r.fund, r.other]), "ex_date"]) for r in o.itertuples()]  # fmt: skip
+    return o.assign(special=o["date"].isin(special), split=splits, at_limit=[(r.date, r.fund) in lim or (r.date, r.other) in lim for r in o.itertuples()])  # fmt: skip
 
 
 def S_hours(s) -> str:
@@ -76,7 +91,7 @@ def main() -> pd.DataFrame:
         with ProcessPoolExecutor(4, initializer=_limit) as pool:
             o = pd.concat(pool.map(part, *zip(*PARTS, strict=True)), ignore_index=True)
         for c in o.columns:
-            if c.startswith(("now", "next", "big_", "holder", "gross")):
+            if c.startswith(("now", "next", "big_", "holder", "gross", "open_", "avg_")):
                 o[c] = pd.to_numeric(o[c], errors="coerce")
         d = s.path("derived") / "afternoon"
         d.mkdir(parents=True, exist_ok=True)

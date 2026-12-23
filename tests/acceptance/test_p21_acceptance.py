@@ -77,7 +77,10 @@ def test_ac_21_5_texts_keep_the_wording_rules(d, day, tmp_path):
         assert not scan(t) and has_disclaimer(t), k
         assert not re.search(r"\bnan\b", re.sub(r"<[^>]+>", " ", t).lower()) and "-0.0%" not in t
     s = pd.read_csv(files["signals"])
-    assert len(s) and s["disclaimer"].notna().all() and s["horizon"].notna().all() and s["risk"].notna().all()
+    assert (
+        len(s) or day is None
+    )  # a calm last evening can have no signal until the MCX file comes in the morning (I-043)
+    assert s["disclaimer"].notna().all() and s["horizon"].notna().all() and s["risk"].notna().all()
     main = s[s["signal"].ne("breakdown_level")]
     assert main["record"].notna().all() and main["reasons"].notna().all()
     assert not [t for t in s["text"] if directional_without_candidate(t)]

@@ -10,3 +10,5 @@ Scratch studies, not reviewed. The Indian years 2024 to 2026 were already open, 
 | `within_day_gaps.py` | Do gaps appear within the day that the close does not show? |
 | `other_countries_count.py` | How many dear days did ETFs in Japan, China and Korea have? Counts only; what happened afterwards was **not** looked at, and it is not pursued (D-083) |
 | `us_metal_trusts_first_look.py` | Sprott trusts against plain US ETFs, years to 2019 only |
+
+**Since then (P23):** the first row was tested properly, see `reports/afternoon/afternoon_tests.md`. The 5-minute figures of `within_day_gaps.py` are wrong, because funds of different unit size are compared (I-041).

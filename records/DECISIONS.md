@@ -658,3 +658,14 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 ### D-086 — The afternoon rule is written down (hash)
 - Date: 2026-12-23 · Phase: P23 · Decided by: agent; pass marks as proposed in the plan (D-084).
 - `config/afternoon_rule.md`, sha256 `8248287e03ce60e953a814943db7fc0369c66f48a5ab7e29f717b2744af716b4`. Before it only the number of signals was counted: E1 gold 54 episodes, silver 2; hourly years gold 5, silver 3. E1 can therefore say nothing about silver.
+
+### D-087 — What the review of P23 changed, and what stays
+- Date: 2026-12-24 · Phase: P23 · Decided by: agent on the user's standing permission (D-066, D-070), after one independent reviewer with own code.
+- **The rule and its 197 test cases stay as frozen.** Nothing was re-chosen after the result. New are only checks beside the main test and better labels, all marked as added afterwards.
+- **Quote Rs 2,040 against Rs 1,110, not 2,180.** One purchase of the main figure has no next close (GOLDAXIS on 23 July 2020, after a unit split, at its price limit). On the same 193 purchases: +2,042 the same afternoon, +1,110 at the next close.
+- **The day's average contains the closing half hour, which is also the purchase.** Without that half hour the same-afternoon figure is about Rs 1,430 to 1,850. So we say "about Rs 1,100 (a day later) to Rs 2,000 (same day)", and "a day earlier is worth roughly Rs 500 to 1,000", never "twice as much".
+- **Biggest other fund:** as good as our choice of the other fund (+2,165 against +2,183). The value lies in leaving the dear fund. The message goes on naming the fund of the rule.
+- **"Trading costs doubled" is shown for the holder who switches**, not for the buyer: the dear fund is usually the one that costs more to trade, so doubling costs makes the buyer look better.
+- **The live message warns** when less than Rs 10 lakh of the named fund changed hands in the hour before. The rule itself is unchanged.
+- **NAV hour for the value estimate:** from April 2026 4:00 PM, the best of twelve clock times for both metals (the official hour is not known). Middle error 0.2% in gold and 0.4% in silver, but 1.4% in silver in the three storm months. It passes the mark of the rule file (below 0.5%), is shown with its error, and never decides a signal.
+- Rejected: changing the frozen rule to take the biggest fund, or to buy at the next opening (F97), because both were seen only after the result.

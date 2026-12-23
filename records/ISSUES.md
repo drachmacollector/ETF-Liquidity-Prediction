@@ -238,3 +238,31 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ## State at the end of P22
 
 Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). All others are resolved or accepted, each with its reason.
+
+## P23
+
+### I-039 — The rule says "a fund at its price limit is left out", the code never does it [ACCEPTED 2026-12-24]
+- Found: 2026-12-24 by the reviewer of P23 · Severity: low
+- `esw.afternoon.study` asks for `lock_class == "confirmed_locked"`, which never occurs for gold and silver ETFs. On 9 of 197 test cases one of the funds touched its limit that day.
+- Effect: without those days +1,970 instead of +2,042 on Rs 1 lakh, 52 of 55 episodes better. In no case was the fund to buy at its ceiling (reviewer).
+- Not changed, because the rule is frozen and the result known; the check stands beside the result. In the live run a fund at its ceiling cannot be recognised.
+
+### I-040 — Two figures of the first P23 table did not belong together [RESOLVED 2026-12-24]
+- Found: 2026-12-24 by the reviewer · Severity: medium (wording; the figures were right)
+- "+2,183 against +1,110" compared 194 with 193 purchases; the one more was a split day worth +Rs 16,329. Now every comparison uses the same purchases.
+- "Trading costs doubled" for the buyer was no stress test (D-087). Three signals (RELGOLD, 26 to 28 October 2016) have no result after 20 days, because the fund stopped trading; this is now said on the page.
+- Lesson: compare only on the same cases, and ask of every stress test whether it can make the result worse at all.
+- Runs with the first columns only, not to be quoted: `20261223-182055_afternoon`, `20261223-183428_afternoon`, `20261223-183515_afternoon`. Final: `20261223-183615_afternoon`. The cases are the same in all.
+
+### I-041 — The 5-minute gold prices were right, the first-look script was wrong [RESOLVED 2026-12-23]
+- `notebooks/p23_exploration/within_day_gaps.py` compared prices of different unit size (GOLDCASE Rs 22, GOLDBEES Rs 113). When a fund had no trade in a bar, the middle fund changed and everybody else looked dear. With equal unit sizes 1.8% instead of 47% of fund-days. F91 is otherwise unchanged; its other figures use hourly bars, where nearly all funds trade.
+
+### I-042 — Three full test runs started at once by mistake [RESOLVED 2026-12-23]
+- A list of test files came out empty (a Windows path inside `awk`), so `pytest` ran without a list, three times side by side, including the test that rebuilds `data/curated`.
+- Stopped after about two minutes, before that test began. One file was left damaged: `data/desk/meta.json` held a false date (1 January 2030), because a dashboard test writes it for a moment and puts it back at its end, which a stopped run does not reach. The first check of changed files missed it, because the test also sets an old time stamp. Found by the next test run; tables made again with `esw desk`. The live log, the stores and the brief were not touched.
+- Lesson: never start `pytest` with a computed list without checking that it is not empty. After a stopped test run, run the acceptance tests again before trusting the tables.
+
+### I-043 — Two small faults of the evening brief on a completely calm evening [RESOLVED 2026-12-24]
+- Found: 2026-12-24 by the P21 tests on the evening of 23 December 2026 · Severity: low
+- The small chart wrote "-0.0%" instead of "+0.0%" (`esw.brief.look`): fixed. The test expected at least one signal on the last evening; when nothing is dear and the MCX file comes in the morning, there is none: test corrected for the last evening only. Signals and log unchanged.
+
