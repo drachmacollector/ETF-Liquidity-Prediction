@@ -511,3 +511,12 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Holds: H-FUND-2 (calm gold rule), H-TRADE-2 (dear ETF, gold only), their pass marks, and clarifications for the frozen rules made before the opening: whole months only (34, as A6), October 2025 and February 2026 count and every money verdict is also shown without them, one run for all months.
 - Reviewed independently before the freeze: three must-fix points (two loose sentences, a hash check that could pass empty) and nine smaller ones, all done. The new code repeats every table of part 1.
 
+### D-068 — Change of course after all held-out months are open
+- Date: 2026-12-23 · Phase: P19 · Decided by: agent on the user's standing permission ("you're always allowed to pivot back and change your decisions if it turns out that they arent working", D-066; D-054)
+- **Kept:** the daily gold signal, as "when to use futures, when to stay away" (claim: loss avoided against always holding futures); the forecast of how much an unusual gap will change; the Indian breakdown warnings, as information.
+- **Dropped as recommendations:** the dear-ETF trade against the future, in both versions (H-TRADE, H-TRADE-2); the calm gold rule (H-FUND-2); always holding the future (H-CARRY); waiting as advice; trading every 2% gap (passes only with October 2025 and February 2026). They stay in the reports.
+- **New main lead for buyers:** your gold ETF is 2% dearer than usual today, so buy the cheapest liquid other gold ETF instead (F60). Exact form for the live test: signal and choice on day t (premium above 0 and 200 bps above usual; other fund = lowest premium plus trading cost there and back among funds that trade at least Rs 10 lakh a day, at least 50 bps cheaper than the own fund), purchase at the next close, difference after 20 trading days in traded prices less the difference in trading cost, averaged per episode (signals within 5 trading days = one episode).
+- Live test: from 24 December 2026 on in the forward log. First judgement after 10 episodes; pass = lower end of the 95% range over episodes above 0. Below 10 episodes only the count and the average are shown. The gold signal is logged beside it as before.
+- Why no new test on old data: no unseen month is left. A result found now is an idea until live days confirm it.
+- Rejected: repeating or changing the frozen verdicts; building on silver trades of October 2025, which only one wild month supports.
+

@@ -1,6 +1,6 @@
 # Findings: what we found, what we made of it, what we decided
 
-The project's story in plain language, for new sessions and for the final presentation. Update it in every phase; never delete an entry, mark it as replaced. Details live in the files named in each row. F1 to F44 are on **development data** (US to 2019, India to 2023). F45 to F54 are the first results on the held-out years (US 2020 to 2026, final; India January 2024 to June 2025, interim).
+The project's story in plain language, for new sessions and for the final presentation. Update it in every phase; never delete an entry, mark it as replaced. Details live in the files named in each row. F1 to F44 are on **development data** (US to 2019, India to 2023). F45 to F54 are the first results on the held-out years (US 2020 to 2026, final; India January 2024 to June 2025, interim, kept as written). **F55 to F61 are the final results on all held-out months.**
 
 *Model estimate for internal research. Not investment advice.*
 
@@ -19,6 +19,9 @@ The project's story in plain language, for new sessions and for the final presen
 11. **Every signal explains itself (F40):** the signal, the reasons, its record, a past case, the main risk. Causes of a gap are only a hint (F41).
 
 12. **First exam on unseen years (P19, 23 Dec 2026).** Nothing broke, little is proven yet. The gold rule earned 1.7% a year (range -0.1 to 3.8), about what we had planned with, but only if metal trades cheaply. The dear-ETF trade worked for gold (+Rs 770 on Rs 1 lakh) and lost for silver (-Rs 1,390). The forecast of the size of a gap change and the Indian breakdown warnings passed. India has 17 more closed months; the verdicts come after them.
+
+13. **Final exam (P19, all months to November 2026, 23 Dec 2026).** None of the three main tests is met. The daily gold signal earned 0.9% a year (-0.1 to 2.1), not proven, but it left the future in time: always holding the future lost 6.4% a year from July 2025. Both rules added before part 2 failed. Three forecasts passed (size of a gap change, Indian breakdown warnings, MCX mispricing).
+14. **New course (D-068).** Best lead now: if your gold ETF is 2% dearer than usual, buy the cheapest other gold ETF today. About Rs 1,000 better on Rs 1 lakh per episode since 2024, 15 of 15 episodes, no bet on gold. Found after looking, rare since April 2026: it needs live proof.
 
 ## 2. Results so far
 
@@ -72,6 +75,13 @@ The project's story in plain language, for new sessions and for the final presen
 | F52 | **Held-out:** other tests | Where it works: other Indian funds are easier to forecast than gold and silver (0.93 against 0.58). Cause tags 3 of 8, luck. COMEX mispricing: ranking met, no money in it (F17). Every 2% gap: +2 bps | same | As expected, except COMEX |
 | F53 | Two better rules, found after part 1 | **Calm gold rule** (leave the future only when it is dearer by one change in and out): 2.1% a year from 2015, 1.1 from 2021 and 1.7 in part 1, where it held the future all the time; with metal at 0.28%: 1.6 and 1.7, where the frozen rule had 1.5 and -0.6. **Dear-ETF trade in gold only:** +84 bps and +77 bps (six episodes) | `notebooks/p19_exploration/better_rules.py` | Ideas only. Part 2 can test them if they are written down first |
 | F54 | **Held-out:** buyers | Waiting 5 days when a gold ETF is 2% dear: about Rs 2,050 on Rs 1 lakh (46 fund-days, 5 months). Cheapest fund instead of GOLDBEES: Rs 330 in a year, -Rs 56 in a month | same | Waiting confirmed on few days; the funds now cost nearly the same (F6, F34) |
+| F55 | **Final:** gold signal (H-FUND) | +0.9% a year (-0.1 to 2.1) over 34 unseen months; 0.0 from July 2025. Always the future: -2.1, and -6.4 (-10.2 to -3.0) from July 2025. Signal minus always the future: +3.0 (0.5 to 5.8), not a test. 2015 to 2026: +1.9 (1.1 to 2.7), worst 12 months -0.1% | `reports/evaluation/lockbox_report_v2.md` §3 | Not met. Value = loss avoided. Loses with metal at 0.25% |
+| F56 | **Final:** gold through the future against a gold ETF (H-CARRY) | -1.5% a year (-6.6 to 3.6); in prices -1.4. From December 2025 the next contract mostly cost 10 to 20% a year more, T-bills paid 5.3% | same | Not met. F11 and F19 do not hold in every market |
+| F57 | **Final:** dear-ETF trade (H-TRADE), every 2% gap (H-SIMPLE), gold only (H-TRADE-2) | +99 bps (-114 to 499), all from silver in October and December 2025; +61 (21 to 81), but not without October 2025 and February 2026; -244 (-457 to -70) | same, §2, §5 | Dropped. The night price of the future against the afternoon close of the ETF swamps the gap in wild weeks |
+| F58 | **Final:** forecasts | Change of a gap: error 20% smaller, met. Breakdowns India: met, HIGH warned 26 of 65 (simple method 23), WATCH 45 (30); a HIGH day was followed by one in 12% of cases, any day 1%. MCX mispricing: met, but no money in it. Which gaps close: not met. Cause tags 4 of 11 | same | Three of the forecasts hold on unseen years |
+| F59 | Waiting when a gold ETF is dear | Against gold it saved Rs 1,930 on Rs 1 lakh in 5 days, but in rupees buyers paid Rs 2,280 more, because gold rose; cheaper on 42% of days | same, §4 | Dropped as advice (replaces the reading of F24, F34, F54) |
+| F60 | **Your gold ETF is 2% dear: buy another gold ETF today** | Cheapest liquid other fund, 20 days: +134 bps (109 to 182) on 115 unseen fund-days; +98 per episode, 15 of 15 better. 2010 to 2023: +99 per episode, 48 of 55. Costs of the other fund doubled: +77, 12 of 15. Since April 2026 only two such days | `notebooks/p19_exploration/buy_another_fund.py` | Best lead for buyers; found after looking, checked by an outside reviewer, needs live proof |
+| F61 | The NAV change of 1 April 2026 calmed the market | 22 fund-days with an unusual gold or silver gap in seven months, against 1,139 in the 27 months before | same, §8 | Fewer chances for every rule that needs a dear or cheap ETF |
 | F22 | Simple trading rules, tested year by year on unseen later years (India, ETF against future, up to 20 days) | Rs 1 lakh: every gap +3 (-25 to 27); gaps of 200 bps or more +43 (10 to 75), 133 trades; dear side alone +67 (31 to 99). Rs 10 lakh: all lose except "expected gain above known cost" at +19 (-16 to 52) | `reports/evaluation/baselines_dev_v2.md` §2 | Stands. The 200 bps limit was chosen on these years, so it still needs the held-out test |
 | F23 | The rule-based points score | Ranks closing gaps a little (AUC 0.58) but does not pick better trades: -7 bps against +3 for trading everything | same | Stands (negative) |
 | F24 | A buyer who waits when an Indian metal ETF is unusually dear | Avoids +52 bps of premium in 5 days (11 to 82) and +101 in 20 days (27 to 158); 68% and 75% of cases. The gold price can move meanwhile | same | Stands |
@@ -124,6 +134,10 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 - **Judge a rule by the middle of all settings, not by the best one.**
 - **Let somebody else check.** A fresh reviewer found six errors in the explanations that all our own tests had passed, one of them a look into the future by a day or two (I-014).
 - **An explanation can only name what the model looks at.** The cards never look at blocked units, so their points could never name them.
+- **A saving against gold is not a saving in rupees.** Waiting looked like Rs 1,900 saved; the buyers had in fact paid Rs 2,300 more.
+- **Count episodes, not days.** 119 good days were 15 events, and two of them held most of the days.
+- **The best test of a rule is a changed market.** The gold rule was built when futures were cheap. When they became dear, it left by itself.
+- **A rule repaired after a bad result can fail the other way.** We dropped silver after it lost; then gold lost and silver won.
 - **Rehearse the exam.** The first rehearsal on older years crashed, and an outside reviewer found it before the real years were opened. Afterwards both openings ran through at the first try.
 - **One event is one event.** Twelve trades started by the same Budget day count as one piece of luck, not twelve.
 - **A rule that sits at its own limit trades too much.** The gold rule went back and forth when the gap hovered around zero.
@@ -133,7 +147,7 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 
 | Mirae asked | What we can say today |
 |---|---|
-| "Can I make money from this?" | Probably, for a gold fund that can trade metal cheaply: the rule earned 1.7% a year on unseen months, not yet proven (F45, F46). On the older years: For a gold fund: a daily signal, metal or futures, worth about 1 to 2% a year on the half that may switch (F29). For a holder: sell an ETF that is 2% dear and buy the future, about 0.8% a trade, a few times a year (F31) |
+| "Can I make money from this?" | Honest answer: no proven profit on unseen years. Two things that save money: a daily signal that kept a gold fund out of futures when they became dear (always holding them lost 6.4% a year), and "your gold ETF is dear today, buy that one instead", about Rs 1,000 on Rs 1 lakh per episode, still to be proven live (F55, F60) |
 | Where does it work? | Not in US commodity premiums (clock effect). Forecasts are easier in other Indian funds (F52), but the money is in Indian gold through the future, not in silver (F48) |
 | Will the premium come down? | A chance for 1, 3 and 5 days with the reasons in points. Said 70% or more: 82% came down. Said below 30%: 24% (F36) |
 | Why should I trust a signal? | It shows its reasons, how often it was right before, a past case and what can go wrong (F40). Example: HIGH in India was followed by a breakdown on 17% of days, against 0.7% on normal days (F42) |
@@ -153,4 +167,4 @@ Caution before any use outside internal research: IBJA asks users of its prices 
 - F11: the rules allow a gold ETF to hold 50% in futures, but HDFC says it will do so only rarely. Would SEBI and Mirae's compliance accept it as a steady policy? What does a contract change really cost at size? To ask Mirae after the second presentation.
 - Costs on days with a large premium and for orders above Rs 1 lakh (I-011).
 - What do a futures contract change and a metal sale really cost at size (F35)? This decides whether F29 is worth 1% or nothing in recent years. A broker's order book in one contract-change week and two dealer quotes would settle it.
-- India from July 2025 on is still closed. The verdicts on all Indian tests need it (D-061).
+- No unseen month is left. F60 and the gold signal must prove themselves on live days (D-068).

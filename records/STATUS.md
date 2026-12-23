@@ -2,10 +2,10 @@
 
 Single source of truth for **actual** progress. Status vocabulary and update rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/process/Documentation_Logging_and_Phase_Gates.md) §3.
 
-**Last updated:** 2026-12-23 — **P19 VERIFIED for the US years and India part 1 (to June 2025).** Opened once with the frozen rules. The gold rule earned 1.7% a year (-0.1 to 3.8): positive, not proven. India from July 2025 on is still closed.
+**Last updated:** 2026-12-23 — **P19 VERIFIED, all held-out months are open.** No main test is met. The gold signal earned 0.9% a year (-0.1 to 2.1) and left futures before they became dear. New best lead for buyers: your gold ETF is dear, buy another one today (F60). Course changed in D-068.
 **Read next:** [`FINDINGS.md`](FINDINGS.md): what we found, decided and learned, in plain language.
-**Current phase:** between P19 part 1 and part 2. P20 can start on the results of part 1.
-**Waiting on user:** nothing. Both added rules and the opening of India part 2 are approved (D-066); the rules are fixed and reviewed first. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
+**Current phase:** P20 (not started): trading results and business value, on the kept products of D-068.
+**Waiting on user:** nothing now. Optional: MI-15 round 2, the same MCX screenshots from 28 Jan to 4 Feb 2027 (round 1 done, F39). Later: MI-12 (P21/P22). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
@@ -32,7 +32,7 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 | P16 | Evaluation and trading harness v2; pre-registration A v2 | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | [P16](walkthroughs/P16_walkthrough.md) | [P16](acceptance/P16_acceptance.md) | | D-052 to D-054 |
 | P17 | Models: scorecard primary, challenger; thresholds; Part B | VERIFIED | 2026-12-22 | 2026-12-23 | 2026-12-23 | [P17](walkthroughs/P17_walkthrough.md) | [P17](acceptance/P17_acceptance.md) | | D-055 to D-057, D-P17-PREREG-B |
 | P18 | Explainability: reasons, tags, analogues, narratives | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P18](walkthroughs/P18_walkthrough.md) | [P18](acceptance/P18_acceptance.md) | | D-058 to D-062, D-P18-PREREG-EXPL |
-| P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED (US, India part 1) | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | India part 2 waits for the user | D-064, D-065 (proposed); F45 to F54 |
+| P19 | Lockbox evaluation US 2020+ / India 2024+; replays; where it works | VERIFIED | 2026-12-23 | 2026-12-23 | 2026-12-23 | [P19](walkthroughs/P19_walkthrough.md) | [P19](acceptance/P19_acceptance.md) | | D-064 to D-068; F45 to F61; opened in two parts |
 | P20 | Trading-signal backtest and business value | NOT_STARTED | | | | | | | |
 | P21 | Daily brief, signal sheet, dashboard, forward log | NOT_STARTED | | | | | | | MI-12 (wording) |
 | P22 | Final validation, report, management deck | NOT_STARTED | | | | | | | MI-12 (sign-off) |
@@ -51,6 +51,7 @@ Superseded plan rows (v1.2 P12–P17: model development, explainability, US lock
 | Pre-registration hash after sign-off | `ee10d1e19284d7cba5742b411c294539d20b5488bb3b870a9fd5441db60fd64d` | D-063 |
 | Pre-registration final hash | `135bb4c8a7b3b2852f6737b5cf579736879056de9ef5d2283757d509aabb99aa` | D-P18-PREREG-EXPL |
 | MI-11 sign-off date | 2026-12-23, US and India part 1 only (D-063) | MANUAL_ACTIONS |
-| Lockbox run IDs (US, India part 1) | `20261223-084731_lockbox_us`, `20261223-085302_lockbox_in_part1` | P19 |
+| Lockbox run IDs (US; India part 1; India all months) | `20261223-084731_lockbox_us`; `20261223-085302_lockbox_in_part1`; `20261223-092953_lockbox_in_all` | P19 |
+| Added rules hash | `d5543e1a830c21054a6d0aa7528a97aa63798ef189cccecc4341d0e57717b249` | D-067 |
 | Trading backtest run IDs | — | P20 |
 | Production model IDs | — | P21 |

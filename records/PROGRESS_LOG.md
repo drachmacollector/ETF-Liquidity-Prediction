@@ -198,3 +198,12 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Tests: 519 unit, 214 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed). **P19 VERIFIED** for the US and India part 1.
 - Next: the user decides on D-065 and on opening part 2.
 
+## 2026-12-23 — P19 part 2 — session 6, continued
+- The user approved both added rules and the opening of India part 2 (D-066). Rules, pass marks and code hashes frozen first (D-067), after a third independent review (three must-fix points).
+- **Opened once: India, all months January 2024 to 16 November 2026**, run `20261223-092953_lockbox_in_all`. The months of part 1 came out exactly as before.
+- Final results (F55 to F61): none of the three main tests met; both added rules failed; H-DPREM, H-BRK India, H-BASIS and H-SIMPLE met, the last only with two wild months. The gold signal left the future in time.
+- A fourth review found that "waiting saved money" was wrong in rupees; the claim was withdrawn. Its hint led to F60, buy another gold fund, which the reviewer then failed to break.
+- Change of course (D-068). Part 1 report kept as `lockbox_report_part1_interim.md`.
+- Tests: 527 unit, 217 acceptance, 14 integration; the data-store rebuild test was not repeated (no data code changed). **P19 VERIFIED.**
+- Next: P20 (business value, in rupees), then P21 with the live test of F60.
+

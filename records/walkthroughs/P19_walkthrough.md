@@ -18,9 +18,9 @@
 | T19.4 Where it works | Done | The opposite of the panel's claim |
 | T19.5 Report | Done | `reports/evaluation/lockbox_report_v2.md` |
 
-## 2. Results
+## 2. Results of part 1 (interim)
 
-US final, India interim. Findings F45 to F54.
+Final results: section 9. Findings F45 to F54.
 
 | Test | Result | Met |
 |---|---|---|
@@ -72,6 +72,25 @@ R02, R03, R17.
 
 `esw evaluate capped-store us`, `esw evaluate capped-store in_part1` (3 minutes together), `esw evaluate lockbox --market US|IN --rehearse dev` (older years). The opening itself is done once. `esw report lockbox --us-run … --in-run …` writes the annex and the replays.
 
-## 9. Handoff
+## 9. Part 2 and final results
 
-Part 2 needs the user's written go-ahead and the answer on D-065. For the opening: add an entry to `OPENINGS` in `esw.evaluation.held_out`, move `IN_OPEN_END`, rehearse, then run. P20 and P21 can start on the results of part 1.
+Opened on 23 Dec 2026 after the user's go-ahead (D-066), with two added rules frozen first (D-067). Report: `reports/evaluation/lockbox_report_v2.md`. Findings F55 to F61.
+
+| Test | Result on all months | Met |
+|---|---|---|
+| H-CARRY, H-TRADE, H-REV (main) | -1.5% a year; +99 bps (-114 to 499); +0.005 | no, no, no |
+| H-FUND | +0.9% a year (-0.1 to 2.1) | no |
+| H-SIMPLE | +61 bps (21 to 81) | yes, but not without October 2025 and February 2026 |
+| H-DPREM, H-BRK India, H-BASIS | error 20% smaller; +0.035; +0.18 | yes |
+| H-WHERE, H-SELECT, H-L1, H-EXPL, H-BRK US | see report | no |
+| H-FUND-2, H-TRADE-2 (added) | +0.3% a year; -244 bps | no |
+
+**Surprises.** Gold futures became dear and the signal left them by itself. We had dropped silver after it lost, then gold lost and silver won. Waiting for a dear fund looked good against gold and was bad in rupees.
+
+**Better alternative found.** Buy another gold fund today instead of the dear one (F60, D-068).
+
+**Limits.** All held-out months are used. New claims need live days.
+
+## 10. Handoff
+
+P20 puts the kept products of D-068 into rupees. P21 logs the live test of F60 from its first day.

@@ -62,7 +62,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
 - Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
 - Update 2026-12-23 (P19): while building the replays, a helper printed the texts of `reference/incidents.csv`, among them the listed Indian incidents after June 2025 with their peak sizes (Oct 2025, Nov 2025, Feb 2026). No price, forecast or result of those months was shown.
-- Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Stays open until P19 reports it.
+- Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Reported in P19: verdicts are shown with and without October 2025 and February 2026.
 
 ### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN, narrowed 2026-12-22]
 - Found: 2026-12-22 · Phase: P12 · Severity: high
@@ -120,6 +120,11 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - Fix: all, with tests; then both openings were rehearsed through the real command on older years.
 - Accepted: the US cause evidence for the India fund INDA uses the Nifty index after June 2025. No Indian fund, premium or result is involved.
 - Runs that are rehearsals only: `20261223-083639_rehearsal_store_us`, `20261223-083945_rehearsal_store_in`.
+
+### I-020 — MCX file of 30 January 2026 missing on a day of a contract change [OPEN]
+- Found: 2026-12-23 by the independent review · Phase: P19 · Severity: low
+- The full MCX file for that day is not in the Samco archive; the second source (nearest contract only) fills it, with the April gold future 8% below metal on a day gold fell about 10%. H-CARRY is -1.5% a year with it and about -2.3 if the contract is changed one trading day later. No verdict changes.
+- To do in P20: look for the official file; if found, report both figures. The held-out run is not repeated for this.
 
 ## Resolved
 

@@ -41,7 +41,7 @@ Status: `OPEN` · `RESOLVED` (answered with evidence) · `DEFAULTED` (default ad
 | OQ-33 | Physical creation cost and time in India | P20 | OPEN | MI-14 | |
 | OQ-34 | Trades, horizons, signal frequency and wording Mirae would use | P16 | OPEN | MI-14 | |
 | OQ-35 | Silver spot proxy for the US basis (SLV ounces per share) | P13 | RESOLVED | SLV NAV / ounces per share fitted to 10-Ks, error <= 3.4 bps (D-041) | 2026-12-22 |
-| OQ-36 | Did MCX silver futures go into backwardation around Oct 2025? | P19 | OPEN | India lockbox: descriptive only | |
+| OQ-36 | Did MCX silver futures go into backwardation around Oct 2025? | P19 | RESOLVED | Yes: in October 2025 the near silver future stood about 1.2% below silver in India (middle value), while the next contracts still cost more. Description only | 2026-12-23 |
 | OQ-37 | Taxes on switching between gold/silver ETFs or to futures | P20 | OPEN | | |
 | OQ-38 | Verified Akshaya Tritiya and wedding-season dates | P15 | RESOLVED | `reference/calendar_events_in.csv` (two sources per date); wedding season is an approximate almanac rule (D-049) | 2026-12-22 |
 | OQ-39 | Should an Indian ETF close at the band limit that is also the day's low/high count as `confirmed_locked` (no circuit indicator in bhavcopy)? On 1 Feb 2026, 14 of 16 silver ETFs closed exactly at the verified lower limit but are `near_band` under Spec §4.11 because they traded higher earlier | P14 | OPEN | Affects only a few India-lockbox rows; decide (logged) before P16 freezes Part A v2 | 2026-12-17 |

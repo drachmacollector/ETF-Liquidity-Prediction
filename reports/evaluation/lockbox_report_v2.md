@@ -5,9 +5,9 @@
 ## 1. In short
 
 - **None of the three main tests is met.** We may not claim that the gold future is always the cheaper way to own gold, that the dear-ETF trade earns money, or that our card tells better than a simple table which gaps close.
-- **The daily gold signal did its job, but the gain is not proven.** Over 34 unseen months it earned 0.9% a year against holding metal (range -0.1 to 2.1), about Rs 4 crore a year on Rs 500 crore. From July 2025 the future became dear, and the signal went back to metal and stayed there.
-- **That step aside was worth a lot to anyone who would have held futures all the time:** always holding the future lost 6.4% a year from July 2025. The signal was 3.0% a year better than "always the future" on the 34 months (0.5 to 5.8).
-- **Waiting when a gold ETF is dear saved money again.** Gold ETF 2% dearer than usual, wait 5 days: about Rs 1,930 on Rs 1 lakh (400 to 2,200). It saved in every period we have. This was listed as "reported", not as a test.
+- **The daily gold signal did its job, but the gain is not proven.** Over 34 unseen months it earned 0.9% a year against holding metal (range -0.1 to 2.1), about Rs 4 crore a year on Rs 500 crore. In the second half of 2025 the future stopped being cheaper than metal, from December it was clearly dear. The signal went back to metal in time and stayed there.
+- **That step aside was worth a lot to anyone who would have held futures all the time:** always holding the future lost 6.4% a year from July 2025. The signal was 3.0% a year better than "always the future" on the 34 months (0.5 to 5.8). This comparison was not one of the tests.
+- **New lead for buyers, found last: if your gold fund is dear today, buy another gold fund.** On unseen days with a fund 2% dearer than usual, the cheapest other fund did about Rs 1,000 better on Rs 1 lakh per episode, in 15 of 15 episodes, without any bet on gold. It was found after looking and such days have become rare, so it needs a live test (section 4).
 - **Both rules we added before part 2 failed.** Selling a dear gold ETF for the future lost Rs 2,440 per trade on Rs 1 lakh. The calm gold rule earned 0.3% a year, not clear of zero.
 - **Three forecasts passed:** how much an unusual gold or silver gap will change (error 20% smaller), warnings of lasting breakdowns in India, and which MCX mispricing closes next day.
 
@@ -29,10 +29,11 @@
 | **H-BASIS India / US** | Can we tell which futures mispricing closes next day? | 0.63 against 0.45: +0.18 (0.03 to 0.32) / 0.66 against 0.57: +0.09 (0.01 to 0.20) | **yes / yes** | -0.02 / -0.04 |
 | **H-EXPL** | Do our cause tags match the incident list? | 4 of 11; 7 were needed | **no** (luck 35%) | 5 of 10 |
 | **H-FUND-2** (added) | Calm gold rule, from July 2025 | +0.3% a year (-0.3 to 0.9), 16 months | **no** | +2.1 |
-| **H-TRADE-2** (added) | Dear ETF, gold only, from July 2025 | -244 bps a trade (-457 to -70), 28 trades | **no, it lost** | +84 |
+| **H-TRADE-2** (added) | Dear ETF, gold only, from July 2025 | -244 bps a trade (-457 to -70), 28 trades, 20 of them in January 2026 | **no, it lost** | +84 |
 
 - **H-SIMPLE passes on all months but not without October 2025 and February 2026** (+49, -12 to 71), two months we had partly seen before. At Rs 10 lakh it does not pass either (+42, -20 to 78). All the gain is in silver (+175; gold -84), and a few wild days decide. We do not build on it.
-- **H-BASIS earns nothing:** trading MCX mispricing lost about 100 bps a trade.
+- **H-BASIS earns nothing:** trading MCX mispricing lost about 100 bps a trade with our exit rule, and was not clear of zero with any other.
+- **One doubtful price in H-CARRY:** MCX's full file for 30 January 2026, a day of a contract change on which gold fell about 10%, is missing; a second source fills it. Changing the contract one trading day later gives -2.3 instead of -1.5% a year. The answer stays "no" (I-020).
 - Part 1 came out exactly as before in the full run: same forecasts, same trades.
 
 ## 3. Gold: metal or future
@@ -43,26 +44,31 @@
 | Always the future | +1.1 (-0.2 to 2.4) | +1.7 (-0.6 to 4.2) | **-6.4** (-10.2 to -3.0) | -2.1 (-5.3 to 0.8) |
 | Calm rule (added) | +2.1 (1.1 to 3.1) | +1.7 (-0.6 to 4.2) | +0.3 (-0.3 to 0.9) | +1.1 (-0.2 to 2.5) |
 
-- **What changed:** the next gold contract used to cost 2 to 5% a year more than the current one, less than T-bills pay. From December 2025 it cost 10 to 20% a year more, while T-bills paid 5.3%. Holding the future became expensive.
+- **What changed:** until autumn 2025 the next gold contract usually cost less extra than T-bills pay. From December 2025 it mostly cost clearly more: 10 to 20% a year in most months, while T-bills paid 5.3%. Holding the future became expensive. The prices of GOLDBEES, which do not use our metal price, show the same loss (-5.9% a year).
 - **What the signal did:** it held futures 93% of the time in early 2024, 56% in early 2025, and almost never after that. Its worst 12 months since 2015 cost 0.1%. "Always the future" lost 8% in its worst 12 months.
 - **What it cannot do:** earn anything while the future is dear. In such years the benefit is a loss avoided, and only for someone who would have used futures.
 - **The price of metal still decides.** With 0.25% a purchase or sale instead of 0.10%, the rule lost 0.6% a year on the unseen months (-2.1 to 0.8).
 - **The calm rule is no improvement.** With metal at 0.28% it lost 1.2% a year in part 2, where the frozen rule did not trade at all.
 
-## 4. Buyers: wait when it is dear
+## 4. Buyers: your fund is dear today, what now?
 
-Saving against gold (or silver) in India, in rupees on Rs 1 lakh. Not a test with a pass mark, but listed before the opening.
+Listed as "reported, not tested" before the opening: waiting. Found afterwards: buying another fund. A fund counts as dear when it stands 2% or more above its usual level.
 
-| Fund at least 2% dearer than usual | 2010 to 2023 | Jan 2024 to Jun 2025 | From Jul 2025 | All unseen days |
-|---|---|---|---|---|
-| Gold ETF, wait 5 days | 550 (290 to 850) | 2,050 (330 to 2,330) | 1,850 (130 to 2,210) | **1,930 (400 to 2,200)**, 119 fund-days in 14 months |
-| Gold ETF, wait 20 days | 1,200 (570 to 2,100) | 2,210 (350 to 2,510) | 1,380 (240 to 1,600) | 1,700 (460 to 2,200) |
-| Silver ETF, wait 20 days (exploratory) | 840 (-50 to 1,820) | 440 (0 to 620) | 1,600 (540 to 1,980) | 1,340 (430 to 1,770) |
+| Gold, Rs on Rs 1 lakh | 2010 to 2023 | All unseen days | Episodes on unseen days |
+|---|---|---|---|
+| **Buy the cheapest other gold fund today**, difference after 20 days | 260 (-700 to 1,260) | **1,340 (1,090 to 1,820)** | **15 of 15 better, on average 980** |
+| The same, difference after 5 days | 330 (-40 to 720) | 1,110 (730 to 1,600) | 14 of 15 better, on average 760 |
+| Wait 5 days, measured against gold | 550 (290 to 850) | 1,930 (400 to 2,200) | 13 of 15 better, on average 740 |
+| Wait 5 days, in rupees really paid | not measured | **-2,280: the ETF was dearer five days later** | cheaper on 42% of days |
 
-- **It holds without October 2025 and February 2026** (Rs 2,050 for gold, 5 days).
-- **The catch:** while you wait, gold itself can move by several percent either way. For one purchase that is a gamble; over many purchases it evens out. That fits a fund of funds or a monthly plan better than a single saver.
-- **It is rare:** such days came in 14 of 35 months.
-- Buying the cheapest fund instead of GOLDBEES saved Rs 340 over a year and nothing over 20 or 60 days.
+- **Buying another fund is the better answer.** Both funds hold gold, so there is no bet on the gold price. In the older years it was better in 48 of 55 episodes, about Rs 990 each.
+- **It held when an outside reviewer tried to break it:** with trading costs of the other fund doubled still about Rs 770 per episode (12 of 15), with only the five largest funds Rs 750, without the two biggest episodes Rs 920. Weak spots: on the very first day of an episode the gain is smaller (Rs 620 per episode), and the other fund often trades only a few crore a day, so large orders are untested.
+- **It is a smaller loss, not a profit:** the gain is measured against buying the dear fund.
+- **Waiting is a bet on gold.** The premium shrinks, but gold rose in these weeks, and buyers who waited paid more.
+- **Most of these days come from two episodes:** July 2024 and January to February 2026. That is why the table counts episodes too.
+- **Such days have become rare.** Since the NAV change of 1 April 2026 there were two fund-days with a gold fund 2% dear, and six with one 1% dear. The next rush of buyers will show whether they return.
+- **Silver:** the same picture, less clear (11 of 15 episodes better after 60 days, 9 of 15 after 20).
+- Without a dear fund it hardly matters which one you buy: the cheapest fund instead of GOLDBEES saved Rs 340 over a year and nothing over 20 or 60 days.
 
 ## 5. Why the dear-ETF trade failed
 
@@ -93,20 +99,21 @@ Saving against gold (or silver) in India, in rupees on Rs 1 lakh. Not a test wit
 
 - **Breakdown definition:** the card beats the simple method in 25 of 27 versions in India (clearly in 14), in 26 of 27 in the US (clearly in 14).
 - **1 and 3 days ahead, without the clock effect, without doubtful incidents:** same picture, except that the closing forecast for 1 day ahead without the clock effect is slightly better than the simple table (+0.057, 0.002 to 0.102).
-- **Pairs of ETFs** lose 23 to 165 bps a trade in every case with enough trades.
+- **Pairs of ETFs** (sell one, buy another, and back) lose in most versions, up to 165 bps a trade. A few versions with 23 to 150 trades earn.
 - **After the NAV change of 1 April 2026** there were almost no unusual gold and silver gaps (22 fund-days in seven months). The new NAV follows the Indian price, so gaps of the old kind may not come back.
 
 ## 9. What we do with it (D-068)
 
-1. **Keep the daily gold signal** as "when to use futures, when to stay away". Claim the loss avoided against always holding futures, not a proven gain over metal.
-2. **Make "buy now or wait" the main product for buyers**, with the forecast of the gap change that passed its test.
-3. **Keep the Indian breakdown warnings**, as information.
-4. **Drop** the dear-ETF trade in both versions, the calm gold rule, "always the future", and the cause tags as anything more than a hint.
-5. **Test 1 and 2 on live days** from now on. No unseen month is left in the data.
+1. **Keep the daily gold signal** as "when to use futures, when to stay away". Claim the loss avoided against always holding futures, not a gain over metal. It earned nothing from July 2025 on, and it needs metal at about 0.10% a trade.
+2. **Test "your fund is dear, buy this one instead" live** and build it as the main help for buyers. Show rupees and episodes.
+3. **Keep the forecast of the gap change and the Indian breakdown warnings** as information. For gold funds alone the warnings add nothing.
+4. **Drop** the dear-ETF trade in both versions, the calm gold rule, "always the future", waiting as advice, and the cause tags as anything more than a hint.
+5. No unseen month is left in the data. Every new claim is checked on live days from now on.
 
 ## 10. Limits
 
 - The held-out years are used up. Everything found now can only be checked on live data.
 - October 2025 and February 2026 were partly known before (A8), and the AI knows public news about all these years.
 - Trading costs of metal and of large orders are assumptions.
-- The waiting result counts fund-days; days with a dear fund come in clusters.
+- Days with a dear fund come in clusters; 15 episodes are few.
+- Section 4 is exploratory: the idea came after all data were seen.
