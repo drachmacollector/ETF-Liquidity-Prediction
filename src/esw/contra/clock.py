@@ -6,7 +6,9 @@ opening and at the settlement, and is put on the straight line between the two b
 3:15 PM x that ratio. Nothing of the ETF enters.
 
 MCX settles at the average price of the last half hour of trading (`SETTLE_MIN` minutes before the close). It closes at 11:30 PM
-while New York has summer time, else at 11:55 PM."""
+while New York has summer time, else at 11:55 PM; from 30 March to 22 April 2020 at 5:00 PM (lockdown; Business Standard, 26 March and
+21 April 2020). It opened at 10:00 AM until the end of 2018, since then at 9:00 AM (Business Standard, 3 January 2019). Both were found by
+the reviewer in the prices (D-091)."""
 
 from __future__ import annotations
 
@@ -16,6 +18,8 @@ import pandas as pd
 IST = "Asia/Kolkata"
 SETTLE_MIN = 30
 OPEN_MIN = 2  # the opening price is compared with the world price of the first minutes
+NINE_FROM = pd.Timestamp("2019-01-01")
+LOCKDOWN = (pd.Timestamp("2020-03-30"), pd.Timestamp("2020-04-22"))
 MAX_AGE = 15  # minutes without a world price after which there is none
 MAIN = {"gold": ("GOLDM", "GOLD"), "silver": ("SILVERM", "SILVER")}
 CLOSE_HOUR = ("15:00", "15:30")  # NSE's closing price is the average of this half hour
@@ -62,10 +66,21 @@ def hm(x: str) -> int:
 
 
 def close_minute(days: pd.DatetimeIndex) -> np.ndarray:
-    """Minute at which MCX closes: 11:30 PM while New York has summer time, else 11:55 PM."""
+    """Minute at which MCX closes: 11:30 PM while New York has summer time, else 11:55 PM; 5:00 PM in the lockdown of 2020."""
     noon = (days + pd.Timedelta(hours=23)).tz_localize(IST).tz_convert("America/New_York")
     summer = np.array([bool(t.dst()) for t in noon])
-    return np.where(summer, hm("23:30"), hm("23:55"))
+    late = np.where(summer, hm("23:30"), hm("23:55"))
+    return np.where((days >= LOCKDOWN[0]) & (days <= LOCKDOWN[1]), hm("17:00"), late)
+
+
+def open_minute(days: pd.DatetimeIndex) -> np.ndarray:
+    return np.where(days < NINE_FROM, hm("10:00"), hm("09:00"))
+
+
+def share_of_day(r: pd.DataFrame, minute) -> pd.Series:
+    """0 at the opening, 1 at the middle of the settlement half hour, never outside."""
+    z0, z1 = r["open_min"] + 1, r["close_min"] - SETTLE_MIN / 2
+    return ((minute - z0) / (z1 - z0)).clip(0, 1)
 
 
 def main_contract(fut: pd.DataFrame, metal: str) -> pd.DataFrame:
@@ -82,11 +97,11 @@ def main_contract(fut: pd.DataFrame, metal: str) -> pd.DataFrame:
 def ratios(fut: pd.DataFrame, world: World, metal: str, settle_min: int = SETTLE_MIN) -> pd.DataFrame:
     """One row per MCX day: log ratio future / world metal at the opening (`k0`) and at the settlement (`k1`)."""
     d = main_contract(fut, metal)
-    c = close_minute(d.index)
-    d["w0"] = world.mean(d.index, hm("09:00"), hm("09:00") + OPEN_MIN)
+    c, o = close_minute(d.index), open_minute(d.index)
+    d["w0"] = world.mean(d.index, o, o + OPEN_MIN)
     d["w1"] = world.mean(d.index, c - settle_min, c)
     d["k0"], d["k1"] = np.log(d["F0"]) - d["w0"], np.log(d["F1"]) - d["w1"]
-    d["close_min"] = c
+    d["close_min"], d["open_min"] = c, o
     return d
 
 
@@ -98,8 +113,7 @@ def factor(
     the afternoon."""
     a, b = hm(start), hm(end)
     w = world.mean(r.index, a, b)
-    mid, z0, z1 = (a + b) / 2, hm("09:01"), r["close_min"] - SETTLE_MIN / 2
-    s = (mid - z0) / (z1 - z0)
+    s = share_of_day(r, (a + b) / 2)
     line = (1 - s) * r["k0"] + s * r["k1"]
     line = line.fillna(r["k0"]).fillna(
         r["k1"]

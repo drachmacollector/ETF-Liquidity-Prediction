@@ -43,14 +43,17 @@ def errors(settings, metal: str, w: World, r: pd.DataFrame) -> pd.DataFrame:
     e = pd.DataFrame(index=r.index)
     k = r["k1"].shift(1)
     e["morning"] = (k + r["w0"] - np.log(r["F0"])).where(same)
-    share = 9.5 / 24
+    z0, z1 = r["open_min"] + 1, r["close_min"] - 15
+    share = (1440 - z1.shift(1) + z0) / (1440 - z1.shift(1) + z1)
     e["both sides"] = ((1 - share) * k + share * r["k1"] - r["k0"]).where(same)
     a, b = hm("09:00"), hm("23:30")
     p = w.path(r.index, a, b)
     clock = np.arange(a, b)[None, :]
-    s = (clock - hm("09:01")) / (r["close_min"].to_numpy()[:, None] - 15 - hm("09:01"))
+    z0, z1 = z0.to_numpy()[:, None], z1.to_numpy()[:, None]
+    s = (clock - z0) / (z1 - z0)
+    p = np.where((clock >= z0 - 1) & (clock < z1 + 15), p, np.nan)
     f = p + (1 - s) * r["k0"].to_numpy()[:, None] + s * r["k1"].to_numpy()[:, None]
-    enough = np.isfinite(f).mean(axis=1) > 0.9
+    enough = np.isfinite(f).sum(axis=1) > 0.9 * np.minimum(b - a, (z1 - z0)[:, 0])
     for name, z, true in (("high", f, r["high"]), ("low", -f, r["low"])):
         z = np.where(np.isfinite(z), z, -np.inf)
         at, top = a + z.argmax(axis=1), z.max(axis=1)

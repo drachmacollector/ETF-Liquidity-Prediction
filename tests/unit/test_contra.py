@@ -10,7 +10,7 @@ import pytest
 
 from esw.contra import trade as T
 from esw.contra import units as U
-from esw.contra.clock import World, close_minute, factor, hm, ratios
+from esw.contra.clock import World, close_minute, factor, hm, open_minute, ratios
 from esw.ingest.dukascopy import decode
 from esw.ingest.histdata import read_zip
 
@@ -42,6 +42,25 @@ def test_mean_is_the_mean_of_the_log_price_in_the_window():
 
 def test_mcx_closes_later_in_new_york_winter():
     assert list(close_minute(DAYS)) == [hm("23:55"), hm("23:55"), hm("23:30")]
+
+
+def test_mcx_hours_of_the_lockdown_and_before_2019():
+    d = pd.DatetimeIndex(["2018-12-28", "2020-03-27", "2020-03-30", "2020-04-22", "2020-04-23"])
+    assert list(close_minute(d)) == [hm("23:55"), hm("23:30"), hm("17:00"), hm("17:00"), hm("23:30")]
+    assert list(open_minute(d)) == [hm("10:00")] + [hm("09:00")] * 4
+
+
+def test_the_nav_is_moved_from_its_own_day():
+    """MCX traded on a day on which the fund did not: the move must start at the fund's last NAV, not at MCX's last day."""
+    w = world()
+    r = ratios(futures([200.0, 210.0, 220.0], [200.0, 210.0, 220.0]), w, "gold")
+    fut = futures([200.0, 210.0, 220.0], [200.0, 210.0, 220.0])
+    day, base = (
+        pd.Series([DAYS[2], DAYS[2], DAYS[2]]),
+        pd.Series([DAYS[1], DAYS[0], pd.Timestamp("2023-01-12")]),
+    )
+    x = np.exp(T.fund_value_move(fut, w, r, "gold", day, base))
+    assert x[:2] == pytest.approx([220 / 210, 220 / 200]) and np.isnan(x[2])
 
 
 def test_future_follows_world_metal_and_the_line_between_opening_and_settlement():
@@ -131,7 +150,7 @@ def test_early_signal_shares_no_price_with_the_sale():
             "traded_value": 1e8,
         }
     )
-    move = pd.Series(0.0, d)
+    move = lambda day, base: np.zeros(len(day))  # noqa: E731
     low = T.early_signal(p, move)["gap_early"].iloc[-1]
     high = T.early_signal(p.assign(close=[100.0] * 29 + [103.0]), move)["gap_early"].iloc[-1]
     assert low == pytest.approx(1e4 * ((102 - 35) / 0.65 / 100 - 1)) and high < low

@@ -7,12 +7,13 @@ gives the trades of H-TRADE exactly (tested). Rules and pass marks: `config/cont
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import partial
 
 import numpy as np
 import pandas as pd
 
 from esw.config import Settings
-from esw.contra.clock import IST, World, factor, hm
+from esw.contra.clock import IST, World, factor, hm, share_of_day
 from esw.trading import dear_etf
 from esw.trading.dear_etf import MARGIN
 from esw.value.metals import KEY, METAL, event_id, fund_days
@@ -45,36 +46,41 @@ def nav_minute(days: pd.DatetimeIndex, metal: str) -> np.ndarray:
     return (t.hour * 60 + t.minute).to_numpy()
 
 
-def fund_value_move(fut: pd.DataFrame, w: World, r: pd.DataFrame, metal: str) -> pd.Series:
-    """Log move of the future from the time of yesterday's NAV to today's hours before 3:00 PM. Of today only the opening price of
-    the future and world metal enter; yesterday is known in full. Always the same contract on both days."""
-    days = r.index
-    now = w.mean(days, hm(SIGNAL_HOURS[0]), hm(SIGNAL_HOURS[1])) + r["k0"]
-    m = nav_minute(days, metal)
-    s = (m - hm("09:01")) / (r["close_min"] - 15 - hm("09:01"))
-    at_nav = pd.Series(w.mean(days, m - 5, m + 5), days) + (s - 1) * (r["k1"] - r["k0"]).fillna(
-        0
-    )  # still without k1
-    settle = (
-        fut[fut["source"].eq("in_mcx_fut_samco")]
-        .drop_duplicates(["contract_id", "date"])
-        .set_index(["contract_id", "date"])["settle"]
+def fund_value_move(
+    fut: pd.DataFrame, w: World, r: pd.DataFrame, metal: str, day: pd.Series, base: pd.Series
+) -> np.ndarray:
+    """Log move of the future from the time at which the NAV of `base` was struck to the hours of `day` before 3:00 PM. Of `day` only the
+    opening price of the future and world metal enter; `base` is known in full. Always the same contract on both days. Missing when MCX
+    did not trade on one of the two days."""
+    i = r.index
+    now = pd.Series(w.mean(i, hm(SIGNAL_HOURS[0]), hm(SIGNAL_HOURS[1])), i) + r["k0"]
+    m = nav_minute(i, metal)
+    # world metal at the time of the NAV, and how far the ratio stood from that of the settlement
+    at_nav = pd.Series(w.mean(i, m - 5, m + 5), i) + (share_of_day(r, m) - 1) * (r["k1"] - r["k0"]).fillna(0)
+    f = fut[fut["source"].eq("in_mcx_fut_samco") & fut["settle"].gt(0)].drop_duplicates(
+        ["contract_id", "date"]
     )
-    before = pd.Series(days, days).shift(1)
-    old = settle.reindex(pd.MultiIndex.from_arrays([r["contract_id"], before])).to_numpy(float)
-    k1_old = pd.Series(np.log(np.where(old > 0, old, np.nan)), days) - r["w1"].shift(1)
-    k1_old = k1_old.fillna(r["k0"].shift(1).where(r["contract_id"].eq(r["contract_id"].shift(1))))
-    return now - (at_nav.shift(1) + k1_old)
+    settle = np.log(f.set_index(["contract_id", "date"])["settle"])
+    contract = r["contract_id"].reindex(day).to_numpy()
+    k1 = settle.reindex(pd.MultiIndex.from_arrays([contract, base])).to_numpy(float) - r["w1"].reindex(
+        base
+    ).to_numpy(float)
+    k0 = np.where(
+        contract == r["contract_id"].reindex(base).to_numpy(), r["k0"].reindex(base).to_numpy(float), np.nan
+    )
+    k1 = np.where(np.isfinite(k1), k1, k0)  # a night without a world price
+    return now.reindex(day).to_numpy(float) - at_nav.reindex(base).to_numpy(float) - k1
 
 
-def early_signal(p: pd.DataFrame, move: pd.Series) -> pd.DataFrame:
-    """Adds `gap_early`: gap before 3:00 PM = day's average price without the closing half hour, against yesterday's NAV moved with the
-    future, less the usual premium. Missing when yesterday's NAV was old or one of the days is not a trading day of both markets."""
+def early_signal(p: pd.DataFrame, move) -> pd.DataFrame:
+    """Adds `gap_early`: gap before 3:00 PM = day's average price without the closing half hour, against the fund's last NAV moved with the
+    future from that NAV's own day (`move(day, base)`), less the usual premium. Missing when that NAV was old or MCX closed on one of
+    the days."""
     p = p.sort_values(KEY, ignore_index=True)
     g = p.groupby("instrument_id")
     price = (p["avg"] - CLOSING_SHARE * p["close"]) / (1 - CLOSING_SHARE)
     nav, stale = g["nav"].shift(1), g["nav_old"].shift(1).eq(True)
-    value = nav * np.exp(p["date"].map(move))
+    value = nav * np.exp(move(p["date"], g["date"].shift(1)))
     ok = (price > 0) & (price / g["close"].shift(1)).between(0.7, 1.4) & ~stale
     prem = 1e4 * (price / value - 1).where(ok)
     dev = prem - p["b_bps"]
@@ -90,7 +96,7 @@ def markets(size: str, settings: Settings, tables: dict, fut: pd.DataFrame) -> l
     parts = []
     for group, metal in METAL.items():
         w, r = tables[metal]
-        parts.append(early_signal(p[p["group"].eq(group)], fund_value_move(fut, w, r, metal)))
+        parts.append(early_signal(p[p["group"].eq(group)], partial(fund_value_move, fut, w, r, metal)))
     by_fund = dict(list(pd.concat(parts).groupby("fund")))
     fac = {
         (m, how): factor(tables[m][1], tables[m][0], how=how)

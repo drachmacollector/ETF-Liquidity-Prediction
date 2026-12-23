@@ -3,6 +3,8 @@ would have calmed Mirae's funds. Rules: `config/contra_rule.md`, part B."""
 
 from __future__ import annotations
 
+from functools import partial
+
 import numpy as np
 import pandas as pd
 
@@ -110,7 +112,7 @@ def add_dearer(p: pd.DataFrame, tables: dict, fut: pd.DataFrame) -> pd.DataFrame
     both; `top_small` = sold in orders of Rs 1 lakh, `top_rule` = sold in one order, both with metal at 0.28%."""
     q = pd.concat(
         [
-            early_signal(p[p["metal"].eq(m)].assign(b_bps=0.0), fund_value_move(fut, *tables[m], m))
+            early_signal(p[p["metal"].eq(m)].assign(b_bps=0.0), partial(fund_value_move, fut, *tables[m], m))
             for m in tables
         ],
         ignore_index=True,

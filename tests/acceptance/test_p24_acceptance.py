@@ -44,6 +44,31 @@ def test_error_of_the_estimate_is_reported():  # AC-24.1
     assert f"{old['gold']:.2f}%" in page and f"{old['silver']:.2f}%" in page
 
 
+def test_stored_world_prices_are_what_the_code_reads_today():
+    """I-046: the first table had been written by an older version of the clock."""
+    from esw.ingest.dukascopy import read
+    from esw.ingest.histdata import raw_dir, read_zip
+
+    x = pd.read_parquet(ST.root / "data" / "curated_hours" / "world_filled.parquet")
+    x = x[x["metal"].eq("silver")].set_index("t")["close"]
+    for name in ("2016", "2021", "202604"):
+        z = (
+            read_zip(raw_dir(ST) / "XAGUSD" / f"HISTDATA_COM_ASCII_XAGUSD_M1{name}.zip")
+            .drop_duplicates("t")
+            .set_index("t")["close"]
+        )
+        assert (x.reindex(z.index) == z).all()
+    d = np.log(
+        read(ST, "silver").set_index("t")["close"]
+    )  # the other source has the same clock in every season
+
+    def apart(hours: int) -> pd.Series:
+        e = (np.log(x.reindex(d.index + pd.Timedelta(hours=hours)).to_numpy()) - d).abs()
+        return e.groupby(d.index.month).median()
+
+    assert (apart(0) < 0.5 * apart(1)).all() and (apart(0) < 0.5 * apart(-1)).all()
+
+
 def test_the_rule_was_committed_before_the_first_test_run():  # AC-24.2
     assert text_sha256(ST.root / R.RULE_FILE) == R.RULE_HASH
     assert R.RULE_HASH in (ST.path("records") / "DECISIONS.md").read_text(encoding="utf-8")
