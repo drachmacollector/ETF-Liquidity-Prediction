@@ -75,7 +75,9 @@ def evening_before(p: pd.DataFrame, stage: pd.DataFrame | None = None) -> pd.Dat
 
 
 def lost_to_metal(p: pd.DataFrame, chain: pd.DataFrame, h: int) -> pd.Series:
-    """Rs crore by which the money traded on each row was behind metal in India `h` trading days later, index of `p`."""
+    """Rs crore by which the money traded on each row was behind metal in India `h` trading days later, index of `p`. Yardstick: the
+    price of metal in India itself. Until D-081 it was multiplied by `k` of the price chain, which is NAV over import cost before April
+    2026 and moves with the premium in the NAV: that made the loss a quarter too large."""
     x = (
         p[[*KEY, "close", "avg", "crore"]]
         .reset_index()
@@ -83,16 +85,15 @@ def lost_to_metal(p: pd.DataFrame, chain: pd.DataFrame, h: int) -> pd.Series:
         .sort_values(KEY)
         .set_index("index")
     )
-    x["metal_value"] = x["k"] * x["domestic_spot_inr"]
     g = x.groupby("instrument_id")
     etf = np.log(g["close"].ffill(limit=5).groupby(x["instrument_id"]).shift(-h) / x["avg"])
-    metal = np.log(g["metal_value"].ffill(limit=3).groupby(x["instrument_id"]).shift(-h) / x["metal_value"])
+    metal = np.log(g["domestic_spot_inr"].ffill(limit=3).groupby(x["instrument_id"]).shift(-h) / x["domestic_spot_inr"])  # fmt: skip
     return (x["crore"] * (metal - etf)).reindex(p.index)
 
 
 def behind_metal(p: pd.DataFrame, chain: pd.DataFrame, days_later=(5, 20)) -> pd.DataFrame:
     """Rs crore by which the money traded on dear days (cheap days) fell behind (ran ahead of) metal in India afterwards.
-    `chain`: instrument_id, date, k (metal per unit), domestic_spot_inr."""
+    `chain`: instrument_id, date, domestic_spot_inr."""
     x, rows = p, []
     for h in days_later:
         lost = lost_to_metal(p, chain, h)

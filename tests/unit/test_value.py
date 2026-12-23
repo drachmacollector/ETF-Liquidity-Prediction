@@ -309,3 +309,16 @@ def test_live_signals_refuse_any_store_but_the_live_one():
 
     with pytest.raises(ValueError, match="live store"):
         live.build_signals(load_settings())
+
+
+def test_the_loss_is_measured_against_the_price_of_metal():
+    """D-081: bought 10% too dear, then price and metal move together: the buyer stays exactly that 10% behind, whatever the NAV does."""
+    n = 30
+    metal = 100 * np.exp(np.cumsum(np.random.default_rng(3).normal(0, 0.02, n)))
+    p = pd.DataFrame({"instrument_id": "a", "date": DAYS[:n], "close": metal, "avg": metal, "crore": 10.0})
+    p.loc[0, "avg"] = 1.1 * metal[0]
+    chain = pd.DataFrame({"instrument_id": "a", "date": DAYS[:n], "domestic_spot_inr": 7 * metal})
+    lost = op.lost_to_metal(p, chain, 20)
+    assert (
+        np.isclose(lost[0], 10 * np.log(1.1)) and np.allclose(lost[1:10], 0) and lost[n - 20 :].isna().all()
+    )

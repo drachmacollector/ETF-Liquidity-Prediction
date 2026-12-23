@@ -94,7 +94,7 @@ def breakdown(d: dict, day: pd.Timestamp, days: pd.DatetimeIndex, level: str, th
     x = d["exam_risk"]
     x = x[x["group"].eq(GROUP[metal])]
     lev = np.where(x["p"] >= thr[1], "HIGH", np.where(x["p"] >= thr[0], "WATCH", "NORMAL"))
-    ok = days.searchsorted(x["date"]) + BREAKDOWN_KNOWN < days.searchsorted(day)
+    ok = days.searchsorted(x["date"]) + BREAKDOWN_KNOWN <= days.searchsorted(day)
     y, all_ = x.loc[ok & (lev == level), "y"], x.loc[ok, "y"]
     late = x.loc[
         ok & (lev == level) & (days.searchsorted(x["date"]) >= days.searchsorted(day) - THREE_YEARS), "y"

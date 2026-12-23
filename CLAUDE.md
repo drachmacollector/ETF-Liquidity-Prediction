@@ -74,7 +74,7 @@ Document map: `docs/00_INDEX.md`. Rationale and facts: `docs/research/ETF_Stress
 - Open questions → `records/OPEN_QUESTIONS.md`; manual steps → `records/MANUAL_ACTIONS.md`.
 - Every model, evaluation or backtest command runs inside `RunContext` (creates `runs/<run_id>/` and a `runs/registry.csv` row).
 - End of every phase: write `records/acceptance/PXX_acceptance.md` and `records/walkthroughs/PXX_walkthrough.md` from the templates in `docs/process/templates/`, including the "Better alternatives considered" and "Requirements delivered" sections
-- Keep making regular repeated commits on the main branch and also keep pushing them. Keep the commit messages simple and more more than 3 lines. Anything you explain to the user or direct him to perform any manual task or need approval, do not muddle it up with long jargon. Clearly and succinctly state whatever you need to in simple, easy to understand language. 
+- Keep making regular repeated commits on the main branch and also keep pushing them. Keep the commit messages simple and not more than 3 lines. Anything you explain to the user or direct him to perform any manual task or need approval, do not muddle it up with long jargon. Clearly and succinctly state whatever you need to in simple, easy to understand language. 
 
 ## Environment
 

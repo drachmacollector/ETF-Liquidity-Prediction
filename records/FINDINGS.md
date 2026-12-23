@@ -4,7 +4,9 @@ The project's story in plain language, for new sessions and for the final presen
 
 *Model estimate for internal research. Not investment advice.*
 
-## 1. Where things stand (23 Dec 2026, P21)
+## 1. Where things stand (23 Dec 2026, P22)
+
+0b. **P22: checked from the outside (F81 to F85).** Everything was built again in a clean copy with the same results. One reviewer recomputed figures from the raw tables, another checked every sentence. The figures held; several sentences did not and were rewritten: the risk screen works in storms and hardly outside them, "another gold ETF" is a smaller loss and not a profit, and the ten days before October 2025 come from the part of the alarm that was found afterwards. Two-page summary and final report are in `reports/final/`. The deck waits until the user asks for it (D-078).
 
 0a. **P21 is done: what Mirae will see (F74 to F78).** A one-page brief every evening, a dashboard with ten pages, a signal sheet with reasons and record, and a scorecard that counts only lines written before the outcome. Any evening since 2024 can be shown as it was. Mirae's two funds stand on top. New for the panel: the risk screen of the pitch exists, and on Mirae's own silver fund it stood at HIGH on the 4th, 3rd and 2nd trading day before its only lasting breakdown (up to 28%), and at WATCH (12%) on the last evening before it. Two independent reviews; figures corrected in D-076.
 
@@ -106,6 +108,11 @@ The project's story in plain language, for new sessions and for the final presen
 | F78 | 14 premium calls of the exam have no result | 13 of them of 14 Oct 2025: five trading days later NSE held only the one-hour Diwali session, no NAV exists. On the next day with a NAV (23 Oct) all 13 stood below their usual level; they are still not counted. Said openly on the page "How it works, limits" | desk table `calls` | For the quant |
 | F79 | Three silent faults in the live system, found by building on it and by review | Calendar ending with the year (I-025), a T-bill source that stopped in September (I-028), changed alarm stages that were not logged (I-027). None raised an error | `records/ISSUES.md` | Fixed before the first live evening |
 | F80 | The daily run needs little | A run in a separate copy with only 0.46 GB of the 4 GB gave brief, signal sheet, signal table, scorecard and log byte for byte the same (23 December 2026) | `docs/operations/CLOUD_MOVE.md` §3 | The run can move to another computer after P22; whether the sources answer there is not tested |
+| F81 | **21 January 2026 in detail: the call was right, but whoever acts a day later has little of it** | GOLDETF 5.4% dearer than usual; said 0.9 points for the next day and 3.4 for five days, 5.5 went on the next day (price Rs 157.49 to 146.45, -7.0%; NAV -1.9%). SILVERAG: price -12.6%, NAV -6.3%. Five trading days later the prices were 9% and 14% higher than on the 21st, because metal rose. The buy candidate named that evening (IVZINGOLD, Rs 2,980 cheaper) gained only Rs 90, because the test buys at the next close | `data/desk/`, `src/esw/final/ledger.py` | Good story, with its other side |
+| F82 | **The risk screen works in storms, not in calm markets** | Silver at HIGH: a breakdown followed on 47 of 123 evenings in October 2025 and January to February 2026, on 3 of 124 outside them; the average of 20% hides both. Gold 6 of 141 and 3 of 95. For gold alone the card scores 0.033 against 0.025 of a simple method, for silver 0.151 against 0.150: no proven lead in the two metals. On 14 October 2025 none of the 33 earlier HIGH evenings of silver had come true yet | `esw.brief.exam.high_evenings`; `runs/20261223-092953_lockbox_in_all/slices.csv` | **Limits F74 and F58.** Say it before the quant finds it |
+| F83 | "Another gold ETF" rests on two episodes | 62 of 76 purchases in July 2024 and January 2026, the last case on 16 February 2026, the smallest episode +Rs 5. Without 6 purchases on days with an old NAV: 8 of 8 episodes, +Rs 1,240 | I-035 | Holds, but it is a smaller loss, not a profit, and it has become rare |
+| F84 | Before October 2025 all warning came from the part found afterwards | PRESSURE from 23 September; the part of the alarm fixed before 2024 came on 8 October, the day of the break. In January 2026 it was on from 29 December | `data/derived/value/stages.parquet` | Always say it with the ten days |
+| F85 | **Everything can be made again from the downloaded files** | Clean copy, new environment, 23 December 2026: all raw files unchanged, all tables and both exams the same (details in `records/acceptance/P22_acceptance.md`) | same | One old difference without effect (I-034) |
 | F22 | Simple trading rules, tested year by year on unseen later years (India, ETF against future, up to 20 days) | Rs 1 lakh: every gap +3 (-25 to 27); gaps of 200 bps or more +43 (10 to 75), 133 trades; dear side alone +67 (31 to 99). Rs 10 lakh: all lose except "expected gain above known cost" at +19 (-16 to 52) | `reports/evaluation/baselines_dev_v2.md` §2 | Stands. The 200 bps limit was chosen on these years, so it still needs the held-out test |
 | F23 | The rule-based points score | Ranks closing gaps a little (AUC 0.58) but does not pick better trades: -7 bps against +3 for trading everything | same | Stands (negative) |
 | F24 | A buyer who waits when an Indian metal ETF is unusually dear | Avoids +52 bps of premium in 5 days (11 to 82) and +101 in 20 days (27 to 158); 68% and 75% of cases. The gold price can move meanwhile | same | Stands |
@@ -174,24 +181,40 @@ Not usable: NSE bullion futures files (not found), FBIL MIBOR (behind reCAPTCHA;
 - **A percentage of what?** A 10% premium on Rs 1 lakh spent is Rs 9,091 too much, not Rs 10,000. Say "metal worth Rs 1 lakh".
 - **Cut the future away and compare.** The strongest test of the brief: remove all later data, and every letter must stay the same.
 - **Click it.** Every page ran without an error, and still every second choice of a fund did nothing.
+- **Split every average by storm and calm.** A hit rate of 20% in silver was 38% in two storms and 2% in the rest.
+- **Right figures do not make a true sentence.** All printed figures of the first report draft matched the tables; fifteen sentences still said too much. Let a second reviewer read only the words.
+- **Let the machine refuse typed numbers.** Every figure of the report is asked for by name; a number without a source stops the build.
 - **Fix the simple rule before looking at results.** The rule-based score the models must beat was written first (D-039, `config/b_rule_annex.md`).
 
 ## 5. Points for the final presentation
 
 | Mirae asked | What we can say today |
 |---|---|
-| "Can I make money from this?" | Yes, as a buyer: the gold ETF you want is 2% dear, buy another one: about Rs 1,060 on Rs 1 lakh, 11 of 11 episodes (F72). Trades with futures did not pass after costs; the daily gold signal kept a fund out of futures when they became dear (F55) |
+| "Can I make money from this?" | Saved rather than earned, as a buyer: the gold ETF you want is 2% dear, buy another one: about Rs 1,060 on Rs 1 lakh, 11 of 11 episodes (F72). Trades with futures did not pass after costs; the daily gold signal kept a fund out of futures when they became dear (F55) |
 | Where does it work? | Not in US commodity premiums (clock effect). Forecasts are easier in other Indian funds (F52), but the money is in Indian gold through the future, not in silver (F48) |
 | Will the premium come down? | Yes, in 94% of 368 calls since 2024, Mirae 18 of 18 (F67). But the ETF price itself fell in only 43%: the dear ETF falls behind its metal |
-| Could October 2025 and January 2026 be seen coming? | Heavy trading plus dear metal in India came on 10 trading days before October 2025 and before 20 January 2026. Found afterwards, 6 false alarms since 2024, now tested live (F69) |
+| Could October 2025 and January 2026 be seen coming? | Heavy trading plus dear metal in India came on 10 trading days before October 2025 and before 20 January 2026. Found afterwards, 6 false alarms since 2024, now tested live (F69). The part fixed beforehand came on the day of the October break itself (F84) |
 | What is it worth? | Buyers overpaid about Rs 2,900 crore since 2024, two thirds of it in two storms (F71, corrected in D-076) |
-| The risk screen of slide 14: does it work? | On Mirae's silver fund: WATCH on 9 October 2025, HIGH from 10 to 14 October (28% on the last of these evenings), WATCH on 15 October, lasting breakdown from 16 October. It gives the chance, not the direction. But SILVERAG stood at HIGH on 32 evenings since 2024, most without one (F74) |
+| The risk screen of slide 14: does it work? | On Mirae's silver fund: WATCH on 9 October 2025, HIGH from 10 to 14 October (28% on the last of these evenings), WATCH on 15 October, lasting breakdown from 16 October. It gives the chance, not the direction. But SILVERAG stood at HIGH on 32 evenings since 2024, most without one (F74). Over all silver ETFs it was right in 47 of 123 cases in the two storms and in 3 of 124 outside them (F82) |
 | Why should I trust a signal? | It shows its reasons, how often it was right before, a past case and what can go wrong (F40). Example: HIGH in India was followed by a breakdown on 17% of days, against 0.7% on normal days (F42) |
 | Why not a rule-based score? | It is one: signals in groups, points per group, no black box. Decision trees were tried and never did better |
 | Contra trade with futures | Built and tested with NSE's measured trading costs |
 | Who benefits? | Buyers first (cheapest fund), then holders, in small sizes |
 | Why did India move differently from the world? | The breakdown (world price, rupee, duty, Indian premium, ETF) adds up exactly; eight worked examples, best one 2013: world -27%, GOLDBEES -6% |
 | "Spot against futures: can I use it?" | Yes, over months rather than days: comparing the gold futures curve with the T-bill yield at each contract change picks the cheaper way to own gold (F11) |
+
+**Questions to expect, with the answer** (kept from the removed speaker notes, D-078):
+
+| Question | Answer |
+|---|---|
+| "347 of 368, is that not what always happens?" | Partly: 87% on every day a fund was 1% dear. The system adds which premiums to call, how much goes, and when not to trust it (71% while pressure builds) |
+| "So should clients wait?" | No. The premium went, but the ETF price was lower in only 43% of cases |
+| "Would 'all of it goes' not do?" | In 2024 to 2026 slightly better than our size forecast (miss 1.1 against 1.3 points), in 2014 to 2023 much worse |
+| "You found the alarm after the storms" | Yes. Only live days can prove it |
+| "What was fixed before?" | Cards, levels, gold signal, tests. The full table is in section 3 of the final report |
+| "Is SILVERAG cheaper than SILVERBEES?" | No, not at average prices (Rs 290 against Rs 280 paid too much on Rs 1 lakh) |
+| "How many of your tests passed?" | 5 of 16, none of the 3 main ones. The answers above rest on other questions, the ones Mirae asked |
+| "Who checked it?" | Separate AI reviewers with own code. Mirae's quant would be the first person to do it |
 
 Good stories to show: the frozen spot price, the GOLDBEES history, and how measured costs overturned our own early profit figures.
 

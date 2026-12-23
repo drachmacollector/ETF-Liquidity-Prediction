@@ -42,7 +42,7 @@ def _own(d: dict) -> None:
     v2 = get_settings().params_v2
     h = exam.high_evenings(d, v2.THR_HIGH["IN"][5])
     n = lambda metal, days: f"{h.at[(metal, days), 'followed']} of {h.at[(metal, days), 'evenings']}"  # noqa: E731
-    ui.write(f"<b>All funds at HIGH</b>: in silver a lasting breakdown followed on {n('silver', 'all')} evenings, {n('silver', 'storms')} in the two storms and {n('silver', 'outside')} outside them. In gold on {n('gold', 'all')}: {n('gold', 'storms')} and {n('gold', 'outside')}.")  # fmt: skip
+    ui.write(f"<b>All funds at HIGH</b>: in silver a lasting breakdown followed in {n('silver', 'all')} cases (one fund on one evening), {n('silver', 'storms')} in the two storms and {n('silver', 'outside')} outside them. In gold in {n('gold', 'all')}: {n('gold', 'storms')} and {n('gold', 'outside')}.")  # fmt: skip
     ui.quiet("This card was fixed before the exam years were opened. It gives the chance of a breakdown, not its direction, and it can fall back for an evening just before one starts. Most evenings at HIGH were not followed by a lasting breakdown: a storm can also be over within two days.")  # fmt: skip
 
 

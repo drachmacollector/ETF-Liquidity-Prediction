@@ -36,7 +36,7 @@ def as_known(d: dict, day: pd.Timestamp) -> dict:
     o = out["other"]
     o.loc[days.searchsorted(o["date"]) + 21 > i, ["gross", "buyer", "holder"]] = np.nan
     r = out["exam_risk"]
-    out["exam_risk"] = r[days.searchsorted(r["date"]) + 9 < i]
+    out["exam_risk"] = r[days.searchsorted(r["date"]) + 9 <= i]
     return out
 
 

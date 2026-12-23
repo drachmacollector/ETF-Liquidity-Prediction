@@ -248,7 +248,7 @@ def run(settings: Settings, runs: list[Path], refit: bool = True) -> dict[str, p
     f = pd.read_parquet(s.path("derived") / "features" / "features_in.parquet", columns=[*KEY, "f6_lp_z"])
     d = ma.pressure(ma.pressure_inputs(p, f))
     d = ma.stages(d, ma.alarm(chances, p, s.params_v2.THR_HIGH["IN"][5]))
-    chain = pd.read_parquet(s.path("derived") / "waterfall" / "waterfall_daily.parquet", columns=[*KEY, "k", "domestic_spot_inr"])  # fmt: skip
+    chain = pd.read_parquet(s.path("derived") / "waterfall" / "waterfall_daily.parquet", columns=[*KEY, "domestic_spot_inr"])  # fmt: skip
     x = calls(p, runs, days)
     t = _call_tables(x, p, d, days, s.params.SEED) | _alarm_tables(d, p) | _money_tables(p, d, chain, s, days)
     for fund in ("GOLDBEES", "SILVERBEES", "GOLDETF", "SILVERAG"):

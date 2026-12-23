@@ -17,7 +17,7 @@ def _record(d: dict, e: dict, level: str, metal: str) -> str:
         return "Too few earlier cases to give a record."
     share = lambda a, b: f"{100 * a / b:.1f}%" if a / b < 0.1 else f"{100 * a / b:.0f}%"  # noqa: E731
     kind = {"gold": "Indian gold ETFs", "silver": "Indian silver ETFs"}[metal]
-    return f"{kind} since 2014: of {r['n']:,} earlier evenings at {level}, {r['hits']:,} ({share(r['hits'], r['n'])}) were followed by a lasting breakdown within 5 trading days. All evenings together: {share(r['all_hits'], r['all_n'])}."  # fmt: skip
+    return f"{kind} since 2014: of {r['n']:,} earlier cases at {level} (one fund on one evening), {r['hits']:,} ({share(r['hits'], r['n'])}) were followed by a lasting breakdown within 5 trading days. All cases together: {share(r['all_hits'], r['all_n'])}."  # fmt: skip
 
 
 def page() -> None:
