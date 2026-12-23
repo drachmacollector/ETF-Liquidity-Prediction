@@ -520,3 +520,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - Why no new test on old data: no unseen month is left. A result found now is an idea until live days confirm it.
 - Rejected: repeating or changing the frozen verdicts; building on silver trades of October 2025, which only one wild month supports.
 
+### D-069 — Premium rotation: rule fixed on data to 2023, before it is run on 2024 to 2026
+- Date: 2026-12-23 · Phase: P20 · Decided by: agent (user, same day: "figure out a way to get some genuinely positive result")
+- Idea: always own the metal; when the fund held is dear against a cheaper one of the same metal, sell it and buy that one. Both trade at the same moment, so no futures and no clock noise. This is the contra trade the Head of ETF Products asked for (transcript 37:54), for someone who holds the ETF.
+- **Rule, fixed now:** each evening, distance of every fund's premium from its usual level; only funds that trade at least Rs 1 crore a day; if the fund held is more than 150 bps dearer in this sense than the cheapest, sell and buy at the next close. Start with GOLDBEES (gold) and SILVERBEES (silver). Costs: measured trading cost of both funds for the order size and charges of both trades.
+- Chosen on 2010 to 2023 from 40 settings (`notebooks/p20_exploration/rotation_design.py`): gold, Rs 1 lakh, +1.0% a year against GOLDBEES (0.1 to 1.9), positive in 2010-14, 2015-19 and 2020-23. Silver had too few days before 2024 to choose anything; it gets the same rule.
+- Not a clean exam: the years 2024 to 2026 have been seen for other questions, and F60 already pointed this way. The rule itself has not been run on them.
+
