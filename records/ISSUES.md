@@ -61,6 +61,7 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-010 — Indian 2024+ data were partly examined before the India lockbox was defined [OPEN]
 - Found: 2026-12-17 · Phase: between P11 and P12 · Severity: medium
 - Detail: D-033 lists the exposures (P08 known facts for Oct 2025 and Apr 2026, NAV-basis report, P08 lock findings for 1 Feb 2026, P09 counts and top episodes). None was used for a modelling choice.
+- Update 2026-12-23 (P19): while building the replays, a helper printed the texts of `reference/incidents.csv`, among them the listed Indian incidents after June 2025 with their peak sizes (Oct 2025, Nov 2025, Feb 2026). No price, forecast or result of those months was shown.
 - Handling: contamination statement in Part A v2; affected India-lockbox results (notably the Oct 2025 silver replay) reported as descriptive. Stays open until P19 reports it.
 
 ### I-011 — Bid-ask spreads of Indian ETFs are not measured [OPEN, narrowed 2026-12-22]
@@ -90,11 +91,13 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 ### I-015 — US breakdown warnings carry almost no information [OPEN]
 - Found: 2026-12-23 · Phase: P18 · Severity: medium
 - A breakdown followed within 5 days on 0.8% of HIGH days in US funds, against 17% in India (F42). The levels are frozen and stay as they are.
+- Update P19: on 2020 to 2026 a breakdown followed on 6.7% of HIGH days, but 24 of 29 breakdowns lie between February and July 2020 (F51). The plan for P21 stays.
 - To do in P21: show US warnings as background, not as signals. In P19: report US and India separately, as Part A already asks.
 
 ### I-016 — Cause tags are no better than luck [OPEN]
 - Found: 2026-12-23 · Phase: P18 · Severity: low
 - 5 of 10 incidents, against 4 of 10 by always naming the same cause (F41, D-058). Not tuned afterwards, because ten incidents would only teach the rule those ten.
+- Update P19: 3 of 8 on the held-out years, still luck.
 - To do in P21: word it as a hint ("likely cause"), never as a finding.
 
 ### I-017 — The code could not open India only to June 2025 [RESOLVED 2026-12-23]
@@ -110,6 +113,13 @@ Format: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../docs/proces
 - After a US government shutdown several weekly CFTC reports are published at the same moment. `esw.features.pit.asof_series` sorts by publication time only, so which of them counts as the latest depends on the length of the table. Found in Indian fund-days from March 2019 to March 2020: `f13_cot_mm_net_z` differs on 2,957 fund-days, mostly by less than 0.01, at most 0.25.
 - Effect: no card and no money rule uses it. It is one of two indicators of the cause tag "a rush of buying or selling".
 - Not fixed before the opening, because the tags are frozen. To do in P21: sort by publication time and report date.
+
+### I-019 — The US rehearsal would have crashed; found before the opening [RESOLVED 2026-12-23]
+- Found: 2026-12-23 by the independent review · Phase: P19 · Severity: high
+- The US data copy lacked one table, cause tags were judged per market instead of together, and a check at the end could mark a good run as failed. Also: a crash if a market has no incident with data, a killed run that left no trace, after-tax rates divided by calendar years instead of months, Indian T-bill yields in the US copy.
+- Fix: all, with tests; then both openings were rehearsed through the real command on older years.
+- Accepted: the US cause evidence for the India fund INDA uses the Nifty index after June 2025. No Indian fund, premium or result is involved.
+- Runs that are rehearsals only: `20261223-083639_rehearsal_store_us`, `20261223-083945_rehearsal_store_in`.
 
 ## Resolved
 

@@ -480,3 +480,20 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - SHA-256 after sign-off: ee10d1e19284d7cba5742b411c294539d20b5488bb3b870a9fd5441db60fd64d
 - From now on nothing in the pre-registration can change. No held-out year had been opened when this was recorded.
 - Reversible: no
+
+### D-064 — The held-out years are opened on a capped copy of the data
+- Date: 2026-12-23 · Phase: P19 · Decided by: agent (solves I-017 within D-061 and D-063)
+- The copy for India ends on 30 June 2025: curated tables cut, all derived tables built again. The normal store refuses every Indian row after that day. The frozen code runs unchanged, because the copy's settings move the last readable day and the test years; `frozen=True` is not used.
+- Outcomes that would need a price after 30 June 2025 are missing and left out, for our models and the simple methods alike.
+- H-EXPL is judged on both markets together, as E4 says; the lines per market are description.
+- Rejected: an end date as a function argument (too easy to forget in one place; outcomes near the end would hold later prices).
+- Reviewed independently before the opening: three must-fix points, all fixed (commit c03a67d).
+
+### D-065 — PROPOSED: two more rules, written down before part 2 is opened
+- Date: 2026-12-23 · Phase: P19 · Proposed by: agent · **Needs the user's decision**
+- Evidence: F53. The frozen rules stay and are judged on all months. The new ones have their own names and are judged on part 2 alone (A3, A9).
+- **H-FUND-2, calm gold rule:** as B2, but back to metal only when the 10-day gap is below minus the entry limit (one change in and one out). Judged with metal at 0.10% and, beside it, at 0.28%.
+- **H-TRADE-2, dear ETF with a check of the future:** as B3, but only while the future costs less than T-bills pay (middle value of 20 days, known the day before).
+- What the choice costs: nothing for the frozen rules. Part 2 has 17 months, so a good rule may still stay "not proven".
+- Disclosure: the AI knows public news about part 2, among it the silver squeeze of October 2025 and the crash of early 2026.
+

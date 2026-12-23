@@ -185,3 +185,13 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - **MI-11 signed by the user** for the US and India part 1 (D-063). While recording it: the code can only open all Indian years at once (I-017); nothing was opened.
 - Two old tests now accept the hash after the signature; a new one checks that only the signature lines were added to the frozen text.
 - Next: P19 in a new chat, starting with I-017.
+
+## 2026-12-23 — P19 — session 6
+- Monitors run: no new complete trading day.
+- I-017 solved: a capped copy of the data for India to 30 June 2025, everything derived built again from it; the normal store refuses later Indian rows (D-064).
+- Evaluation code written and rehearsed: all 78 development forecast files repeated exactly, all known money figures repeated. An independent review found three points that had to be fixed first, one of them a crash (I-019).
+- **Opened once: US 2020 to November 2026 and India January 2024 to June 2025.** Runs `20261223-084731_lockbox_us`, `20261223-085302_lockbox_in_part1`.
+- Results (F45 to F54): gold rule +1.7% a year (-0.1 to 3.8); dear-ETF trade +77 bps in gold, -139 in silver, +5 together; size of the gap change and Indian breakdown warnings met their marks; US breakdown warnings just missed; where it works: the opposite of the panel's claim.
+- Two better rules proposed for part 2 (D-065). India from July 2025 on stays closed.
+- Reports: `reports/evaluation/lockbox_report_v2.md`, annex, 14 replays.
+
