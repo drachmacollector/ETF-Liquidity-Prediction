@@ -209,3 +209,28 @@ def test_ac_21_2_samples_are_there():
         for kind in ("brief", "sheet"):
             t = (ST.path("outputs") / "samples" / f"{kind}_IN_{day}.html").read_text(encoding="utf-8")
             assert has_disclaimer(t) and "Drawn up afterwards" in t
+
+
+def test_ac_21_3_the_dashboard_picks_up_new_tables_without_a_restart(monkeypatch):
+    """Streamlit leaves arguments that begin with an underscore out of its memory key; the time stamp must not be one."""
+    import inspect
+    import os
+
+    monkeypatch.chdir(ST.root)
+    monkeypatch.syspath_prepend(str(ST.root / "app"))
+    import ui
+
+    for f in (ui._desk, ui._facts, ui._evening):
+        assert not [p for p in inspect.signature(f).parameters if p.startswith("_")], f
+    a = _app("mirae")
+    meta = desk.folder(ST) / "meta.json"
+    seen = lambda: next(c.value for c in a.sidebar.caption if c.value.startswith("Tables made"))  # noqa: E731
+    before, old, times = seen(), meta.read_text(encoding="utf-8"), meta.stat()
+    try:
+        meta.write_text(old.replace(re.search(r'"built_utc": "[^"]+"', old)[0], '"built_utc": "2030-01-01T00:00:00Z"'), encoding="utf-8")  # fmt: skip
+        os.utime(meta, (times.st_atime, times.st_mtime + 60))
+        a.run()
+        assert not a.exception and "2030" in seen() and seen() != before
+    finally:
+        meta.write_text(old, encoding="utf-8")
+        os.utime(meta, (times.st_atime, times.st_mtime))

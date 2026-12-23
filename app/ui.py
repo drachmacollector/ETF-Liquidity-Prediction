@@ -58,7 +58,7 @@ def stamp() -> float:
 
 
 @st.cache_resource(show_spinner="Loading the figures", max_entries=2)
-def _desk(_stamp: float) -> dict:
+def _desk(stamp_: float) -> dict:
     return desk.load(get_settings())
 
 
@@ -67,7 +67,7 @@ def data() -> dict:
 
 
 @st.cache_data(max_entries=4)
-def _facts(_stamp: float) -> dict:
+def _facts(stamp_: float) -> dict:
     return report.facts(data()["value"])
 
 
@@ -77,7 +77,7 @@ def facts() -> dict:
 
 
 @st.cache_data(max_entries=64, show_spinner=False)
-def _evening(_stamp: float, day: str) -> dict:
+def _evening(stamp_: float, day: str) -> dict:
     return ev.evening(data(), day)
 
 
