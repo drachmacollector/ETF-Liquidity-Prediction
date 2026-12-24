@@ -719,3 +719,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **What we say:** the split is exact; the distance between two contracts tells a holder of UNG how far the fund will fall behind (both marks met on unseen years); for USO mark (a) was missed in 2020 to March 2024, when it held several months; no pair pays.
 - **Live log:** `outputs/forward_log/oilgas.csv`, one line per fund and US day from 24 December 2026, written by the 7:15 AM run after everything else (`docs/operations/OILGAS_LOG.md`). It costs nothing and gives one independent case per fund and month. The evening log, the afternoon log and the paper log are untouched.
 - Rejected: further versions of the pair; a rule for USO with its holdings of 2020 to 2023 (that time is over); a paid price source.
+
+### D-095 — The rules of P25 are written down (hash)
+- Date: 2026-12-24 · Phase: P25 · Decided by: agent on the user's standing permission (D-066, D-070, D-092).
+- `config/screen_rule.md`, sha256 `2411abd6ef8362f28309fc87e816c043011fe096bc8975767d347fbd201755c6`. Committed before any corrected chance, relearned card or alarm version was computed with true outcomes; the code was tried on shuffled outcomes only. It is a second look: the shares per level, metal and market state were known, and the idea of using the market state comes from them.
+- **Different from the plan:** few cases are pulled towards both metals together in the same market state, not towards the metal's own average, because silver had almost no cases of its own before October 2025.
+- **Data check:** 6 of the 8 gold breakdowns and 1 of the 16 silver ones that began in 2026 last three days only because of the old NAV of 1 February 2026; one silver breakdown of 31 December 2025 only because of that of 1 January 2026. The definition stays; every main figure is also shown without them.

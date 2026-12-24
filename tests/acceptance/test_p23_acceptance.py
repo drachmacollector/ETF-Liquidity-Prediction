@@ -42,7 +42,12 @@ def test_the_rule_was_committed_before_the_first_test_run():  # AC-23.2
 
 def test_frozen_files_and_the_evening_log_are_untouched():  # AC-23.5
     changed = git("diff", "--name-only", TAG, "--", "config", "src/esw/trading", "src/esw/value", "src/esw/monitors", "src/esw/models").split()  # fmt: skip
-    assert set(changed) <= {RULE_FILE, "config/contra_rule.md", "config/oilgas_rule.md"}  # new in P24 and P26
+    assert set(changed) <= {
+        RULE_FILE,
+        "config/contra_rule.md",
+        "config/oilgas_rule.md",
+        "config/screen_rule.md",
+    }  # new in P24, P26, P25
     assert RULE_FILE in changed
     old = git("show", f"{TAG}:outputs/forward_log/monitors.csv").splitlines()
     now = (ST.root / "outputs/forward_log/monitors.csv").read_text(encoding="utf-8").splitlines()

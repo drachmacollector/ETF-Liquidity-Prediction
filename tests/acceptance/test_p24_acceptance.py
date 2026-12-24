@@ -157,6 +157,7 @@ def test_old_files_and_logs_are_untouched():
         "config/afternoon_rule.md",
         "config/contra_rule.md",
         "config/oilgas_rule.md",
+        "config/screen_rule.md",
     }  # P26
     old = git("show", f"{TAG}:outputs/forward_log/monitors.csv").splitlines()
     now = (ST.root / "outputs/forward_log/monitors.csv").read_text(encoding="utf-8").splitlines()
