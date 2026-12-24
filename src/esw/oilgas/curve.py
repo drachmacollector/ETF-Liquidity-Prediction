@@ -102,10 +102,10 @@ def first_roll_day(expiry: pd.Timestamp, days: pd.DatetimeIndex, roll: Roll) -> 
     return int(days.searchsorted(at))
 
 
-def next_share(fund: str, days: pd.DatetimeIndex, ends: pd.DatetimeIndex, late: int = 0) -> pd.Series:
+def next_share(fund: str, days: pd.DatetimeIndex, ends: pd.DatetimeIndex, late=0) -> pd.Series:
     """Share of the fund in the next contract after the settlement of each day. On the last trading day of the near contract it is 1."""
     out = pd.Series(0.0, index=days)
-    for x in ends:
+    for x, more in zip(ends, np.broadcast_to(late, len(ends)), strict=True):
         i = (
             int(days.searchsorted(x, side="right")) - 1
         )  # last day with prices on or before the last trading day
@@ -113,16 +113,15 @@ def next_share(fund: str, days: pd.DatetimeIndex, ends: pd.DatetimeIndex, late: 
             continue
         r = roll_of(fund, x)
         p = first_roll_day(x, days, r)
-        for j in range(p, min(i + 1 + late, len(days))):
+        for j in range(p, min(i + 1 + int(more), len(days))):
             out.iloc[j] = min(1.0, (j - p + 1) / r.days)
     if fund == "USO":
         out[(days >= MIXED[0]) & (days <= MIXED[1])] = np.nan
     return out
 
 
-def last_days(days: pd.DatetimeIndex, ends: pd.DatetimeIndex, late: int = 0) -> np.ndarray:
-    """True on days whose near contract is no longer quoted the day after. `late`: Yahoo's Brent series shows the old contract one
-    day longer, because its final price is an index published the day after (measured against the NAV of BNO)."""
+def last_days(days: pd.DatetimeIndex, ends: pd.DatetimeIndex, late=0) -> np.ndarray:
+    """True on days whose near contract is no longer quoted the day after. `late`: more days for which it is still quoted, see `late`."""
     i = days.searchsorted(ends, side="right") - 1 + late
     i = np.where(i >= len(days), -1, i)
     out = np.zeros(len(days), bool)
@@ -163,7 +162,10 @@ def fees(settings: Settings) -> pd.DataFrame:
     return t.reindex(range(2007, 2027)).ffill().bfill()
 
 
-LATE = {"CL": 0, "NG": 0, "BZ": 1}
+def late(root: str, ends: pd.DatetimeIndex) -> np.ndarray:
+    """Trading days for which the quoted price still shows a contract after its last trading day. Only Yahoo's Brent series, and only
+    for contracts that ended before February 2019: one day (measured against the NAV of BNO, contract by contract; I-049)."""
+    return ((root == "BZ") & (ends < pd.Timestamp("2019-02-01"))).astype(int)
 
 
 def rebuild_next(
@@ -178,10 +180,10 @@ def rebuild_next(
         nav.reindex(days).to_numpy(float),
         carry.reindex(days).fillna(0).to_numpy(float),
     )
-    late = LATE[ROOT[fund]]
-    share = next_share(fund, days, ends, late).to_numpy(float)
+    more = late(ROOT[fund], ends)
+    share = next_share(fund, days, ends, more).to_numpy(float)
     out = np.full(len(days), np.nan)
-    for i in np.flatnonzero(last_days(days, ends, late)):
+    for i in np.flatnonzero(last_days(days, ends, more)):
         if i + 1 >= len(days) or not np.isfinite(share[i]):
             continue
         r = n[i + 1] / n[i] - 1 - k[i + 1]

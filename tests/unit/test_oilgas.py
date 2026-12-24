@@ -174,3 +174,17 @@ def test_pair_costs_are_paid_at_both_ends_of_an_episode(monkeypatch):
     assert t["gross"].abs().max() < 0.5  # the pair does not depend on oil
     assert t["cost"].iloc[0] > 5 * t["cost"].iloc[1] and t["cost"].iloc[-1] > 5 * t["cost"].iloc[1]
     np.testing.assert_allclose(t["net"], t["gross"] - t["cost"] - t["fee"])
+
+
+def test_brent_quote_shows_the_old_contract_a_day_longer_only_before_2019():
+    e = pd.DatetimeIndex(["2016-08-31", "2019-01-31", "2019-02-28", "2026-12-30"])
+    assert list(C.late("BZ", e)) == [1, 1, 0, 0]
+    assert not C.late("CL", e).any()
+
+
+def test_live_plan_takes_the_new_brent_contract_the_day_after_the_old_one_ended():
+    from esw.oilgas import live as L
+
+    days = pd.bdate_range("2026-10-01", "2027-03-31")
+    p = L.plan(_settings(), pd.Timestamp("2026-11-02"), days).set_index("fund")
+    assert p.at["BNO", "near"] == "BZF27.NYM" and p.at["BNO", "then"] == "BZG27.NYM"

@@ -78,13 +78,14 @@ def plan(s: Settings, day: pd.Timestamp, days: pd.DatetimeIndex) -> pd.DataFrame
     rows = []
     for f, root in C.ROOT.items():
         ends = C.expiries(root, s)
-        quoted = [int(ends.searchsorted(d if not C.LATE[root] else days[days.get_loc(d) - 1])) for d in (day, until)]  # fmt: skip
+        quoted = [int(ends.searchsorted(d)) for d in (day, until)]  # fmt: skip
         rows.append({"fund": f, "root": root, "until": until, "near": ticker(root, ends[quoted[0]]), "then": ticker(root, ends[quoted[1]])})  # fmt: skip
     return pd.DataFrame(rows)
 
 
 def text(fund: str, said: float, until: pd.Timestamp) -> str:
     when = f"{until:%d %b %Y}"
+    said = 100 * float(np.expm1(said / 100))  # from log % to what the quoted price must do
     what = WHAT[fund]
     if said >= 0.05:
         t = f"{fund}: expected to fall about {said:.1f}% behind the quoted price of {what} until {when}. The quoted price must rise by about that much for a holder not to lose."  # fmt: skip

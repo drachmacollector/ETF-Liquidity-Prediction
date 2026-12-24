@@ -76,7 +76,10 @@ def settlement_day(at: pd.Timestamp, days: pd.DatetimeIndex) -> pd.Timestamp:
 
 
 def table(settings, root: str) -> pd.DataFrame:
-    """One row per copy: the settlements of the near and the next contract, chosen by their month, and the day they belong to."""
+    """One row per copy: the settlements of the near and the next contract, chosen by their month, and the day they belong to. The day is
+    the last one, at most three trading days back, on which Yahoo's near contract settled at the same price; without such a day the copy is
+    not confirmed and not used (found by the reviewer: a Brent copy of 8 December 2024)."""
+    front = C.series(settings, [C.FRONT[root]])[C.FRONT[root]]
     days = C.navs(settings, C.LAST_DAY)["USO"].dropna().index
     ends = C.expiries(root, settings)
     out = []
@@ -88,7 +91,9 @@ def table(settings, root: str) -> pd.DataFrame:
         near = (end.to_period("M") + (2 if root == "BZ" else 1)).to_timestamp()
         far = (near.to_period("M") + 1).to_timestamp()
         ok = near in d.index and far in d.index
-        out.append({"copy": p.stem, "date": day, "end": end, "near": d.at[near, "settle"] if ok else None, "next": d.at[far, "settle"] if ok else None, "code": d.at[near, "code"] if ok else ""})  # fmt: skip
+        same = [x for x in days[: days.get_loc(day) + 1][-4:] if ok and abs(front.get(x, np.nan) - d.at[near, "settle"]) < 0.0051]  # fmt: skip
+        ok, day = ok and bool(same), same[-1] if same else day
+        out.append({"copy": p.stem, "taken": at, "date": day, "end": end, "near": d.at[near, "settle"] if ok else None, "next": d.at[far, "settle"] if ok else None, "code": d.at[near, "code"] if ok else ""})  # fmt: skip
     return pd.DataFrame(out)
 
 

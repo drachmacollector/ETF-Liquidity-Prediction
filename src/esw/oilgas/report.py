@@ -79,7 +79,10 @@ def forecasts(f: pd.DataFrame) -> str:
         rows += [forecast_row(f"{k}, learning years to 2019", x[x["source"].eq("learn")], False), forecast_row(f"**{k}, E1: January 2020 to March 2024**", e1), forecast_row(f"{k}, E1 without March to June 2020", T.without_spring(e1), False)]  # fmt: skip
         if k == "USO":
             rows.append(forecast_row("USO, only while it held several months", e1[e1["until"].gt(C.MIXED[0])], False))  # fmt: skip
-        rows.append(forecast_row(f"**{k}, E2: from April 2024**", x[x["source"].eq("E2")]))
+        e2 = x[x["source"].eq("E2")]
+        rows.append(forecast_row(f"**{k}, E2: from April 2024**", e2))
+        if k == "USO":
+            rows += [forecast_row("USO, April 2024 to 2025", e2[e2["date"].lt("2026")], False), forecast_row("USO, 2026", e2[e2["date"].ge("2026")], False)]  # fmt: skip
     rows.append(forecast_row("**BNO, E2: from August 2023**", f[f["fund"].eq("BNO") & f["source"].eq("E2")]))
     return md(rows)
 
@@ -161,7 +164,7 @@ def examples(sp: dict) -> str:
     for f, a, b in cases:
         d = sp[f]
         r, i, j = example(d, a, b), usable(d, a), usable(d, b)
-        rows.append({"fund": f, "from": f"{i:%d %b %Y}", "to": f"{j:%d %b %Y}", "quoted price": n(r["oil"], 1, True), "change of contracts": n(r["contracts_change"], 1, True), "interest": n(r["interest"], 1, True), "fee": n(r["fee"], 1, True), "rest": n(r["rest"], 1, True), "price against value": n(r["gap"], 1, True), "**the ETF**": f"**{n(r['end'] - 100, 1, True)}**"})  # fmt: skip
+        rows.append({"fund": f, "from": f"{i:%d %b %Y}", "to": f"{j:%d %b %Y}", "quoted price": n(r["oil"], 1, True), "change of contracts": n(r["contracts_change"], 1, True), "interest": n(r["interest"], 1, True), "fee": n(r["fee"], 1, True), "rest": n(r["rest"], 1, True) if d.loc[i:j].iloc[1:]["contracts"].eq("prices").mean() > 0.9 else "", "price against value": n(r["gap"], 1, True), "**the ETF**": f"**{n(r['end'] - 100, 1, True)}**"})  # fmt: skip
     return md(rows)
 
 
@@ -177,9 +180,19 @@ def rest_table(sp: dict) -> str:
     return md(rows)
 
 
+def already_changed(s: Settings, f: pd.DataFrame) -> dict:
+    """Share of USO that had moved to the next contract at the settlement of the decision day, equal steps supposed."""
+    days = C.navs(s, C.LAST_DAY)["USO"].dropna().index
+    w = C.next_share("USO", days, C.expiries("CL", s))
+    x = f[f["fund"].eq("USO") & f["source"].eq("E2")]
+    return {k: 100 * float(w.reindex(g).mean()) for k, g in (("2024 and 2025", x.loc[x["date"].lt("2026"), "date"]), ("2026", x.loc[x["date"].ge("2026"), "date"]))}  # fmt: skip
+
+
 def page(s: Settings) -> str:
     x = load(s)
     sp, f, e, p = x["split"], x["f"], x["e"], x["p"]
+    f = f.dropna(subset=["said", "average", "last month"])  # the same cases everywhere on the page
+    done = already_changed(s, f)
     sc = {(k, src): T.score(f[f["fund"].eq(k) & f["source"].eq(src)]) for k, src in (("USO", "learn"), ("USO", "E1"), ("USO", "E2"), ("UNG", "learn"), ("UNG", "E1"), ("UNG", "E2"), ("BNO", "E2"))}  # fmt: skip
     u = up_and_lost(f)
     ahead, ahead_n = ran_ahead(f)
@@ -202,13 +215,13 @@ Internal. Made by `python -m esw.oilgas.report` from `data/derived/oilgas/`. Rul
 
 **"How far will it fall behind next month?"** Today's distance between two contracts says it, without any model.
 - **Gas (UNG), 2020 to March 2024, never looked at before:** average error {ung1["error"]:.2f} points; the best simple method {ung1["simple error"]:.2f}. When it said 1% or more, the fund did fall behind in {ung1["came true"]} of {ung1["said 1 or more"]} months. Both marks **met**.
-- **Oil (USO), 2020 to March 2024:** error {uso1["error"]:.2f} against {uso1["simple error"]:.2f}. Mark (a) **not met**, as expected: USO held several months at once then. Since April 2024 it holds the near contract again: {uso2["error"]:.2f} against {uso2["simple error"]:.2f}, mark (a) met.
+- **Oil (USO), 2020 to March 2024:** error {uso1["error"]:.2f} against {uso1["simple error"]:.2f}. Mark (a) **not met**, as expected: USO held several months at once then. Since April 2024 it holds the near contract again: {uso2["error"]:.2f} against {uso2["simple error"]:.2f}, mark (a) met, but then most of its change is already made on the day of the forecast (section 3).
 - **Brent (BNO), from August 2023:** {bno2["error"]:.2f} against {bno2["simple error"]:.2f}, mark (a) met.
 - **"The price rose and I still lost":** in {len(u)} of {len(f)} fund-months the quoted price rose and the holder lost. In {int(u["warned"].sum())} of them the distance had said beforehand that the fund would fall behind by 0.5% or more (it said so in {int(f["said"].ge(0.5).sum())} fund-months altogether).
 
 **"Can a pair earn it?" No.** Selling the near fund and buying the 12-month fund when the distance is 1% or more left {n(oa["net"], 2, True)}% a month in oil ({n(oa["low"], 2, True)} to {n(oa["high"], 2, True)}) and {n(ga["net"], 2, True)}% in gas ({n(ga["low"], 2, True)} to {n(ga["high"], 2, True)}) up to 2019. The range includes a loss for every rule tried. Since 2020 the oil pair was on in {int(spring["months"])} months only, and its gain is the crash of spring 2020, one event.
 
-**Why the distance is no free money:** it is seen by everybody. In oil the pair met a distance of {oa["distance"]:.1f}% a month and got {oa["gross"]:.1f}% of it before costs, in gas {ga["distance"]:.1f}% and {ga["gross"]:.1f}%. The rest is given back, because the near contract climbs towards the dearer one.
+**Why the distance is no free money:** it is seen by everybody. In oil the pair met a distance of {oa["distance"]:.1f}% a month and got {oa["gross"]:.1f}% of it before costs, in gas {ga["distance"]:.1f}% and {ga["gross"]:.1f}%. The rest was not there to earn: prices of near and far contracts move against each other, and the 12-month fund pays for changes of contracts too.
 
 ## 2. The exact split
 
@@ -228,6 +241,8 @@ Mark "below 0.5% in every full year": {"met" if largest_rest(sp["USO"]) < 0.5 el
 
 {year_table(sp["USO"], "USO")}
 
+The columns are dollars on $100 put in at the start of the year, taken one after the other, not percent a year. So a fee of 0.9% shows as $1.50 when the money has doubled, and as $0.40 when most of it is gone.
+
 ### UNG by year
 
 {year_table(sp["UNG"], "UNG")}
@@ -240,13 +255,17 @@ Mark "below 0.5% in every full year": {"met" if largest_rest(sp["USO"]) < 0.5 el
 
 ## 3. How far will the fund fall behind in 20 trading days?
 
-One case per fund and month, two weeks before the near contract ends, while the change is still ahead. In points of log %, close to normal % for small figures. Minus = the fund did better than the quoted price.
+One case per fund and month, two weeks before the near contract ends. A quarter of the change is made at that day's settlement, the rest is still ahead; for USO since 2024 see below. In points of log %, close to normal % for small figures. Minus = the fund did better than the quoted price.
 
 {forecasts(f)}
 
+- **USO since 2024 is easier than it looks.** It now changes at the start of the month. On the decision day it had already moved {done["2024 and 2025"]:.0f}% (2024 and 2025) and {done["2026"]:.0f}% (2026) of its money. What the distance then says is mostly that the price in the news is about to switch to a contract the fund already holds. True, and useful to know, but not a warning of a cost still to come.
+- USO, 2020 to March 2024, mark b: "met" rests on {uso1["said 1 or more"]} months, {int(T.score(f[f["fund"].eq("USO") & f["source"].eq("E1")])["said 1 or more"] - T.score(T.without_spring(f[f["fund"].eq("USO") & f["source"].eq("E1")]))["said 1 or more"])} of them in spring 2020.
+- The archive copies hold settlements of zero to a few trading days before the decision day. This makes the forecast a little worse, not better.
+- January to March 2009 is left out, because USO then changed all contracts on one day.
 - **Mark a:** average error at most half of the best simple method's, whole range of the difference below 0. **Mark b:** when it says 1% or more, the fund falls behind by at least 0.5% in 9 of 10 months.
 - All years and funds together: said 1% or more in {len(big)} months, came true in {int(big["behind"].ge(0.5).sum())}. *Added after the result:* said at least 1% **better** than the quoted price in {ahead_n} months, came true in {ahead}.
-- UNG since April 2024 has only {sc[("UNG", "E2")]["cases"]} months, because the archive has few copies of the gas page.
+- UNG since April 2024 has only {sc[("UNG", "E2")]["cases"]} months, because the archive has few copies of the gas page. One Brent copy (8 December 2024) was dropped after the review, because no second source has its price; with it 26 months and an error of 0.29.
 
 **Largest misses since 2020:**
 
@@ -268,6 +287,8 @@ Sell the near fund short, buy the 12-month fund (USO and USL, UNG and UNL), both
 
 Ranges: 95% for A, 98.3% for B and C (extra tries); quarters drawn again; none with fewer than 8 months. Mark: whole range above 0 up to 2019 and the same sign since 2020 without spring 2020. **Not met by any rule, in oil or gas.**
 
+The rule file says -0.28% for rule B in gas up to 2019; the table has one month more (decision of December 2019).
+
 **Rule A under other assumptions:**
 
 {pair_checks(p)}
@@ -281,6 +302,7 @@ UNL traded less than $20,000 on one of the two days in {int(ga["thin months"])} 
 - Borrowing fees and spreads of earlier years are not public; today's are used.
 - The yearly returns of the funds and the crash of 2020 were known before the rule was written.
 - Change of contracts for Brent cannot be checked against contract prices.
+- An independent reviewer (an AI assistant) recomputed forecasts, split and pair with own code from the raw files; the figures agreed. Not checked by the reviewer: spreads, borrowing fees, distances rebuilt from the fund after April 2024 (used only to switch the pair on or off).
 
 {DISCLAIMER}
 """

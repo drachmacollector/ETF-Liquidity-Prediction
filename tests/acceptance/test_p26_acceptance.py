@@ -50,14 +50,24 @@ def test_archive_copies_equal_the_agency():
 
 @pytest.mark.parametrize("root", ["CL", "BZ", "NG"])
 def test_no_archive_price_is_from_after_the_decision_day(root):
-    t = A.table(S0, root)
-    assert (t["date"] <= t["end"]).all()
+    """The copy really used: downloaded by the archive before the day after the decision ends, its settlement not later than that day,
+    and both prices equal to the stored distance."""
+    t = A.table(S0, root).dropna(subset=["near"])
     days = C.navs(S0, C.LAST_DAY)["USO"].index
     d = A.distances(S0, root)
+    seen = 0
     for x in C.expiries(root, S0):
         i = int(days.searchsorted(x - pd.Timedelta(days=14)))
-        if i < len(days) and days[i] in d.index:
-            assert (t[t["end"].eq(x)]["date"].min()) <= days[i]
+        if i >= len(days) or days[i] not in d.index:
+            continue
+        used = t[t["end"].eq(x)]
+        used = used[
+            np.isclose(100 * np.log(used["next"].astype(float) / used["near"].astype(float)), d[days[i]])
+        ].iloc[-1]
+        assert used["date"] <= days[i]
+        assert used["taken"] <= (days[i] + pd.Timedelta(days=1)).tz_localize("America/New_York")
+        seen += 1
+    assert seen == len(d) >= 11
 
 
 def test_stored_forecasts_are_what_the_code_makes():
@@ -67,17 +77,22 @@ def test_stored_forecasts_are_what_the_code_makes():
     assert f.loc[f["source"].eq("E1"), "date"].between("2020-01-01", "2024-03-31").all()
 
 
-@pytest.mark.parametrize("root,col", [("CL", "wti"), ("NG", "hh")])
-def test_quoted_price_changes_contract_on_the_calendar_day(root, col):
-    """On the day after the last trading day the quoted price is what the next contract was: the smallest change by contract 2."""
-    s = C.series(S0, [f"{col}_c1", f"{col}_c2"]).dropna().loc["2009":"2024-03"]
-    s = s[(s > 0).all(axis=1)]
-    q = C.series(S0, [C.FRONT[root]])[C.FRONT[root]].reindex(s.index)
-    last = C.last_days(s.index, C.expiries(root, S0))
-    i = np.flatnonzero(last)
-    i = i[i + 1 < len(s)]
-    new = np.abs(np.log(q.to_numpy()[i + 1] / s[f"{col}_c1"].to_numpy()[i + 1]))
-    assert np.nanmax(new) < 0.02
+@pytest.mark.parametrize("fund,until", [("USO", "2020-03-31"), ("UNG", "2026-11-16"), ("BNO", "2026-11-16")])
+def test_quoted_price_changes_contract_on_the_calendar_day(fund, until):
+    """Against the fund: on the day of the switch the quoted price jumps and the fund does not; one day later both move alike again.
+    A calendar that is one day off fails here (Brent, I-049)."""
+    root = C.ROOT[fund]
+    q = F.quoted(S0, root)
+    nav = C.navs(S0, C.LAST_DAY)[fund].dropna().drop(C.faulty_nav_days(S0, C.LAST_DAY), errors="ignore")
+    days = q.index.intersection(nav.index)
+    days = days[(days >= "2010-06-01") & (days <= until)]
+    gap = (np.log(q.reindex(days)).diff() - np.log(nav.reindex(days)).diff()).abs().to_numpy() * 100
+    ends = C.expiries(root, S0)
+    i = np.flatnonzero(C.last_days(days, ends, C.late(root, ends)))
+    i = i[(i > 0) & (i + 2 < len(days))]
+    switch, after = gap[i + 1], gap[i + 2]
+    assert np.nanmedian(switch) > 10 * np.nanmedian(after)
+    assert np.nanmean(after < 0.3) > 0.95
 
 
 def test_page_is_what_the_tables_say():

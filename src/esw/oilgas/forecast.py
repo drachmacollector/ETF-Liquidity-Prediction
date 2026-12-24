@@ -40,8 +40,7 @@ def cases(settings: Settings, fund: str, start: pd.Timestamp, end: pd.Timestamp,
     curve = contracts(settings, root).reindex(days) if root in C.EIA and distance is None else None
     first = days.searchsorted(ends - pd.Timedelta(days=14))
     idx = range(len(days)) if every_day else sorted({int(i) for i in first if 0 < i < len(days)})
-    late = C.LATE[root]
-    last = np.flatnonzero(C.last_days(days, ends, late))
+    last = np.flatnonzero(C.last_days(days, ends, C.late(root, ends)))
     rows = []
     for i in idx:
         if not start <= days[i] or i + horizon >= len(days):
