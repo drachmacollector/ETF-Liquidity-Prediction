@@ -472,5 +472,5 @@ Technical_Report.md,11. The live log,first_calls,20,20,src/esw/brief/scorecard.p
 Technical_Report.md,11. The live log,first_events,5,5,src/esw/brief/scorecard.py,CALL_EVENTS,
 Technical_Report.md,11. The live log,first_alarms,5,5,src/esw/brief/scorecard.py,LIMITS market_alarm,
 Technical_Report.md,11. The live log,first_episodes,10,10,src/esw/brief/scorecard.py,LIMITS buy_other_fund,
-Technical_Report.md,11. The live log,live_asof,"24 Dec 2026, 4:43 PM",2026-12-24 16:43:48.259930,outputs/forward_log,time of this count,
+Technical_Report.md,11. The live log,live_asof,"24 Dec 2026, 4:46 PM",2026-12-24 16:46:06.366887,outputs/forward_log,time of this count,
 Technical_Report.md,11. The live log,live_all,table,,reports/forward/all_logs.md,days per log,

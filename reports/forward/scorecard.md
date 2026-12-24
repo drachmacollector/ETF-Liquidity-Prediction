@@ -1,6 +1,6 @@
 # Scorecard of the live log
 
-The live test began with the evening of 23 December 2026. Up to 23 December 2026: 1 evenings written in time, 0 late, 0 missing.
+The live test began with the evening of 23 December 2026. Up to 23 December 2026: 1 evening written in time, 0 late, 0 missing.
 
 ## Written before the outcome: the evidence
 

@@ -390,7 +390,7 @@ Up to 23 Dec 2026: evenings written in time 1, late 0, missing 0.
 
 These are counts, not results. First judgement after 20 calls in 5 events, 5 alarms and 10 episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us. The project there is private, so the list can be shown on a screen, not looked up.
 
-**All five live logs**, as of 24 Dec 2026, 4:43 PM (the evening log's line on metal or future is counted apart, because it waits for MCX's file of the next morning):
+**All five live logs**, as of 24 Dec 2026, 4:46 PM (the evening log's line on metal or future is counted apart, because it waits for MCX's file of the next morning):
 
 | Log | Since | In time | Partly | Late | No answer possible | Missing | Still to come |
 |---|---|--:|--:|--:|--:|--:|--:|
@@ -410,6 +410,7 @@ Newest state, and what became of every line: `reports/forward/all_logs.md`.
 - **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
 - **P23 to P26** had one independent reviewer each, with own code from the raw files. Found and repaired among others: world prices one hour off in summer and a NAV moved from the wrong day (P24), the calendar of Brent prices (P26), unfavourable figures that had been left out (P25). Lists: D-087, D-091, D-094, D-096.
 - **For the first version of this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
+- **For this version (P27, 24 December 2026)** again two reviewers, one for figures with own code, one for every sentence, and again a clean copy: all tables of the sections above, those of P23 to P26 included, came out the same. The exams of section 7 were not repeated this time. Lists: D-098, `records/acceptance/P27_acceptance.md`.
 - **From scratch (P22, 23 December 2026):** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All data tables, forecasts, trades and rupee sums came out the same; only the names of similar past incidents differ on some days (I-034).
 
 To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `20261223-161539_value`, `20261223-092953_lockbox_in_all`, `20261223-084731_lockbox_us`.
