@@ -7,7 +7,8 @@
    version of the brief is committed. If that fails, the log is already safe.
 5. The paper log of the contra trade (`esw.contra.paper`, D-092) gets the days whose MCX file has come. It can fail without harm.
 6. The lines on US oil and gas ETFs (`esw.oilgas.live`, D-094) are added. They can fail without harm.
-7. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+7. The risk screen with corrected chances (`esw.screen.live`, D-096) gets its lines. They can fail without harm.
+8. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ SAVED_PAPER = (
     "reports/forward/contra_paper_scorecard.md",
     "data/manifests/ingest_log.jsonl",
 )
+SAVED_SCREEN = ("outputs/forward_log/screen.csv", "reports/forward/screen_scorecard.md")
 SAVED_OILGAS = (
     "outputs/forward_log/oilgas.csv",
     "reports/forward/oilgas_scorecard.md",
@@ -208,6 +210,20 @@ def oilgas_log(root: Path = ROOT) -> str:
     return save(res["day"], root, "Oil and gas log", SAVED_OILGAS, "none")
 
 
+def screen_log(root: Path = ROOT) -> str:
+    """The risk screen with corrected chances, on trial (docs/operations/SCREEN_LOG.md). Returns a problem or ""."""
+    python = sys.executable.replace("pythonw", "python")
+    r = call([python, "-W", "ignore", "-m", "esw.screen.live"], root, 300)
+    if r.returncode:
+        note(f"screen log failed:\n{r.stdout[-1000:]}\n{r.stderr[-1500:]}", root)
+        return "the log of the corrected chances was not written"
+    res = result_of(r.stdout)
+    if not res.get("written"):
+        return ""
+    note(f"Screen log | {res['written']} lines for {res['day']}.", root)
+    return save(res["day"], root, "Screen log", SAVED_SCREEN, "none")
+
+
 def tell(title: str, text: str) -> None:
     note(f"{title} | {text}")
     try:
@@ -255,6 +271,11 @@ def main() -> int:
             p = oilgas_log()
         except Exception as e:  # noqa: BLE001 - the same
             p = f"the oil and gas log was not written ({type(e).__name__})"
+        problems += [p] if p else []
+        try:
+            p = screen_log()
+        except Exception as e:  # noqa: BLE001 - the same
+            p = f"the log of the corrected chances was not written ({type(e).__name__})"
         problems += [p] if p else []
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         tell("Forward log FAILED", f"{type(e).__name__}: {e}")

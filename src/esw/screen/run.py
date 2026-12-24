@@ -11,7 +11,7 @@ from esw.config import Settings, get_settings, use_settings
 from esw.evaluation.prereg import text_sha256
 from esw.evaluation.splits import market_days
 from esw.runlog import RunContext
-from esw.screen import alarm_versions, cases, correct, judge, relearn
+from esw.screen import after, alarm_versions, cases, correct, judge, relearn
 
 RULE_FILE = "config/screen_rule.md"
 RULE_HASH = "2411abd6ef8362f28309fc87e816c043011fe096bc8975767d347fbd201755c6"  # D-095
@@ -65,7 +65,7 @@ def tables(settings: Settings) -> dict:
     high = cases.limits(settings)[1]
     x, every, b = cases.load(settings, days), cases.every_evening(settings, days), cases.breakdowns(s)
     name, choice = choose(x)
-    rule = correct.CANDIDATES[name]
+    rule, whole = correct.CANDIDATES[name], x
     out: dict = {"chosen": name, "choice": choice}
     late = every["date"].ge("2016-01-01")
     every = every[late].copy()
@@ -74,7 +74,7 @@ def tables(settings: Settings) -> dict:
     new = x[x["date"].ge(SECOND)].copy()
     out["day"] = marks(new, every, b, "corrected", days, high, seed)
     out["before"] = _elsewhere(x[x["date"].lt(SECOND)], every, b, "corrected", days, high)
-    lo = relearn.left_out(s, cases.load(settings, days).query("date >= '2014-01-01'"), days, rule)
+    lo = relearn.left_out(s, whole, days, rule)
     out["left"] = {}
     for m in METHODS[1:]:
         ev = every.merge(lo[[*cases.KEY, m]], on=cases.KEY)  # both chances on the same evenings
@@ -83,14 +83,17 @@ def tables(settings: Settings) -> dict:
             out["left"][m]["against correction"] = beats(lo, m, "correction", seed)
         out["left"][m]["against today"] = beats(lo, m, "p", seed)
     out["alarm"] = alarm_versions.count(pd.read_parquet(settings.path("derived") / "value" / "stages.parquet"))  # fmt: skip
-    out |= {"cases": new, "left_cases": lo, "every": every, "breakdowns": b, "all_cases": x}
-    out["checks"] = checks(x, every, b, rule, days, high, seed)
-    out["table_now"] = correct.table(correct.window(x_all(settings, days), x["date"].max(), rule), rule)
+    out |= {
+        "cases": new,
+        "left_cases": lo,
+        "cases_all": whole,
+        "every": every,
+        "breakdowns": b,
+        "all_cases": x,
+    }
+    out["checks"] = checks(x, whole, every, b, rule, days, high, seed)
+    out["table_now"] = correct.table(correct.window(whole, x["date"].max(), rule), rule)
     return out
-
-
-def x_all(settings: Settings, days) -> pd.DataFrame:
-    return cases.load(settings, days)
 
 
 def _elsewhere(x, every, b, col, days, high) -> dict:
@@ -101,8 +104,9 @@ def _elsewhere(x, every, b, col, days, high) -> dict:
     return {"today": judge.false_alarms(x, x["p"] >= high, days), "new": judge.false_alarms(x, x[col] >= high, days), "breakdowns": len(w), "warned today": int((w["today"] > 0).sum()), "warned new": int((w["new"] > 0).sum())}  # fmt: skip
 
 
-def checks(x: pd.DataFrame, every: pd.DataFrame, b: pd.DataFrame, rule: correct.Rule, days, high: float, seed: int) -> pd.DataFrame:  # fmt: skip
-    """The same three marks with one thing changed at a time. Any of them may make the result worse."""
+def checks(x: pd.DataFrame, whole: pd.DataFrame, every: pd.DataFrame, b: pd.DataFrame, rule: correct.Rule, days, high: float, seed: int) -> pd.DataFrame:  # fmt: skip
+    """The same three marks with one thing changed at a time. Any of them may make the result worse. `whole`: all cases from 2014 on, from
+    which every version learns (the first run learned the side checks from 2016 on only, I-051)."""
     from dataclasses import replace
 
     new, rows = x[x["date"].ge(SECOND)], []
@@ -114,8 +118,8 @@ def checks(x: pd.DataFrame, every: pd.DataFrame, b: pd.DataFrame, rule: correct.
         rows.append({"check": name, **{f"{a} {'tense' if k else 'calm'}": t.get((a, k), np.nan) for a in ("gold", "silver") for k in (False, True)}, "false today": m["today"]["false"], "false new": m["new"]["false"],
                      "false warnings today": m["today"]["false_spells"], "false warnings new": m["new"]["false_spells"], "warned today": int((m["storm_breakdowns"]["today"] > 0).sum()), "warned new": int((m["storm_breakdowns"]["new"] > 0).sum())})  # fmt: skip
 
-    def of(r, y="y", xx=x):
-        e = correct.known_on_the_day(every, xx, r, y)
+    def of(r, y="y"):
+        e = correct.known_on_the_day(every, whole, r, y)
         k = every[cases.KEY].assign(q=e)
         return new[cases.KEY].merge(k, on=cases.KEY)["q"].to_numpy(), e
 
@@ -140,7 +144,17 @@ def main() -> None:
     d.mkdir(parents=True, exist_ok=True)
     with RunContext(phase="P25", purpose="evaluate", slug="screen") as run:
         t = tables(settings)
-        for n in ("cases", "left_cases", "every", "breakdowns", "table_now", "checks", "alarm", "choice"):
+        for n in (
+            "cases_all",
+            "cases",
+            "left_cases",
+            "every",
+            "breakdowns",
+            "table_now",
+            "checks",
+            "alarm",
+            "choice",
+        ):
             t[n].to_parquet(d / f"{n}.parquet", index=False)
         for n in ("breakdowns", "table_now", "checks", "alarm", "choice"):
             t[n].to_csv(run.dir / f"{n}.csv", index=False)
@@ -153,6 +167,9 @@ def main() -> None:
         text = json.dumps(summary, indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v))
         (run.dir / "summary.json").write_text(text, encoding="utf-8")
         (d / "summary.json").write_text(json.dumps({"run": run.dir.name, **json.loads(text)}, indent=1), encoding="utf-8")  # fmt: skip
+        for n, v in after.tables(settings).items():  # added after the first result, no mark is judged with it
+            v.to_parquet(d / f"after_{n}.parquet", index=False)
+            v.to_csv(run.dir / f"after_{n}.csv", index=False)
         run.log_metrics({"cases": len(t["cases"]), "rule": RULE_HASH, "chosen": t["chosen"]})
 
 

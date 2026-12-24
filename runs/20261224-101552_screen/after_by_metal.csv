@@ -1,0 +1,15 @@
+version,metal,years,evenings,right,false,spells,false_spells,events,breakdowns,warned
+p,gold,2024 to 2026,95,3,92,43,41,8,,
+p,silver,2024 to 2026,124,3,121,72,70,13,,
+corrected,gold,2024 to 2026,95,3,92,43,41,8,,
+corrected,silver,2024 to 2026,103,2,101,59,58,6,,
+calm and tense,gold,2024 to 2026,99,3,96,49,47,8,,
+calm and tense,silver,2024 to 2026,95,2,93,74,72,8,,
+three states,gold,2024 to 2026,70,3,67,46,44,9,,
+three states,silver,2024 to 2026,84,1,83,65,64,5,,
+p,gold,2016 to 2023,668,125,543,143,94,39,110.0,67.0
+p,silver,2016 to 2023,6,0,6,1,1,1,4.0,0.0
+calm and tense,gold,2016 to 2023,493,91,402,129,93,40,110.0,50.0
+calm and tense,silver,2016 to 2023,34,5,29,7,5,2,4.0,2.0
+three states,gold,2016 to 2023,511,93,418,137,100,41,110.0,51.0
+three states,silver,2016 to 2023,6,0,6,1,1,1,4.0,0.0
