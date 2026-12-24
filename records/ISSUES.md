@@ -283,3 +283,18 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 - Found by the reviewer · Severity: high for rules B and C. When MCX traded on a day without a NAV of the fund, the move began on MCX's last day instead of the NAV's own day. That gave false signals: B had 119 trades in 2015 to 2023, right are 88.
 - `esw.contra.trade.fund_value_move` now takes the day and the day of the NAV; tested.
 - **Runs not to be quoted:** `20261223-194622_contra_choice`, `20261223-194708_contra_second`, `20261223-194708_contra_units`, `20261223-194857_contra_units`.
+
+### I-048 — A forecast that was right because it contained the answer [RESOLVED 2026-12-24]
+- Found: 2026-12-24 by the agent before the rule was written · Severity: high if it had stayed
+- There are no free prices of single Brent contracts for the past. The price of the next contract can be rebuilt from the fund's own NAV, and a first trial with it looked nearly perfect. But that price is made of the same NAV and quoted prices as the result, so the forecast was the result written differently.
+- Forbidden in the rule (part B, point 5). Brent is judged only on archive copies. The rebuilt price is used only to switch the pair on or off after April 2024.
+- Lesson: before believing a very good forecast, write down from which prices "said" and "true" are made.
+
+### I-049 — Yahoo's Brent price changes to the new contract one day earlier since 2019 [RESOLVED 2026-12-24]
+- Found by the reviewer of P26 · Severity: medium (live log only)
+- Until January 2019 Yahoo showed the old Brent contract one day after its end; since February 2019 it does not. Our code supposed the old habit for all years, because it had been measured on years to 2019 only.
+- Effect: none on the exam. The live log would have named the wrong Brent contracts about once a month, first on 31 December 2026. Repaired before the first line was written (`esw.oilgas.curve.late`); tested against the NAV for all three funds.
+- Lesson: a habit of a source measured on old years must be checked on new ones too.
+
+### I-050 — Our estimate of Mirae's fund value was missing on the first live afternoon [OPEN, harmless]
+- 24 December 2026, 2:32 PM: Yahoo's 5-minute prices of world gold and silver ended at 10:25 AM India time. The code asks for a price within 3 hours and left the column `mirae_value_est` empty. The signal and NSE's live fund value do not need it. Watch whether it happens on normal days as well (this was the day before Christmas).

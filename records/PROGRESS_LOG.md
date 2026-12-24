@@ -288,3 +288,13 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - The user left the decisions to the agent (D-092): paper log yes; next P26, then P25, then P27.
 - Built: `esw.contra.paper`, called by `scripts/daily_log.py` after the evening log is safe; guide `docs/operations/PAPER_LOG.md`. Rehearsed on 20 October to 22 December 2026 without writing: 39 days with an answer, 5 not possible (holidays, a US holiday), no paper trade. On 16 October to 13 November the live path finds the same gaps as the test code (tested).
 - First lines are due with the first morning run that has MCX's file of 24 December.
+
+## 2026-12-24 — P26 — session 12 (2:55 PM to about 4:00 PM)
+- Logs: evening of 23 December in time, none missing (the 7:15 AM run came at 11:58 AM). First afternoon signal at 2:32 PM, in time: nothing dear. Paper log: no line yet, the first is due with MCX's file of 24 December. AC-23.4: 1 of 5 afternoons, P23 stays IMPLEMENTED. NSE's live fund value and the NAV of the same day cannot be compared yet: 121.48 (GOLDETF) and 144.42 (SILVERAG) at 2:32 PM, NAV comes at night. Our own estimate was empty (I-050).
+- Data check on years to 2019: contracts, interest and fee explain a day's NAV to 0.013% (USO) and 0.022% (UNG) in the middle. 15 days with wrong NAVs in the issuer's file. Fees from 47 annual reports (`reference/uscf_fees.csv`).
+- New source: copies of oilprice.com in the Internet Archive (WTI, Brent, gas contracts after April 2024), equal to the agency to the cent on 15 overlapping copies.
+- Rule written and committed (D-093, `9fae146`), then 2020 to 2026 opened once. Results F110 to F115.
+- Independent reviewer: figures reproduced from the raw files; four must-fix points, all repaired (D-094, I-049); exam run again with the same USO, UNG and pair figures.
+- Live log for oil and gas built, called by `scripts/daily_log.py` after the other logs; rehearsed without writing.
+- Final runs: `20261224-094306_oilgas_learn`, `20261224-095741_oilgas_exam`. Before the review: `20261224-094754_oilgas_exam`.
+- **P26 VERIFIED.** Next: P25 in a new chat.

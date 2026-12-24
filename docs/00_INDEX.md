@@ -46,7 +46,7 @@ P00–P11 (v1.2 plan) were reused. P12–P22 are the v2.0 plan (D-031), all buil
 | P20 | [Trading-signal backtest and business value](technical/phases/P20_Trading_Signal_Backtest_and_Business_Value.md) | P19 |
 | P21 | [Daily brief, signal sheet, dashboard, forward log](technical/phases/P21_Daily_Brief_Signal_Sheet_Dashboard_and_Forward_Log.md) | P18 (evidence: P19, P20) |
 | P22 | [Final validation, report, management deck](technical/phases/P22_Final_Validation_Report_and_Management_Deck.md) | P19–P21 |
-| **P23–P28** | [**Plan for better results**](technical/phases/P23_to_P28_Better_Results_Plan.md): afternoon signal, same-clock contra trade, risk screen, US oil and gas, closing, cloud (D-084; P23 built, P24 done, P26 next, then P25 and P27) | P22 |
+| **P23–P28** | [**Plan for better results**](technical/phases/P23_to_P28_Better_Results_Plan.md): afternoon signal, same-clock contra trade, risk screen, US oil and gas, closing, cloud (D-084; P23 built, P24 and P26 done, P25 next, then P27) | P22 |
 
 ```
 P00 → P01 → P02 → P03–P06 → P07 → P08 → P09, P10 → P11      (VERIFIED foundation)

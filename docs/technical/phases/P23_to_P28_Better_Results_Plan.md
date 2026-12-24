@@ -6,7 +6,7 @@
 | Decisions behind it | D-082 (reopen the project for better results), D-083 (only the ETFs the Head of ETF Products named; fallback first), D-084 (this plan) |
 | Findings behind it | F88 to F94 in [`records/FINDINGS.md`](../../../records/FINDINGS.md); scratch studies in [`notebooks/p23_exploration/`](../../../notebooks/p23_exploration/README.md) |
 | Way back | [`docs/operations/FALLBACK.md`](../../operations/FALLBACK.md): tag `fallback-2026-12-23` and a checked copy of the tables |
-| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. Order from here (D-092): P26, P25, P27. P28 waits |
+| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. **P26 is done** (24 December 2026, F110 to F115, `reports/oilgas/oilgas_tests.md`): exact split, forecast works for gas, no pair pays. Order from here (D-092): P25, P27. P28 waits |
 
 *Model estimate for internal research. Not investment advice.*
 
@@ -242,6 +242,8 @@ The result of Part B is an earning on paper for a professional. Label it so. The
 ---
 
 ### P26. US oil and gas ETFs: the gap between spot and future
+
+*Done. The frozen rule is `config/oilgas_rule.md`, the result `reports/oilgas/oilgas_tests.md`.*
 
 **Purpose.** The Head of ETF Products expects results in the US (28:17, 31:39) and named crude-oil ETFs and "the spot and futures disconnect" (34:44). Our US result so far is dull: premiums there are a matter of the clock (F1, F15). But an oil ETF has another gap, far larger than any premium: it holds futures, changes them every month, and falls behind the oil price when the next contract is dearer.
 

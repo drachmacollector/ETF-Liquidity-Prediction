@@ -64,8 +64,8 @@ Checked row by row by a separate reviewer: DELIVERED only if the thing exists an
 |---|---|---|
 | R01 | **DELIVERED** | Premium call for 1, 3 and 5 days (`esw.value.premium_call`), dashboard "All funds". Limit: which gaps close is told no better than by a simple table |
 | R02 | **DELIVERED** | `reports/evaluation/lockbox_report_v2.md` section 7. The opposite of the panel's view came out: other Indian funds are easier to forecast than gold and silver |
-| R03 | **CHANGED** (D-075) | US results are one background page, no headline: 99% of unusual US commodity gaps close by themselves |
-| R04 | **CHANGED** (D-055, D-080) | Fair value, mispricing and curve for MCX and COMEX (`reports/pricing/basis_report.md`, page "Metal or future"); daily gold signal. T-bill yield instead of MIBOR. Forecast for oil and gas dropped, because their official prices come ten days late (F27) |
+| R03 | **CHANGED** (D-075) | US results are one background page, no headline: 99% of unusual US commodity gaps close by themselves. New since P26 (24 December 2026): why USO, BNO and UNG do not follow the price in the news, exact to the cent, and how far they will fall behind (`reports/oilgas/oilgas_tests.md`); goes onto the dashboard in P27 |
+| R04 | **CHANGED** (D-055, D-080) | Fair value, mispricing and curve for MCX and COMEX (`reports/pricing/basis_report.md`, page "Metal or future"); daily gold signal. T-bill yield instead of MIBOR. Forecast for oil and gas spot dropped, because their official prices come ten days late (F27). Since P26: distance between two futures contracts says how far an oil or gas ETF will fall behind; met for gas, for oil only outside 2020 to 2023 (F111, F112) |
 | R05 | **DELIVERED** | Price chain for any fund and dates (`esw value chain`, page "Why did the price move?"); street, spot and future in `reports/pricing/waterfall_report.md` |
 | R06 | **DELIVERED** | Supply and demand signs built and tested (D-049). No forecast card uses them; the alarm\* uses ETF trading and the price of metal in India |
 | R07 | **DELIVERED** (D-027) | Commodity first, in the end gold and silver in India |
