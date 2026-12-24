@@ -702,3 +702,12 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - This replaces "P27 if P24 fails" in the old prompt and the stop rule of the plan, which applies only if P23 fails as well.
 - **USL and UNL** (US oil and gas ETFs) may be used in P26. The plan asked for the user's word; the general word above is read as covering it, because they are US commodity ETFs. The user is told and can take it back.
 - Rejected: closing the project now (P27); more versions of the contra trade.
+
+### D-093 — The rules of P26 are written down (hash)
+- Date: 2026-12-24 · Phase: P26 · Decided by: agent on the user's standing permission (D-066, D-070, D-092).
+- `config/oilgas_rule.md`, sha256 `eb5ceff0ed598ac955ea67c6a51482dc3b2cf07a632302e802681809e7bd0d3c`. Committed before any forecast or pair result of 2020 to 2026 was computed. Learning years: to 2019.
+- **The forecast has nothing fitted:** distance between the two contracts today, less interest, plus fee. Judged against the best of three simple methods.
+- **The pair has failed on the learning years already** (no rule, oil or gas). 2020 to 2026 is shown once and changes nothing.
+- **Contract prices after 5 April 2024:** copies of oilprice.com in the Internet Archive, equal to the agency's settlements to the cent on all 15 overlapping copies.
+- Rejected: testing the forecast on contract prices rebuilt from the fund's own NAV. They contain the answer; Brent looked perfect that way in a first trial.
+- Costs measured, not guessed, where possible: borrowing fee at one large broker, last twelve months, middle 5.0% (USO) and 1.7% (UNG); USL spread 0.54% on a quote page of June 2026.
