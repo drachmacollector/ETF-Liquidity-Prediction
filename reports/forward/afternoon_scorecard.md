@@ -1,6 +1,6 @@
 # Scorecard of the afternoon signal
 
-The first afternoon is 24 December 2026.
+Since 24 December 2026: 1 afternoons written in time, 0 not.
 
 | metal   | signals   | episodes   | judged   | other fund better   | on Rs 1 lakh   | enough to judge   |
 |:--------|:----------|:-----------|:---------|:--------------------|:---------------|:------------------|
