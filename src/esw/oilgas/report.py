@@ -26,8 +26,8 @@ def n(v, d: int = 2, sign: bool = False) -> str:
 
 
 def usable(d: pd.DataFrame, x: str) -> pd.Timestamp:
-    """The last day with prices on or before `x`."""
-    return d.index[d.index <= pd.Timestamp(x)][-1]
+    """The last day with prices on or before `x`, or the first day of the table."""
+    return d.index[max(0, int(d.index.searchsorted(pd.Timestamp(x), side="right")) - 1)]
 
 
 def example(d: pd.DataFrame, a: str, b: str) -> dict:
@@ -68,7 +68,7 @@ def forecast_row(name: str, d: pd.DataFrame, judged: bool = True) -> dict:
     ok = judged and r["cases"] >= 15
     return {"": name, "months": r["cases"], "fell behind on average": n(r["behind"], 2, True), "error of the forecast": n(r["error"]), "best simple method": f"{n(r['simple error'])} ({r['best simple']})",
             "difference, range": f"{n(r['low'], 2, True)} to {n(r['high'], 2, True)}" if not pd.isna(r["low"]) else "", "within 0.5 point": f"{r['within 0.5']} of {r['cases']}", "within 1 point": f"{r['within 1']} of {r['cases']}",
-            "said 1% or more, came true": f"{r['came true']} of {r['said 1 or more']}", "largest miss": n(r["worst"], 1), "mark a / b": f"{'met' if r['mark a'] else 'not met'} / {'met' if r['mark b'] else 'not met'}" if ok else "not judged"}  # fmt: skip
+            "said 1% or more, came true": f"{r['came true']} of {r['said 1 or more']}", "largest miss": n(r["worst"], 1), "mark a / b": f"{mark(r, 'a')} / {mark(r, 'b')}" if ok else "not judged"}  # fmt: skip
 
 
 def forecasts(f: pd.DataFrame) -> str:
@@ -142,8 +142,148 @@ def load(s: Settings) -> dict:
             "e": pd.read_parquet(d / "forecasts_every_day.parquet"), "p": T.pair_table(pd.read_parquet(d / "pairs_all.parquet"))}  # fmt: skip
 
 
+def mark(r: dict, k: str) -> str:
+    if k == "b" and not r["said 1 or more"]:
+        return "no case"
+    return "met" if r[f"mark {k}"] else "not met"
+
+
+def ran_ahead(f: pd.DataFrame) -> tuple[int, int]:
+    """Added after the result: the mirror of mark (b), months in which the fund was said to do at least 1% better."""
+    x = f[f["said"].le(-1)]
+    return int(x["behind"].le(-0.5).sum()), len(x)
+
+
+def examples(sp: dict) -> str:
+    """The question itself: the same 20 trading days or years in the news and in the fund."""
+    cases = [("USO", "2016-02-08", "2016-03-08"), ("USO", "2008-12-31", "2009-12-31"), ("USO", "2015-12-31", "2016-12-31"), ("UNG", "2019-12-31", "2020-12-31"), ("UNG", "2024-10-15", "2024-11-12"), ("BNO", "2015-12-31", "2016-12-31"), ("USO", "2025-12-31", str(C.LAST_DAY.date()))]  # fmt: skip
+    rows = []
+    for f, a, b in cases:
+        d = sp[f]
+        r, i, j = example(d, a, b), usable(d, a), usable(d, b)
+        rows.append({"fund": f, "from": f"{i:%d %b %Y}", "to": f"{j:%d %b %Y}", "quoted price": n(r["oil"], 1, True), "change of contracts": n(r["contracts_change"], 1, True), "interest": n(r["interest"], 1, True), "fee": n(r["fee"], 1, True), "rest": n(r["rest"], 1, True), "price against value": n(r["gap"], 1, True), "**the ETF**": f"**{n(r['end'] - 100, 1, True)}**"})  # fmt: skip
+    return md(rows)
+
+
+def rest_table(sp: dict) -> str:
+    rows = []
+    for f in ("USO", "UNG"):
+        x = sp[f].iloc[1:]
+        x = x[x["contracts"].eq("prices")]
+        g = 100 * x["rest"].groupby(x.index.year).sum()
+        g = g[x.groupby(x.index.year).size() >= 200]
+        bad = g[g.abs() >= 0.5]
+        rows.append({"fund": f, "full years with contract prices": len(g), "rest below 0.5%": int((g.abs() < 0.5).sum()), "years above": ", ".join(f"{y} ({v:+.1f}%)" for y, v in bad.items()) or "none", "middle of a day": f"{1e2 * x['rest'].abs().median():.3f}%"})  # fmt: skip
+    return md(rows)
+
+
 def page(s: Settings) -> str:
-    raise NotImplementedError
+    x = load(s)
+    sp, f, e, p = x["split"], x["f"], x["e"], x["p"]
+    sc = {(k, src): T.score(f[f["fund"].eq(k) & f["source"].eq(src)]) for k, src in (("USO", "learn"), ("USO", "E1"), ("USO", "E2"), ("UNG", "learn"), ("UNG", "E1"), ("UNG", "E2"), ("BNO", "E2"))}  # fmt: skip
+    u = up_and_lost(f)
+    ahead, ahead_n = ran_ahead(f)
+    big = f[f["said"].ge(1)]
+    crash = f[f["fund"].eq("USO") & f["date"].eq("2020-04-07")].iloc[0]
+    pm = p[p["check"].eq("main")].set_index(["pair", "rule", "years"])
+    now = example(sp["USO"], "2025-12-31", str(C.LAST_DAY.date()))
+    ung1, uso1, uso2, bno2 = sc[("UNG", "E1")], sc[("USO", "E1")], sc[("USO", "E2")], sc[("BNO", "E2")]
+    oa, ga = pm.loc[("oil", "A", "learn")], pm.loc[("gas", "A", "learn")]
+    spring = pm.loc[("oil", "A", "exam")]
+    return f"""# P26: US oil and gas ETFs, spot against future
+
+Internal. Made by `python -m esw.oilgas.report` from `data/derived/oilgas/`. Rules and marks: `config/oilgas_rule.md`, committed before 2020 to 2026 was opened. "Quoted price" is the near futures contract, the oil or gas price in the news. All figures are in % or in dollars on $100, not in rupees.
+
+## 1. The answers
+
+**"Oil rose 10%, why did USO rise only 4%?"** Because the fund holds futures and changes them every month. If the next contract is dearer, the quoted price jumps to it and the fund does not. The split below is exact between any two days.
+
+**It also works the other way.** From {usable(sp["USO"], "2025-12-31"):%d %B %Y} to {C.LAST_DAY:%d %B %Y} the quoted oil price rose {now["oil"]:.0f}% and USO {now["end"] - 100:.0f}%, because the next contract was cheaper at every change of contracts we have prices for.
+
+**"How far will it fall behind next month?"** Today's distance between two contracts says it, without any model.
+- **Gas (UNG), 2020 to March 2024, never looked at before:** average error {ung1["error"]:.2f} points; the best simple method {ung1["simple error"]:.2f}. When it said 1% or more, the fund did fall behind in {ung1["came true"]} of {ung1["said 1 or more"]} months. Both marks **met**.
+- **Oil (USO), 2020 to March 2024:** error {uso1["error"]:.2f} against {uso1["simple error"]:.2f}. Mark (a) **not met**, as expected: USO held several months at once then. Since April 2024 it holds the near contract again: {uso2["error"]:.2f} against {uso2["simple error"]:.2f}, mark (a) met.
+- **Brent (BNO), from August 2023:** {bno2["error"]:.2f} against {bno2["simple error"]:.2f}, mark (a) met.
+- **"The price rose and I still lost":** in {len(u)} of {len(f)} fund-months the quoted price rose and the holder lost. In {int(u["warned"].sum())} of them the distance had said beforehand that the fund would fall behind by 0.5% or more (it said so in {int(f["said"].ge(0.5).sum())} fund-months altogether).
+
+**"Can a pair earn it?" No.** Selling the near fund and buying the 12-month fund when the distance is 1% or more left {n(oa["net"], 2, True)}% a month in oil ({n(oa["low"], 2, True)} to {n(oa["high"], 2, True)}) and {n(ga["net"], 2, True)}% in gas ({n(ga["low"], 2, True)} to {n(ga["high"], 2, True)}) up to 2019. The range includes a loss for every rule tried. Since 2020 the oil pair was on in {int(spring["months"])} months only, and its gain is the crash of spring 2020, one event.
+
+**Why the distance is no free money:** it is seen by everybody. In oil the pair met a distance of {oa["distance"]:.1f}% a month and got {oa["gross"]:.1f}% of it before costs, in gas {ga["distance"]:.1f}% and {ga["gross"]:.1f}%. The rest is given back, because the near contract climbs towards the dearer one.
+
+## 2. The exact split
+
+$100 in the ETF:
+
+{examples(sp)}
+
+Every line adds up to the ETF's own closing price. "Interest" is what the fund earns on its cash. "Price against value" is the ETF's premium and the hour and a half between 2:30 PM (settlement) and 4:00 PM (close).
+
+**How much stays unexplained** (only where prices of single contracts exist):
+
+{rest_table(sp)}
+
+Mark "below 0.5% in every full year": {"met" if largest_rest(sp["USO"]) < 0.5 else "not met"} for USO, {"met" if largest_rest(sp["UNG"]) < 0.5 else "not met"} for UNG.
+
+### USO by year
+
+{year_table(sp["USO"], "USO")}
+
+### UNG by year
+
+{year_table(sp["UNG"], "UNG")}
+
+### BNO by year
+
+{year_table(sp["BNO"], "BNO")}
+
+\\* Not a full year. "Contracts from prices": the change of contracts is computed from the contracts' own prices and the rest is what nobody can explain. "NAV": no free prices of single contracts, or USO held several months; the change of contracts is then what the NAV leaves after price, interest and fee, and there is no rest. 20 April 2020, when oil closed at -$37.63, cannot be a first or last day.
+
+## 3. How far will the fund fall behind in 20 trading days?
+
+One case per fund and month, two weeks before the near contract ends, while the change is still ahead. In points of log %, close to normal % for small figures. Minus = the fund did better than the quoted price.
+
+{forecasts(f)}
+
+- **Mark a:** average error at most half of the best simple method's, whole range of the difference below 0. **Mark b:** when it says 1% or more, the fund falls behind by at least 0.5% in 9 of 10 months.
+- All years and funds together: said 1% or more in {len(big)} months, came true in {int(big["behind"].ge(0.5).sum())}. *Added after the result:* said at least 1% **better** than the quoted price in {ahead_n} months, came true in {ahead}.
+- UNG since April 2024 has only {sc[("UNG", "E2")]["cases"]} months, because the archive has few copies of the gas page.
+
+**Largest misses since 2020:**
+
+{misses(f)}
+
+From 7 April to 6 May 2020 the quoted oil price rose {np.expm1(crash["oil"] / 100) * 100:.0f}% and the value of USO fell {-np.expm1(crash["nav"] / 100) * 100:.0f}%. The distance had said {crash["said"]:.0f} points behind. Right in direction, far too small.
+
+**Asked on any day**, not only two weeks before the change; neighbouring days overlap:
+
+{every_day(e)}
+
+**What it does not say:** where oil goes. Falling behind is not the same as losing money.
+
+## 4. Can a pair earn it?
+
+Sell the near fund short, buy the 12-month fund (USO and USL, UNG and UNL), both at the closing price of the day after the decision; sized so that it does not bet on oil. % of the near leg, per month.
+
+{pairs(p)}
+
+Ranges: 95% for A, 98.3% for B and C (extra tries); quarters drawn again; none with fewer than 8 months. Mark: whole range above 0 up to 2019 and the same sign since 2020 without spring 2020. **Not met by any rule, in oil or gas.**
+
+**Rule A under other assumptions:**
+
+{pair_checks(p)}
+
+UNL traded less than $20,000 on one of the two days in {int(ga["thin months"])} of {int(ga["months"])} months of rule A up to 2019, so even these costs are friendly.
+
+## 5. Limits
+
+- Free prices (Yahoo, agency, archive copies) are for research only.
+- The forecast is arithmetic every futures trader knows. Its use is for people who buy the ETF and look at the oil price in the news.
+- Borrowing fees and spreads of earlier years are not public; today's are used.
+- The yearly returns of the funds and the crash of 2020 were known before the rule was written.
+- Change of contracts for Brent cannot be checked against contract prices.
+
+{DISCLAIMER}
+"""
 
 
 if __name__ == "__main__":
@@ -153,4 +293,4 @@ if __name__ == "__main__":
     p = st.root / OUT
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8", newline="\n")
-    print(p, RULE_HASH[:12], DISCLAIMER, np.nan)
+    print(p, RULE_HASH[:12])
