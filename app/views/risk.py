@@ -8,6 +8,7 @@ import ui
 from esw.brief import evening as ev
 from esw.brief import figures, records, render
 from esw.config import get_settings
+from esw.screen import record as screen_record
 
 
 def _record(d: dict, e: dict, level: str, metal: str) -> str:
@@ -83,6 +84,13 @@ def page() -> None:
 
     st.header("How good is this warning?")
     st.write(_record(d, e, "HIGH" if level == "RUNNING" else level, r["metal"]))
+    shown = "HIGH" if level == "RUNNING" else level
+    c = screen_record.count(
+        d, e["day"], pd.DatetimeIndex(d["days"]["date"]), r["metal"], shown, get_settings()
+    )
+    more = screen_record.sentence(c, r["metal"], shown, "calm" if not s or s["stage"] == "calm" else "tense")
+    if more:
+        st.write(more)
     if r["metal"] == "gold":
         st.write("For gold ETFs the chances have been far too high. Read them as a sign of a restless market, not as a forecast. The strength of the card is silver.")  # fmt: skip
     c = ev.chain_of(d, r["instrument_id"], e["prev"], e["day"])

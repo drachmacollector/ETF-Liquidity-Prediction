@@ -1,0 +1,132 @@
+# Can the chances of the risk screen be made honest? (P25)
+
+Internal page, made by `python -m esw.screen.report` from run `20261224-101552_screen`. Rule and marks were written down before the result: `config/screen_rule.md` (sha256 `2411abd6ef83…`, D-095). The years 2024 to 2026 had been seen before, so this is a second look and no exam.
+
+One case = one gold or silver ETF on one evening, 2024 to 3 November 2026. "Followed" = a lasting breakdown of this fund began within 5 trading days. "Tense" = the market alarm of that metal stood at PRESSURE or ALARM; "calm" = it did not. Storms = October 2025, January and February 2026.
+
+## In short
+
+1. **None of the three marks is met.** Honest chances: **not met**. Half the false alarms: **not met**. No storm warning lost: **not met**.
+2. **Silver: look at the market first.** HIGH in a calm market was followed by a breakdown in 1 of 76 cases, in a tense one in 49 of 171. In a tense market also WATCH (25 of 110) and even NORMAL (37 of 213) were often followed by one. This is a count of what happened, and most of it is two storms.
+3. **Gold: HIGH has meant little since 2024:** 9 of 236 cases, 3 without the old NAV of 1 February 2026. The years before 2024 did not show this: 125 of 668 came true then.
+4. **No version halves the false alarms and keeps the storm warnings.** Whoever keeps the warnings keeps most of the false alarms.
+5. A version with calm and tense apart keeps every warning and is nearer to the truth in silver. It was picked **after** its result was seen, so it is on trial in a live log and proves nothing yet.
+
+## 1. How often a breakdown followed
+
+By market state, as known on the evening:
+
+| metal   | level   | when   | cases   | the card said   | followed   | true   | without an old NAV   |
+|:--------|:--------|:-------|:--------|:----------------|:-----------|:-------|:---------------------|
+| gold    | HIGH    | calm   | 101     | 21%             | 3          | 3%     | 3                    |
+| gold    | HIGH    | tense  | 135     | 23%             | 6          | 4%     | 0                    |
+| gold    | WATCH   | calm   | 428     | 9%              | 6          | 1%     | 6                    |
+| gold    | WATCH   | tense  | 117     | 9%              | 15         | 13%    | 0                    |
+| silver  | HIGH    | calm   | 76      | 21%             | 1          | 1%     | 0                    |
+| silver  | HIGH    | tense  | 171     | 23%             | 49         | 29%    | 45                   |
+| silver  | WATCH   | calm   | 481     | 9%              | 11         | 2%     | 10                   |
+| silver  | WATCH   | tense  | 110     | 10%             | 25         | 23%    | 23                   |
+
+By date (the storms are known only afterwards):
+
+| metal   | level   | when               | cases   | the card said   | followed   | true   | without an old NAV   |
+|:--------|:--------|:-------------------|:--------|:----------------|:-----------|:-------|:---------------------|
+| gold    | HIGH    | outside the storms | 95      | 21%             | 3          | 3%     | 3                    |
+| gold    | HIGH    | in the storms      | 141     | 23%             | 6          | 4%     | 0                    |
+| gold    | WATCH   | outside the storms | 345     | 9%              | 5          | 1%     | 5                    |
+| gold    | WATCH   | in the storms      | 200     | 9%              | 16         | 8%     | 1                    |
+| silver  | HIGH    | outside the storms | 124     | 22%             | 3          | 2%     | 1                    |
+| silver  | HIGH    | in the storms      | 123     | 23%             | 47         | 38%    | 44                   |
+| silver  | WATCH   | outside the storms | 418     | 9%              | 10         | 2%     | 9                    |
+| silver  | WATCH   | in the storms      | 173     | 9%              | 26         | 15%    | 24                   |
+
+"Without an old NAV" leaves out breakdowns that last three days only because one of the days had an old NAV (mostly Sunday, 1 February 2026, when London was closed). 8 of the 51 breakdowns since 2024 are of this kind, 6 of them in gold.
+
+## 2. The versions against the marks
+
+"17 / 3" = said 17%, true 3%, on evenings at HIGH of today's card; honest means at most 5 points apart. "213 → 193" = today, then the new version. False = outside the storms and no breakdown followed; a false warning is one fund on neighbouring evenings.
+
+| version                                            | gold calm   | gold tense   | silver calm   | silver tense   | false evenings   | false warnings   | storm breakdowns warned   |
+|:---------------------------------------------------|:------------|:-------------|:--------------|:---------------|:-----------------|:-----------------|:--------------------------|
+| plain correction, version chosen, known on the day | 17 / 3      | 17 / 4       | 21 / 1        | 20 / 29        | 213 → 193        | 111 → 99         | 29 → 18 of 40             |
+| plain correction, version chosen, stretch left out | 16 / 3      | 16 / 4       | 21 / 1        | 19 / 29        | 213 → 208        | 111 → 108        | 22 → 12 of 40             |
+| the card learned again, stretch left out           | 18 / 3      | 20 / 4       | 19 / 1        | 21 / 29        | 213 → 173        | 111 → 101        | 22 → 22 of 40             |
+| gold and silver learned apart, stretch left out    | 18 / 3      | 20 / 4       | 14 / 1        | 24 / 29        | 213 → 199        | 111 → 101        | 22 → 23 of 40             |
+| table by size and age, stretch left out            | 8 / 3       | 8 / 4        | 8 / 1         | 10 / 29        | 213 → 90         | 111 → 78         | 22 → 3 of 40              |
+
+- **The choice on old years.** On 2016 to 2023 the program had to choose one of six versions. It took the one without the market state, with an error of 403 against 406 for the one with it: hardly a difference, and nearly all of these cases are gold. By the same score today's card had 399, so by this score the correction was not better there either.
+- **Why it fails in the first silver storm.** Before October 2025 silver at HIGH had almost never been right, so an honest count said 12% just when the breakdowns came, and true was 66%. 22 of 40 storm breakdowns would have had no HIGH before them; with today's card it is 11.
+- **Learning the card again**, with the storms among its lessons, keeps the warnings but says as much too high as today in gold. By the rule it does not replace the correction.
+
+## 3. The version with calm and tense apart (picked after the result)
+
+This is close to what the plan had described. Known on the day it is off by 6 points in calm silver and 0 in tense silver, warns of 33 storm breakdowns instead of 29, and gives 189 false evenings instead of 213, but 119 false warnings instead of 111. In gold it is off by 13 and 14 points. With the tested stretch left out its squared error is 0.6 thousandths smaller than that of today's card (range 0.2 to 1.2) and 0.4 smaller than that of the card learned again (0.01 to 0.96).
+
+**The good average in tense silver is luck.** One event after the other, evenings at HIGH:
+
+| evenings                   | cases at HIGH   | the card said   | corrected   | true   |
+|:---------------------------|:----------------|:----------------|:------------|:-------|
+| 09 Apr 2025 to 11 Apr 2025 | 3               | 19%             | 18%         | 0%     |
+| 30 Sep 2025 to 28 Oct 2025 | 32              | 20%             | 23%         | 66%    |
+| 29 Dec 2025 to 07 Jan 2026 | 29              | 22%             | 35%         | 7%     |
+| 19 Jan 2026 to 09 Feb 2026 | 68              | 25%             | 29%         | 38%    |
+| 04 Mar 2026                | 12              | 28%             | 29%         | 0%     |
+| 23 Mar 2026                | 15              | 24%             | 28%         | 0%     |
+| 15 May 2026                | 12              | 18%             | 26%         | 0%     |
+
+It said between 18% and 35%; true was between 0% and 66%, and never what was said. In 4 of 7 tense spells of silver nothing followed. **In a calm market** the picture is steadier: 1 of 12 silver spells were followed by a breakdown.
+
+**What it costs in older years, 2016 to 2023:** gold breakdowns warned at HIGH 67 → 50 of 110, false evenings 543 → 402.
+
+## 4. One thing changed at a time
+
+Points too high (+) or too low (-) on evenings at HIGH; the rest as above.
+
+| check                                      | gold calm   | gold tense   | silver calm   | silver tense   | false evenings   | false warnings   | storm breakdowns warned   |
+|:-------------------------------------------|:------------|:-------------|:--------------|:---------------|:-----------------|:-----------------|:--------------------------|
+| main                                       | +14         | +13          | +19           | -9             | 213 → 193        | 111 → 99         | 29 → 18                   |
+| pull of 2 months                           | +14         | +13          | +19           | -8             | 213 → 186        | 111 → 97         | 29 → 18                   |
+| pull of 10 months                          | +14         | +13          | +19           | -9             | 213 → 195        | 111 → 100        | 29 → 18                   |
+| none, 5 years                              | +12         | +10          | +19           | -9             | 213 → 148        | 111 → 77         | 29 → 14                   |
+| none, 3 years                              | +6          | +4           | +19           | -10            | 213 → 115        | 111 → 64         | 29 → 14                   |
+| two, all years                             | +13         | +14          | +6            | +0             | 213 → 189        | 111 → 119        | 29 → 33                   |
+| two, 5 years                               | +6          | +13          | +4            | +0             | 213 → 127        | 111 → 92         | 29 → 23                   |
+| two, 3 years                               | +4          | +8           | +3            | +0             | 213 → 102        | 111 → 68         | 29 → 16                   |
+| three market states                        | +13         | +11          | +6            | -3             | 213 → 150        | 111 → 108        | 29 → 31                   |
+| HIGH from 10%                              | +14         | +13          | +19           | -9             | 410 → 207        | 156 → 107        | 33 → 18                   |
+| HIGH from 20%                              | +14         | +13          | +19           | -9             | 117 → 82         | 82 → 44          | 25 → 12                   |
+| without breakdowns that rest on an old NAV | +14         | +17          | +20           | -8             | 215 → 195        | 112 → 100        | 24 → 13                   |
+
+"none" = without the market state, "two" = calm and tense; the years are the memory. Three years of memory and calm and tense apart come nearest to honest and to half the false alarms, and lose 13 of 29 storm warnings.
+
+## 5. The market alarm
+
+| rule                  | years        | times on   | right   | with or after a break   | false   | breaks warned   |
+|:----------------------|:-------------|:-----------|:--------|:------------------------|:--------|:----------------|
+| today's rule          | 2014 to 2023 | 16         | 4       | 5                       | 7       | 6 of 20         |
+| today's rule          | 2024 to 2026 | 12         | 3       | 3                       | 6       | 3 of 6          |
+| ALARM two evenings    | 2014 to 2023 | 14         | 2       | 6                       | 6       | 4 of 20         |
+| ALARM two evenings    | 2024 to 2026 | 8          | 3       | 1                       | 4       | 3 of 6          |
+| PRESSURE two evenings | 2014 to 2023 | 14         | 4       | 5                       | 5       | 6 of 20         |
+| PRESSURE two evenings | 2024 to 2026 | 12         | 3       | 3                       | 6       | 3 of 6          |
+| both two evenings     | 2014 to 2023 | 12         | 2       | 6                       | 4       | 4 of 20         |
+| both two evenings     | 2024 to 2026 | 8          | 3       | 1                       | 4       | 3 of 6          |
+| both metals at once   | 2014 to 2023 | 2          | 0       | 1                       | 1       | 0 of 20         |
+| both metals at once   | 2024 to 2026 | 10         | 2       | 3                       | 5       | 2 of 6          |
+
+No version meets its mark (at most half of the false alarms, nothing lost). Waiting for a second evening of ALARM takes the false ones from 6 to 4 since 2024 and would have lost 2 of 6 warned breaks before. Today's rule stays.
+
+## 6. What follows
+
+- The frozen card, its levels and the evening log stay as they are.
+- The dashboard says beside a level how often it came true for this metal in a calm and in a tense market.
+- The chance with calm and tense apart is written into its own log every evening (`docs/operations/SCREEN_LOG.md`). No further versions are tried.
+
+## 7. Limits
+
+- Two storms. Every percentage of silver in a tense market hangs on them.
+- The levels and the signals of the card were chosen on years up to 2023, so the shares of those years are too good.
+- The first run (`20261224-101251_screen`) learned the side checks of section 4 from 2016 on instead of 2014; repaired (I-051). The marks were the same in both.
+- Funds are not independent: 171 silver cases in a tense market are 7 spells.
+
+Model estimate for internal research. Not investment advice.

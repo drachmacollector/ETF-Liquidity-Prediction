@@ -91,3 +91,12 @@ def test_alarm_versions():
     assert v["ALARM two evenings"].tolist() == [False, False, True, False, False, False, False, True]
     assert v["both metals at once"].tolist() == [False, False, True, False, False, False, True, False]
     assert v["PRESSURE two evenings"].equals(v["today's rule"])
+
+
+def test_sentence_of_the_record():
+    from esw.screen.record import sentence
+
+    c = {"calm": (76, 1), "tense": (171, 49)}
+    t = sentence(c, "silver", "HIGH", "tense")
+    assert "1 of 76 cases while" in t and "49 of 171 cases while" in t and "count and not a forecast" in t
+    assert sentence({"calm": (3, 0), "tense": (0, 0)}, "silver", "HIGH", "calm") == ""

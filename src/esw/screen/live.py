@@ -121,7 +121,7 @@ def write_scorecard(s: Settings, log: pd.DataFrame, cases: pd.DataFrame, days: p
     body = pd.DataFrame(rows).to_markdown(index=False, disable_numparse=True) if rows else "No line yet."
     out = f"""# Scorecard: the risk screen with corrected chances (on trial)
 
-Lines from {FIRST_DAY:%d %B %Y} on, written before 8:00 AM of the next trading day: Mirae's two funds every evening, other gold and silver ETFs at WATCH or HIGH. One line is one fund on one evening; a "warning" is one fund on neighbouring evenings. Judged about ten trading days later. The correction was picked after its result was known (`reports/screen/screen_tests.md`), so only these lines can prove it. First judgement after 5 storms or 20 calm warnings; until then these are counts, not results.
+Lines from {FIRST_DAY:%d %B %Y} on, written before 8:00 AM of the next trading day: Mirae's two funds every evening, other gold and silver ETFs at WATCH or HIGH. One line is one fund on one evening; a "warning" is one fund on neighbouring evenings. Judged about ten trading days later. The correction was picked after its result was known (`reports/screen/screen_tests.md`), so only these lines can prove it. First judgement after 5 tense spells or 20 warnings in a calm market; until then these are counts, not results.
 
 {body}
 
