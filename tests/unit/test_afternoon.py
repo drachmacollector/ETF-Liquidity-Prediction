@@ -170,7 +170,7 @@ def test_scorecard_counts_missed_days_and_judges_after_twenty(market):
     assert np.isnan(score.judge(log, bars, px[px["date"] < days[30]], lambda f, d: 5.0, days)["gain"].iloc[0])
     v = score.days_table(log.assign(date="2026-12-28"), pd.DatetimeIndex(["2026-12-24", "2026-12-28"]), pd.Timestamp("2026-12-28"))  # fmt: skip
     assert v["state"].tolist() == ["missing", "in time"]
-    assert "1 afternoons written in time, 1 not" in score.markdown(v, j)
+    assert "1 afternoon written in time, 1 not" in score.markdown(v, j)
 
 
 def test_the_rule_is_the_frozen_one():

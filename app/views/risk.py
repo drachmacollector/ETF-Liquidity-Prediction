@@ -5,8 +5,8 @@ import pandas as pd
 import streamlit as st
 import ui
 
+from esw.brief import added, figures, records, render
 from esw.brief import evening as ev
-from esw.brief import figures, records, render
 from esw.config import get_settings
 from esw.screen import record as screen_record
 
@@ -19,6 +19,22 @@ def _record(d: dict, e: dict, level: str, metal: str) -> str:
     share = lambda a, b: f"{100 * a / b:.1f}%" if a / b < 0.1 else f"{100 * a / b:.0f}%"  # noqa: E731
     kind = {"gold": "Indian gold ETFs", "silver": "Indian silver ETFs"}[metal]
     return f"{kind} since 2014: of {r['n']:,} earlier cases at {level} (one fund on one evening), {r['hits']:,} ({share(r['hits'], r['n'])}) were followed by a lasting breakdown within 5 trading days. All cases together: {share(r['all_hits'], r['all_n'])}."  # fmt: skip
+
+
+def _reading() -> None:
+    """The reading of P25 with its gain, its price and the counts behind it (D-096)."""
+    f = added.screen()
+    c, o = f["cells"], f["outside"]
+    ui.write("<b>Take HIGH seriously only while the whole market of that metal is tense</b> (market alarm* at PRESSURE or ALARM).")  # fmt: skip
+    rows = []
+    for m in ("silver", "gold"):
+        for k, name in (("calm", "calm"), ("tense", "tense")):
+            (n, y, r), (n2, y2, _) = c[(m, "HIGH", k)], o[(m, "HIGH", k)]
+            rows.append([m.capitalize(), name, f"{y} of {n}", f"{y2} of {n2}", f"{r} of {n}"])
+    ui.table(rows, ["ETFs at HIGH", "Whole market", "Breakdown followed", "Outside the storms", "Without old NAVs"], right=(2, 3, 4))  # fmt: skip
+    ui.quiet("One case is one fund on one evening, January 2024 to 3 November 2026. Storms: October 2025, January and February 2026. Without old NAVs: breakdowns that last three days only because one day had an old NAV are left out. A count, not a forecast: nearly every silver case that came true lies in two storms.")  # fmt: skip
+    st.write(added.reading_price(f))
+    ui.quiet("The level and the chance above are unchanged. A trial log writes both down every evening: page Track record.")  # fmt: skip
 
 
 def page() -> None:
@@ -46,6 +62,9 @@ def page() -> None:
     s = e["stage"][r["metal"]]
     if s:
         ui.write(f"The fund itself: {ui.chip(level, 'running' if level == 'RUNNING' else level)}. The whole {r['metal']} ETF market: {ui.chip(s['stage'], s['stage'] + '*')}. {s['say']}")  # fmt: skip
+    # the reading was found in December 2026: on a past evening nobody knew it
+    if e["is_last"] and (say := added.reading(r["metal"], "HIGH" if level == "RUNNING" else level, "calm" if not s or s["stage"] == "calm" else "tense")):  # fmt: skip
+        ui.write(f'<div class="past">{ui.esc(say)}</div>')
     left, right = st.columns([2, 3], gap="large")
     with left:
         ui.chart(figures.chances(q, v2.THR_WATCH["IN"], v2.THR_HIGH["IN"]), "chances")
@@ -93,6 +112,13 @@ def page() -> None:
         st.write(more)
     if r["metal"] == "gold":
         st.write("For gold ETFs the chances have been far too high. Read them as a sign of a restless market, not as a forecast. The strength of the card is silver.")  # fmt: skip
+    if ui.tables_there():
+        if e["is_last"]:
+            st.header("How to read HIGH")
+            _reading()
+        else:
+            with st.expander("How we read HIGH today (not known on that evening)"):
+                _reading()
     c = ev.chain_of(d, r["instrument_id"], e["prev"], e["day"])
     if c:
         st.header("Why the price moved on this day")

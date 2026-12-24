@@ -8,7 +8,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from esw.brief import dates, records
+from esw.brief import afternoon_note, dates, records
 from esw.brief.desk import FIRST
 from esw.config import Settings, get_settings
 from esw.explain.reasons import percent
@@ -501,6 +501,7 @@ def evening(d: dict, day=None, since=None, settings: Settings | None = None) -> 
     e["dates"] = dates.coming(day, days, settings)
     e["duty"] = {m: dates.duty_now(day, settings, m) for m in METALS}
     e["headline"], e["todo"], e["last_call"] = headline(e), todo(e), last_call(d, day, days)
+    e["afternoon"] = afternoon_note.note(day, metal_funds, settings)  # empty before 24 December 2026
     return e
 
 

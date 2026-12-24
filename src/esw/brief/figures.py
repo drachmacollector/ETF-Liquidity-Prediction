@@ -119,6 +119,20 @@ def waterfall(c: dict, height: int = 400) -> go.Figure:
     return f
 
 
+def money_steps(names: list[str], values: list[float], total: float, start: float = 100.0, height: int = 380) -> go.Figure:  # fmt: skip
+    """$100 at the start, one step after the other, and what is left at the end."""
+    word = lambda x: "0.0" if x == 0 else f"{x:+.1f}"  # noqa: E731
+    f = go.Figure(go.Waterfall(
+        x=["Start", *names, "<b>End</b>"], y=[start, *values, 0], measure=["absolute", *["relative"] * len(names), "total"], text=[f"{start:.0f}", *[word(v) for v in values], f"<b>{start + total:.1f}</b>"], textposition="outside",
+        increasing={"marker": {"color": UP}}, decreasing={"marker": {"color": DOWN}}, totals={"marker": {"color": NEUTRAL}}, connector={"line": {"color": "#c2c2c2", "width": 1}},
+        width=0.55, cliponaxis=False, hovertemplate="%{x}: %{text}<extra></extra>",
+    ))  # fmt: skip
+    run = np.cumsum([start, *values])
+    f = _look(f, height, "Dollars")
+    f.update_yaxes(range=[0, 1.12 * max(run.max(), start)])
+    return f
+
+
 def index_lines(d: pd.DataFrame, a, b, fund: str, metal: str, height: int = 330) -> go.Figure:
     """World price in dollars, world price in rupees with duty, and the ETF, all 100 on the first day."""
     x = d[d["date"].between(a, b)]

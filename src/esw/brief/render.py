@@ -150,6 +150,8 @@ def lines_of(e: dict) -> float:
         (np.ceil(len(against(m) + past_text(m)) / 42) + 2 * bool(m["row"]["call"]) for m in e["mirae"]),
         default=0,
     )
+    if e["afternoon"]:
+        n += 1.5 + np.ceil(len(" ".join(e["afternoon"])) / 125)
     return float(n + len(e["dates"]) / 2)
 
 
@@ -206,6 +208,8 @@ def brief_md(e: dict, settings: Settings) -> str:
         if len(calls) > CALL_ROWS:
             rows += ["", f"And {len(calls) - CALL_ROWS} more: see the signal sheet."]
     rows += ["", "**What to do**", ""] + [f"- **{who}:** {s(what)}" for who, what in e["todo"]]
+    if e["afternoon"]:
+        rows += ["", "**What the afternoon said, and what became of it**", ""] + [f"- {x}" for x in e["afternoon"]]  # fmt: skip
     rows += ["", "**Why the price moved**", ""] + [f"- {c['text']}" for c in e["chain"]]
     rows += [
         "",

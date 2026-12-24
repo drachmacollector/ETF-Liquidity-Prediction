@@ -18,7 +18,22 @@ pytestmark = pytest.mark.skipif(
     not (desk.folder(ST) / "meta.json").exists(), reason="desk tables not on this machine"
 )
 EVENINGS = ["2024-07-22", "2025-10-08", "2026-01-21", "2026-01-30", "2026-11-26", None]
-PAGES = ["mirae", "funds", "risk", "future", "chain", "alarm", "money", "record", "us", "about"]
+PAGES = [
+    "now",
+    "contra",
+    "units",
+    "oilgas",
+    "mirae",
+    "funds",
+    "risk",
+    "future",
+    "chain",
+    "alarm",
+    "money",
+    "record",
+    "us",
+    "about",
+]
 
 
 @pytest.fixture(scope="module")

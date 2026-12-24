@@ -191,7 +191,7 @@ def markdown(r: dict) -> str:
     show.columns = ["evening", "fund", "written", "dearer, %", "said 1 day", "said 3", "said 5", "gone 1 day", "gone 3", "gone 5"]  # fmt: skip
     missing = v.loc[v["log"].eq("missing"), "date"]
     gaps = "" if missing.empty else " Missing: " + ", ".join(f"{t:%d %b %Y}" for t in missing) + "."
-    first = f"The live test began with the evening of {START:%d %B %Y}. Up to {r['last']:%d %B %Y}: {n.get('in time', 0)} evenings written in time, {n.get('late', 0)} late, {n.get('missing', 0)} missing.{gaps}"  # fmt: skip
+    first = f"The live test began with the evening of {START:%d %B %Y}. Up to {r['last']:%d %B %Y}: {n.get('in time', 0)} evening{'' if n.get('in time', 0) == 1 else 's'} written in time, {n.get('late', 0)} late, {n.get('missing', 0)} missing.{gaps}"  # fmt: skip
     if not len(v):
         first = f"The live test begins with the evening of {START:%d %B %Y}. The last complete evening is {r['last']:%d %B %Y}, so there is nothing to judge yet."  # fmt: skip
     return f"""# Scorecard of the live log

@@ -17,6 +17,9 @@ from esw.reporting.wording import DISCLAIMER, assert_output_ok
 from esw.value.metals import event_id
 
 HOLD, ENOUGH = 20, 10
+RESULTS = (
+    "afternoon_results.csv"  # beside the scorecard: every signal that names another fund, with its result
+)
 BUY_FROM = "14:45"
 
 
@@ -44,7 +47,7 @@ def judge(log: pd.DataFrame, minutes: pd.DataFrame, px: pd.DataFrame, cost, days
     x = log[log["kind"].eq("dear") & log["other"].ne("")].copy()
     x["date"] = pd.to_datetime(x["date"])
     close = px.pivot(index="date", columns="fund", values="close").sort_index()
-    out = []
+    out, until = [], []
     for r in x.itertuples():
         i = days.get_loc(r.date)
         end = days[i + HOLD] if i + HOLD < len(days) else pd.NaT
@@ -54,7 +57,11 @@ def judge(log: pd.DataFrame, minutes: pd.DataFrame, px: pd.DataFrame, cost, days
             b = {f: purchase_price(minutes, r.date, f) for f in (r.fund, r.other)}
             g = 1e4 * (sell[r.other] / b[r.other] - sell[r.fund] / b[r.fund]) - 2 * (cost(r.other, r.date) - cost(r.fund, r.date))  # fmt: skip
         out.append(g)
-    x["gain"] = np.array(out, dtype=float)
+        until.append(end)
+    x["gain"], x["until"] = (
+        np.array(out, dtype=float),
+        pd.to_datetime(pd.Series(until, x.index, dtype=object)),
+    )
     x["event"] = event_id(x["date"], x["metal"], days) if len(x) else pd.Series(dtype=object)
     return x
 
@@ -69,7 +76,7 @@ def markdown(v: pd.DataFrame, j: pd.DataFrame) -> str:
         e = y[y["gain"].notna()].groupby("event")["gain"].mean()
         rows.append({"metal": m, "signals": len(y), "episodes": y["event"].nunique(), "judged": len(e), "other fund better": int((e > 0).sum()),
                      "on Rs 1 lakh": f"Rs {10 * e.mean():+,.0f}" if len(e) else "", "enough to judge": "yes" if len(e) >= ENOUGH else "too early"})  # fmt: skip
-    head = f"Since {FIRST_DAY:%d %B %Y}: {n.get('in time', 0)} afternoons written in time, {len(miss)} not." if len(v) else f"The first afternoon is {FIRST_DAY:%d %B %Y}."  # fmt: skip
+    head = f"Since {FIRST_DAY:%d %B %Y}: {n.get('in time', 0)} afternoon{'' if n.get('in time', 0) == 1 else 's'} written in time, {len(miss)} not." if len(v) else f"The first afternoon is {FIRST_DAY:%d %B %Y}."  # fmt: skip
     gaps = " Not in time: " + ", ".join(f"{t.date:%d %b %Y} ({t.state})" for t in miss.itertuples()) + "." if len(miss) else ""  # fmt: skip
     text = f"""# Scorecard of the afternoon signal
 
@@ -107,6 +114,19 @@ def write(settings: Settings | None = None) -> Path:
     last = pd.Timestamp(log["date"].max()) if len(log) else FIRST_DAY - pd.Timedelta(days=1)
     j = judge(log, minutes, px, cost, days)
     p.write_text(markdown(days_table(log, days, last), j), encoding="utf-8", newline="\n")
+    cols = [
+        "date",
+        "in_time",
+        "metal",
+        "fund",
+        "dearer_pct",
+        "other",
+        "less_dear_pct",
+        "until",
+        "event",
+        "gain",
+    ]
+    j[cols].to_csv(p.with_name(RESULTS), index=False, date_format="%Y-%m-%d", float_format="%.2f", lineterminator="\n")  # fmt: skip
     return p
 
 

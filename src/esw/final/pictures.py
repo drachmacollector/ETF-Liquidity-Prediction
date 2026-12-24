@@ -35,7 +35,7 @@ def shots() -> list[dict]:
         } | more
 
     return [
-        page("mirae_2026-01-21", "?day=2026-01-21", 860, {"from": "Mirae's two funds", "to": "Line: price against NAV"}),
+        page("mirae_2026-01-21", "mirae?day=2026-01-21", 860, {"from": "Mirae's two funds", "to": "Line: price against NAV"}),
         page("risk_2025-10-14", "risk?day=2025-10-14", 780, {"from": "SILVERAG:", "to": "Why"}),
         page("risk_2025-10-14_points", "risk?day=2025-10-14", 900, {"from": "Why", "to": "The chance over the last"}),
         page("alarm_history", "alarm", 840, {"from": "Silver ETFs", "to": "Every time it was on"}),

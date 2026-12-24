@@ -24,6 +24,7 @@ from esw.value.metals import METAL, event_id, fund_days
 
 FIRST_DAY = pd.Timestamp("2026-12-24")
 SIZE, RULE, ENOUGH = "Rs 1 lakh", T.RULES["B"], 10
+RESULTS = "contra_paper_results.csv"  # beside the scorecard: every finished paper trade
 COLUMNS = ["date", "written_at", "in_time", "metal", "kind", "fund", "dearer_pct", "etf_price", "future", "future_price", "one_way_cost_pct", "text", "code", "disclaimer"]  # fmt: skip
 
 
@@ -253,9 +254,9 @@ def main(now: dt.datetime | None = None, download: bool = True) -> dict:
         log = read_log(s)
     if len(log):
         out = s.path("reports") / "forward" / "contra_paper_scorecard.md"
-        out.write_text(
-            scorecard(log, judge(log, funds, days), days, min(fut_last, have)), encoding="utf-8", newline="\n"
-        )
+        o = judge(log, funds, days)
+        out.write_text(scorecard(log, o, days, min(fut_last, have)), encoding="utf-8", newline="\n")
+        o[["fund", "metal", "date", "exit", "net", "event"]].to_csv(out.with_name(RESULTS), index=False, date_format="%Y-%m-%d", float_format="%.2f", lineterminator="\n")  # fmt: skip
     return res
 
 

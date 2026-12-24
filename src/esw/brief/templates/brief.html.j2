@@ -60,6 +60,12 @@
   <table>{% for who, what in e.todo %}<tr><td style="width:27mm"><b>{{ who }}</b></td><td>{{ what }}</td></tr>{% endfor %}</table>
 </section>
 
+{% if e.afternoon %}<section class="block">
+  <h2>What the afternoon said, and what became of it</h2>
+  <p>{{ e.afternoon|join(" ") }}</p>
+</section>
+
+{% endif %}
 <section class="block">
   <h2>Why the price moved: points of the ETF's return, from the world price to the exchange</h2>
   <div class="wide"><table>

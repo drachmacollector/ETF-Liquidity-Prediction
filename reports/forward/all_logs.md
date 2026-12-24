@@ -1,0 +1,51 @@
+# All five live logs in one place
+
+As of 24 December 2026, 4:19 PM. Every line of these logs was written before anybody could know the outcome, or it does not count. Lines are added, never changed.
+
+## Were they written in time?
+
+| log                                | since       | in time   | late   | not possible   | missing   | still to come   | most in a row   |
+|:-----------------------------------|:------------|:----------|:-------|:---------------|:----------|:----------------|:----------------|
+| Evening signals                    | 23 Dec 2026 | 1         | 0      | 0              | 0         | 1               | 1               |
+| Afternoon signal                   | 24 Dec 2026 | 1         | 0      | 0              | 0         | 0               | 1               |
+| Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0      | 0              | 0         | 1               | 0               |
+| US oil and gas ETFs                | 24 Dec 2026 | 0         | 0      | 0              | 0         | 1               | 0               |
+| Corrected chances (on trial)       | 24 Dec 2026 | 0         | 0      | 0              | 0         | 1               | 0               |
+
+No day is missing, late or without an answer. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
+
+## What they said, and what became of it
+
+| log                                | signal                                 | said   | judged   | right   | result   | first judgement after                          | enough    |
+|:-----------------------------------|:---------------------------------------|:-------|:---------|:--------|:---------|:-----------------------------------------------|:----------|
+| Evening signals                    | Premium call                           | 0      | 0        | 0       |          | 20 calls in 5 events                           | too early |
+| Evening signals                    | Market alarm*                          | 0      | 0        | 0       |          | 5 times on                                     | too early |
+| Evening signals                    | Another gold ETF*                      | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| Evening signals                    | Another silver ETF*                    | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| Evening signals                    | Metal or future                        | 0      | 0        | 0       |          | no limit set, counts only                      | too early |
+| Afternoon signal                   | Another gold ETF                       | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| Afternoon signal                   | Another silver ETF                     | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| Paper log: dear ETF against future | Future instead of a dear gold ETF      | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| Paper log: dear ETF against future | Future instead of a dear silver ETF    | 0      | 0        | 0       |          | 10 episodes                                    | too early |
+| US oil and gas ETFs                | USO: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
+| US oil and gas ETFs                | BNO: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
+| US oil and gas ETFs                | UNG: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
+| Corrected chances (on trial)       | Gold at HIGH, calm market              | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Gold at HIGH, tense market             | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Silver at HIGH, calm market            | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Silver at HIGH, tense market           | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
+
+Only lines in time. "Judged": the outcome is known. "Right": the premium came down (premium call), a break followed (alarm), the other fund or the future did better after costs (episodes), a lasting breakdown followed (corrected chances: a count, not a score). Until "enough" says yes these are counts, not results.
+
+## NSE's live fund value in the afternoon
+
+The NAVs of the first afternoon are not out yet. Our own estimate was empty in 2 of 2 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
+
+| afternoon   | fund     | price on NSE   | NSE's live value   | our estimate   | NAV of the day   | live value off by, %   | estimate off by, %   |
+|:------------|:---------|:---------------|:-------------------|:---------------|:-----------------|:-----------------------|:---------------------|
+| 24 Dec 2026 | GOLDETF  | 121.46         | 121.48             | empty          | not out yet      |                        |                      |
+| 24 Dec 2026 | SILVERAG | 144.37         | 144.42             | empty          | not out yet      |                        |                      |
+
+Single scorecards beside this file: `scorecard.md`, `afternoon_scorecard.md`, `contra_paper_scorecard.md`, `oilgas_scorecard.md`, `screen_scorecard.md`. \* Rule found after 2024 to 2026 had been looked at. The paper log and the corrected chances are trials and recommend nothing.
+
+Model estimate for internal research. Not investment advice.

@@ -8,7 +8,9 @@
 5. The paper log of the contra trade (`esw.contra.paper`, D-092) gets the days whose MCX file has come. It can fail without harm.
 6. The lines on US oil and gas ETFs (`esw.oilgas.live`, D-094) are added. They can fail without harm.
 7. The risk screen with corrected chances (`esw.screen.live`, D-096) gets its lines. They can fail without harm.
-8. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+8. Last of all, one scorecard over all five logs and the split of the US funds up to yesterday (`esw.brief.together`, P27). They can fail
+   without harm.
+9. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
 """
 
 from __future__ import annotations
@@ -33,9 +35,15 @@ SAVED_BRIEF = ("outputs/forward_log/brief.md", "reports/forward", "runs/registry
 SAVED_PAPER = (
     "outputs/forward_log/contra_paper.csv",
     "reports/forward/contra_paper_scorecard.md",
+    "reports/forward/contra_paper_results.csv",
     "data/manifests/ingest_log.jsonl",
 )
-SAVED_SCREEN = ("outputs/forward_log/screen.csv", "reports/forward/screen_scorecard.md")
+SAVED_SCREEN = (
+    "outputs/forward_log/screen.csv",
+    "reports/forward/screen_scorecard.md",
+    "reports/forward/screen_results.csv",
+)
+SAVED_ALL = ("reports/forward/all_logs.md",)
 SAVED_OILGAS = (
     "outputs/forward_log/oilgas.csv",
     "reports/forward/oilgas_scorecard.md",
@@ -226,6 +234,19 @@ def screen_log(root: Path = ROOT) -> str:
     return save(res["day"], root, "Screen log", SAVED_SCREEN, "none")
 
 
+def all_logs(root: Path = ROOT) -> str:
+    """One scorecard over all five logs, and the split of US oil and gas ETFs up to yesterday (P27). Returns a problem or ""."""
+    python = sys.executable.replace("pythonw", "python")
+    r = call([python, "-W", "ignore", "-m", "esw.brief.together"], root, 300)
+    if r.returncode:
+        note(f"all logs failed:\n{r.stdout[-1000:]}\n{r.stderr[-1500:]}", root)
+        return "the scorecard over all logs was not made"
+    res = result_of(r.stdout)
+    if res.get("problems"):
+        note(f"All logs | {'; '.join(res['problems'])}", root)
+    return save(res.get("day", ""), root, "All logs", SAVED_ALL, "none") if res.get("changed") else ""
+
+
 def tell(title: str, text: str) -> None:
     note(f"{title} | {text}")
     try:
@@ -278,6 +299,11 @@ def main() -> int:
             p = screen_log()
         except Exception as e:  # noqa: BLE001 - the same
             p = f"the log of the corrected chances was not written ({type(e).__name__})"
+        problems += [p] if p else []
+        try:
+            p = all_logs()
+        except Exception as e:  # noqa: BLE001 - the same
+            p = f"the scorecard over all logs was not made ({type(e).__name__})"
         problems += [p] if p else []
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         tell("Forward log FAILED", f"{type(e).__name__}: {e}")

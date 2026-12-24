@@ -19,6 +19,7 @@ from esw.value.metals import KEY
 RULE = VERSIONS["calm and tense"]
 FIRST_DAY = pd.Timestamp("2026-12-24")
 IST = "Asia/Kolkata"
+RESULTS = "screen_results.csv"  # beside the scorecard: every line whose outcome exists
 COLUMNS = ["date", "written_at", "in_time", "metal", "fund", "market", "level", "said_pct", "corrected_pct", "earlier_cases", "earlier_followed", "running", "text", "code", "disclaimer"]  # fmt: skip
 
 
@@ -132,6 +133,8 @@ Lines from {FIRST_DAY:%d %B %Y} on, written before 8:00 AM of the next trading d
     assert_output_ok(out)
     p = s.root / "reports" / "forward" / "screen_scorecard.md"
     p.write_text(out, encoding="utf-8", newline="\n")
+    cols = ["date", "metal", "fund", "market", "level", "said_pct", "corrected_pct", "y"]
+    j[cols].to_csv(p.with_name(RESULTS), index=False, date_format="%Y-%m-%d", lineterminator="\n")
 
 
 def run(settings: Settings | None = None, now: pd.Timestamp | None = None, write: bool = True) -> dict:

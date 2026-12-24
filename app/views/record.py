@@ -5,7 +5,7 @@ import streamlit as st
 import ui
 
 from esw.brief import evening as ev
-from esw.brief import exam, figures, scorecard
+from esw.brief import exam, figures, logs, scorecard
 from esw.config import get_settings
 
 
@@ -16,12 +16,35 @@ def _live(d: dict) -> None:
     if not len(r["evenings"]):
         st.write(f"The live test begins with the evening of {ev.date(scorecard.START)}. The last complete evening is {ev.date(r['last'])}, so there is nothing to judge yet.")  # fmt: skip
     else:
-        st.write(f"Since {ev.date(scorecard.START)}: {v.get('in time', 0)} evenings written in time, {v.get('late', 0)} late, {v.get('missing', 0)} missing.")  # fmt: skip
+        st.write(f"Since {ev.date(scorecard.START)}: {ev._plural(int(v.get('in time', 0)), 'evening')} written in time, {v.get('late', 0)} late, {v.get('missing', 0)} missing.")  # fmt: skip
     _summary(scorecard.summary(r, True))
     ui.quiet("Every evening the signals are written into a file and sent to GitHub, which notes the time of arrival itself. Only lines written before 8:00 AM of the next trading day count here. First judgement after 20 calls in 5 events, 5 alarms, 10 episodes; until then these are counts.")  # fmt: skip
     st.header("17 November to 22 December 2026: written late")
     st.write("The rules were not chosen on these days, but the lines were written when the outcome could have been known. They are no proof.")  # fmt: skip
     _summary(scorecard.summary(r, False))
+
+
+def _all_logs() -> None:
+    """The scorecard over all five logs (P27)."""
+    r = ui.live_logs()
+    st.header("All five live logs")
+    t = logs.counts(r["states"])
+    ui.table([[ui.esc(x["log"]), x["since"], x["in time"], x["late"], x["not possible"], x["missing"], x["still to come"], x["most in a row"]] for _, x in t.iterrows()],
+             ["Log", "Since", "In time", "Late", "No answer possible", "Missing", "Still to come", "Most in a row"], right=(2, 3, 4, 5, 6, 7))  # fmt: skip
+    st.write(logs.gaps(r["states"]))
+    x = r["outcomes"]
+    x = x[x["log"].ne(logs.NAMES["evening"])]
+    ui.table([[ui.esc(v["log"]), ui.esc(v["signal"]), v["said"], v["judged"], v["right"], ui.esc(v["result"]), ui.esc(v["first judgement after"])] for _, v in x.iterrows()],
+             ["Log", "Signal", "Said", "Judged", "Right", "Result", "First judgement after"], right=(2, 3, 4))  # fmt: skip
+    ui.quiet("The evening signals stand in the section above. The paper log and the corrected chances are trials and recommend nothing. Counts, not results.")  # fmt: skip
+    st.subheader("NSE's live fund value against the NAV")
+    st.write(logs.value_sentence(r["values"]))
+    v = r["values"].tail(10)
+    p = lambda z, k, none="": none if pd.isna(z) else f"{z:{k}}"  # noqa: E731
+    if len(v):
+        ui.table([[ev.date(z.date), z.fund, p(z.live, ".2f", "none"), p(z.nav, ".2f", "not out yet"), p(z.live_off, "+.2f"), p(z.estimate, ".2f", "empty"), p(z.estimate_off, "+.2f")] for z in v.itertuples()],
+                 ["Afternoon", "Fund", "NSE's live value, Rs", "NAV of the day, Rs", "Off by, %", "Our estimate, Rs", "Off by, %"], right=(2, 3, 4, 5, 6))  # fmt: skip
+        ui.quiet("Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.")
 
 
 def _summary(t: pd.DataFrame) -> None:
@@ -80,4 +103,5 @@ def page() -> None:
              ["Method", "Level", "Breakdowns warned", "Evenings at this level followed by one", "Any evening"], right=(2, 3, 4))  # fmt: skip
     _own(d)
     _live(d)
+    _all_logs()
     ui.footer()

@@ -10,18 +10,42 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent))
 
 import ui  # noqa: E402
-from views import about, alarm, chain, funds, future, mirae, money, record, risk, us  # noqa: E402
+from views import (  # noqa: E402  # fmt: skip
+    about,
+    alarm,
+    chain,
+    contra,
+    funds,
+    future,
+    mirae,
+    money,
+    now,
+    oilgas,
+    record,
+    risk,
+    units,
+    us,
+)
 
 st.set_page_config(page_title="Gold and silver ETFs", page_icon=":material/monitoring:", layout="wide")
 ui.write(ui.CSS)
+st.session_state["pages"] = {
+    "mirae": st.Page(mirae.page, title="Mirae's funds", url_path="mirae"),
+    "funds": st.Page(funds.page, title="All funds", url_path="funds"),
+    "risk": st.Page(risk.page, title="Risk screen", url_path="risk"),
+}
 PAGES = {
+    "This minute": [st.Page(now.page, title="Now", default=True)],
     "This evening": [
-        st.Page(mirae.page, title="Mirae's funds", default=True),
-        st.Page(funds.page, title="All funds", url_path="funds"),
-        st.Page(risk.page, title="Risk screen", url_path="risk"),
+        *st.session_state["pages"].values(),
         st.Page(future.page, title="Metal or future", url_path="future"),
     ],
-    "Explain": [st.Page(chain.page, title="Why did the price move?", url_path="chain")],
+    "Explain": [
+        st.Page(chain.page, title="Why did the price move?", url_path="chain"),
+        st.Page(contra.page, title="Contra trade", url_path="contra"),
+        st.Page(units.page, title="Units needed", url_path="units"),
+        st.Page(oilgas.page, title="US oil and gas ETFs", url_path="oilgas"),
+    ],
     "Proof": [
         st.Page(alarm.page, title="Market alarm", url_path="alarm"),
         st.Page(money.page, title="Money", url_path="money"),

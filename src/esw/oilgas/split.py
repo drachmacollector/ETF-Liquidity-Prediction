@@ -18,14 +18,15 @@ STEPS = ("oil", "contracts_change", "interest", "fee", "rest", "gap")
 NAMES = {"oil": "Quoted price of oil or gas", "contracts_change": "Change of contracts", "interest": "Interest on T-bills", "fee": "Fee and costs of the fund", "rest": "Rest", "gap": "ETF price against its value"}  # fmt: skip
 
 
-def daily(settings: Settings, fund: str, end: pd.Timestamp) -> pd.DataFrame:
+def daily(settings: Settings, fund: str, end: pd.Timestamp, quoted: pd.Series | None = None) -> pd.DataFrame:  # fmt: skip
     """One row per usable day: the six steps since the usable day before, as logarithms. Left out: days on which the issuer's NAV is
-    wrong, days without a quoted price, and 20 April 2020, when the quoted price of oil was below zero."""
+    wrong, days without a quoted price, and 20 April 2020, when the quoted price of oil was below zero. `quoted`: quoted prices from
+    elsewhere than the store (`esw.oilgas.now`)."""
     root = C.ROOT[fund]
     nav = C.navs(settings, end)[fund].dropna()
     nav = nav[~nav.index.isin(C.faulty_nav_days(settings, end))]
     px = C.prices(settings, end)[fund].dropna()
-    q = C.series(settings, [C.FRONT[root]])[C.FRONT[root]].dropna()
+    q = (C.series(settings, [C.FRONT[root]])[C.FRONT[root]] if quoted is None else quoted).dropna()
     q = q[q > 0]
     days = nav.index.intersection(px.index).intersection(q.index)
     nav, px, q = nav.reindex(days), px.reindex(days), q.reindex(days)
@@ -84,6 +85,18 @@ def split(d: pd.DataFrame, start, end, money: float = 100.0) -> pd.DataFrame:
         "from_prices": float(w["contracts"].eq("prices").mean()),
     }
     return t
+
+
+def printed(t: pd.DataFrame, digits: int = 1) -> tuple[dict[str, float], float]:
+    """The steps in rounded dollars so that they add up to the rounded end. What is over goes to the step that was rounded most."""
+    end = round(float(t["after"].iloc[-1]) - 100, digits)
+    v = {s: round(float(m), digits) for s, m in zip(t["step"], t["money"], strict=True)}
+    exact, unit = dict(zip(t["step"], t["money"], strict=True)), 10.0**-digits
+    while abs(rest := round(end - sum(v.values()), digits)) >= unit / 2:
+        up = 1 if rest > 0 else -1
+        k = max((k for k in v if k != "rest" or exact["rest"]), key=lambda k: (exact[k] - v[k]) * up)
+        v[k] = round(v[k] + up * unit, digits)
+    return {k: x + 0.0 for k, x in v.items()}, end + 0.0
 
 
 def table(settings: Settings, end: pd.Timestamp) -> pd.DataFrame:

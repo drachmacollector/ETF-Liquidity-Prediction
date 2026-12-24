@@ -33,7 +33,8 @@ def page() -> None:
 <li><b>Every evening</b> the day's prices, NAVs, metal, currency and futures are collected, about 40 Indian gold and silver ETFs among them.</li>
 <li><b>Points cards</b> turn a few plain facts into points: how fast the fund's gaps usually close, how much of the gap is new, how many other funds are dear, how dear metal is in India. Every signal shows its card.</li>
 <li><b>The cards were fixed</b> before the years 2024 to 2026 were opened, and each year is judged with a card fitted on the years before it.</li>
-<li><b>The signals are written into a log</b> before the next trading day opens and sent to GitHub, which notes the time of arrival itself.</li></ol>""")  # fmt: skip
+<li><b>The signals are written into a log</b> before the next trading day opens and sent to GitHub, which notes the time of arrival itself.</li>
+<li><b>At 2:32 PM</b> all gold ETFs, and all silver ETFs, are compared with each other on prices of 2:15 PM, while one can still act (page Now).</li></ol>""")  # fmt: skip
     st.header("What did not work")
     t, g = exam.failed_trades(), exam.gold_rule()
 
@@ -46,7 +47,10 @@ def page() -> None:
 
     ui.table(
         [
-            ["Sell the dear ETF, hold the future instead", row("H-TRADE")],
+            ["Sell the dear ETF, hold the future instead", row("H-TRADE") + " Tested again with prices of the same hour: not reliably above zero either (page Contra trade)."],
+            ["Honest chances on the risk screen", "Three written marks, all missed. What helps is how HIGH is read (page Risk screen)."],
+            ["Earn the distance between two oil or gas contracts", "No pair of funds was reliably above zero (page US oil and gas ETFs)."],
+            ["Create units and sell them dear", "Not reliably above zero even before costs (page Units needed)."],
             ["Trade every 2% gap", row("H-SIMPLE") + " A loss is possible without the wild months, and at Rs 10 lakh also with them."],
             ["Gold through the future, daily signal", f"{g['rule']:+.1f}% a year (it could also have been {g['low']:+.1f} to {g['high']:+.1f}): not proven. Always the future: {g['always']:+.1f}% a year."],
             ["Wait until the premium is gone", f"The premium went, but the ETF price was lower in only {100 * f['price']['ETF price lower after 5 days']:.0f}% of cases."],

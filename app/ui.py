@@ -7,7 +7,7 @@ import html
 import pandas as pd
 import streamlit as st
 
-from esw.brief import desk, look, render
+from esw.brief import added, desk, look, now, render
 from esw.brief import evening as ev
 from esw.config import get_settings
 from esw.reporting.wording import DISCLAIMER
@@ -169,6 +169,27 @@ def fixed_period(what: str) -> None:
 
 def stat(value: str, label: str) -> None:
     write(f'<div class="stat"><div class="v">{esc(value)}</div><div class="l">{esc(label)}</div></div>')
+
+
+@st.cache_data(max_entries=4, show_spinner=False)
+def _logs(stamp_: float, minute: str, sizes: tuple) -> dict:
+    from esw.brief import logs
+
+    return logs.build(data(), get_settings(), pd.Timestamp(minute).to_pydatetime())
+
+
+def live_logs() -> dict:
+    """All five live logs as of this minute (`esw.brief.logs`)."""
+    folder = get_settings().root / "outputs" / "forward_log"
+    sizes = tuple((p.name, p.stat().st_mtime) for p in sorted(folder.glob("*.csv")))
+    return _logs(stamp(), f"{now.clock_now():%Y-%m-%d %H:%M}", sizes)
+
+
+def tables_there() -> bool:
+    """The tables of P23 to P26; on a new computer they must be made once."""
+    if gone := added.missing():
+        st.error("Some tables of the later studies are missing: " + ", ".join(gone) + ". How to make them: docs/operations/RUNBOOK.md.")  # fmt: skip
+    return not gone
 
 
 def chart(fig, key: str) -> None:
