@@ -1,17 +1,17 @@
 # All five live logs in one place
 
-As of 24 December 2026, 4:40 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 24 December 2026, 11:37 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
 | log                                | since       | in time   | partly   | late   | not possible   | missing   | still to come   | most in a row   |
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
-| Evening signals                    | 23 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 1               | 1               |
+| Evening signals                    | 23 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 0               | 2               |
 | Evening: metal or future           | 23 Dec 2026 | 0         | 0        | 1      | 0              | 0         | 1               | 0               |
 | Afternoon signal                   | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
 | Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 0              | 0         | 1               | 0               |
 | US oil and gas ETFs                | 24 Dec 2026 | 0         | 0        | 0      | 0              | 0         | 1               | 0               |
-| Corrected chances (on trial)       | 24 Dec 2026 | 0         | 0        | 0      | 0              | 0         | 1               | 0               |
+| Corrected chances (on trial)       | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
 
 Evening: metal or future: 23 Dec 2026 (late). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
 
@@ -40,12 +40,12 @@ Only lines in time. "Said": calls, times on, evenings; for another fund and the 
 
 ## NSE's live fund value in the afternoon
 
-The NAVs of the first afternoon are not out yet. Our own estimate was empty in 2 of 2 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
+GOLDETF: 1 afternoon, NSE's live value 0.06% away from the NAV of the day; SILVERAG: 1 afternoon, NSE's live value 0.07% away from the NAV of the day. Our own estimate was empty in 2 of 2 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
 
 | afternoon   | fund     | price on NSE   | NSE's live value   | our estimate   | NAV of the day   | live value off by, %   | estimate off by, %   |
 |:------------|:---------|:---------------|:-------------------|:---------------|:-----------------|:-----------------------|:---------------------|
-| 24 Dec 2026 | GOLDETF  | 121.46         | 121.48             | empty          | not out yet      |                        |                      |
-| 24 Dec 2026 | SILVERAG | 144.37         | 144.42             | empty          | not out yet      |                        |                      |
+| 24 Dec 2026 | GOLDETF  | 121.46         | 121.48             | empty          | 121.40           | +0.06                  |                      |
+| 24 Dec 2026 | SILVERAG | 144.37         | 144.42             | empty          | 144.32           | +0.07                  |                      |
 
 Single scorecards beside this file: `scorecard.md`, `afternoon_scorecard.md`, `contra_paper_scorecard.md`, `oilgas_scorecard.md`, `screen_scorecard.md`. \* Rule found after 2024 to 2026 had been looked at. The paper log and the corrected chances are trials and recommend nothing.
 
