@@ -22,7 +22,7 @@ def _facts(n: pd.DataFrame, fund: str) -> None:
     metal = "gold" if fund == "GOLDETF" else "silver"
     a, b, c = st.columns(3, gap="large")
     with a:
-        ui.stat(f"{f['one']} of {f['quiet']}", f"dear days up to the end of 2024 on which one block ({f['block_kg']} kg of {metal}) was enough")  # fmt: skip
+        ui.stat(f"{f['one']} of {f['quiet']}", f"dear days up to the end of 2024 on which one block ({f['block_kg']} kg of {metal}) was enough. Since 2025: {f['late_one'] or 'none'} of {f['late']}")  # fmt: skip
     with b:
         ui.stat(f"{f['days']} days", f"on which {fund} closed 1% or more above its value. The last one: {ev.date(f['last'])}")  # fmt: skip
     with c:
@@ -30,9 +30,10 @@ def _facts(n: pd.DataFrame, fund: str) -> None:
 
 
 def page() -> None:
-    ui.title("Units needed", "In quiet markets one block of new units was mostly enough to bring Mirae's funds back to their value.")  # fmt: skip
+    ui.title("Units needed", "Up to 2024 one block of new units would mostly have brought Mirae's funds to within 0.5% of their value. Since 2025 one block was never enough.")  # fmt: skip
     if not ui.tables_there():
         return
+    ui.quiet("This page does not follow the evening chosen on the left.")
     ui.quiet("For every day on which the fund closed 1% or more above its value (the dearer of NAV and metal), this is the new metal that would have brought the gap down to 0.5%. Two rough ways, the order book and a whole day's trading, give a lower and an upper figure. A crowd that goes on buying needs more.")  # fmt: skip
     n = added.units()
     fund = st.radio("Fund", ["GOLDETF", "SILVERAG"], horizontal=True, key="units_fund", label_visibility="collapsed")  # fmt: skip
@@ -44,7 +45,8 @@ def page() -> None:
         w = g.loc[g["gap"].idxmax()]
         rows.append([f"{m.to_timestamp():%b} {m.year}".replace(" ", "&nbsp;"), len(g), f"{w['date'].day} {w['date']:%b}: {w['gap'] / 100:.1f}%", _span(w["kg_least"], w["kg_most"]), _span(g["kg_least"].median(), g["kg_most"].median()), _span(g["crore_least"].median(), g["crore_most"].median(), 1), f"{g['crore'].sum():,.1f}"])  # fmt: skip
     ui.table(rows, ["Month", "Dear days", "Worst day", "Kg, worst day", "Kg, middle day", "Rs crore, middle day", "Traded, Rs crore"], right=(1, 2, 3, 4, 5, 6))  # fmt: skip
-    ui.write("<b>What it says.</b> The dear days of a quiet market point to a missing seller of one block, not to missing metal. A storm is another matter: on 21 January 2026 no single block would have helped." if fund == "GOLDETF" else "<b>What it says.</b> On most dear days one block of 30 kg was missing. In the storms it was several blocks a day, and in October 2025 metal was hard to get.")  # fmt: skip
+    f = added.units_facts(n, fund)
+    ui.write(f"<b>What it says.</b> Up to 2024 the gap was mostly smaller than one block. But on {f['thin']} of those {f['one']} days the whole day's trading in the fund was worth less than one block, so a dealer would have been left with most of it. That may be why nobody closed such small gaps. In a storm many blocks are needed, and metal can be hard to get.")  # fmt: skip
     ui.quiet("On 23 July 2024 the import duty was cut during the day, so price and value of that day do not describe the same moment. Worst day: price above value. Traded: on the dear days together. The table ends on 16 November 2026.")  # fmt: skip
     with st.expander("Every dear day"):
         ui.table([[ev.date(r["date"]), f"{r['close']:.2f}", f"{r['gap'] / 100:.1f}%", _span(r["kg_least"], r["kg_most"]), _span(r["crore_least"], r["crore_most"], 1), f"{r['crore']:,.1f}"] for _, r in x.iterrows()],

@@ -7,6 +7,8 @@ The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop.
 | 11:30 PM, Monday to Friday | About 91% of the Indian gold and silver NAVs are out |
 | 7:15 AM, Monday to Saturday | US funds, and Indian NAVs that came later (the last day is checked again before 8:00 AM) |
 
+A third run at 2:32 PM, Monday to Friday, is a task of its own: "ESW afternoon", [AFTERNOON.md](AFTERNOON.md). The 7:15 AM run also writes the line on metal or future, which waits for MCX's file: if the laptop sleeps at 7:15 AM, that line is late (as on 24 December 2026).
+
 To check it from the phone, with prompts for Claude Duet and the Android app: [PHONE_CHECK.md](PHONE_CHECK.md). The short status for that is `outputs/forward_log/latest.md`.
 
 A line counts as evidence only if it was written before 8:00 AM on the next trading day (`backfilled` = False). One of the two runs is enough.
@@ -25,7 +27,7 @@ Safest: mains power, lid open, screen locked (Windows key + L). On mains power t
 
 A run without the laptop is planned for the time after P22: [CLOUD_MOVE.md](CLOUD_MOVE.md).
 
-**A missed run is not lost:** it starts by itself when the laptop is on again, and missing days are filled in. But lines written after 8:00 AM of the next trading day are marked as late and are no evidence.
+**A missed run of the evening log is not lost:** it starts by itself when the laptop is on again, and missing days are filled in. (The afternoon log, the oil and gas log and the corrected chances are never filled in later.) But lines written after 8:00 AM of the next trading day are marked as late and are no evidence.
 
 | To do | How |
 |---|---|

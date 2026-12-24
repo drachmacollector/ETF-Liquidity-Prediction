@@ -22,10 +22,14 @@ Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high,
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then? | Two evenings: today's rules, only the data of that evening",rule_switch,2%,200,src/esw/value/overpaid.py,SWITCH_BPS,wanted fund this much dearer than usual
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_better,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_old,Rs 700,701.6898196,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, rupees on 1 lakh",rounded to tens
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_old_better,16,16,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, better",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",buyer_old_events,19,19,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, events",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_later,"Rs 1,100",1109.751998,data/derived/afternoon/table.csv,"test E1, all cases, both metals, next_20, rupees",to the nearest Rs 100
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_better_later,49,49,data/derived/afternoon/table.csv,"test E1, all cases, both metals, next_20, better",
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_episodes,56,56,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, episodes",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_same,"Rs 2,000",2041.941407,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, rupees",to the nearest Rs 100
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_better,53,53,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, better",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",noon_episodes,56,56,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, episodes",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",contra_old,+Rs 276,275.776553,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, rupees",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",contra_new,-Rs 7,-6.641255128,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2024 to 2026, all, rupees",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_world,24%,-23.98748344,runs/20261223-161539_value/chain_GOLDETF.csv,"row 1, world %",
@@ -41,11 +45,10 @@ Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high,
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_rule,+0.9%,0.882263,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, pct_a_year",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_low,-0.1,-0.135847,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, lo",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",gold_high,+2.1,2.0948,runs/20261223-092953_lockbox_in_all/money.csv,"H-FUND, main case, hi",
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",og_ung_true,31,31,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more and behind 0.5 or more",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",og_ung_said,31,31,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",og_big,1%,1,src/esw/oilgas/tables.py,score: said >= 1.0,from here on it counts as a warning
+Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",og_ung_one,29,29,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more and behind 1 or more",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",direct_route,Rs 25 crore,25,reports/value/value_annex.md,"section 3, SEBI circular of 23 May 2022",to be confirmed by Mirae's compliance
-Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",after_signal,"Rs 1,700 crore",1747.958184,runs/20261223-161539_value/money_without_storms.csv,"all, market signal on the evening before",rounded to hundreds
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_better,8,8,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, better",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",silver_events,13,13,runs/20261223-161539_value/other_fund.csv,"silver, 2024 to 2026, buyer, events",
 Summary_2page.html,"Gold and silver ETFs in India: when is the premium too high, and what then?",holder_rs,Rs 820,816.6047544,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, holder, rupees on 1 lakh",rounded to tens
@@ -85,8 +88,12 @@ Summary_2page.html,"Two evenings: today's rules, only the data of that evening",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",high_gold_n,236,236,data/desk/exam_risk.parquet,"gold, 2024 to 2026, at HIGH, all, evenings",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_tense,49,49,data/derived/screen/cases.parquet,"silver, HIGH, tense market, sum of y",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_tense_n,171,171,data/derived/screen/cases.parquet,"silver, HIGH, tense market, rows",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_tense_out,2,2,data/derived/screen/cases.parquet,"silver, HIGH, tense market, outside the storms, sum of y",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_tense_out_n,60,60,data/derived/screen/cases.parquet,"silver, HIGH, tense market, outside the storms, rows",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_calm,1,1,data/derived/screen/cases.parquet,"silver, HIGH, calm market, sum of y",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_silver_calm_n,76,76,data/derived/screen/cases.parquet,"silver, HIGH, calm market, rows",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_lost_other,3,3,data/derived/screen/after_readings.parquet,"other warned, today less reading",
+Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_of_other,4,4,data/derived/screen/after_readings.parquet,"today's screen, other warned",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_lost_older,16,16,data/derived/screen/after_readings.parquet,"older warned, today less reading",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",read_of_older,67,67,data/derived/screen/after_readings.parquet,"today's screen, older warned",
 Summary_2page.html,"Two evenings: today's rules, only the data of that evening",events,39,39,runs/20261223-161539_value/call_days_ahead.csv,"row 5, events",
@@ -129,11 +136,16 @@ Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits"
 Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",overpaid_exact,"Rs 2,855 crore",2854.900599,runs/20261223-161539_value/money_total.csv,overpaid,
 Technical_Report.md,1. The answers | 10. Limits,storm_share,64%,0.6361744955,runs/20261223-161539_value/money_without_storms.csv,"1 minus without both storms over all, overpaid",
 Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",buyer_rs,"Rs 1,060",1059.513191,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, rupees on 1 lakh",rounded to tens
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",buyer_better,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits",buyer_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
+Technical_Report.md,1. The answers,buyer_old,Rs 700,701.6898196,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, rupees on 1 lakh",rounded to tens
+Technical_Report.md,1. The answers,buyer_old_better,16,16,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, better",
+Technical_Report.md,1. The answers,buyer_old_events,19,19,runs/20261223-161539_value/other_fund.csv,"gold, 2010 to 2023, buyer, events",
 Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_later,"Rs 1,100",1109.751998,data/derived/afternoon/table.csv,"test E1, all cases, both metals, next_20, rupees",to the nearest Rs 100
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_better_later,49,49,data/derived/afternoon/table.csv,"test E1, all cases, both metals, next_20, better",
+Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_episodes,56,56,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, episodes",
 Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_same,"Rs 2,000",2041.941407,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, rupees",to the nearest Rs 100
 Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_better,53,53,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, better",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_episodes,56,56,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, episodes",
-Technical_Report.md,"1. The answers | 2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_gold,54,54,data/derived/afternoon/table.csv,"test E1, all cases, gold, now_same_20, episodes",
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,tests_met,5,5,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,holds,
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,tests_all,16,16,reports/evaluation/lockbox_verdicts.csv and runs/20261223-092953_lockbox_in_all/added_rules.csv,"all tests fixed beforehand, each market counted",
 Technical_Report.md,1. The answers | 7. The tests that were fixed beforehand,main_met,none,0,reports/evaluation/lockbox_verdicts.csv,"H-CARRY, H-TRADE, H-REV, holds",
@@ -198,8 +210,6 @@ Technical_Report.md,"2. Every claim, its source and its limits | 6.4 Rupees",beh
 Technical_Report.md,"2. Every claim, its source and its limits",behind_two_days,"Rs 1,560 crore",1564.41863,runs/20261223-161539_value/money_without_storms.csv,"all minus without 20 and 21 January 2026, behind metal 20 days later",rounded to tens
 Technical_Report.md,"2. Every claim, its source and its limits",buyer_low,Rs 540,536.3132437,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, low",
 Technical_Report.md,"2. Every claim, its source and its limits",buyer_high,"Rs 1,740",1744.065819,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, high",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_better,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, better",
-Technical_Report.md,"2. Every claim, its source and its limits",buyer_events,11,11,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, events",
 Technical_Report.md,"2. Every claim, its source and its limits",buyer_single,65,65,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, single purchases better",
 Technical_Report.md,"2. Every claim, its source and its limits",buyer_purchases,76,76,runs/20261223-161539_value/other_fund.csv,"gold, 2024 to 2026, buyer, fund-days",
 Technical_Report.md,"2. Every claim, its source and its limits",other_two,62,62,data/desk/other.parquet,"gold, purchases in the two largest episodes",
@@ -231,12 +241,18 @@ Technical_Report.md,"2. Every claim, its source and its limits",us_closed,99%,0.
 Technical_Report.md,"2. Every claim, its source and its limits",us_gaps,"1,974",1974,data/desk/us_exam.parquet,rows,
 Technical_Report.md,"2. Every claim, its source and its limits",us_after_five,85%,0.8495440729,runs/20261223-084731_lockbox_us/oof/dprem_e_h5_US_core.parquet,at least half gone after exactly five trading days,
 Technical_Report.md,"2. Every claim, its source and its limits",us_breakdowns,29,29,runs/20261223-084731_lockbox_us/warnings.csv,"US, 5 days, final, HIGH, breakdowns",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_gold,54,54,data/derived/afternoon/table.csv,"test E1, all cases, gold, now_same_20, episodes",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_without_low,"Rs 1,400",1430.314809,data/derived/afternoon/table.csv,"test E1 less 35% at the close, all cases, both metals, now_same_20, rupees",to the nearest Rs 100
+Technical_Report.md,"2. Every claim, its source and its limits | 6.7 The afternoon signal (P23)",noon_without_high,"Rs 1,800",1848.05886,data/derived/afternoon/table.csv,"test E1 less 20% at the close, all cases, both metals, now_same_20, rupees",to the nearest Rs 100
 Technical_Report.md,"2. Every claim, its source and its limits | 6.8 The contra trade with prices of the same hour (P24)",contra_old,+Rs 276,275.776553,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, rupees",
 Technical_Report.md,"2. Every claim, its source and its limits",contra_old_low,-Rs 193,-192.7013813,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, low",
 Technical_Report.md,"2. Every claim, its source and its limits",contra_old_high,+Rs 754,754.0483447,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, high",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.8 The contra trade with prices of the same hour (P24)",contra_new,-Rs 7,-6.641255128,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2024 to 2026, all, rupees",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.9 New units (P24)",units_one_GOLDETF,31,31,data/derived/contra/units_needed.parquet,"GOLDETF, to 2024, one block enough by both ways",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.9 New units (P24)",units_quiet_GOLDETF,40,40,data/derived/contra/units_needed.parquet,"GOLDETF, to 2024, rows",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.9 New units (P24)",units_thin_GOLDETF,28,28,data/derived/contra/units_needed.parquet,"GOLDETF, to 2024, one block enough and the day's trading worth less than it",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.9 New units (P24)",units_late_one_GOLDETF,none,0,data/derived/contra/units_needed.parquet,"GOLDETF, since 2025, one block enough by both ways",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.9 New units (P24)",units_late_GOLDETF,6,6,data/derived/contra/units_needed.parquet,"GOLDETF, since 2025, rows",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.10 How to read HIGH (P25)",read_silver_calm,1,1,data/derived/screen/cases.parquet,"silver, HIGH, calm market, sum of y",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.10 How to read HIGH (P25)",read_silver_calm_n,76,76,data/derived/screen/cases.parquet,"silver, HIGH, calm market, rows",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.10 How to read HIGH (P25)",read_silver_tense,49,49,data/derived/screen/cases.parquet,"silver, HIGH, tense market, sum of y",
@@ -246,6 +262,9 @@ Technical_Report.md,"2. Every claim, its source and its limits | 6.10 How to rea
 Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_days,20,20,src/esw/oilgas/forecast.py,HORIZON,trading days ahead
 Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_UNG_E1,0.54,0.5352205263,data/derived/oilgas/forecasts.parquet,"UNG, E1, average of |behind - said|",
 Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_UNG_E1_simple,3.90,3.899022907,data/derived/oilgas/forecasts.parquet,"UNG, E1, best simple method (average)",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_UNG_E2,1.18,1.182169401,data/derived/oilgas/forecasts.parquet,"UNG, E2, average of |behind - said|",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_UNG_E2_simple,3.98,3.980547873,data/derived/oilgas/forecasts.parquet,"UNG, E2, best simple method (last month)",
+Technical_Report.md,"2. Every claim, its source and its limits | 6.11 US oil and gas ETFs (P26)",og_UNG_E2_n,8,8,data/derived/oilgas/forecasts.parquet,"UNG, E2, rows",
 Technical_Report.md,3. What was fixed when | 9. What was shown on 16 December and what became of it,rule_watch,5.6%,0.05604,config/settings.yaml,THR_WATCH IN 5 days,WATCH from this chance on
 Technical_Report.md,3. What was fixed when | 9. What was shown on 16 December and what became of it,rule_high,14.7%,0.1468,config/settings.yaml,THR_HIGH IN 5 days,HIGH from this chance on
 Technical_Report.md,3. What was fixed when | 5. Method in short,rule_known_cases,200,200,src/esw/value/premium_call.py,LAST,finished cases used for the size of the fall
@@ -355,7 +374,7 @@ Technical_Report.md,6.6 Metal or future | 8. What did not work,gold_always,-2.1%
 Technical_Report.md,6.6 Metal or future,gold_2024,+2.6%,2.5610261,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2024",
 Technical_Report.md,6.6 Metal or future,gold_2025,-0.1%,-0.05237734,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2025",
 Technical_Report.md,6.6 Metal or future,gold_2026,0.0%,-0.0089052,runs/20261223-092953_lockbox_in_all/gold_months.csv,"rule: main case, sum of the months of 2026",
-Technical_Report.md,6.7 The afternoon signal (P23),noon_better_later,49,49,data/derived/afternoon/table.csv,"test E1, all cases, both metals, next_20, better",
+Technical_Report.md,6.7 The afternoon signal (P23),noon_dear,1.5%,150,src/esw/afternoon/rule.py,FROZEN.dear,
 Technical_Report.md,6.7 The afternoon signal (P23),noon_worst,"-Rs 2,860",-2864.518751,data/derived/afternoon/table.csv,"test E1, all cases, both metals, now_same_20, worst episode",
 Technical_Report.md,6.8 The contra trade with prices of the same hour (P24),contra_old_gain,20,20,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, positive",
 Technical_Report.md,6.8 The contra trade with prices of the same hour (P24),contra_old_n,37,37,data/derived/contra/trade_table.csv,"Rs 1 lakh, rule A, 2015 to 2023, all, episodes",
@@ -377,6 +396,9 @@ Technical_Report.md,6.9 New units (P24),units_block_GOLDETF,1 kg,1,reference/cre
 Technical_Report.md,6.9 New units (P24),units_one_SILVERAG,9,9,data/derived/contra/units_needed.parquet,"SILVERAG, to 2024, one block enough by both ways",
 Technical_Report.md,6.9 New units (P24),units_quiet_SILVERAG,13,13,data/derived/contra/units_needed.parquet,"SILVERAG, to 2024, rows",
 Technical_Report.md,6.9 New units (P24),units_block_SILVERAG,30 kg,30,reference/creation_rules_in.csv,"SILVERAG, block",
+Technical_Report.md,6.9 New units (P24),units_thin_SILVERAG,8,8,data/derived/contra/units_needed.parquet,"SILVERAG, to 2024, one block enough and the day's trading worth less than it",
+Technical_Report.md,6.9 New units (P24),units_late_one_SILVERAG,none,0,data/derived/contra/units_needed.parquet,"SILVERAG, since 2025, one block enough by both ways",
+Technical_Report.md,6.9 New units (P24),units_late_SILVERAG,3,3,data/derived/contra/units_needed.parquet,"SILVERAG, since 2025, rows",
 Technical_Report.md,6.9 New units (P24),units_worst_low,237,237,data/derived/contra/units_needed.parquet,"GOLDETF, 21 Jan 2026, smaller of kg_book and kg_day",
 Technical_Report.md,6.9 New units (P24),units_worst_high,665,665,data/derived/contra/units_needed.parquet,"GOLDETF, 21 Jan 2026, larger of kg_book and kg_day",
 Technical_Report.md,6.9 New units (P24),maker_rupees,+Rs 263,263.1862515,data/derived/contra/unit_table.csv,"rule, 2015 to 2023, both, before costs, rupees",
@@ -389,6 +411,8 @@ Technical_Report.md,6.10 How to read HIGH (P25),read_gold_tense_n,135,135,data/d
 Technical_Report.md,6.10 How to read HIGH (P25),read_gold_tense_out,none,0,data/derived/screen/cases.parquet,"gold, HIGH, tense market, outside the storms, sum of y",
 Technical_Report.md,6.10 How to read HIGH (P25),read_gold_tense_out_n,30,30,data/derived/screen/cases.parquet,"gold, HIGH, tense market, outside the storms, rows",
 Technical_Report.md,6.10 How to read HIGH (P25),read_gold_real,3,3,data/derived/screen/cases.parquet,"gold, HIGH, sum of y_real",without breakdowns that need an old NAV
+Technical_Report.md,6.10 How to read HIGH (P25),read_judged,483,483,data/derived/screen/cases.parquet,"HIGH, rows",
+Technical_Report.md,6.10 How to read HIGH (P25),read_shown,808,808,data/derived/screen/every.parquet,"HIGH since 2024, rows",
 Technical_Report.md,6.10 How to read HIGH (P25),false_evenings,213,213,data/derived/screen/after_readings.parquet,"today's screen, false evenings outside",
 Technical_Report.md,6.10 How to read HIGH (P25),false_evenings_read,88,88,data/derived/screen/after_readings.parquet,"HIGH only in a tense market, false evenings outside",
 Technical_Report.md,6.10 How to read HIGH (P25),false_warnings,111,111,data/derived/screen/after_readings.parquet,"today's screen, false warnings outside",
@@ -398,6 +422,7 @@ Technical_Report.md,6.10 How to read HIGH (P25),read_lost_other,3,3,data/derived
 Technical_Report.md,6.10 How to read HIGH (P25),read_of_other,4,4,data/derived/screen/after_readings.parquet,"today's screen, other warned",
 Technical_Report.md,6.10 How to read HIGH (P25),read_lost_older,16,16,data/derived/screen/after_readings.parquet,"older warned, today less reading",
 Technical_Report.md,6.10 How to read HIGH (P25),read_of_older,67,67,data/derived/screen/after_readings.parquet,"today's screen, older warned",
+Technical_Report.md,6.10 How to read HIGH (P25),read_other_real,3,3,data/derived/screen/breakdowns.parquet and data/derived/screen/every.parquet,"outside the storms since 2024, real, warned by HIGH",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_split,table,,data/derived/oilgas/split_daily.parquet,"dollars on $100, steps as printed",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_UNG_E1_n,51,51,data/derived/oilgas/forecasts.parquet,"UNG, E1, rows",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_USO_E1_n,51,51,data/derived/oilgas/forecasts.parquet,"USO, E1, rows",
@@ -411,7 +436,8 @@ Technical_Report.md,6.11 US oil and gas ETFs (P26),og_BNO_E2,0.30,0.300828714,da
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_BNO_E2_simple,0.86,0.8641416279,data/derived/oilgas/forecasts.parquet,"BNO, E2, best simple method (last month)",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_big,1%,1,src/esw/oilgas/tables.py,score: said >= 1.0,from here on it counts as a warning
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_ung_said,31,31,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more",
-Technical_Report.md,6.11 US oil and gas ETFs (P26),og_ung_true,31,31,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more and behind 0.5 or more",
+Technical_Report.md,6.11 US oil and gas ETFs (P26),og_ung_smallest,0.8,0.8,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more, smallest behind",
+Technical_Report.md,6.11 US oil and gas ETFs (P26),og_ung_one,29,29,data/derived/oilgas/forecasts.parquet,"UNG, E1, said 1 or more and behind 1 or more",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_already_2025,46%,46.25,data/derived/oilgas/forecasts.parquet,"USO, 2024 and 2025: share already in the next contract on the day of the forecast",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),og_already_2026,84%,84.44444444,data/derived/oilgas/forecasts.parquet,"USO, 2026: share already in the next contract on the day of the forecast",
 Technical_Report.md,6.11 US oil and gas ETFs (P26),pair_oil,+0.56%,0.5563067993,data/derived/oilgas/pairs_all.parquet,"oil, rule A, to 2019, net, % a month",
@@ -446,4 +472,5 @@ Technical_Report.md,11. The live log,first_calls,20,20,src/esw/brief/scorecard.p
 Technical_Report.md,11. The live log,first_events,5,5,src/esw/brief/scorecard.py,CALL_EVENTS,
 Technical_Report.md,11. The live log,first_alarms,5,5,src/esw/brief/scorecard.py,LIMITS market_alarm,
 Technical_Report.md,11. The live log,first_episodes,10,10,src/esw/brief/scorecard.py,LIMITS buy_other_fund,
+Technical_Report.md,11. The live log,live_asof,"24 Dec 2026, 4:43 PM",2026-12-24 16:43:48.259930,outputs/forward_log,time of this count,
 Technical_Report.md,11. The live log,live_all,table,,reports/forward/all_logs.md,days per log,

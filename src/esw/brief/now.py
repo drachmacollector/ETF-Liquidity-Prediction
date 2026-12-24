@@ -70,7 +70,7 @@ def state(log: pd.DataFrame, days: pd.DatetimeIndex, now: dt.datetime) -> dict:
         kind, say = "due", "Today's signal is being written. It must be here by 2:45 PM."
     else:
         kind, say = "missed", "No signal was written today: the afternoon counts as missed." + coming
-    t = price_time(rows.iloc[0]) if len(rows) else None
+    t = next((x for _, r in rows.iterrows() if (x := price_time(r)) is not None), None)
     return {"kind": kind, "say": say, "rows": rows, "today": mine, "price_time": t, "minutes": None if t is None else int((now - t).total_seconds() // 60)}  # fmt: skip
 
 
@@ -79,23 +79,26 @@ def headline(s: dict) -> str:
     r = s["rows"]
     if not len(r):
         return "No afternoon signal yet."
+    if s["kind"] == "missed" and not s["today"]:
+        return "No signal today: this afternoon was missed."
     day = pd.Timestamp(r["date"].iloc[0])
     when = "This afternoon" if s["today"] else f"On the afternoon of {day.day} {day:%B %Y}"
     dear = r[r["kind"].eq("dear")]
     if len(dear):
         names = ", ".join(f"{x['fund']} {number(x['dearer_pct']):.1f}%" for _, x in dear.iterrows())
-        return f"{when} {len(dear)} ETF{' was' if len(dear) == 1 else 's were'} dear against the others: {names}."
+        none = r.loc[r["kind"].eq("not possible"), "metal"].tolist()
+        return f"{when} {len(dear)} ETF{' was' if len(dear) == 1 else 's were'} dear against the others: {names}." + (f" No answer was possible for {none[0]}." if none else "")  # fmt: skip
     if r["kind"].eq("not possible").all():
         return f"{when} no answer was possible."
-    known = r.loc[r["kind"].eq("nothing dear"), "metal"].tolist()
-    return f"{when} no {' or '.join(known)} ETF was dear against the others."
+    known, gone = (r.loc[r["kind"].eq(k), "metal"].tolist() for k in ("nothing dear", "not possible"))
+    return f"{when} no {' or '.join(known)} ETF was dear against the others." + (f" No answer was possible for {gone[0]}." if gone else "")  # fmt: skip
 
 
 def own(row: pd.Series) -> dict:
     """Mirae's fund of one metal in the last line: price on NSE, live fund value, distance from the other funds."""
     p, v, d = number(row["mirae_price_nse"]), number(row["mirae_inav"]), number(row["mirae_dearer_pct"])
     e, y = number(row["mirae_value_est"]), number(row["mirae_price"])
-    word = "no comparison possible" if not np.isfinite(d) else "as dear as the others" if abs(d) < 0.05 else f"{abs(d):.1f}% {'dearer' if d > 0 else 'less dear'} than usual against the others"  # fmt: skip
+    word = "no comparison possible" if not np.isfinite(d) else "as usual against the others" if abs(d) < 0.05 else f"{abs(d):.1f}% {'dearer' if d > 0 else 'less dear'} than usual against the others"  # fmt: skip
     return {"fund": row["mirae_fund"] or MIRAE[row["metal"]], "word": word, "price": p, "value": v, "off": 100 * (p / v - 1) if p > 0 and v > 0 else np.nan, "estimate": e, "price_yahoo": y}  # fmt: skip
 
 

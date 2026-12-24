@@ -37,4 +37,9 @@ def sentence(c: dict[str, tuple[int, int]], metal: str, level: str, now: str) ->
     part = {k: f"{h:,} of {n:,} cases" if n else "no case yet" for k, (n, h) in c.items()}
     q = c.get("tense, outside the storms")
     rest = f"Outside October 2025 and January and February 2026 it was {q[1]:,} of {q[0]:,} also under pressure or in alarm." if q and q[0] else "Few market-wide storms stand behind this."  # fmt: skip
-    return f"It depends on the whole market. {metal.capitalize()} ETFs at {level} since 2024: a breakdown followed in {part['calm']} while the {metal} ETF market was calm, and in {part['tense']} while it was under pressure or in alarm. Tonight it is {'calm' if now == 'calm' else 'under pressure or in alarm'}. {rest} A count, not a forecast."  # fmt: skip
+    lead = (
+        "It depends on the whole market. "
+        if metal == "silver"
+        else "Counted apart for a calm and a tense market: "
+    )
+    return f"{lead}{metal.capitalize()} ETFs at {level} since 2024: a breakdown followed in {part['calm']} while the {metal} ETF market was calm, and in {part['tense']} while it was under pressure or in alarm. Tonight it is {'calm' if now == 'calm' else 'under pressure or in alarm'}. {rest} A count, not a forecast."  # fmt: skip

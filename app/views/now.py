@@ -15,6 +15,8 @@ EVERY = 30  # seconds between two looks at the clock
 
 def _fund(r: pd.Series) -> None:
     x = now.own(r)
+    t = pd.to_datetime(r["written_at"], format="%Y-%m-%d %I:%M:%S %p", errors="coerce")
+    asked = "that hour" if pd.isna(t) else ev.clock(t)
     ui.write(f'<p><span class="who">{x["fund"]}</span> (Mirae)</p><p class="big">{ev._upper(x["word"])}</p>')
     if x["price"] > 0:
         side = (
@@ -23,11 +25,18 @@ def _fund(r: pd.Series) -> None:
             else f"{abs(x['off']):.2f}% {'above' if x['off'] > 0 else 'below'}"
         )
         value = f"The price was {side} the fund value that NSE shows live, Rs {x['value']:.2f}." if x["value"] > 0 else "NSE showed no live fund value."  # fmt: skip
-        ui.write(f"Rs {x['price']:.2f} on NSE. {value}")
+        ui.write(f"At {asked} NSE showed Rs {x['price']:.2f}. {value}")
     if x["estimate"] > 0:
         ui.quiet(f"Our own estimate of its value at the hour of the prices: Rs {x['estimate']:.2f}.")
-    else:
+    elif r["kind"] != "not possible":
         ui.quiet("Our own estimate of its value is empty: no world price of that hour.")
+
+
+def _other(x: pd.Series) -> str:
+    """The fund to take instead; in silver this is not proven."""
+    if not x["other"]:
+        return "none clearly less dear"
+    return x["other"] + ("" if x["metal"] == "gold" else " (information only, not proven in silver)")
 
 
 def _signal(s: dict) -> None:
@@ -35,8 +44,8 @@ def _signal(s: dict) -> None:
     r = s["rows"]
     dear = r[r["kind"].eq("dear")]
     if len(dear):
-        rows = [[f"<b>{x['fund']}</b>", f"{now.number(x['dearer_pct']):.1f}%", x["other"] or "none clearly less dear", f"{now.number(x['less_dear_pct']):.1f}%" if x["other"] else ""] for _, x in dear.iterrows()]  # fmt: skip
-        ui.table(rows, ["Dear against the other funds", "Dearer than usual by", "Buy candidate instead", "Less dear after costs by"], right=(1, 3), own=tuple(i for i, f in enumerate(dear["fund"]) if f in now.MIRAE.values()))  # fmt: skip
+        rows = [[f"<b>{x['fund']}</b>", f"{now.number(x['dearer_pct']):.1f}%", _other(x), f"{now.number(x['less_dear_pct']):.1f}%" if x["other"] else ""] for _, x in dear.iterrows()]  # fmt: skip
+        ui.table(rows, ["Dear against the other funds", "Dearer than usual by", "Candidate instead", "Less dear after costs by"], right=(1, 3), own=tuple(i for i, f in enumerate(dear["fund"]) if f in now.MIRAE.values()))  # fmt: skip
     for _, x in r.iterrows():
         st.write(x["text"])
 
@@ -50,7 +59,12 @@ def _live() -> None:
     r = s["rows"]
     if s["price_time"] is not None:
         t = s["price_time"]
-        ui.write(f"<b>Prices of {ev.clock(t)}, {ev.date(t)}: {now.age(s['minutes'])}.</b> {ui.esc(s['say'])}")
+        ui.write(
+            f"<b>Compared at prices of {ev.clock(t)}, {ev.date(t)}: {now.age(s['minutes'])}.</b> {ui.esc(s['say'])}"
+        )
+        if s["kind"] == "closed" and len(r[r["kind"].eq("dear") & r["metal"].eq("gold")]):
+            f = added.afternoon()
+            st.write(f"Bought a day later another gold ETF was still worth about {added.hundred(f['day_later'])} on Rs 1 lakh in the test years.")  # fmt: skip
     else:
         st.write(s["say"])
     if not len(r):
@@ -90,11 +104,23 @@ def _oilgas() -> None:
 def _logs() -> None:
     r = ui.live_logs()
     st.header("Are the live logs running?")
-    c = logs.counts(r["states"])
-    ui.table([[ui.esc(x["log"]), x["since"], x["in time"], x["late"], x["not possible"], x["missing"], x["still to come"]] for _, x in c.iterrows()],
-             ["Log", "Since", "In time", "Late", "No answer possible", "Missing", "Still to come"], right=(2, 3, 4, 5, 6))  # fmt: skip
-    st.write(logs.gaps(r["states"]))
-    ui.quiet(ui.esc(logs.value_sentence(r["values"])) + " What the lines said and what became of them: page Track record.")  # fmt: skip
+    ui.write(logs.one_line(r["states"]))
+    ui.quiet("Day by day, what the lines said and what became of them: page Track record.")
+
+
+def _shown() -> None:
+    """What the system has shown so far, in three figures (G7)."""
+    f = ui.facts()
+    o = f["ours"]
+    st.header("What the system has shown since January 2024")
+    a, b, c = st.columns(3, gap="large")
+    with a:
+        ui.stat(f"{round(f['right'] * f['calls'])} of {f['calls']}", "dear gold and silver ETFs were less dear 5 trading days later, as called")  # fmt: skip
+    with b:
+        ui.stat(f"{f['october']} trading days", f"the silver alarm* had been on when silver ETFs broke away in October 2025; {o['false']} of {o['times on']} alarms were false")  # fmt: skip
+    with c:
+        ui.stat(f"Rs {round(f['overpaid'], -2):,.0f} crore", f"paid too much by buyers of these ETFs, {100 * f['storm_share']:.0f}% of it in two storms")  # fmt: skip
+    ui.quiet("To 16 November 2026. Proof and limits: pages Track record, Market alarm and Money.")
 
 
 def page() -> None:
@@ -104,8 +130,10 @@ def page() -> None:
     if ui.tables_there():
         st.header("What is this signal worth?")
         st.write(added.afternoon_sentence())
-        ui.quiet("A smaller loss or a larger gain than with the dear fund, not a profit by itself. Large gaps have been rare since April 2026: on most afternoons the answer is \"nothing is dear\". Prices from Yahoo are up to 15 minutes old and for research only.")  # fmt: skip
+        st.write("Dear means: at least 1.5% dearer than usual against the other funds of the same metal.")
+        ui.quiet(added.afternoon_limit() + " The sentence of a dear gold fund counts the gold episodes alone. Prices from Yahoo come up to 15 minutes late and are for research only.")  # fmt: skip
     _evening(d)
+    _shown()
     _oilgas()
     _logs()
     ui.footer()

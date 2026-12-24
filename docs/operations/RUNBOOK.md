@@ -2,7 +2,7 @@
 
 ## Every day
 
-Nothing. The Windows task **ESW forward log** (11:30 PM and 7:15 AM) downloads the data, writes the log, commits it, and then makes the brief, the dashboard tables and the scorecard. A notification says what happened. Details: [`DAILY_LOG.md`](DAILY_LOG.md), protocol `logs/daily_log.txt`.
+Nothing. The Windows task **ESW afternoon** (2:32 PM) writes the afternoon signal. The Windows task **ESW forward log** (11:30 PM and 7:15 AM) downloads the data, writes the log, commits it, and then makes the brief, the dashboard tables and the scorecard. A notification says what happened. Details: [`DAILY_LOG.md`](DAILY_LOG.md), protocol `logs/daily_log.txt`.
 
 | To see | Open |
 |---|---|
@@ -15,7 +15,7 @@ Nothing. The Windows task **ESW forward log** (11:30 PM and 7:15 AM) downloads t
 
 ## By hand
 
-All commands start with `.venv\Scripts\python.exe -m esw`. Do not run the first two while the Windows task runs (about 5 minutes from 11:30 PM and 7:15 AM).
+All commands start with `.venv\Scripts\python.exe -m esw`. Do not run the first two while a Windows task runs (about 5 minutes from 2:32 PM, 11:30 PM and 7:15 AM).
 
 | Command | What it does | Time |
 |---|---|---|
@@ -62,7 +62,7 @@ In this order; each writes its own folder in `data/derived/`. The raw downloads 
 | `afternoon` | `esw.afternoon.run`, `esw.afternoon.value_now`, `esw.afternoon.report` |
 | `contra` | `esw.contra.run choice`, `esw.contra.run second`, `esw.contra.run units`, `esw.contra.check`, `esw.contra.report` |
 | `oilgas` | `esw.oilgas.run learn`, `esw.oilgas.run exam`, `esw.oilgas.report` |
-| `screen` | `esw.screen.run`, `esw.screen.report` |
+| `screen` | first `esw value build` and `esw desk --base`; then `esw.screen.run`, `esw.screen.report` |
 
 ## Once a year
 
@@ -72,4 +72,4 @@ In this order; each writes its own folder in `data/derived/`. The raw downloads 
 
 ## What must not be changed without a decision
 
-Cards, limits and rules are frozen (D-063, D-067, D-072, D-073, D-075). The research tables end on 16 November 2026 and stay as they are; everything after that comes from the live store.
+Cards, limits and rules are frozen (D-063, D-067, D-072, D-073, D-075), and so are the rule files `config/afternoon_rule.md`, `contra_rule.md`, `oilgas_rule.md` and `screen_rule.md` (D-086, D-089, D-093, D-095). The research tables end on 16 November 2026 and stay as they are; everything after that comes from the live store.

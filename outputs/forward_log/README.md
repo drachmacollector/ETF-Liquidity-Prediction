@@ -1,5 +1,7 @@
 # Forward log
 
+This page describes `monitors.csv`, the evening log. The other live logs in this folder have their own pages: `afternoon.csv` ([AFTERNOON.md](../../docs/operations/AFTERNOON.md)), `contra_paper.csv` ([PAPER_LOG.md](../../docs/operations/PAPER_LOG.md)), `oilgas.csv` ([OILGAS_LOG.md](../../docs/operations/OILGAS_LOG.md)), `screen.csv` ([SCREEN_LOG.md](../../docs/operations/SCREEN_LOG.md)). All together: `reports/forward/all_logs.md`.
+
 `monitors.csv` records, day by day, what the rule-based monitors said **before** the outcome was known. It starts on 17 November 2026, the first trading day after the research data end. No machine learning is involved. Model estimate for internal research. Not investment advice.
 
 **Read the `backfilled` column first.** `False` means the line was written before 8:00 AM (local time of the market) on the next trading day, so it is real forward evidence. `True` means it was written later, from data of that day. The days from 17 November to 21 December 2026 were filled in on 22 December 2026: they show what the monitors would have said, not what they did say.

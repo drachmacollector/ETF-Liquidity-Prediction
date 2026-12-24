@@ -14,7 +14,7 @@
 | 4 | [Documentation, Logging and Phase-Gate Protocol](process/Documentation_Logging_and_Phase_Gates.md) (PR-01) | How progress, decisions, issues, runs and verification are recorded; walkthrough standard; session ritual | Builders, orchestrator |
 | 5 | [Manual interventions](manual/MI-00_Index.md) | Step-by-step guides for everything the user must do | The user |
 | 5a | [Final report](../reports/final/Technical_Report.md), [two-page summary](../reports/final/Summary_2page.pdf), [model card](../reports/final/model_card.md), [data card](../reports/final/data_card.md) | What came out: every claim with source and limits | Everyone at Mirae |
-| 5b | [User guide](operations/USER_GUIDE.md), [runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md), [way back to 23 December 2026](operations/FALLBACK.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
+| 5b | [User guide](operations/USER_GUIDE.md), [runbook](operations/RUNBOOK.md), [daily run](operations/DAILY_LOG.md), [afternoon signal](operations/AFTERNOON.md), [paper log](operations/PAPER_LOG.md), [oil and gas log](operations/OILGAS_LOG.md), [corrected chances](operations/SCREEN_LOG.md), [phone check](operations/PHONE_CHECK.md), [later move to GitHub](operations/CLOUD_MOVE.md), [way back to 23 December 2026](operations/FALLBACK.md) | Using and running brief, dashboard and live log | The user, whoever runs it at Mirae |
 | — | [Source proposals](source/) | The two PDFs that define the revised direction | Context |
 
 ## 2. Phase documents
@@ -46,7 +46,7 @@ P00–P11 (v1.2 plan) were reused. P12–P22 are the v2.0 plan (D-031), all buil
 | P20 | [Trading-signal backtest and business value](technical/phases/P20_Trading_Signal_Backtest_and_Business_Value.md) | P19 |
 | P21 | [Daily brief, signal sheet, dashboard, forward log](technical/phases/P21_Daily_Brief_Signal_Sheet_Dashboard_and_Forward_Log.md) | P18 (evidence: P19, P20) |
 | P22 | [Final validation, report, management deck](technical/phases/P22_Final_Validation_Report_and_Management_Deck.md) | P19–P21 |
-| **P23–P28** | [**Plan for better results**](technical/phases/P23_to_P28_Better_Results_Plan.md): afternoon signal, same-clock contra trade, risk screen, US oil and gas, closing, cloud (D-084; P23 built, P24, P25 and P26 done, P27 next) | P22 |
+| **P23–P28** | [**Plan for better results**](technical/phases/P23_to_P28_Better_Results_Plan.md): afternoon signal, same-clock contra trade, risk screen, US oil and gas, closing, cloud (D-084; P23 to P27 built, P28 waits for the user's word) | P22 |
 
 ```
 P00 → P01 → P02 → P03–P06 → P07 → P08 → P09, P10 → P11      (VERIFIED foundation)

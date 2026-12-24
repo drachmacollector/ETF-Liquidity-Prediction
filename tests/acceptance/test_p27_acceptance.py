@@ -55,7 +55,7 @@ def test_t27_1_the_pages_open(page, day, monkeypatch):
 def test_t27_1_now_shows_the_age_of_the_prices(monkeypatch):
     monkeypatch.chdir(ST.root)
     t = words(app("now"))
-    assert re.search(r"Prices of \d+:\d\d [AP]M, \d+ \w+ \d{4}: [\d,]+ minutes? old", t)
+    assert re.search(r"Compared at prices of \d+:\d\d [AP]M, \d+ \w+ \d{4}: [\d,]+ minutes? old", t)
     assert "GOLDETF" in t and "SILVERAG" in t
 
 
@@ -88,6 +88,25 @@ def test_t27_1_screen_figures_are_those_of_the_review():
     t = added.reading_price(f)
     for x in ("from 213 to 88", "from 111 to 77", "all 29 warnings", "3 of 4 other", "16 of 67", "found after the result"):  # fmt: skip
         assert x in t
+
+
+def test_t27_1_fixed_words_still_fit_the_tables():
+    """Words on the pages that hold no figure of their own."""
+    n = added.units(ST)
+    for fund in ("GOLDETF", "SILVERAG"):
+        f = added.units_facts(n, fund)
+        assert f["late_one"] == 0 and f["one"] > f["quiet"] / 2 and f["thin"] > f["one"] / 2
+    x = pd.read_parquet(ST.path("derived") / "oilgas" / "forecasts.parquet")
+    x = x[x["fund"].eq("UNG") & x["source"].eq("E1") & x["said"].ge(1)]["behind"]
+    u = added.oilgas(ST)[("UNG", "E1")]
+    assert u["smallest"] <= x.min() and u["one_or_more"] == (x >= 1).sum() == 29 and len(x) == 31
+
+
+def test_t27_1_the_reading_never_calms_a_running_breakdown():
+    for metal in ("gold", "silver"):
+        for market in ("calm", "tense"):
+            assert added.reading(metal, "RUNNING", market) == "" and "ound after the result" in added.reading(metal, "HIGH", market)  # fmt: skip
+    assert "little" in added.reading("gold", "HIGH", "tense")
 
 
 def test_t27_1_afternoon_is_told_as_decided():
@@ -148,9 +167,10 @@ def test_t27_3_the_scorecard_agrees_with_the_single_ones(d):
 
     r = logs.build(d, ST, dt.datetime.combine(pd.Timestamp(d["meta"]["last_evening"]).date(), dt.time(23, 59)))  # fmt: skip
     v = scorecard.build(d, ST)["evenings"]["log"].value_counts()
+    assert "corrected chance " not in " ".join(r["outcomes"]["result"])  # D-096: not shown as a chance
     assert int(r["states"]["evening"]["state"].eq("in time").sum()) == int(v.get("in time", 0))
     p = ST.path("reports") / "forward" / "afternoon_scorecard.md"
     if p.exists():
         n = int(re.search(r"(\d+) afternoons? written in time", p.read_text(encoding="utf-8"))[1])
-        x = logs.build(d, ST)["states"]["afternoon"]["state"].eq("in time").sum()
+        x = logs.build(d, ST)["states"]["afternoon"]["state"].isin(["in time", "partly"]).sum()
         assert x in (n, n + 1)  # the last line may be newer than the scorecard

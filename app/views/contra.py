@@ -33,10 +33,11 @@ def page() -> None:
     ui.title("Sell the dear ETF, buy the future: does it pay?")
     if not ui.tables_there():
         return
+    ui.quiet("This page does not follow the evening chosen on the left.")
     t = added.contra()
     a, b = t[("A", "choice", "all")], t[("A", "second", "all")]
     ui.write(f'<p class="lead">Not when the trade comes a day after the signal. On Rs 1 lakh {added.rs(a["rupees"])} on average in 2015 to 2023 and {added.rs(b["rupees"])} since 2024. That is not reliably above zero.</p>')  # fmt: skip
-    ui.quiet("The question: you hold a gold or silver ETF that stands 2% above its usual premium in the evening. You sell it at the next close, buy the MCX future, keep the cash in T-bills, and change back after 20 trading days. All costs are in, tax is not. Signals of one metal close together count as one episode.")  # fmt: skip
+    ui.quiet("The question: you hold a gold or silver ETF that stands 2% above its usual premium in the evening. You sell it at the next close, buy the MCX future, keep the cash in T-bills, and change back after 20 trading days. All costs are in, tax is not. The price of the future at 3:15 PM is an estimate from world prices (usually within 0.1 to 0.2%). Signals of one metal close together count as one episode.")  # fmt: skip
     rows = [_row("2015 to 2023", a), _row("2015 to 2023, gold", t[("A", "choice", "gold")]), _row("2015 to 2023, silver", t[("A", "choice", "silver")]), _row("2024 to 2026", b),
             _row("2024 to 2026, without the three storm months", t[("A", "second", "without the three storm months")]), _row("Since April 2026", t[("A", "second", "since 1 April 2026")])]  # fmt: skip
     ui.table(rows, HEAD, right=RIGHT)
@@ -55,7 +56,7 @@ def page() -> None:
 
     st.header("And on the same day?")
     x, y, z = t[("B", "choice", "2021 to 2023")], t[("B", "second", "since 1 April 2026")], t[("B", "second", "without the three best episodes, without the storms")]  # fmt: skip
-    ui.write(f"Selling at the close of the same afternoon did better on paper in the older years, but it is not firm and <b>we do not recommend it</b>. In 2021 to 2023 it left {added.rs(x['rupees'])} on average, and since April 2026 there was a gain in {int(y['positive'])} of {int(y['episodes'])} episodes. Without its three best episodes nothing is left of 2024 to 2026 either ({added.rs(z['rupees'])} outside the storms).")  # fmt: skip
+    ui.write(f"Selling at the close of the same afternoon did better on paper in the older years, but it is not firm and <b>we do not recommend it</b>. In 2021 to 2023 it left {added.rs(x['rupees'])} on average, and since April 2026 there was a gain in {int(y['positive'])} of {int(y['episodes'])} episodes. For 2024 to 2026, outside the storms and without its three best episodes, it is {added.rs(z['rupees'])}.")  # fmt: skip
     with st.expander("For the quant: the same-day trade in full"):
         rows = [_row(n, t[("B", *k)]) for n, k in (("2015 to 2023", ("choice", "all")), ("2015 to 2020", ("choice", "2015 to 2020")), ("2021 to 2023", ("choice", "2021 to 2023")), ("2015 to 2023, without the three best episodes", ("choice", "without the three best episodes")), ("2015 to 2023, future 0.3% dearer", ("choice", "check: future 0.3% dearer")),
                 ("2024 to 2026", ("second", "all")), ("2024 to 2026, without the three storm months", ("second", "without the three storm months")), ("the same, also without the three best episodes", ("second", "without the three best episodes, without the storms")), ("Since April 2026", ("second", "since 1 April 2026")))]  # fmt: skip
@@ -73,5 +74,6 @@ def page() -> None:
 
     st.header("What helps instead")
     st.write("**A buyer** takes another fund. " + added.afternoon_sentence())
-    st.write("**The fund house** creates units: page Units needed.")
-    ui.footer(star=False)
+    st.write(f"**A holder** can switch into another gold ETF, a candidate only for those who pay little or no tax on the sale: after costs {added.rs(added.holder(ui.data()['value'])['rupees on 1 lakh'])} on Rs 1 lakh per episode since 2024* (page Money).")  # fmt: skip
+    st.write("**The fund house** can create units: page Units needed.")
+    ui.footer()

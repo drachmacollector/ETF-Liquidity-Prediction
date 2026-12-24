@@ -29,8 +29,8 @@ def _all_logs() -> None:
     r = ui.live_logs()
     st.header("All five live logs")
     t = logs.counts(r["states"])
-    ui.table([[ui.esc(x["log"]), x["since"], x["in time"], x["late"], x["not possible"], x["missing"], x["still to come"], x["most in a row"]] for _, x in t.iterrows()],
-             ["Log", "Since", "In time", "Late", "No answer possible", "Missing", "Still to come", "Most in a row"], right=(2, 3, 4, 5, 6, 7))  # fmt: skip
+    ui.table([[ui.esc(x["log"]), x["since"], x["in time"], x["partly"], x["late"], x["not possible"], x["missing"], x["still to come"], x["most in a row"]] for _, x in t.iterrows()],
+             ["Log", "Since", "In time", "Partly", "Late", "No answer", "Missing", "To come", "In a row"], right=(2, 3, 4, 5, 6, 7, 8))  # fmt: skip
     st.write(logs.gaps(r["states"]))
     x = r["outcomes"]
     x = x[x["log"].ne(logs.NAMES["evening"])]
@@ -100,7 +100,7 @@ def page() -> None:
     w = exam.warnings()
     name = {"final": "Our card", "B3": "Simple method"}
     ui.table([[name[r["method"]], r["level"], f"{int(r['warned'])} of {int(r['breakdowns'])}", f"{100 * r['followed']:.0f}%", f"{100 * r['all_days']:.1f}%"] for _, r in w.iterrows()],
-             ["Method", "Level", "Breakdowns warned", "Evenings at this level followed by one", "Any evening"], right=(2, 3, 4))  # fmt: skip
+             ["Method", "Level or higher", "Breakdowns warned", "Evenings at this level followed by one", "Any evening"], right=(2, 3, 4))  # fmt: skip
     _own(d)
     _live(d)
     _all_logs()

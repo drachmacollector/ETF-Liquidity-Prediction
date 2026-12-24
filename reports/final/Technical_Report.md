@@ -2,16 +2,16 @@
 
 *Internal memory of the project, not made for Mirae yet (D-082). Brought up to date in P27 with P23 to P26. Results on January 2024 to 16 November 2026; live log up to 23 Dec 2026. Model estimate for internal research. Not investment advice.*
 
-An asterisk (\*) marks the two signals that were found after 2024 to 2026 had been looked at: the market alarm and "another gold ETF". Their proof can only be the live log that began on 23 December 2026. Later changes to the premium call carry no asterisk; they stand in section 3. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the 60 trading days before.
+An asterisk (\*) marks the two signals that were found after 2024 to 2026 had been looked at: the market alarm and "another gold ETF". The reading of HIGH in section 6.10 was found afterwards as well and says so each time. Their proof can only be the live log that began on 23 December 2026. Later changes to the premium call carry no asterisk; they stand in section 3. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the 60 trading days before.
 
 ## 1. The answers
 
 1. **Will a high premium come down?** Yes. 347 of 368 called premiums were lower five trading days later, from 2.7% above usual to 0.2%. Mirae's two funds: 18 of 18. The ETF's own price was lower in only 43% of cases.
 2. **Could October 2025 and January 2026 be seen coming?** The silver alarm\* had been on for 10 trading days when silver ETFs broke away on 8 October 2025, and on 10 of the 15 evenings before 20 January 2026. In October only its younger part gave warning, two signs picked after both storms; the part fixed beforehand came on the day of the break itself. Over both metals the alarm came on 12 times since 2024: 3 right, 6 false, 3 with or after a break.
 3. **What did it cost?** Buyers paid Rs 2,855 crore too much, 64% of it in two storms.
-4. **Can money be made?** Saved rather than earned: a buyer who takes another gold ETF\* instead of the dear one had Rs 1,060 more on Rs 1 lakh per episode since 2024. On the older years 2010 to 2023, with a rule fixed before, it was about Rs 1,100 (bought a day later) to Rs 2,000 (bought the same afternoon), better in 53 of 56 episodes, 54 of them gold (section 6.7). The contra trade against futures does not pay a day after the signal (section 6.8).
+4. **Can money be made?** Saved rather than earned: a buyer who takes another gold ETF\* instead of the dear one had Rs 1,060 more on Rs 1 lakh per episode since 2024, 11 of 11; in 2010 to 2023 the same evening rule had Rs 700, 16 of 19. The afternoon signal is another rule: it compares the funds with each other, and in 2010 to 2023 it had about Rs 1,100 (bought a day later, better in 49 of 56 episodes) to Rs 2,000 (bought the same afternoon, 53), nearly all in gold (section 6.7). The contra trade against futures does not pay a day after the signal (section 6.8).
 5. **Why does India move differently?** The price chain splits any move of any fund into world price, rupee, duty, price in India, NAV and ETF premium. The parts add up exactly.
-6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven. In the US the distance between two contracts says beforehand how far a gas ETF falls behind the gas price; nobody earns by it (section 6.11).
+6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven. In the US the distance between two contracts says beforehand how far a gas ETF falls behind the gas price; no pair of funds we tried earned it (section 6.11).
 7. **And the tests fixed beforehand?** 5 of 16 are met, none of the 3 main ones (section 7). The answers above rest on other questions, the ones asked in December.
 
 ## 2. Every claim, its source and its limits
@@ -27,7 +27,7 @@ Files are named from the root of the project; `V/` stands for `runs/20261223-161
 | C5 | The alarm\* came before both storms | 10 trading days before 8 October 2025; 10 of 15 evenings before 20 January 2026 | `V/alarm_breaks.csv`, `V/alarm_spells.csv` | Its two signs (PRESSURE) were picked after both storms. In October 2025 all warning came from them. In January silver was warned on 6 of the last ten evenings, with a pause from 8 to 13 January, gold only 2 trading days ahead. In 2014 to 2023 they were on 8 times and warned of none of 20 breaks |
 | C6 | How often the alarm\* is right, gold and silver together | 12 times on: 3 right, 6 false, 3 with or after a break | `V/alarm_score.csv` | Silver alone: 7 on, 2 right, 3 false. Two of the right ones are the same storm. 3 of 6 breaks missed. 17 November to 22 December 2026: 2 more, both false |
 | C7 | The risk screen warned of the only lasting breakdown of Mirae's gold and silver funds since 2024 | SILVERAG at HIGH on 10, 13 and 14 October 2025 (28%), breakdown from 16 October | `data/desk/risk.parquet` | One case. Mirae's three overseas ETFs had 19 lasting breakdowns in the same time; nothing is forecast for them. WATCH (12%) on the last evening before. At HIGH on 32 evenings in all, 8 of them around this breakdown |
-| C8 | At HIGH the chance is right in silver, but only on average | said 22%, came 20% (50 of 247) | `data/desk/exam_risk.parquet` | **In the two storms 47 of 123, outside them 3 of 124.** A case is one fund on one evening: the 247 fall on 81 evenings. In gold far too high: said 22%, came 4% (9 of 236) |
+| C8 | The chance at HIGH is no true frequency: in silver it is far too low in a storm and far too high outside | said 22%, came 20% (50 of 247) | `data/desk/exam_risk.parquet` | **In the two storms 47 of 123, outside them 3 of 124.** A case is one fund on one evening: the 247 fall on 81 evenings. In gold far too high: said 22%, came 4% (9 of 236) |
 | C9 | Buyers paid too much | Rs 2,855 crore on Rs 10.3 lakh crore traded; sellers gave away Rs 6,767 crore | `V/money_total.csv` | Measured against the middle fund of the same day only Rs 841 crore: the rest was market-wide. The two storms are three whole months (October 2025, January and February 2026) and hold 41% of all money traded. Rs 920 crore on 20 and 21 January 2026 alone. Rs 290 crore since 1 April 2026 |
 | C10 | It was a real loss | Rs 3,190 crore behind metal in India 20 trading days later | `V/money_without_storms.csv` | Rs 1,560 crore of it from purchases on 20 and 21 January 2026. What buyers overpaid, sellers received |
 | C11 | Another gold ETF\* is the better buy when yours is dear | +Rs 1,060 on Rs 1 lakh (Rs 540 to Rs 1,740), 11 of 11 episodes, 65 of 76 purchases | `V/other_fund.csv` | A smaller loss, not a profit. 62 of the purchases lie in two episodes, the last one was on 16 Feb 2026. Smallest episode +Rs 5; bought a day later +Rs 460. 6 purchases stand on an old NAV; without them 8 of 8 episodes, +Rs 1,240. The other fund is often small. Silver: 8 of 13, no recommendation |
@@ -41,12 +41,12 @@ Added by P23 to P26, on data and questions of their own:
 
 | | Claim | Figure | Source | Limit |
 |---|---|---|---|---|
-| C17 | Said in the afternoon, "take another ETF" is worth more | about Rs 1,100 (a day later) to Rs 2,000 (same day) on Rs 1 lakh, 53 of 56 episodes, 2010 to 2023 | `data/derived/afternoon/table.csv` | Gold only: 54 of the episodes. Not a profit, a smaller loss or a larger gain. The signal uses the day's average price, which contains the closing half hour. A confirmation, no blind exam: the evening rule had been seen on these years |
+| C17 | The afternoon signal: whoever left the dear ETF for another one did better | about Rs 1,100 (a day later, 49 of 56 episodes) to Rs 2,000 (same day, 53) on Rs 1 lakh, 2010 to 2023 | `data/derived/afternoon/table.csv` | Gold only: 54 of the episodes. Not a profit, a smaller loss or a larger gain. The test uses the day's average price as signal, which contains the closing half hour; without it the same-day figure is about Rs 1,400 to Rs 1,800. A confirmation, no blind exam: the evening rule had been seen on these years |
 | C18 | The contra trade a day later does not pay | +Rs 276 on Rs 1 lakh in 2015 to 2023 (-Rs 193 to +Rs 754), -Rs 7 since 2024 | `data/derived/contra/trade_table.csv` | Prices of the future at 3:15 PM are an estimate. Tax is left out |
-| C19 | In quiet markets one block of units was missing | 31 of 40 dear days of GOLDETF up to 2024 | `data/derived/contra/units_needed.parquet` | Two rough ways; not true in a storm |
-| C20 | HIGH on the risk screen counts only while the whole market is tense | silver: 1 of 76 cases in a calm market, 49 of 171 in a tense one | `data/derived/screen/cases.parquet` | **Found after the result.** Outside the two storms only 2 of 60 in a tense market. Its price stands in section 6.10 |
-| C21 | Why USO, BNO and UNG do not follow the price in the news | exact split between any two days | `data/derived/oilgas/forecasts.parquet` | Since April 2024, and for Brent always, the change of contracts is read from the NAV |
-| C22 | How far UNG falls behind in 20 trading days is known beforehand | average miss 0.54 points against 3.90 of the best simple method, January 2020 to March 2024 | `data/derived/oilgas/forecasts.parquet` | Arithmetic that futures traders know. For USO only with the limit of section 6.11 |
+| C19 | Up to 2024 one block of new units would mostly have been enough | 31 of 40 dear days of GOLDETF | `data/derived/contra/units_needed.parquet` | Two rough ways. On 28 of these days the fund traded less than one block in the whole day. Since 2025 one block was enough on none of 6 days |
+| C20 | In silver HIGH on the risk screen counts only while the whole market is tense | 1 of 76 cases in a calm market, 49 of 171 in a tense one | `data/derived/screen/cases.parquet` | **Found after the result.** Outside the two storms only 2 of 60 in a tense market. In gold HIGH has meant little either way. Its price stands in section 6.10 |
+| C21 | Why USO, BNO and UNG do not follow the price in the news | split between any two days, adds up to the ETF's own price | `data/derived/oilgas/split_daily.parquet` | Since April 2024, and for Brent always, the change of contracts is read from the NAV. Where contract prices exist, a rest of less than one percent stayed unexplained, above half a percent for UNG in three years |
+| C22 | How far UNG falls behind in 20 trading days can be said beforehand | average miss 0.54 points against 3.90 of the best simple method, January 2020 to March 2024 | `data/derived/oilgas/forecasts.parquet` | Since April 2024 the miss is 1.18 against 3.98, in 8 months. Arithmetic that futures traders know. For USO only with the limit of section 6.11 |
 
 ## 3. What was fixed when
 
@@ -256,7 +256,7 @@ As a rule for a gold fund, all costs in: +0.9% a year against metal over 34 mont
 
 ### 6.7 The afternoon signal (P23)
 
-At 2:32 PM all gold ETFs, and all silver ETFs, are compared with each other per gram of metal, on prices of about 2:15 PM. A fund that is clearly dearer than usual against the others is named, and a less dear one beside it. Tested on NSE's day files of 2010 to 2023: whoever took the other fund had about Rs 2,000 more on Rs 1 lakh when buying at that day's close and about Rs 1,100 when buying a day later, after 20 trading days and all trading costs. Better in 53 and 49 of 56 episodes; the worst one -Rs 2,860. 54 of the episodes are gold, so nothing is proven in silver. Any big fund would have done as well: the value lies in leaving the dear one. Full tables: `reports/afternoon/afternoon_tests.md`.
+At 2:32 PM all gold ETFs, and all silver ETFs, are compared with each other per gram of metal, on prices of about 2:15 PM. A fund that is at least 1.5% dearer than usual against the others is named, and a less dear one beside it. Tested on NSE's day files of 2010 to 2023, with the day's average price as the signal, because prices of 2:15 PM do not exist for these years: whoever took the other fund had about Rs 2,000 more on Rs 1 lakh when buying at that day's close and about Rs 1,100 when buying a day later, after 20 trading days and all trading costs. Better in 53 and 49 of 56 episodes; the worst one -Rs 2,860 (same day). The average price contains the closing half hour, which is also the purchase; without it the same-day figure is about Rs 1,400 to Rs 1,800. 54 of the episodes are gold, so nothing is proven in silver. Any big fund would have done as well: the value lies in leaving the dear one. Full tables: `reports/afternoon/afternoon_tests.md`.
 
 ### 6.8 The contra trade with prices of the same hour (P24)
 
@@ -266,7 +266,7 @@ Trading at the close of the same day looked better in the older years and met it
 
 ### 6.9 New units (P24)
 
-GOLDETF closed 1% or more above its value on 46 days, SILVERAG on 16. Up to the end of 2024 one block would have been enough on 31 of 40 days for GOLDETF (1 kg of gold) and on 9 of 13 for SILVERAG (30 kg of silver). On 21 January 2026 GOLDETF would have needed 237 to 665 kg. For a market maker public prices show no reliable earning: +Rs 263 on Rs 1 lakh before all costs in 2015 to 2023, range -Rs 284 to +Rs 768.
+GOLDETF closed 1% or more above its value (the dearer of NAV and metal in the unit) on 46 days, SILVERAG on 16. Up to the end of 2024 one block would have been enough on 31 of 40 days for GOLDETF (1 kg of gold) and on 9 of 13 for SILVERAG (30 kg of silver). "Enough" means: down to within half a percent of value. But on 28 and 8 of these days the whole day's trading in the fund was worth less than that block, so a dealer would have been left with most of it. Since 2025 one block was enough on none of 6 days for GOLDETF and none of 3 for SILVERAG. On 21 January 2026 GOLDETF would have needed 237 to 665 kg. For a market maker public prices show no reliable earning: +Rs 263 on Rs 1 lakh before all costs in 2015 to 2023, range -Rs 284 to +Rs 768.
 
 ### 6.10 How to read HIGH (P25)
 
@@ -277,7 +277,7 @@ The chances of the risk screen could not be made honest from the past: none of t
 | Silver | 1 of 76 | 49 of 171 | 2 of 60 |
 | Gold | 3 of 101 | 6 of 135 | none of 30 |
 
-(Without the old NAV of 1 February 2026 only 3 gold cases are left.) Counting HIGH only in a tense market cuts the false evenings outside the storms from 213 to 88 and whole false warnings from 111 to 77, and keeps all 29 warnings of breakdowns inside the storms. **It was found after the result, and it has a price:** 3 of 4 other warnings since 2024 and 16 of 67 in 2016 to 2023 would be lost. The card, its levels and the alarm stay as they are; a trial log judges the reading. Full tables: `reports/screen/screen_tests.md`.
+(Without the old NAV of 1 February 2026 only 3 gold cases are left, all in a calm market: for gold the reading does not help. Evenings on which a breakdown was running or had just ended are not counted; 483 of the 808 evenings at HIGH are.) Counting HIGH only in a tense market cuts the false evenings outside the storms from 213 to 88 and whole false warnings from 111 to 77, and keeps all 29 warnings of breakdowns inside the storms. **It was found after the result, and it has a price:** 3 of 4 other warnings since 2024 and 16 of 67 in 2016 to 2023 would be lost. Counting only breakdowns that do not rest on an old NAV it loses all 3 other warnings since 2024. The card, its levels and the alarm stay as they are; a trial log judges the reading. Full tables: `reports/screen/screen_tests.md`.
 
 ### 6.11 US oil and gas ETFs (P26)
 
@@ -290,18 +290,19 @@ The chances of the risk screen could not be made honest from the past: none of t
 | UNG | 31 Dec 2019 | 31 Dec 2020 | +16.0 | -61.3 | +0.2 | -0.7 | +0.2 | +0.2 | **-45.4** |
 | USO | 31 Dec 2025 | 16 Nov 2026 | +49.3 | +48.7 | +6.7 | -1.5 | 0.0 | -0.7 | **+102.5** |
 
-The last line has no free prices of the single contracts: the change of contracts is what the NAV leaves, so its rest is zero by construction.
+The steps are rounded so that they add up. The last line has no free prices of the single contracts: the change of contracts is what the NAV leaves, so its rest is zero by construction.
 
 How far the fund will fall behind in the next 20 trading days is the distance between two contracts today, less interest, plus the fee; nothing is estimated.
 
 | Fund and years | Months | Average miss, points | Best simple method |
 |---|--:|--:|--:|
 | UNG, January 2020 to March 2024 | 51 | 0.54 | 3.90 |
+| UNG, since April 2024 | 8 | 1.18 | 3.98 |
 | USO, January 2020 to March 2024 (mark missed) | 51 | 2.21 | 2.99 |
 | USO, since April 2024 | 25 | 0.35 | 1.43 |
 | BNO, since August 2023 | 25 | 0.30 | 0.86 |
 
-UNG was said to fall 1% or more behind in 31 months and did so in 31. **Limit for USO:** in 2020 to 2023 it held several months at once, and since 2024 it had already changed 46% (2024 and 2025) and 84% (2026) of its money on the day of the forecast, so its good figures are mostly arithmetic. **No pair earns the distance:** selling the near fund and buying the one that holds twelve months left +0.56% a month in oil (-0.52% to +1.60%) and -0.18% in gas (-0.97% to +0.60%) up to 2019. Full tables: `reports/oilgas/oilgas_tests.md`.
+(Points of log percent, close to normal percent for small figures.) UNG was said to fall 1% or more behind in 31 months up to March 2024: it fell behind in all of them, by at least 0.8 points, and by 1% or more in 29. **Limit for USO:** in 2020 to 2023 it held several months at once, and since 2024 it had already changed 46% (2024 and 2025) and 84% (2026) of its money on the day of the forecast, so its good figures are mostly arithmetic. **No pair earns the distance:** selling the near fund and buying the one that holds twelve months left +0.56% a month in oil (-0.52% to +1.60%) and -0.18% in gas (-0.97% to +0.60%) up to 2019. Full tables: `reports/oilgas/oilgas_tests.md`.
 
 ## 7. The tests that were fixed beforehand
 
@@ -334,7 +335,7 @@ Runs: `20261223-084731_lockbox_us`, `20261223-092953_lockbox_in_all`. Full table
 - **Creating units and selling them dear.** Not reliably above zero even before costs, on public prices (section 6.9).
 - **Honest chances on the risk screen.** All three written marks were missed (section 6.10). Learning the card again with both storms among its lessons did not help reliably either, nor did other versions of the alarm.
 - **Earning the distance between two oil or gas contracts.** No rule tried was reliably above zero (section 6.11).
-- **The same in gold only.** Added before the last months were opened, because silver had lost. It lost -Rs 2,440 a trade over 28 trades, most of them in January 2026.
+- **The contra trade in gold only.** Added before the last months were opened, because silver had lost. Result -Rs 2,440 a trade over 28 trades, most of them in January 2026.
 - **Trading every 2% gap.** +Rs 610 a trade, so the test is met. Without two wild months +Rs 490, range -Rs 120 to +Rs 710, and larger orders do not pass either: not used.
 - **Gold always through the future.** Paid until the middle of 2025, then the future became dear. -2.1% a year since January 2024.
 - **The daily gold signal as a profit.** +0.9% a year, not clear of zero; with a dearer metal trade it loses. The calmer version earned +0.3% a year, also not clear of zero.
@@ -377,7 +378,7 @@ Runs: `20261223-084731_lockbox_us`, `20261223-092953_lockbox_in_all`. Full table
 
 ## 11. The live log
 
-Up to 23 Dec 2026: 1 evenings written in time, 0 late, 0 missing.
+Up to 23 Dec 2026: evenings written in time 1, late 0, missing 0.
 
 | Written before the outcome | Said | Judged | Right | Still open |
 |---|--:|--:|--:|--:|
@@ -389,15 +390,16 @@ Up to 23 Dec 2026: 1 evenings written in time, 0 late, 0 missing.
 
 These are counts, not results. First judgement after 20 calls in 5 events, 5 alarms and 10 episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us. The project there is private, so the list can be shown on a screen, not looked up.
 
-**All five live logs** (since P23 to P26 the system writes five):
+**All five live logs**, as of 24 Dec 2026, 4:43 PM (the evening log's line on metal or future is counted apart, because it waits for MCX's file of the next morning):
 
-| Log | Since | In time | Late | No answer possible | Missing | Still to come |
-|---|---|--:|--:|--:|--:|--:|
-| Evening signals | 23 Dec 2026 | 1 | 0 | 0 | 0 | 1 |
-| Afternoon signal | 24 Dec 2026 | 1 | 0 | 0 | 0 | 0 |
-| Paper log: dear ETF against future | 24 Dec 2026 | 0 | 0 | 0 | 0 | 1 |
-| US oil and gas ETFs | 24 Dec 2026 | 0 | 0 | 0 | 0 | 1 |
-| Corrected chances (on trial) | 24 Dec 2026 | 0 | 0 | 0 | 0 | 1 |
+| Log | Since | In time | Partly | Late | No answer possible | Missing | Still to come |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Evening signals | 23 Dec 2026 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Evening: metal or future | 23 Dec 2026 | 0 | 0 | 1 | 0 | 0 | 1 |
+| Afternoon signal | 24 Dec 2026 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Paper log: dear ETF against future | 24 Dec 2026 | 0 | 0 | 0 | 0 | 0 | 1 |
+| US oil and gas ETFs | 24 Dec 2026 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Corrected chances (on trial) | 24 Dec 2026 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 Newest state, and what became of every line: `reports/forward/all_logs.md`.
 
@@ -408,7 +410,7 @@ Newest state, and what became of every line: `reports/forward/all_logs.md`.
 - **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
 - **P23 to P26** had one independent reviewer each, with own code from the raw files. Found and repaired among others: world prices one hour off in summer and a NAV moved from the wrong day (P24), the calendar of Brent prices (P26), unfavourable figures that had been left out (P25). Lists: D-087, D-091, D-094, D-096.
 - **For the first version of this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
-- **From scratch:** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All data tables, forecasts, trades and rupee sums came out the same; only the names of similar past incidents differ on some days (I-034).
+- **From scratch (P22, 23 December 2026):** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All data tables, forecasts, trades and rupee sums came out the same; only the names of similar past incidents differ on some days (I-034).
 
 To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `20261223-161539_value`, `20261223-092953_lockbox_in_all`, `20261223-084731_lockbox_us`.
 

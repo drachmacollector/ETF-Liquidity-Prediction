@@ -30,20 +30,23 @@ def said(rows: pd.DataFrame, funds: pd.DataFrame) -> list[str]:
     out, when = [], _clock(rows.iloc[0])
     late = "" if rows["in_time"].astype(str).eq("True").all() else " (written after 2:45 PM, does not count)"
     quiet = rows.loc[rows["kind"].eq("nothing dear"), "metal"].tolist()
-    calls = funds[funds["call"]].groupby("metal").size() if len(funds) else pd.Series(dtype=int)
     if quiet:
-        now = {m: int(calls.get(m, 0)) for m in quiet}
+        f = funds[funds["metal"].isin(quiet)]
+        calls = f[f["call"].astype(bool)].groupby("metal").size()
+        # a metal without a new NAV tonight cannot be judged at the close
+        known = [m for m in quiet if f.loc[f["metal"].eq(m), "gap_bps"].notna().any()]
         text = f"{when} no {' and no '.join(f'{m} ETF' for m in quiet)} was dear against the others{late}."
-        if any(now.values()):
-            text += " At the close " + " and ".join(f"{k} {m} ETF{'' if k == 1 else 's'}" for m, k in now.items() if k) + f" stood unusually far above {'its' if sum(now.values()) == 1 else 'their'} own usual premium, see above."  # fmt: skip
-        else:
-            text += " The same at the close: no premium call."
+        high = [m for m in known if calls.get(m, 0)]
+        if high:
+            text += " At the close " + " and ".join(f"{calls[m]} {m} ETF{'' if calls[m] == 1 else 's'}" for m in high) + f" stood unusually far above {'its' if calls[high].sum() == 1 else 'their'} own usual premium, see above."  # fmt: skip
+        if low := [m for m in known if m not in high]:
+            text += f" At the close no {' and no '.join(f'{m} ETF' for m in low)} stood unusually far above its own usual premium{'' if high else ' either'}."  # fmt: skip
         out.append(text)
     gap = funds.set_index("fund")["gap_bps"] if len(funds) else pd.Series(dtype=float)
     dear = rows[rows["kind"].eq("dear")]
     for _, r in dear.head(SHOW).iterrows():
         text = f"{when} {r['fund']} was {number(r['dearer_pct']):.1f}% dearer than usual against the other {r['metal']} ETFs{late}"  # fmt: skip
-        text += f"; buy candidate instead: {r['other']}." if r["other"] else "; no other fund was clearly less dear."  # fmt: skip
+        text += (f"; buy candidate instead: {r['other']}." if r["metal"] == "gold" else f"; less dear: {r['other']} (information only, not proven in silver).") if r["other"] else "; no other fund was clearly less dear."  # fmt: skip
         text += f" At the close {r['fund']} {_off(float(gap.get(r['fund'], np.nan)))}"
         text += f", {r['other']} {_off(float(gap.get(r['other'], np.nan)))}." if r["other"] else "."
         out.append(text)
@@ -62,7 +65,13 @@ def values(rows: pd.DataFrame, funds: pd.DataFrame) -> str:
         if v > 0 and np.isfinite(n):
             d = round(100 * (v / n - 1), 1) + 0.0
             parts.append(f"{r['mirae_fund']} Rs {v:.2f}, NAV tonight Rs {n:.2f}{'' if d == 0 else f', {abs(d):.1f}% ' + ('lower' if d > 0 else 'higher')}")  # fmt: skip
-    return "Fund value shown live by NSE at that hour: " + "; ".join(parts) + "." if parts else ""
+    return (
+        "Fund value shown live by NSE at that hour: "
+        + "; ".join(parts)
+        + ". The metal moves until the hour of the NAV."
+        if parts
+        else ""
+    )
 
 
 def finished(settings: Settings, day: pd.Timestamp) -> str:

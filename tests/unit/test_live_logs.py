@@ -74,13 +74,21 @@ def test_older_evenings_have_no_block():
 
 def test_the_block_says_what_was_said_and_what_became_of_it():
     t = note("2026-12-24", afternoon("2026-12-24"), evening_funds())
-    assert t[0] == "At 2:32 PM no gold ETF and no silver ETF was dear against the others. The same at the close: no premium call."  # fmt: skip
+    assert t[0] == "At 2:32 PM no gold ETF and no silver ETF was dear against the others. At the close no gold ETF and no silver ETF stood unusually far above its own usual premium either."  # fmt: skip
     assert "GOLDETF Rs 121.48, NAV tonight Rs 120.00, 1.2% lower" in t[1] and "SILVERAG Rs 121.48, NAV tonight Rs 144.42, 15.9% higher" in t[1]  # fmt: skip
     t = note("2026-12-24", afternoon("2026-12-24"), evening_funds(["GOLDBEES"]))
-    assert "At the close 1 gold ETF stood unusually far above its own usual premium" in t[0]
+    assert (
+        "At the close 1 gold ETF stood unusually far above its own usual premium" in t[0]
+        and "no silver ETF stood" in t[0]
+    )
     t = note("2026-12-24", afternoon("2026-12-24", ("dear", "not possible")), evening_funds())
     assert "GOLDBEES was 2.1% dearer" in t[0] and "candidate instead: GOLDETF" in t[0] and "GOLDBEES stood 1.4% above" in t[0]  # fmt: skip
     assert t[1] == "At 2:32 PM no answer was possible for silver."
+    t = note("2026-12-24", afternoon("2026-12-24", ("nothing dear", "dear")), evening_funds(["SILVERAG"]))
+    assert "no gold ETF stood" in t[0] and "silver" not in t[0]  # the silver call is told where silver is
+    assert "information only, not proven in silver" in t[1] and "candidate" not in t[1]
+    blind = evening_funds().assign(gap_bps=np.nan)
+    assert note("2026-12-24", afternoon("2026-12-24"), blind)[0].endswith("was dear against the others.")
     assert note("2026-12-28", afternoon("2026-12-24"), evening_funds()) == ["No signal was written this afternoon."]  # fmt: skip
 
 
@@ -120,9 +128,28 @@ def test_days_in_a_row():
     assert logs.in_a_row(t(*["in time"] * 5, "open")) == 5 and logs.in_a_row(t("open")) == 0
 
 
-def test_a_late_line_beats_no_answer():
-    x = pd.concat([afternoon("2026-12-24"), afternoon("2026-12-28", ("not possible",) * 2), afternoon("2026-12-29", in_time="False")])  # fmt: skip
-    assert list(logs.written("afternoon", x).values()) == ["in time", "not possible", "late"]
+def test_every_metal_and_fund_counts():
+    """Second review: one metal without an answer was hidden, one late extra fund made a whole evening late."""
+    none = ("not possible",) * 2
+    x = pd.concat([afternoon("2026-12-24"), afternoon("2026-12-28", none), afternoon("2026-12-29", in_time="False"), afternoon("2026-12-30", ("nothing dear", "not possible")), afternoon("2026-12-31", none, "False")])  # fmt: skip
+    assert list(logs.written("afternoon", x).values()) == ["in time", "not possible", "late", "partly", "not possible"]  # fmt: skip
+    s = pd.DataFrame({"date": "2026-12-24", "fund": ["GOLDETF", "SILVERAG", "TATSILV"], "in_time": ["True", "True", "False"], "text": "x"})  # fmt: skip
+    assert list(logs.written("screen", s).values()) == ["in time"]
+    assert list(logs.written("screen", s.iloc[1:]).values()) == ["partly"]
+    o = pd.DataFrame({"date": "2026-12-24", "fund": ["USO", "BNO", "UNG"], "in_time": "True", "text": ["x", "BNO: not possible, no settlements of the contracts.", "x"]})  # fmt: skip
+    assert list(logs.written("oilgas", o).values()) == ["partly"]
+
+
+def test_the_hour_of_the_prices_is_found_when_one_metal_has_no_answer():
+    x = afternoon("2026-12-24", ("not possible", "nothing dear"))
+    x.loc[0, "price_at"] = ""
+    s = now.state(x, DAYS, dt.datetime(2026, 12, 24, 14, 40))
+    assert s["minutes"] == 25 and "No answer was possible for gold" in now.headline(s)
+
+
+def test_a_missed_afternoon_leads_the_page():
+    s = now.state(afternoon("2026-12-24"), DAYS, dt.datetime(2026, 12, 28, 15, 0))
+    assert now.headline(s) == "No signal today: this afternoon was missed."
 
 
 def test_live_value_against_the_nav():
@@ -131,6 +158,10 @@ def test_live_value_against_the_nav():
     assert len(v) == 2 and np.isclose(v.loc[0, "live_off"], 100 * (121.48 / 121 - 1)) and v["estimate"].isna().all()  # fmt: skip
     t = logs.value_sentence(v)
     assert "GOLDETF: 1 afternoon, NSE's live value 0.40% away" in t and "empty in 2 of 2" in t
+    blind = v.assign(live=np.nan, live_off=np.nan, nav=121.0)
+    assert "no live value yet" in logs.value_sentence(blind) and "not out yet" not in logs.value_sentence(
+        blind
+    )
     assert logs.value_sentence(v.iloc[:0]) == "No afternoon yet."
 
 

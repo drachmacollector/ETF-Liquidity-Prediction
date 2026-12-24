@@ -48,7 +48,7 @@ def page() -> None:
     ui.table(
         [
             ["Sell the dear ETF, hold the future instead", row("H-TRADE") + " Tested again with prices of the same hour: not reliably above zero either (page Contra trade)."],
-            ["Honest chances on the risk screen", "Three written marks, all missed. What helps is how HIGH is read (page Risk screen)."],
+            ["Honest chances on the risk screen", "Three written marks, all missed. A plainer way to read HIGH looks useful, but it was found after the result and has a price; only new days can prove it (page Risk screen)."],
             ["Earn the distance between two oil or gas contracts", "No pair of funds was reliably above zero (page US oil and gas ETFs)."],
             ["Create units and sell them dear", "Not reliably above zero even before costs (page Units needed)."],
             ["Trade every 2% gap", row("H-SIMPLE") + " A loss is possible without the wild months, and at Rs 10 lakh also with them."],
@@ -56,7 +56,7 @@ def page() -> None:
             ["Wait until the premium is gone", f"The premium went, but the ETF price was lower in only {100 * f['price']['ETF price lower after 5 days']:.0f}% of cases."],
             ["Name the cause of a gap", "No better than luck, so it is not shown."],
         ],
-        ["Idea", "Result in the exam years, after costs"],
+        ["Idea", "Result"],
     )  # fmt: skip
     st.header("Limits")
     ui.write(f"""<ul>

@@ -95,7 +95,10 @@ def printed(t: pd.DataFrame, digits: int = 1) -> tuple[dict[str, float], float]:
     exact, unit = dict(zip(t["step"], t["money"], strict=True)), 10.0**-digits
     while abs(rest := round(end - sum(v.values()), digits)) >= unit / 2:
         up = 1 if rest > 0 else -1
-        k = max((k for k in v if k != "oil" and (k != "rest" or exact["rest"])), key=lambda k: (exact[k] - v[k]) * up)
+        k = max(
+            (k for k in v if k != "oil" and (k != "rest" or exact["rest"])),
+            key=lambda k: (exact[k] - v[k]) * up,
+        )
         v[k] = round(v[k] + up * unit, digits)
     return {k: x + 0.0 for k, x in v.items()}, end + 0.0
 

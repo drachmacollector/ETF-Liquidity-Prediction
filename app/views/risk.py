@@ -25,14 +25,15 @@ def _reading() -> None:
     """The reading of P25 with its gain, its price and the counts behind it (D-096)."""
     f = added.screen()
     c, o = f["cells"], f["outside"]
-    ui.write("<b>Take HIGH seriously only while the whole market of that metal is tense</b> (market alarm* at PRESSURE or ALARM).")  # fmt: skip
+    ui.write("<b>Silver:</b> take HIGH seriously only while the whole silver ETF market is tense (market alarm* at PRESSURE or ALARM). <b>Gold:</b> HIGH has meant little since 2024, in a calm and in a tense market.")  # fmt: skip
     rows = []
     for m in ("silver", "gold"):
         for k, name in (("calm", "calm"), ("tense", "tense")):
             (n, y, r), (n2, y2, _) = c[(m, "HIGH", k)], o[(m, "HIGH", k)]
             rows.append([m.capitalize(), name, f"{y} of {n}", f"{y2} of {n2}", f"{r} of {n}"])
     ui.table(rows, ["ETFs at HIGH", "Whole market", "Breakdown followed", "Outside the storms", "Without old NAVs"], right=(2, 3, 4))  # fmt: skip
-    ui.quiet("One case is one fund on one evening, January 2024 to 3 November 2026. Storms: October 2025, January and February 2026. Without old NAVs: breakdowns that last three days only because one day had an old NAV are left out. A count, not a forecast: nearly every silver case that came true lies in two storms.")  # fmt: skip
+    ui.quiet("One case is one fund on one evening, January 2024 to 3 November 2026. Storms: October 2025, January and February 2026. Without old NAVs: breakdowns that last three days only because one day had an old NAV are left out. A count, not a forecast: nearly every silver case that came true lies in two storms. "
+        f"Evenings on which a breakdown was running or had just ended are not counted: {f['judged']} of the {f['shown']} evenings at HIGH are.")  # fmt: skip
     st.write(added.reading_price(f))
     ui.quiet("The level and the chance above are unchanged. A trial log writes both down every evening: page Track record.")  # fmt: skip
 
@@ -63,7 +64,7 @@ def page() -> None:
     if s:
         ui.write(f"The fund itself: {ui.chip(level, 'running' if level == 'RUNNING' else level)}. The whole {r['metal']} ETF market: {ui.chip(s['stage'], s['stage'] + '*')}. {s['say']}")  # fmt: skip
     # the reading was found in December 2026: on a past evening nobody knew it
-    if e["is_last"] and (say := added.reading(r["metal"], "HIGH" if level == "RUNNING" else level, "calm" if not s or s["stage"] == "calm" else "tense")):  # fmt: skip
+    if e["is_last"] and (say := added.reading(r["metal"], level, "calm" if not s or s["stage"] == "calm" else "tense")):  # fmt: skip
         ui.write(f'<div class="past">{ui.esc(say)}</div>')
     left, right = st.columns([2, 3], gap="large")
     with left:
@@ -74,7 +75,7 @@ def page() -> None:
         tail = "" if not np.isfinite(r["band_lo_bps"]) else f" Usual range {r['band_lo_bps'] / 100:+.1f}% to {r['band_hi_bps'] / 100:+.1f}%, tonight {r['prem_bps'] / 100:+.1f}%."  # fmt: skip
         ui.quiet("Price against NAV, last 60 evenings." + tail)
     if level == "RUNNING":
-        st.write("The fund has been beyond the breakdown limit on at least 3 of the last 4 days. The chance above is for a new start and means little now.")  # fmt: skip
+        st.write("The fund has been beyond the breakdown limit on at least 3 of the last 4 days, above or below. (The track record counts a breakdown only when the days lie on the same side.) The chance above is for a new start and means little now, and the reading of HIGH further down does not apply.")  # fmt: skip
 
     st.header("Why")
     from esw.models.train import read_configs
@@ -108,16 +109,18 @@ def page() -> None:
         d, e["day"], pd.DatetimeIndex(d["days"]["date"]), r["metal"], shown, get_settings()
     )
     more = screen_record.sentence(c, r["metal"], shown, "calm" if not s or s["stage"] == "calm" else "tense")
-    if more:
+    if more and e["is_last"]:  # the split was found in December 2026
         st.write(more)
     if r["metal"] == "gold":
-        st.write("For gold ETFs the chances have been far too high. Read them as a sign of a restless market, not as a forecast. The strength of the card is silver.")  # fmt: skip
+        st.write("For gold ETFs the chances have been far too high. Read them as a sign of a restless market, not as a forecast. The card has been of use only in the two silver storms.")  # fmt: skip
     if ui.tables_there():
         if e["is_last"]:
             st.header("How to read HIGH")
             _reading()
         else:
             with st.expander("How we read HIGH today (not known on that evening)"):
+                if more:
+                    st.write(more)
                 _reading()
     c = ev.chain_of(d, r["instrument_id"], e["prev"], e["day"])
     if c:

@@ -44,7 +44,7 @@ def _set(fund: str, a, b) -> None:
 
 
 def _split(x: pd.DataFrame) -> None:
-    st.header("Why did the fund not follow the price in the news?")
+    st.header("Any two dates")
     first, last = x["date"].min(), x["date"].max()
     year = pd.Timestamp(f"{last.year - 1}-12-31")
     if "og_from" not in st.session_state:
@@ -79,7 +79,7 @@ def _split(x: pd.DataFrame) -> None:
     rows.append([f"<b>{fund}</b>", f"<b>{ui.num(end)}</b>", "Sum of the steps: the ETF's own closing prices."])  # fmt: skip
     ui.table(rows, ["Step", "Dollars on $100", "What it means"], right=(1,), own=(len(rows) - 1,))
     how = "The change of contracts is computed from the prices of the single contracts." if known else "For these days there are no free prices of the single contracts, or the fund held several months at once. The change of contracts is then what the fund's NAV leaves after price, interest and fee, so there is no rest."  # fmt: skip
-    ui.quiet(how + " The steps are taken one after the other, so the size of a step depends on what came before it.")  # fmt: skip
+    ui.quiet(how + " The steps are taken one after the other, so the size of a step depends on what came before it. Rounded so that the steps add up.")  # fmt: skip
 
 
 def _lines() -> None:
@@ -92,20 +92,22 @@ def _lines() -> None:
         rows = [[f"<b>{r['fund']}</b>", r["near_price"] or "none", r["then_price"] or "none", f"{float(r['said_pct']):+.1f}" if r["said_pct"] else "not possible", ui.esc(r["text"])] for _, r in last.iterrows()]  # fmt: skip
         ui.table(rows, ["Fund", "Contract in the news now, $", "Contract in the news then, $", "Falls behind by, points", "In words"], right=(1, 2, 3))  # fmt: skip
         ui.quiet(f"Settlements of {ev.date(last['date'].iloc[0])}. A minus means: does better than the price in the news. No order and no buy or sell signal.")  # fmt: skip
-    ui.quiet("Nothing is estimated: the distance between two contracts today, less interest, plus the fee. It does not say where oil or gas goes.")  # fmt: skip
+    ui.quiet("Points of log percent, close to normal percent for small figures. Nothing is estimated: the distance between two contracts today, less interest, plus the fee. It does not say where oil or gas goes.")  # fmt: skip
 
     st.header("How good is this forecast?")
     f, done = added.oilgas(), added.oilgas_already()
+    g2 = f[("UNG", "E2")]
     g, u1, u2, b = f[("UNG", "E1")], f[("USO", "E1")], f[("USO", "E2")], f[("BNO", "E2")]
     row = lambda name, r, note: [name, r["cases"], f"{r['error']:.2f}", f"{r['simple error']:.2f}", note]  # noqa: E731, E501
     rows = [
-        row("<b>UNG</b>, January 2020 to March 2024", g, f"When it said 1% or more, the fund did fall behind in {g['came true']} of {g['said 1 or more']} months"),
+        row("<b>UNG</b>, January 2020 to March 2024", g, f"When it said 1% or more, the fund fell behind by {g['smallest']:.1f}% or more in all {g['came true']} months, by 1% or more in {g['one_or_more']}"),
+        row("<b>UNG</b>, since April 2024", g2, f"Only {g2['cases']} months, larger misses, still far better than the simple method"),
         row("<b>USO</b>, January 2020 to March 2024", u1, "Mark missed: USO held several months at once"),
         row("<b>USO</b>, since April 2024", u2, f"Easier than it looks: on the day of the forecast USO had already changed {done['2024 and 2025']:.0f}% (2024, 2025) and {done['2026']:.0f}% (2026) of its money"),
         row("<b>BNO</b>, since August 2023", b, "Never said 1% or more behind, so no warning could be tested"),
     ]  # fmt: skip
     ui.table(rows, ["Fund and years", "Months", "Average miss, points", "Best simple method", "To keep in mind"], right=(1, 2, 3))  # fmt: skip
-    ui.write(f"<b>For a holder of UNG</b> this is a real warning of a cost still to come: average miss {g['error']:.1f} points against {g['simple error']:.1f}. <b>For USO</b> since 2024 it says mostly that the price in the news is about to switch to a contract the fund already holds.")  # fmt: skip
+    ui.write(f"<b>For a holder of UNG</b> this is a real warning of a cost still to come: average miss {g['error']:.1f} points against {g['simple error']:.1f} up to March 2024, {g2['error']:.1f} against {g2['simple error']:.1f} since. <b>For USO</b> since 2024 it says mostly that the price in the news is about to switch to a contract the fund already holds.")  # fmt: skip
 
     st.header("Can one earn the difference?")
     p = added.pair()
@@ -113,9 +115,10 @@ def _lines() -> None:
 
 
 def page() -> None:
-    ui.title("US oil and gas ETFs: spot against future", "The oil price in the news and the oil ETF go different ways. Here is why, for any two dates, and what comes next.")  # fmt: skip
+    ui.title("Why do USO, BNO and UNG not follow the price in the news?", "They hold futures and change them every month. The split for any two dates, and how far each fund should fall behind next.")  # fmt: skip
     if not ui.tables_there():
         return
+    ui.quiet("This page does not follow the evening chosen on the left.")
     _split(_data())
     _lines()
     ui.quiet("Prices from Yahoo are free for research only. Fund companies: USCF (USO, BNO, UNG).")

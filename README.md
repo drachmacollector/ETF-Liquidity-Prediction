@@ -14,7 +14,7 @@ Every signal shows its reasons, its record, a past case and its risk. The foreca
 
 ## Status
 
-Built and checked (P00 to P22, December 2026). Every evening a Windows task downloads the day's data, writes the signals into a log before the outcome is known, and makes a one-page brief, a dashboard and a scorecard. What was asked, what came out, every source and every failure: [final report](reports/final/Technical_Report.md), [two-page summary](reports/final/Summary_2page.pdf). Where things stand today: [`records/STATUS.md`](records/STATUS.md).
+Built and checked (P00 to P27, December 2026). At 2:32 PM a Windows task names gold and silver ETFs that are dear while one can still act; every evening another one downloads the day's data, writes the signals into a log before the outcome is known, and makes a one-page brief, a dashboard and a scorecard. What was asked, what came out, every source and every failure: [final report](reports/final/Technical_Report.md), [two-page summary](reports/final/Summary_2page.pdf). Where things stand today: [`records/STATUS.md`](records/STATUS.md).
 
 ## Where to start
 
@@ -26,7 +26,7 @@ Built and checked (P00 to P22, December 2026). Every evening a Windows task down
 | Read the brief and use the dashboard | [`docs/operations/USER_GUIDE.md`](docs/operations/USER_GUIDE.md) |
 | Run, repair and keep it going | [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md) |
 | Go on with the project later | [`records/PROJECT_STATE.md`](records/PROJECT_STATE.md) |
-| See how each phase was planned | [`docs/technical/phases/`](docs/technical/phases/) (P00 → P22) |
+| See how each phase was planned | [`docs/technical/phases/`](docs/technical/phases/) (P00 → P27) |
 | See what has actually been done | [`records/`](records/) |
 | Do something only you can do (downloads, reviews, sign-offs) | [`docs/manual/MI-00_Index.md`](docs/manual/MI-00_Index.md) |
 | Run a Claude Code session on this repo | [`CLAUDE.md`](CLAUDE.md) |

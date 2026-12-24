@@ -20,9 +20,10 @@ For product, sales and risk teams. No statistics needed. How to run and repair t
 2. **Mirae's two funds.** How dear GOLDETF and SILVERAG are, and what should be gone in 1, 3 and 5 trading days. "No call" means: nothing unusual.
 3. **Market alarm\*.** Is the whole gold or silver ETF market about to come apart? *Calm*; *PRESSURE*: heavy trading and metal dear in India; *ALARM*: half of the funds are at HIGH.
 4. **What to do.** One line for each reader. "Candidate" always means: check it yourself first.
-5. **Why the price moved.** World price, rupee, import duty, price in India, NAV, ETF premium. The points add up to the ETF's return.
-6. **Metal or future**, coming dates, Mirae's overseas ETFs (watched only).
-7. **Record.** How often such signals were right, up to that evening.
+5. **What the afternoon said, and what became of it** (since 24 December 2026).
+6. **Why the price moved.** World price, rupee, import duty, price in India, NAV, ETF premium. The points add up to the ETF's return.
+7. **Metal or future**, coming dates, Mirae's overseas ETFs (watched only).
+8. **Record.** How often such signals were right, up to that evening.
 
 ## An example: 26 November 2026, SILVERAG
 
@@ -55,12 +56,11 @@ The date on the left shows any evening since January 2024 as it was known then. 
 
 ## Reading a chance
 
-"HIGH, 28%" on the risk screen means: in about 28 of 100 such situations the price should stay far from its usual level for three days or longer. In 72 it should not.
+"HIGH, 28%" on the risk screen is what the points card says. **It has not been a true frequency:** since 2024 a lasting breakdown followed HIGH in 1 of 76 cases in a calm silver market, in 49 of 171 in a tense one (nearly all in two storms), and in 9 of 236 in gold. So use the level, not the percent.
 
 - It says nothing about the direction, up or down.
-- **Take HIGH seriously only while the whole market of that metal is tense** (alarm at PRESSURE or ALARM). In a calm market HIGH was nearly always followed by nothing. This reading was found after the result and has a price; both stand on the page.
-- **Silver:** nearly all breakdowns came in the two storms.
-- **Gold:** at HIGH the chance has been far too high. Read it as "restless market", not as a forecast. The page says so each time.
+- **Silver:** take HIGH seriously only while the whole silver ETF market is tense (alarm at PRESSURE or ALARM). This reading was found after the result and has a price: it would have lost 3 of 4 other warnings since 2024 and 16 of 67 in 2016 to 2023.
+- **Gold:** HIGH has meant little since 2024, in a calm and in a tense market. Read it as "restless market", not as a forecast. The page says so each time.
 
 ## Five mistakes to avoid
 

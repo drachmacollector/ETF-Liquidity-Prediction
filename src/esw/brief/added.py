@@ -39,17 +39,33 @@ def rs(x: float) -> str:
 def afternoon(s: Settings | None = None) -> dict:
     """The main test of 2010 to 2023: another fund instead of the dear one, bought the same afternoon or at the next close, sold after 20
     trading days, after trading costs. Only purchases that have both results (D-087)."""
-    t = pd.read_csv(_derived(s) / "afternoon" / "table.csv")
+    whole = t = pd.read_csv(_derived(s) / "afternoon" / "table.csv")
     t = t[t["test"].eq("E1") & t["cases"].eq("all")].set_index(["metal", "result"])
     now, later = t.loc[("both", "now_same_20")], t.loc[("both", "next_20")]
+    x = whole[whole["metal"].eq("both") & whole["cases"].eq("all") & whole["result"].eq("now_same_20")].set_index("test")["rupees"]  # fmt: skip
+    c = pd.read_parquet(_derived(s) / "afternoon" / "cases.parquet", columns=["test", "date"])
     return {"episodes": int(now["episodes"]), "better": int(now["better"]), "better_later": int(later["better"]), "same_day": now["rupees"], "day_later": later["rupees"],
-            "worst": now["worst episode"], "gold_episodes": int(t.loc[("gold", "now_same_20"), "episodes"]), "silver_episodes": int(t.loc[("silver", "now_same_20"), "episodes"])}  # fmt: skip
+            "worst": now["worst episode"], "without_low": x["E1 less 35% at the close"], "without_high": x["E1 less 20% at the close"], "last_signal": c.loc[c["test"].eq("hours"), "date"].max(), "gold_episodes": int(t.loc[("gold", "now_same_20"), "episodes"]), "silver_episodes": int(t.loc[("silver", "now_same_20"), "episodes"])}  # fmt: skip
 
 
 def afternoon_sentence(s: Settings | None = None) -> str:
     f = afternoon(s)
     return (f"Tested on 2010 to 2023: whoever bought another ETF of the same metal instead of the dear one had about {hundred(f['day_later'])} (bought a day later) to {hundred(f['same_day'])} (same day) more on Rs 1 lakh after 20 trading days, costs included. "
             f"Better in {f['better']} of {f['episodes']} episodes the same day, in {f['better_later']} a day later. {f['gold_episodes']} of the {f['episodes']} are gold; in silver nothing is proven.")  # fmt: skip
+
+
+def afternoon_limit(s: Settings | None = None) -> str:
+    """What the test could not do."""
+    f = afternoon(s)
+    d = f["last_signal"]
+    return (f"The test had no prices of 2:15 PM for these years: its signal is the day's average price, which contains the closing half hour. Without that half hour the same-day figure is about {hundred(f['without_low'])} to {hundred(f['without_high'])}. "
+            f"A smaller loss or a larger gain than with the dear fund, not a profit by itself. On the hourly prices since 2024 the last such signal was on {d.day} {d:%B %Y}: on most afternoons the answer is \"nothing is dear\".")  # fmt: skip
+
+
+def holder(value: dict) -> pd.Series:
+    """The holder who switches from the dear gold ETF into another one, since 2024 (P20, D-073)."""
+    t = value["other_fund"]
+    return t[t["metal"].eq("gold") & t["who"].eq("holder") & t["years"].eq("2024 to 2026")].iloc[0]
 
 
 # ---------------------------------------------------------------- P24: the contra trade, and units
@@ -85,7 +101,9 @@ def units_facts(n: pd.DataFrame, fund: str, until: str = "2024-12-31") -> dict:
     """`one`: days up to `until` on which one block was enough by both ways."""
     x = n[n["fund"].eq(fund)].sort_values("date")
     quiet, worst = x[x["date"].le(until)], x.loc[x["gap"].idxmax()]
-    return {"days": len(x), "quiet": len(quiet), "one": int(quiet["blocks_most"].le(1).sum()), "one_all": int(x["blocks_most"].le(1).sum()), "last": x["date"].iloc[-1], "worst": worst, "block_kg": 1 if x["metal"].iloc[0] == "gold" else 30}  # fmt: skip
+    one, late = quiet[quiet["blocks_most"].le(1)], x[x["date"].gt(until)]
+    # `thin`: of the days in `one`, those on which the whole day's trading was worth less than that block
+    return {"days": len(x), "quiet": len(quiet), "one": len(one), "thin": int(one["crore"].lt(one["crore_most"]).sum()), "late": len(late), "late_one": int(late["blocks_most"].le(1).sum()), "last": x["date"].iloc[-1], "worst": worst, "block_kg": 1 if x["metal"].iloc[0] == "gold" else 30}  # fmt: skip
 
 
 def units_paper(s: Settings | None = None) -> pd.Series:
@@ -107,7 +125,11 @@ def screen(s: Settings | None = None) -> dict:
         return {k: (len(v), int(v["y"].sum()), int(v["y_real"].sum())) for k, v in g}
 
     r = pd.read_parquet(_derived(s) / "screen" / "after_readings.parquet").set_index("reading")
-    return {"cells": count(x), "outside": count(x[~x["storm"]]), "today": r.loc["today's screen"], "reading": r.loc["HIGH only in a tense market"]}  # fmt: skip
+    every, other = _other_warnings(s or get_settings())
+    return {"cells": count(x), "outside": count(x[~x["storm"]]), "today": r.loc["today's screen"], "reading": r.loc["HIGH only in a tense market"], "shown": int((every["date"].ge("2024-01-01")).sum()), "judged": int(x["level"].eq("HIGH").sum()), "other_real": other}  # fmt: skip
+
+
+FOUND = "(Found after the result; what this reading costs stands below.)"
 
 
 def reading(metal: str, level: str, market: str) -> str:
@@ -115,10 +137,24 @@ def reading(metal: str, level: str, market: str) -> str:
     if level != "HIGH":
         return ""
     if market == "calm":
-        return f"How to read it: the whole {metal} ETF market is calm. In a calm market HIGH has almost never been followed by a lasting breakdown since 2024, so do not treat it as an alarm."
+        return f"How to read it: the whole {metal} ETF market is calm. In a calm market HIGH has almost never been followed by a lasting breakdown since 2024, so do not treat it as an alarm. {FOUND}"
     if metal == "gold":
-        return "How to read it: the whole gold ETF market is tense. In gold HIGH has meant little since 2024 also then: a sign of a restless market, not a forecast."
-    return "How to read it: the whole silver ETF market is tense. Only then has HIGH been followed by lasting breakdowns often, and nearly all of those lay in two storms. Take it seriously."
+        return "How to read it: the whole gold ETF market is tense. In gold HIGH has meant little since 2024 also then: a sign of a restless market, not a forecast. (Found after the result.)"
+    return f"How to read it: the whole silver ETF market is tense. Only then has HIGH been followed by lasting breakdowns often, and nearly all of those lay in two storms. Take it seriously. {FOUND}"
+
+
+def _other_warnings(s: Settings) -> tuple[pd.DataFrame, tuple[int, int]]:
+    """All evenings at HIGH, and how many breakdowns outside the storms since 2024 that do not rest on an old NAV had a warning: with today's
+    screen, and with HIGH counted only in a tense market."""
+    from esw.screen import cases, judge
+
+    d = _derived(s) / "screen"
+    e, b = pd.read_parquet(d / "every.parquet"), pd.read_parquet(d / "breakdowns.parquet")
+    b = b[b["real"] & ~cases.in_storm(b["onset"]) & b["onset"].ge("2024-01-01")]
+    days = pd.DatetimeIndex(pd.read_parquet(s.root / "data" / "desk" / "days.parquet")["date"])
+    high = e["p"] >= cases.limits(s)[1]
+    n = tuple(int((judge.warned(b, e.assign(on=on), "on", days) > 0).sum()) for on in (high, high & e["tense"]))  # fmt: skip
+    return e[high], n
 
 
 def reading_price(f: dict) -> str:
@@ -126,7 +162,8 @@ def reading_price(f: dict) -> str:
     a, b = f["today"], f["reading"]
     lost_now, lost_old = int(a["other warned"] - b["other warned"]), int(a["older warned"] - b["older warned"])  # fmt: skip
     return (f"Since 2024 this reading cuts the false evenings at HIGH outside the two storms from {a['false evenings outside']:.0f} to {b['false evenings outside']:.0f}, whole false warnings from {a['false warnings outside']:.0f} to {b['false warnings outside']:.0f}, "
-            f"and keeps {'all ' if not b['lost'] else ''}{b['storm warned']:.0f} warnings of breakdowns inside the storms. Its price: {lost_now} of {a['other warned']:.0f} other warnings since 2024 and {lost_old} of {a['older warned']:.0f} in 2016 to 2023 would be lost. "
+            f"and keeps {'all ' if not b['lost'] else ''}{b['storm warned']:.0f} warnings of breakdowns inside the storms. Its price: {lost_now} of {a['other warned']:.0f} other warnings since 2024 and {lost_old} of {a['older warned']:.0f} in 2016 to 2023 would be lost"
+            f"{' (counting only breakdowns that do not rest on an old NAV: all ' + str(f['other_real'][0]) + ' since 2024)' if f['other_real'][1] == 0 else ''}. "
             "It was found after the result was known, so only new days can prove it.")  # fmt: skip
 
 
@@ -137,10 +174,11 @@ def oilgas(s: Settings | None = None) -> dict[tuple[str, str], dict]:
 
     f = pd.read_parquet(_derived(s) / "oilgas" / "forecasts.parquet")
     f = f.dropna(subset=["said", "average", "last month"])
-    out = {}
+    out = {}  # `smallest`: rounded down, because it is told as "at least"
     for k in (("UNG", "E1"), ("UNG", "E2"), ("USO", "E1"), ("USO", "E2"), ("BNO", "E2")):
         x = f[f["fund"].eq(k[0]) & f["source"].eq(k[1])]
-        out[k] = score(x) | {"from": x["date"].min(), "to": x["date"].max()}
+        big = x.loc[x["said"].ge(1.0), "behind"]
+        out[k] = score(x) | {"from": x["date"].min(), "to": x["date"].max(), "one_or_more": int(big.ge(1.0).sum()), "smallest": np.floor(10 * big.min()) / 10}  # fmt: skip
     return out
 
 
