@@ -85,7 +85,7 @@ Checked row by row by a separate reviewer: DELIVERED only if the thing exists an
 | P03 | **CHANGED** (D-047) | For US gold and silver. In India it changes little, for US oil and grain funds it is not possible |
 | P04 | **CHANGED** (D-041) | Corn, wheat and soybean funds instead; no free daily NAV history for the three |
 | P05 | **CHANGED** (D-P17-PREREG-B) | WATCH from 5.6%, HIGH from 14.7% within five days, instead of the 15% and 30% of the example |
-| P06 | **DELIVERED** | Alarm: better since 2024, worse in 2014 to 2023. Risk screen: scores higher (final report, section 6.3) |
+| P06 | **DELIVERED** | Alarm: better since 2024, worse in 2014 to 2023. Risk screen: scores higher (final report, section 6.3), but its chances are not honest in gold and in calm silver; HIGH counts only in a tense market (P25, `reports/screen/screen_tests.md`) |
 | P07 | **DELIVERED** | Dates verified and tested as signs; no card uses them. The brief names coming dates |
 | P08 | **DELIVERED** | Dashboard page "Risk screen" |
 | B01 | **DELIVERED**, running | Live log with scorecard. All lines before 23 December 2026 were written late and are no proof |
