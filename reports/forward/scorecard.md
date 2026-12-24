@@ -24,7 +24,7 @@ No evidence, because the outcome could have been known. Rules were not chosen on
 | Market alarm*       | 2      | 2        | 0       | 0      | 2 false, 0 with or after a break                             | too early         |
 | Another gold ETF*   | 0      | 0        | 0       | 0      |                                                              | too early         |
 | Another silver ETF* | 1      | 0        | 0       | 1      |                                                              | too early         |
-| Metal or future     | 25     | 0        | 0       | 0      | metal: 24, no change: 1 (evenings); judged once per contract | too early         |
+| Metal or future     | 26     | 0        | 0       | 0      | metal: 24, no change: 2 (evenings); judged once per contract | too early         |
 
 ## Every premium call of the log
 
