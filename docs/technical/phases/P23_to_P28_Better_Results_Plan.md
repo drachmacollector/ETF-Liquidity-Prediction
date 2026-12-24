@@ -6,7 +6,7 @@
 | Decisions behind it | D-082 (reopen the project for better results), D-083 (only the ETFs the Head of ETF Products named; fallback first), D-084 (this plan) |
 | Findings behind it | F88 to F94 in [`records/FINDINGS.md`](../../../records/FINDINGS.md); scratch studies in [`notebooks/p23_exploration/`](../../../notebooks/p23_exploration/README.md) |
 | Way back | [`docs/operations/FALLBACK.md`](../../operations/FALLBACK.md): tag `fallback-2026-12-23` and a checked copy of the tables |
-| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. **P26 is done** (24 December 2026, F110 to F115, `reports/oilgas/oilgas_tests.md`): exact split, forecast works for gas, no pair pays. **P25 is done** (24 December 2026, F116 to F121, `reports/screen/screen_tests.md`): no mark met; HIGH counts only in a tense market. Next: P27. P28 waits |
+| State | **P23 is built and tested** (F95 to F101); five live afternoons are still to come. **P24 is done** (24 December 2026, F102 to F109, `reports/contra/contra_tests.md`): the contra trade fails its main test. **P26 is done** (24 December 2026, F110 to F115, `reports/oilgas/oilgas_tests.md`): exact split, forecast works for gas, no pair pays. **P25 is done** (24 December 2026, F116 to F121, `reports/screen/screen_tests.md`): no mark met; HIGH counts only in a tense market. **P27 is built and reviewed** (24 December 2026, F122 to F124, D-097, D-098); it is VERIFIED when the user calls the project finished. P28 waits |
 
 *Model estimate for internal research. Not investment advice.*
 

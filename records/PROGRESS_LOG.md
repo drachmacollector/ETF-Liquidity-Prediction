@@ -307,3 +307,11 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Built: `esw.screen`, page `reports/screen/screen_tests.md`, trial log called by `scripts/daily_log.py`, one sentence on the risk page of the dashboard.
 - Runs: final `20261224-102341_screen`; same marks in `20261224-101552_screen` and `20261224-101251_screen` (first run, side checks not to be quoted).
 - **P25 VERIFIED.** Next: P27 in a new chat.
+
+## 2026-12-24 — P27 — session 14 (4:15 PM to about 5:00 PM)
+- Logs at 4:15 PM: evening of 23 December in time, none missing; afternoon of 24 December in time, none missing (AC-23.4: 1 of 5, P23 stays IMPLEMENTED); paper log, oil and gas log and corrected chances have no line yet, all due tonight or tomorrow morning. NSE's live value at 2:32 PM: GOLDETF 121.48 (price 121.46), SILVERAG 144.42 (144.37); the NAV of the day comes tonight, the comparison now writes itself. Our own estimate empty again on this one afternoon (I-050).
+- Built: first page "Now", pages Contra trade, Units needed, US oil and gas ETFs, reading of HIGH, block of the brief, scorecard over all logs, report and summary with P23 to P26, requirement table, guides (D-097).
+- Clean copy with a new environment: tables of P02 to P26 built again from the downloaded files, the same (F122). Found there: the risk screen of P25 needs the desk tables first (I-057).
+- Two independent reviewers: figures with own code, all but two statements agreed; sentences, 15 must-fix points. All repaired (D-098, I-055, I-056).
+- Nothing was searched, no rule, card or live log was changed.
+- **P27 IMPLEMENTED.** The user decides whether the project is finished.

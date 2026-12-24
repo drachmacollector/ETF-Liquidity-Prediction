@@ -310,3 +310,18 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 
 ### I-053 — Breakdowns that last three days only because of an old NAV [ACCEPTED 2026-12-24]
 - 6 of the 8 gold and 1 of the 16 silver breakdowns that began in 2026 need Sunday, 1 February 2026 (London closed, old NAV); one silver breakdown of 31 December 2025 needs 1 January 2026. The definition is frozen and stays; P25 shows figures with and without them. Gold at HIGH since 2024: 9 of 236 with, 3 without. F74 and F82 count them.
+
+### I-054 — The 7:15 AM run of 24 December came at 11:58 AM [OPEN]
+- The laptop slept. The evening log of 23 December was safe since 11:36 PM, but its line on metal or future waits for MCX's file of the morning and was written at 12:04 PM: late, no evidence. Found by the reviewer of P27, because no scorecard counted this line. Now it is counted apart.
+- The paper log (3:30 PM) and the oil and gas log (8:00 PM) have more time. The remedy is the same as in I-030: laptop awake at 7:15 AM, or the move to the cloud (MI-16).
+
+### I-055 — Two statements of the first P27 texts were wrong [RESOLVED 2026-12-24]
+- Found by both reviewers · Severity: high for the message, no table was wrong. "UNG: said 1% or more in 31 months and did so in 31" (true for 0.5%, the written mark; for 1% it is 29). The afternoon rule's Rs 1,100 to 2,000 stood behind "another gold ETF*", which is another rule. Corrected (D-098), tested.
+- Lesson: when a mark has two limits (said 1%, counted from 0.5%), say both. Name the rule before its figure.
+
+### I-056 — The first scorecard over all logs could hide a missing answer [RESOLVED 2026-12-24]
+- Found by the reviewer with made-up logs: one metal without an answer counted as "in time" and the page said "no day is without an answer"; one extra fund added late made a whole evening late; the block of the brief could say "no premium call" while one stood above it, or without a NAV. All judged per metal and fund now, with tests.
+
+### I-057 — On a new computer the risk screen of P25 needs the desk tables first [RESOLVED 2026-12-24]
+- Found by building everything in a clean copy: `esw.screen.run` stops without `data/desk/`. The order stands in the runbook: `esw value build`, `esw desk --base`, then `esw.screen.run`.
+
