@@ -218,6 +218,8 @@ def screen_log(root: Path = ROOT) -> str:
         note(f"screen log failed:\n{r.stdout[-1000:]}\n{r.stderr[-1500:]}", root)
         return "the log of the corrected chances was not written"
     res = result_of(r.stdout)
+    if res.get("day", "") < last_day(root)[0]:  # the desk tables are old because the brief failed
+        return "no line of the corrected chances for the last evening"
     if not res.get("written"):
         return ""
     note(f"Screen log | {res['written']} lines for {res['day']}.", root)

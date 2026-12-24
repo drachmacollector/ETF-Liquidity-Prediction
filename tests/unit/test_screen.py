@@ -98,5 +98,5 @@ def test_sentence_of_the_record():
 
     c = {"calm": (76, 1), "tense": (171, 49)}
     t = sentence(c, "silver", "HIGH", "tense")
-    assert "1 of 76 cases while" in t and "49 of 171 cases while" in t and "count and not a forecast" in t
+    assert "1 of 76 cases while" in t and "49 of 171 cases while" in t and "A count, not a forecast" in t
     assert sentence({"calm": (3, 0), "tense": (0, 0)}, "silver", "HIGH", "calm") == ""

@@ -28,9 +28,10 @@ AGE = [1, 5]
 SMOOTH = 20
 
 
-def outside(date: pd.Series, a: str, b: str, days: pd.DatetimeIndex) -> np.ndarray:
+def outside(date: pd.Series, a: str, b: str, days: pd.DatetimeIndex, later: int = KNOWN_AFTER) -> np.ndarray:
+    """`later`: trading days left out after the stretch."""
     i, k = days.searchsorted(date), KNOWN_AFTER
-    return (i < days.searchsorted(pd.Timestamp(a)) - k) | (i >= days.searchsorted(pd.Timestamp(b), side="right") + k)  # fmt: skip
+    return (i < days.searchsorted(pd.Timestamp(a)) - k) | (i >= days.searchsorted(pd.Timestamp(b), side="right") + later)  # fmt: skip
 
 
 def lessons(s: Settings) -> dict[int, pd.DataFrame]:

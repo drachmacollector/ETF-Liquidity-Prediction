@@ -1,0 +1,387 @@
+{
+ "chosen": "none, all years",
+ "before 2024": {
+  "today": {
+   "evenings": 674,
+   "right": 125,
+   "false": 549,
+   "spells": 144,
+   "false_spells": 95,
+   "events": 40
+  },
+  "new": {
+   "evenings": 643,
+   "right": 114,
+   "false": 529,
+   "spells": 143,
+   "false_spells": 97,
+   "events": 40
+  },
+  "breakdowns": 114,
+  "warned today": 67,
+  "warned new": 62
+ },
+ "marks": {
+  "day": {
+   "today": {
+    "evenings": 219,
+    "right": 6,
+    "false": 213,
+    "spells": 115,
+    "false_spells": 111,
+    "events": 21
+   },
+   "new": {
+    "evenings": 198,
+    "right": 5,
+    "false": 193,
+    "spells": 102,
+    "false_spells": 99,
+    "events": 14
+   },
+   "met": {
+    "honest": false,
+    "half the false alarms": false,
+    "no warning lost": false,
+    "lost": [
+     "SILVERBETA",
+     "SILVER1",
+     "ESILVER",
+     "SILVERAXIS",
+     "SILVERADD",
+     "SILVERIETF",
+     "HDFCSILVER",
+     "SILVER",
+     "SILVERAG",
+     "SILVERAXIS",
+     "SILVERBEES"
+    ]
+   }
+  },
+  "left: correction": {
+   "today": {
+    "evenings": 219,
+    "right": 6,
+    "false": 213,
+    "spells": 115,
+    "false_spells": 111,
+    "events": 21
+   },
+   "new": {
+    "evenings": 213,
+    "right": 5,
+    "false": 208,
+    "spells": 111,
+    "false_spells": 108,
+    "events": 19
+   },
+   "met": {
+    "honest": false,
+    "half the false alarms": false,
+    "no warning lost": false,
+    "lost": [
+     "SILVERBETA",
+     "SILVER1",
+     "ESILVER",
+     "SILVERAXIS",
+     "SILVERADD",
+     "SILVERIETF",
+     "SILVER",
+     "SILVERAG",
+     "SILVERAXIS",
+     "SILVERBEES"
+    ]
+   },
+   "against today": {
+    "better": false,
+    "gold": [
+     -0.45868435601361257,
+     -0.8676941553341669,
+     -0.1499306505976832
+    ],
+    "silver": [
+     0.6230122622608978,
+     -0.5019801655102512,
+     2.2319357272137856
+    ],
+    "October 2025": [
+     11.498499197334418,
+     11.498499197334423,
+     11.498499197334423
+    ],
+    "January and February 2026": [
+     -0.8134506064280913,
+     -5.0289055214994045,
+     3.4877423747124716
+    ],
+    "all": [
+     -0.020400262594622978,
+     -0.5617983693114114,
+     0.5988395457352069
+    ]
+   }
+  },
+  "left: card again": {
+   "today": {
+    "evenings": 219,
+    "right": 6,
+    "false": 213,
+    "spells": 115,
+    "false_spells": 111,
+    "events": 21
+   },
+   "new": {
+    "evenings": 177,
+    "right": 4,
+    "false": 173,
+    "spells": 104,
+    "false_spells": 101,
+    "events": 15
+   },
+   "met": {
+    "honest": false,
+    "half the false alarms": false,
+    "no warning lost": true,
+    "lost": []
+   },
+   "against correction": {
+    "better": false,
+    "gold": [
+     0.1638325557981892,
+     -0.01894213569627432,
+     0.3925517091230161
+    ],
+    "silver": [
+     -0.7681390825706859,
+     -2.4342734967895163,
+     0.24655460307674762
+    ],
+    "October 2025": [
+     -14.422080624963012,
+     -14.422080624962996,
+     -14.422080624962996
+    ],
+    "January and February 2026": [
+     -0.4453075457152656,
+     -2.5127013544061585,
+     1.58087575516119
+    ],
+    "all": [
+     -0.21378565776920563,
+     -0.8922610151064518,
+     0.19354589246599901
+    ]
+   },
+   "against today": {
+    "better": true,
+    "gold": [
+     -0.29485180021542345,
+     -0.5618008094071278,
+     -0.11552179787148788
+    ],
+    "silver": [
+     -0.14512682030978813,
+     -0.5260154939618757,
+     0.2178076736295597
+    ],
+    "October 2025": [
+     -2.9235814276285987,
+     -2.923581427628598,
+     -2.923581427628598
+    ],
+    "January and February 2026": [
+     -1.2587581521433564,
+     -3.448029766338215,
+     0.9750410203063132
+    ],
+    "all": [
+     -0.23418592036382865,
+     -0.5196494751037888,
+     -0.030836235862386582
+    ]
+   }
+  },
+  "left: metals apart": {
+   "today": {
+    "evenings": 219,
+    "right": 6,
+    "false": 213,
+    "spells": 115,
+    "false_spells": 111,
+    "events": 21
+   },
+   "new": {
+    "evenings": 206,
+    "right": 7,
+    "false": 199,
+    "spells": 107,
+    "false_spells": 101,
+    "events": 18
+   },
+   "met": {
+    "honest": false,
+    "half the false alarms": false,
+    "no warning lost": true,
+    "lost": [
+     "SILVERIETF"
+    ]
+   },
+   "against correction": {
+    "better": false,
+    "gold": [
+     0.34937435814277495,
+     0.06983084576675397,
+     0.6913697273306425
+    ],
+    "silver": [
+     -0.4456477891291706,
+     -2.318459842180854,
+     0.8639432402871404
+    ],
+    "October 2025": [
+     -15.903886330401033,
+     -15.903886330401033,
+     -15.903886330401033
+    ],
+    "January and February 2026": [
+     1.7950675048933245,
+     -1.5389527577691426,
+     5.062628891888107
+    ],
+    "all": [
+     0.02724562520753388,
+     -0.7618875294289151,
+     0.6504429572861053
+    ]
+   },
+   "against today": {
+    "better": false,
+    "gold": [
+     -0.10930999787083777,
+     -0.32114519871365177,
+     0.10423938045187611
+    ],
+    "silver": [
+     0.17736447313172723,
+     -0.43271031030413165,
+     0.8572969661378382
+    ],
+    "October 2025": [
+     -4.405387133066618,
+     -4.405387133066616,
+     -4.405387133066616
+    ],
+    "January and February 2026": [
+     0.9816168984652338,
+     0.03372337038869476,
+     1.9487896169433296
+    ],
+    "all": [
+     0.006845362612910914,
+     -0.24880914176617713,
+     0.24078513056681444
+    ]
+   }
+  },
+  "left: size and age": {
+   "today": {
+    "evenings": 219,
+    "right": 6,
+    "false": 213,
+    "spells": 115,
+    "false_spells": 111,
+    "events": 21
+   },
+   "new": {
+    "evenings": 94,
+    "right": 4,
+    "false": 90,
+    "spells": 81,
+    "false_spells": 78,
+    "events": 25
+   },
+   "met": {
+    "honest": false,
+    "half the false alarms": false,
+    "no warning lost": false,
+    "lost": [
+     "SILVERBETA",
+     "SILVER1",
+     "ESILVER",
+     "SILVERAXIS",
+     "SILVERIETF",
+     "SILVERAG",
+     "SILVERAXIS",
+     "SILVERBETA",
+     "SILVERADD",
+     "SILVER",
+     "SILVERBEES",
+     "SILVERIETF",
+     "SBISILVER",
+     "SILVER1",
+     "ESILVER",
+     "GOLD360",
+     "GOLDBEES",
+     "IVZINGOLD",
+     "SILVERAXIS"
+    ]
+   },
+   "against correction": {
+    "better": false,
+    "gold": [
+     -0.22771066195706158,
+     -0.6772780084749691,
+     0.17323056800378428
+    ],
+    "silver": [
+     0.3043111570359515,
+     -0.8690701097516361,
+     1.769423717939893
+    ],
+    "October 2025": [
+     5.038117952849764,
+     5.03811795284977,
+     5.03811795284977
+    ],
+    "January and February 2026": [
+     2.6265666515554167,
+     -4.009562533436221,
+     9.397667955563856
+    ],
+    "all": [
+     -0.012144950946121287,
+     -0.6975007960391089,
+     0.7828156925939561
+    ]
+   },
+   "against today": {
+    "better": false,
+    "gold": [
+     -0.6863950179706745,
+     -1.4320208871074644,
+     -0.13164459691707903
+    ],
+    "silver": [
+     0.9273234192968491,
+     -1.2282730907409778,
+     3.8530782328729307
+    ],
+    "October 2025": [
+     16.536617150184178,
+     16.53661715018418,
+     16.53661715018418
+    ],
+    "January and February 2026": [
+     1.8131160451273247,
+     -9.038468054935624,
+     12.885410330276327
+    ],
+    "all": [
+     -0.03254521354074429,
+     -1.175788885174912,
+     1.2597360844233776
+    ]
+   }
+  }
+ }
+}

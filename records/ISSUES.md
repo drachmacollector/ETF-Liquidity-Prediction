@@ -298,3 +298,15 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 
 ### I-050 — Our estimate of Mirae's fund value was missing on the first live afternoon [OPEN, harmless]
 - 24 December 2026, 2:32 PM: Yahoo's 5-minute prices of world gold and silver ended at 10:25 AM India time. The code asks for a price within 3 hours and left the column `mirae_value_est` empty. The signal and NSE's live fund value do not need it. Watch whether it happens on normal days as well (this was the day before Christmas).
+
+### I-051 — Side checks of P25 learned from 2016 on, the main version from 2014 on [RESOLVED 2026-12-24]
+- Found by the agent: the same version gave 11.1 in one table and 13.2 in another · Severity: low, no mark and no main figure changed.
+- `run.checks` got the table already cut to 2016. It now gets all cases. Run not to be quoted for the side checks: `20261224-101251_screen`. Final: `20261224-102341_screen`.
+- Lesson: when two tables hold the same version, compare them.
+
+### I-052 — First wording of P25 left out the simplest version and unfavourable figures [RESOLVED 2026-12-24]
+- Found by the reviewer · Severity: high for the message. The page said that no version halves the false alarms without losing storm warnings; nobody had tried "HIGH only while the market is tense". It also showed the squared error only where it looked good. Both repaired (D-096).
+- Lesson: before "no version can", try the plainest rule the own table suggests; show every measure of a version, not the best one.
+
+### I-053 — Breakdowns that last three days only because of an old NAV [ACCEPTED 2026-12-24]
+- 6 of the 8 gold and 1 of the 16 silver breakdowns that began in 2026 need Sunday, 1 February 2026 (London closed, old NAV); one silver breakdown of 31 December 2025 needs 1 January 2026. The definition is frozen and stays; P25 shows figures with and without them. Gold at HIGH since 2024: 9 of 236 with, 3 without. F74 and F82 count them.

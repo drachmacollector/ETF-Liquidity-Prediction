@@ -298,3 +298,12 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Live log for oil and gas built, called by `scripts/daily_log.py` after the other logs; rehearsed without writing.
 - Final runs: `20261224-094306_oilgas_learn`, `20261224-095741_oilgas_exam`. Before the review: `20261224-094754_oilgas_exam`.
 - **P26 VERIFIED.** Next: P25 in a new chat.
+
+## 2026-12-24 — P25 — session 13 (3:30 PM to about 4:10 PM)
+- Logs: evening of 23 December in time, none missing (24 December is due at 11:30 PM). Afternoons 1 of 5 in time (24 December), none missed; AC-23.4 open, P23 stays IMPLEMENTED. Paper log and oil and gas log: no line yet, both due with the first morning run after 24 December. NSE's fund value: only 24 December, whose NAV is not out yet; at 2:32 PM it stood within 0.03% of the price of both funds. Our own estimate empty that day (I-050).
+- Data check: cases equal the exam; live store gives the same outcomes as the research store; old NAV of 1 February 2026 behind 6 of 8 gold breakdowns of 2026 (I-053).
+- Rule written and committed (D-095, `6367568`), code tried on shuffled outcomes only, then run. All three marks missed. Side checks repaired (I-051), marks unchanged.
+- Independent reviewer, own code from the raw files: every recomputed figure the same; six must-fix points on what we said, all closed (D-096, I-052). The best practical answer (HIGH only in a tense market) came from there.
+- Built: `esw.screen`, page `reports/screen/screen_tests.md`, trial log called by `scripts/daily_log.py`, one sentence on the risk page of the dashboard.
+- Runs: final `20261224-102341_screen`; same marks in `20261224-101552_screen` and `20261224-101251_screen` (first run, side checks not to be quoted).
+- **P25 VERIFIED.** Next: P27 in a new chat.

@@ -38,6 +38,48 @@ def left_out(all_cases: pd.DataFrame, days: pd.DatetimeIndex) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
+def readings(x: pd.DataFrame, every: pd.DataFrame, b: pd.DataFrame, old: pd.DataFrame, high: float, days: pd.DatetimeIndex) -> pd.DataFrame:  # fmt: skip
+    """Ways to read HIGH, found by the reviewer or after the result: false alarms outside and inside the storms, breakdowns warned, and the
+    price in older years. `x`: cases since 2024, `old`: 2016 to 2023."""
+    on = {
+        "today's screen": lambda t: t["p"] >= high,
+        "HIGH only in a tense market": lambda t: (t["p"] >= high) & t["tense"],
+        "the same, in silver only": lambda t: (t["p"] >= high) & (t["tense"] | t["metal"].eq("gold")),
+        "HIGH only at ALARM": lambda t: (t["p"] >= high) & t["stage"].eq("ALARM"),
+        "corrected, version chosen": lambda t: t["corrected"] >= high,
+        "corrected, calm and tense apart": lambda t: t["calm and tense"] >= high,
+    }
+    storm, calm = b[cases.in_storm(b["onset"])], b[~cases.in_storm(b["onset"]) & b["onset"].ge("2024-01-01")]
+    before = b[b["onset"].between("2016-01-01", "2023-12-31")]
+    warn = lambda z, f: judge.warned(z, every.assign(on=f(every)), "on", days) > 0  # noqa: E731
+    today, rows = warn(storm, on["today's screen"]), []
+    for n, f in on.items():
+        q, s = x[~x["storm"]], x[x["storm"]]
+        out, ins, was, now = judge.false_alarms(q, f(q), days), judge.false_alarms(s, f(s), days), judge.false_alarms(old, f(old), days), warn(storm, f)  # fmt: skip
+        rows.append({"reading": n, "false evenings outside": out["false"], "false warnings outside": out["false_spells"], "false evenings in the storms": ins["false"], "storm warned": int(now.sum()), "lost": int((today & ~now).sum()), "gained": int((now & ~today).sum()), "storm breakdowns": len(storm),
+                     "other warned": int(warn(calm, f).sum()), "other breakdowns": len(calm), "older false": was["false"], "older warned": int(warn(before, f).sum()), "older breakdowns": len(before)})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def wider_gap(s: Settings, whole: pd.DataFrame, days: pd.DatetimeIndex, later: int = 75) -> pd.DataFrame:
+    """The card learned again without the storm and without `later` trading days after it: signals look back up to 60 days, so lessons shortly
+    after a storm still carry it. Mean squared error times 1,000 against today's card."""
+    from esw.models.train import _stack, make_card, read_configs
+
+    c, rows, out = read_configs(s)["y_IN_all"], relearn.lessons(s), []
+    sig = list(c["card"]["signals"])
+    for name, (a, b) in cases.STORMS.items():
+        x = whole[whole["date"].between(a, b)]
+        z = x.merge(rows[5].drop(columns=[k for k in rows[5] if k in x and k not in cases.KEY]), on=cases.KEY)
+        r = {"storm": name, "today": 1000 * ((x["p"] - x["y"]) ** 2).mean()}
+        for g in (relearn.KNOWN_AFTER, later):
+            tr = [d[relearn.outside(d["date"], a, b, days, g)] for d in rows.values()]
+            q = make_card(c).fit(_stack(tr, sig)).predict(z.assign(horizon=5))
+            r[f"learned again, {g} days left out"] = 1000 * ((q - z["y"]) ** 2).mean()
+        out.append(r)
+    return pd.DataFrame(out)
+
+
 def tables(settings: Settings) -> dict[str, pd.DataFrame]:
     from esw.config import use_settings
     from esw.evaluation.splits import market_days
@@ -86,10 +128,16 @@ def tables(settings: Settings) -> dict[str, pd.DataFrame]:
                     **judge.false_alarms(c, c[n] >= high, days),
                 }
             )
-    old = known(whole[whole["date"].between("2016-01-01", "2023-12-31")], whole)
+    old = known(
+        whole[whole["date"].between("2016-01-01", "2023-12-31")].merge(
+            every[[*cases.KEY, "corrected"]], on=cases.KEY
+        ),
+        whole,
+    )
     e, w = every.copy(), b[b["onset"].between("2016-01-01", "2023-12-31")]
     for n in ["p", *VERSIONS]:
         for k in ("gold", "silver"):
             c, z = old[old["metal"].eq(k)], w[w["metal"].eq(k)]
             count.append({"version": n, "metal": k, "years": "2016 to 2023", **judge.false_alarms(c, c[n] >= high, days), "breakdowns": len(z), "warned": int((judge.warned(z, e.assign(on=e[n] >= high), "on", days) > 0).sum())})  # fmt: skip
-    return {"by_metal": pd.DataFrame(count), "events_tense": by_event(x, cols, days), "events_calm": by_event(x, cols, days, False), "versions": pd.DataFrame(rows), "errors": pd.DataFrame(err)}  # fmt: skip
+    more = {"readings": readings(x, every, b, old, high, days), "wider_gap": wider_gap(s, whole, days)}
+    return more | {"by_metal": pd.DataFrame(count), "events_tense": by_event(x, cols, days), "events_calm": by_event(x, cols, days, False), "versions": pd.DataFrame(rows), "errors": pd.DataFrame(err)}  # fmt: skip

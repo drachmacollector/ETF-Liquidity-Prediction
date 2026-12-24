@@ -113,8 +113,11 @@ def test_record_counts_only_what_was_known(desk, days):
     now = record.count(desk, days[days.searchsorted(pd.Timestamp("2026-12-01"))], days, "silver", "HIGH", S0)
     x = pd.read_parquet(D / "cases.parquet")
     x = x[x["metal"].eq("silver") & x["level"].eq("HIGH")]
+    q = x[x["tense"] & ~x["storm"]]
+    assert now.pop("tense, outside the storms") == (len(q), int(q["y"].sum()))
     assert now == {k: (int((x["tense"] == v).sum()), int(x.loc[x["tense"] == v, "y"].sum())) for k, v in (("calm", False), ("tense", True))}  # fmt: skip
     then = record.count(desk, pd.Timestamp("2025-10-14"), days, "silver", "HIGH", S0)
+    assert set(then) == {"calm", "tense"}  # nobody knew then which months would be the storms
     assert sum(h for _, h in then.values()) <= 1 and sum(n for n, _ in then.values()) < 40
 
 

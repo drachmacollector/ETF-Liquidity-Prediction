@@ -15,6 +15,10 @@ Phase P25, decision D-096. *Model estimate for internal research. Not investment
 
 **On time** means before 8:00 AM of the next trading day, as in the evening log. If a NAV comes late, the morning run adds the missing fund.
 
+**A missed evening is lost.** Only the newest evening is written; earlier ones are never filled in. If the brief fails, the tables behind this log are old: nothing is written and the message says so.
+
+**The same lines judge a second idea:** take HIGH seriously only while the market of that metal is tense (columns `level` and `market`).
+
 **Outcome.** Known about 10 trading days later, by the project's own definition of a breakdown. Evenings on which a breakdown is running or has just ended are not judged.
 
 **First judgement** after 5 tense spells or 20 warnings in a calm market. In a quiet year there is neither. Until then these are counts.

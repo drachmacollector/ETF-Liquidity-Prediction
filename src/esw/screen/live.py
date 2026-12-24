@@ -85,7 +85,9 @@ def corrected(x: pd.DataFrame, cases: pd.DataFrame, day: pd.Timestamp) -> pd.Dat
 
 
 def text(r) -> str:
-    t = f"{r.fund}: the card says {100 * r.p:.0f}% ({r.level}), the {r.metal} market is {r.market}. Of {r.cases:,} earlier cases like this {r.followed:,} were followed by a lasting breakdown within 5 trading days. Corrected chance {100 * r.corrected:.0f}% (on trial)."  # fmt: skip
+    t = f"{r.fund}: the card says {100 * r.p:.0f}% ({r.level}), the {r.metal} market is {r.market}. Of {r.cases:,} earlier cases like this {r.followed:,} were followed by a lasting breakdown within 5 trading days. Corrected chance {100 * r.corrected:.0f}% (on trial; few cases are pulled towards gold and silver together)."  # fmt: skip
+    if r.running:
+        t += " A breakdown is already running: the chance is for a new one and means little now."
     assert_output_ok(t + " " + DISCLAIMER)
     return t
 
@@ -121,7 +123,7 @@ def write_scorecard(s: Settings, log: pd.DataFrame, cases: pd.DataFrame, days: p
     body = pd.DataFrame(rows).to_markdown(index=False, disable_numparse=True) if rows else "No line yet."
     out = f"""# Scorecard: the risk screen with corrected chances (on trial)
 
-Lines from {FIRST_DAY:%d %B %Y} on, written before 8:00 AM of the next trading day: Mirae's two funds every evening, other gold and silver ETFs at WATCH or HIGH. One line is one fund on one evening; a "warning" is one fund on neighbouring evenings. Judged about ten trading days later. The correction was picked after its result was known (`reports/screen/screen_tests.md`), so only these lines can prove it. First judgement after 5 tense spells or 20 warnings in a calm market; until then these are counts, not results.
+Lines from {FIRST_DAY:%d %B %Y} on, written before 8:00 AM of the next trading day: Mirae's two funds every evening, other gold and silver ETFs at WATCH or HIGH. One line is one fund on one evening; a "warning" is one fund on neighbouring evenings. Judged about ten trading days later. The correction was picked after its result was known (`reports/screen/screen_tests.md`), so only these lines can prove it. The same lines judge a second idea found after the result: take HIGH seriously only in a tense market. First judgement after 5 tense spells or 20 warnings in a calm market; until then these are counts, not results.
 
 {body}
 
@@ -143,7 +145,7 @@ def run(settings: Settings | None = None, now: pd.Timestamp | None = None, write
     x = evenings(s, desk)
     day = desk["stages"]["date"].max()
     if day < FIRST_DAY and write:
-        return {"written": 0, "say": "before the first live evening"}
+        return {"written": 0, "day": str(day.date()), "say": "before the first live evening"}
     cases = all_cases(s, live_settings(s), x, days)
     new = lines(corrected(x, cases, day), day, now, days, git_commit(s.root)[:12])
     log = read_log(s)
