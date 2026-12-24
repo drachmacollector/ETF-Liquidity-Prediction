@@ -10,13 +10,13 @@ Internal. Made by `python -m esw.oilgas.report` from `data/derived/oilgas/`. Rul
 
 **"How far will it fall behind next month?"** Today's distance between two contracts says it, without any model.
 - **Gas (UNG), 2020 to March 2024, never looked at before:** average error 0.54 points; the best simple method 3.90. When it said 1% or more, the fund did fall behind in 31 of 31 months. Both marks **met**.
-- **Oil (USO), 2020 to March 2024:** error 2.21 against 2.99. Mark (a) **not met**, as expected: USO held several months at once then. Since April 2024 it holds the near contract again: 0.35 against 1.43, mark (a) met.
-- **Brent (BNO), from August 2023:** 0.29 against 0.83, mark (a) met.
-- **"The price rose and I still lost":** in 20 of 416 fund-months the quoted price rose and the holder lost. In 20 of them the distance had said beforehand that the fund would fall behind by 0.5% or more (it said so in 208 fund-months altogether).
+- **Oil (USO), 2020 to March 2024:** error 2.21 against 2.99. Mark (a) **not met**, as expected: USO held several months at once then. Since April 2024 it holds the near contract again: 0.35 against 1.43, mark (a) met, but then most of its change is already made on the day of the forecast (section 3).
+- **Brent (BNO), from August 2023:** 0.30 against 0.86, mark (a) met.
+- **"The price rose and I still lost":** in 20 of 412 fund-months the quoted price rose and the holder lost. In 20 of them the distance had said beforehand that the fund would fall behind by 0.5% or more (it said so in 205 fund-months altogether).
 
 **"Can a pair earn it?" No.** Selling the near fund and buying the 12-month fund when the distance is 1% or more left +0.56% a month in oil (-0.52 to +1.60) and -0.18% in gas (-0.97 to +0.60) up to 2019. The range includes a loss for every rule tried. Since 2020 the oil pair was on in 3 months only, and its gain is the crash of spring 2020, one event.
 
-**Why the distance is no free money:** it is seen by everybody. In oil the pair met a distance of 3.0% a month and got 1.1% of it before costs, in gas 3.1% and 0.3%. The rest is given back, because the near contract climbs towards the dearer one.
+**Why the distance is no free money:** it is seen by everybody. In oil the pair met a distance of 3.0% a month and got 1.1% of it before costs, in gas 3.1% and 0.3%. The rest was not there to earn: prices of near and far contracts move against each other, and the 12-month fund pays for changes of contracts too.
 
 ## 2. The exact split
 
@@ -28,9 +28,9 @@ $100 in the ETF:
 | USO    | 02 Jan 2009 | 31 Dec 2009 | +71.3          | -60.7                 | +0.2       | -0.9  | +0.0   | +0.4                  | **+10.2**     |
 | USO    | 31 Dec 2015 | 30 Dec 2016 | +45.0          | -38.4                 | +0.3       | -0.8  | +0.1   | +0.3                  | **+6.5**      |
 | UNG    | 31 Dec 2019 | 31 Dec 2020 | +16.0          | -61.2                 | +0.2       | -0.7  | +0.2   | +0.2                  | **-45.4**     |
-| UNG    | 15 Oct 2024 | 12 Nov 2024 | +16.4          | -19.5                 | +0.3       | -0.1  | +0.0   | +0.4                  | **-2.5**      |
-| BNO    | 31 Dec 2015 | 30 Dec 2016 | +50.6          | -21.3                 | +0.4       | -1.2  | +0.0   | -0.4                  | **+28.1**     |
-| USO    | 31 Dec 2025 | 16 Nov 2026 | +49.3          | +48.7                 | +6.7       | -1.5  | +0.0   | -0.7                  | **+102.5**    |
+| UNG    | 15 Oct 2024 | 12 Nov 2024 | +16.4          | -19.5                 | +0.3       | -0.1  |        | +0.4                  | **-2.5**      |
+| BNO    | 31 Dec 2015 | 30 Dec 2016 | +50.6          | -21.3                 | +0.4       | -1.2  |        | -0.4                  | **+28.1**     |
+| USO    | 31 Dec 2025 | 16 Nov 2026 | +49.3          | +48.7                 | +6.7       | -1.5  |        | -0.7                  | **+102.5**    |
 
 Every line adds up to the ETF's own closing price. "Interest" is what the fund earns on its cash. "Price against value" is the ETF's premium and the hour and a half between 2:30 PM (settlement) and 4:00 PM (close).
 
@@ -65,6 +65,8 @@ Mark "below 0.5% in every full year": met for USO, not met for UNG.
 | 2024   | +0.1           | +8.0                  | +5.7       | -0.9  | -0.1   | +0.6                  | 113.4                | both             |
 | 2025   | -19.9          | +8.5                  | +3.8       | -0.8  |        | -0.0                  | 91.5                 | NAV              |
 | 2026 * | +49.3          | +48.7                 | +6.7       | -1.5  |        | -0.7                  | 202.5                | NAV              |
+
+The columns are dollars on $100 put in at the start of the year, taken one after the other, not percent a year. So the same fee looks larger in a year in which the money grew and smaller in one in which most of it was lost.
 
 ### UNG by year
 
@@ -115,7 +117,7 @@ Mark "below 0.5% in every full year": met for USO, not met for UNG.
 
 ## 3. How far will the fund fall behind in 20 trading days?
 
-One case per fund and month, two weeks before the near contract ends, while the change is still ahead. In points of log %, close to normal % for small figures. Minus = the fund did better than the quoted price.
+One case per fund and month, two weeks before the near contract ends. A quarter of the change is made at that day's settlement, the rest is still ahead; for USO since 2024 see below. In points of log %, close to normal % for small figures. Minus = the fund did better than the quoted price.
 
 |                                         | months   | fell behind on average   | error of the forecast   | best simple method   | difference, range   | within 0.5 point   | within 1 point   | said 1% or more, came true   | largest miss   | mark a / b    |
 |:----------------------------------------|:---------|:-------------------------|:------------------------|:---------------------|:--------------------|:-------------------|:-----------------|:-----------------------------|:---------------|:--------------|
@@ -124,15 +126,21 @@ One case per fund and month, two weeks before the near contract ends, while the 
 | USO, E1 without March to June 2020      | 47       | -0.50                    | 1.17                    | 1.41 (nothing)       | -0.53 to +0.08      | 18 of 47           | 31 of 47         | 1 of 1                       | 5.7            | not judged    |
 | USO, only while it held several months  | 48       | +1.28                    | 2.34                    | 3.14 (nothing)       | -2.07 to -0.01      | 16 of 48           | 30 of 48         | 3 of 3                       | 47.1           | not judged    |
 | **USO, E2: from April 2024**            | 25       | -1.94                    | 0.35                    | 1.43 (last month)    | -2.40 to -0.31      | 21 of 25           | 22 of 25         | 0 of 0                       | 2.3            | met / no case |
+| USO, April 2024 to 2025                 | 16       | -1.27                    | 0.14                    | 0.43 (last month)    | -0.41 to -0.18      | 16 of 16           | 16 of 16         | 0 of 0                       | 0.3            | not judged    |
+| USO, 2026                               | 9        | -3.12                    | 0.73                    | 3.20 (last month)    | -4.77 to -0.53      | 5 of 9             | 6 of 9           | 0 of 0                       | 2.3            | not judged    |
 | UNG, learning years to 2019             | 126      | +2.15                    | 0.33                    | 2.31 (last month)    | -2.53 to -1.49      | 105 of 126         | 118 of 126       | 76 of 77                     | 5.9            | not judged    |
 | **UNG, E1: January 2020 to March 2024** | 51       | +2.55                    | 0.54                    | 3.90 (average)       | -4.16 to -2.58      | 31 of 51           | 43 of 51         | 31 of 31                     | 2.8            | met / met     |
 | UNG, E1 without March to June 2020      | 47       | +2.17                    | 0.48                    | 3.82 (average)       | -4.12 to -2.55      | 29 of 47           | 41 of 47         | 27 of 27                     | 2.8            | not judged    |
 | **UNG, E2: from April 2024**            | 8        | +5.77                    | 1.18                    | 3.98 (last month)    | -4.85 to -1.24      | 4 of 8             | 5 of 8           | 7 of 7                       | 3.9            | not judged    |
-| **BNO, E2: from August 2023**           | 26       | -1.62                    | 0.29                    | 0.83 (last month)    | -0.87 to -0.22      | 22 of 26           | 25 of 26         | 0 of 0                       | 1.3            | met / no case |
+| **BNO, E2: from August 2023**           | 25       | -1.65                    | 0.30                    | 0.86 (last month)    | -0.90 to -0.23      | 21 of 25           | 24 of 25         | 0 of 0                       | 1.3            | met / no case |
 
+- **USO since 2024 is easier than it looks.** It now changes at the start of the month. On the decision day it had already moved 46% (2024 and 2025) and 84% (2026) of its money. What the distance then says is mostly that the price in the news is about to switch to a contract the fund already holds. True, and useful to know, but not a warning of a cost still to come.
+- USO, 2020 to March 2024, mark b: "met" rests on 3 months, 2 of them in spring 2020.
+- The archive copies hold settlements of zero to a few trading days before the decision day. This makes the forecast a little worse, not better.
+- January to March 2009 is left out, because USO then changed all contracts on one day.
 - **Mark a:** average error at most half of the best simple method's, whole range of the difference below 0. **Mark b:** when it says 1% or more, the fund falls behind by at least 0.5% in 9 of 10 months.
-- All years and funds together: said 1% or more in 154 months, came true in 153. *Added after the result:* said at least 1% **better** than the quoted price in 65 months, came true in 59.
-- UNG since April 2024 has only 8 months, because the archive has few copies of the gas page.
+- All years and funds together: said 1% or more in 151 months, came true in 150. *Added after the result:* said at least 1% **better** than the quoted price in 65 months, came true in 59.
+- UNG since April 2024 has only 8 months, because the archive has few copies of the gas page. One Brent copy (8 December 2024) was dropped after the review, because no second source has its price; with it 26 months and an error of 0.29.
 
 **Largest misses since 2020:**
 
@@ -191,16 +199,18 @@ Sell the near fund short, buy the 12-month fund (USO and USL, UNG and UNL), both
 
 Ranges: 95% for A, 98.3% for B and C (extra tries); quarters drawn again; none with fewer than 8 months. Mark: whole range above 0 up to 2019 and the same sign since 2020 without spring 2020. **Not met by any rule, in oil or gas.**
 
+The rule file says -0.28% for rule B in gas up to 2019; the table has one month more (decision of December 2019).
+
 **Rule A under other assumptions:**
 
 |                           | oil, to 2019           | oil, 2020 on, without spring 2020   | gas, to 2019           | gas, 2020 on, without spring 2020   |
 |:--------------------------|:-----------------------|:------------------------------------|:-----------------------|:------------------------------------|
-| main result               | +0.56 (-0.52 to +1.60) | -1.56 ( to )                        | -0.18 (-0.97 to +0.60) | -0.22 (-2.00 to +1.62)              |
-| spreads halved            | +0.61 (-0.47 to +1.65) | -1.32 ( to )                        | -0.03 (-0.81 to +0.75) | -0.08 (-1.84 to +1.77)              |
-| spreads doubled           | +0.45 (-0.65 to +1.50) | -2.04 ( to )                        | -0.50 (-1.29 to +0.30) | -0.52 (-2.32 to +1.33)              |
-| borrowing fee halved      | +0.76 (-0.31 to +1.81) | -1.37 ( to )                        | -0.10 (-0.89 to +0.68) | -0.14 (-1.92 to +1.70)              |
-| borrowing fee doubled     | +0.14 (-0.94 to +1.18) | -1.95 ( to )                        | -0.35 (-1.14 to +0.43) | -0.39 (-2.17 to +1.45)              |
-| as if traded at the value | +0.20 (-0.74 to +1.12) | -1.31 ( to )                        | -0.15 (-0.92 to +0.61) | -0.22 (-2.01 to +1.57)              |
+| main result               | +0.56 (-0.52 to +1.60) | -1.56                               | -0.18 (-0.97 to +0.60) | -0.22 (-2.00 to +1.62)              |
+| spreads halved            | +0.61 (-0.47 to +1.65) | -1.32                               | -0.03 (-0.81 to +0.75) | -0.08 (-1.84 to +1.77)              |
+| spreads doubled           | +0.45 (-0.65 to +1.50) | -2.04                               | -0.50 (-1.29 to +0.30) | -0.52 (-2.32 to +1.33)              |
+| borrowing fee halved      | +0.76 (-0.31 to +1.81) | -1.37                               | -0.10 (-0.89 to +0.68) | -0.14 (-1.92 to +1.70)              |
+| borrowing fee doubled     | +0.14 (-0.94 to +1.18) | -1.95                               | -0.35 (-1.14 to +0.43) | -0.39 (-2.17 to +1.45)              |
+| as if traded at the value | +0.20 (-0.74 to +1.12) | -1.31                               | -0.15 (-0.92 to +0.61) | -0.22 (-2.01 to +1.57)              |
 
 UNL traded less than $20,000 on one of the two days in 15 of 68 months of rule A up to 2019, so even these costs are friendly.
 
@@ -211,5 +221,6 @@ UNL traded less than $20,000 on one of the two days in 15 of 68 months of rule A
 - Borrowing fees and spreads of earlier years are not public; today's are used.
 - The yearly returns of the funds and the crash of 2020 were known before the rule was written.
 - Change of contracts for Brent cannot be checked against contract prices.
+- An independent reviewer (an AI assistant) recomputed forecasts, split and pair with own code from the raw files; the figures agreed. Not checked by the reviewer: spreads, borrowing fees, distances rebuilt from the fund after April 2024 (used only to switch the pair on or off).
 
 Model estimate for internal research. Not investment advice.

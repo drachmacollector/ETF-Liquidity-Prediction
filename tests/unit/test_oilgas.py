@@ -185,6 +185,6 @@ def test_brent_quote_shows_the_old_contract_a_day_longer_only_before_2019():
 def test_live_plan_takes_the_new_brent_contract_the_day_after_the_old_one_ended():
     from esw.oilgas import live as L
 
-    days = pd.bdate_range("2026-10-01", "2027-03-31")
+    days = pd.bdate_range("2026-10-01", "2027-03-31").drop("2026-11-26")
     p = L.plan(_settings(), pd.Timestamp("2026-11-02"), days).set_index("fund")
     assert p.at["BNO", "near"] == "BZF27.NYM" and p.at["BNO", "then"] == "BZG27.NYM"

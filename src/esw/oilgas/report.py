@@ -14,6 +14,7 @@ from esw.oilgas.run import RULE_HASH
 from esw.reporting.wording import DISCLAIMER, assert_output_ok
 
 OUT = "reports/oilgas/oilgas_tests.md"
+FIRST_RUN = "20261224-094754_oilgas_exam"  # before the review
 CHECKS = {"main": "main result", "costs halved": "spreads halved", "costs doubled": "spreads doubled", "borrowing halved": "borrowing fee halved", "borrowing doubled": "borrowing fee doubled", "at NAV": "as if traded at the value"}  # fmt: skip
 
 
@@ -133,7 +134,7 @@ def pair_checks(t: pd.DataFrame) -> str:
         for w in ("oil", "gas"):
             for y, yn in (("learn", "to 2019"), ("exam without spring 2020", "2020 on, without spring 2020")):
                 v = t[t["check"].eq(c) & t["rule"].eq("A") & t["pair"].eq(w) & t["years"].eq(y)].iloc[0]
-                r[f"{w}, {yn}"] = f"{n(v['net'], 2, True)} ({n(v['low'], 2, True)} to {n(v['high'], 2, True)})" if v["months"] else ""  # fmt: skip
+                r[f"{w}, {yn}"] = n(v["net"], 2, True) + ("" if pd.isna(v["low"]) else f" ({n(v['low'], 2, True)} to {n(v['high'], 2, True)})")  # fmt: skip
         rows.append(r)
     return md(rows)
 
@@ -193,6 +194,10 @@ def page(s: Settings) -> str:
     sp, f, e, p = x["split"], x["f"], x["e"], x["p"]
     f = f.dropna(subset=["said", "average", "last month"])  # the same cases everywhere on the page
     done = already_changed(s, f)
+    old = pd.read_csv(s.path("runs") / FIRST_RUN / "forecasts.csv", parse_dates=["date"])
+    first = T.score(old[old["fund"].eq("BNO")])  # before the review
+    bl = pd.read_parquet(s.path("derived") / "oilgas" / "pairs_learn.parquet")
+    bl = bl[bl["pair"].eq("gas") & bl["rule"].eq("B") & bl["check"].eq("main")]
     sc = {(k, src): T.score(f[f["fund"].eq(k) & f["source"].eq(src)]) for k, src in (("USO", "learn"), ("USO", "E1"), ("USO", "E2"), ("UNG", "learn"), ("UNG", "E1"), ("UNG", "E2"), ("BNO", "E2"))}  # fmt: skip
     u = up_and_lost(f)
     ahead, ahead_n = ran_ahead(f)
@@ -241,7 +246,7 @@ Mark "below 0.5% in every full year": {"met" if largest_rest(sp["USO"]) < 0.5 el
 
 {year_table(sp["USO"], "USO")}
 
-The columns are dollars on $100 put in at the start of the year, taken one after the other, not percent a year. So a fee of 0.9% shows as $1.50 when the money has doubled, and as $0.40 when most of it is gone.
+The columns are dollars on $100 put in at the start of the year, taken one after the other, not percent a year. So the same fee looks larger in a year in which the money grew and smaller in one in which most of it was lost.
 
 ### UNG by year
 
@@ -265,7 +270,7 @@ One case per fund and month, two weeks before the near contract ends. A quarter 
 - January to March 2009 is left out, because USO then changed all contracts on one day.
 - **Mark a:** average error at most half of the best simple method's, whole range of the difference below 0. **Mark b:** when it says 1% or more, the fund falls behind by at least 0.5% in 9 of 10 months.
 - All years and funds together: said 1% or more in {len(big)} months, came true in {int(big["behind"].ge(0.5).sum())}. *Added after the result:* said at least 1% **better** than the quoted price in {ahead_n} months, came true in {ahead}.
-- UNG since April 2024 has only {sc[("UNG", "E2")]["cases"]} months, because the archive has few copies of the gas page. One Brent copy (8 December 2024) was dropped after the review, because no second source has its price; with it 26 months and an error of 0.29.
+- UNG since April 2024 has only {sc[("UNG", "E2")]["cases"]} months, because the archive has few copies of the gas page. One Brent copy (8 December 2024) was dropped after the review, because no second source has its price; with it {first["cases"]} months and an error of {first["error"]:.2f}.
 
 **Largest misses since 2020:**
 
@@ -287,7 +292,7 @@ Sell the near fund short, buy the 12-month fund (USO and USL, UNG and UNL), both
 
 Ranges: 95% for A, 98.3% for B and C (extra tries); quarters drawn again; none with fewer than 8 months. Mark: whole range above 0 up to 2019 and the same sign since 2020 without spring 2020. **Not met by any rule, in oil or gas.**
 
-The rule file says -0.28% for rule B in gas up to 2019; the table has one month more (decision of December 2019).
+The rule file says {float(bl["net"].mean()):+.2f}% for rule B in gas up to 2019; the table has one month more (decision of December 2019).
 
 **Rule A under other assumptions:**
 
