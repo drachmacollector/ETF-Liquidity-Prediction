@@ -88,13 +88,14 @@ def split(d: pd.DataFrame, start, end, money: float = 100.0) -> pd.DataFrame:
 
 
 def printed(t: pd.DataFrame, digits: int = 1) -> tuple[dict[str, float], float]:
-    """The steps in rounded dollars so that they add up to the rounded end. What is over goes to the step that was rounded most."""
+    """The steps in rounded dollars so that they add up to the rounded end. What is over goes to the step that was rounded
+    most, never to the quoted price, which is also shown by itself."""
     end = round(float(t["after"].iloc[-1]) - 100, digits)
     v = {s: round(float(m), digits) for s, m in zip(t["step"], t["money"], strict=True)}
     exact, unit = dict(zip(t["step"], t["money"], strict=True)), 10.0**-digits
     while abs(rest := round(end - sum(v.values()), digits)) >= unit / 2:
         up = 1 if rest > 0 else -1
-        k = max((k for k in v if k != "rest" or exact["rest"]), key=lambda k: (exact[k] - v[k]) * up)
+        k = max((k for k in v if k != "oil" and (k != "rest" or exact["rest"])), key=lambda k: (exact[k] - v[k]) * up)
         v[k] = round(v[k] + up * unit, digits)
     return {k: x + 0.0 for k, x in v.items()}, end + 0.0
 

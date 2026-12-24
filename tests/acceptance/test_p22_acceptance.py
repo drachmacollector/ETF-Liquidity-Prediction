@@ -2,6 +2,7 @@
 final state. Needs the desk tables (`esw desk`); without them the figure tests are skipped."""
 
 import re
+import shutil
 
 import pandas as pd
 import pytest
@@ -67,6 +68,14 @@ def test_ac_22_3_wording_and_disclaimer(doc):
 
 def test_ac_22_3_the_summary_has_two_pages():
     assert len(re.findall(rb"/Type\s*/Page\b", (OUT / "Summary_2page.pdf").read_bytes())) == 2
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node and a browser")
+def test_t27_5_nothing_of_the_summary_is_cut_off():
+    from esw.final import pictures
+
+    room = pictures.spare_mm(ST, OUT / "Summary_2page.html")
+    assert len(room) == 2 and min(room) > 0, room
 
 
 def test_ac_22_3_every_claim_names_source_and_limits():

@@ -94,6 +94,17 @@ def take(settings: Settings, folder: Path) -> list[Path]:
     return [Path(j["out"]) for j in jobs]
 
 
+def spare_mm(settings: Settings, page: Path) -> list[float]:
+    """Room between the last line and the foot line of every page of the summary, in mm. Below zero: something is printed over or cut off."""
+    js = """[...document.querySelectorAll('section.page')].map(p => { const f = p.querySelector('footer').getBoundingClientRect().top;
+      const e = [...p.children].filter(c => c.tagName !== 'FOOTER').map(c => c.getBoundingClientRect().bottom); return (f - Math.max(...e)) * 25.4 / 96; })"""  # fmt: skip
+    with tempfile.TemporaryDirectory() as t:
+        f = Path(t) / "jobs.json"
+        f.write_text(json.dumps({"jobs": [{"url": page.resolve().as_uri(), "out": str(Path(t) / "x.png"), "width": 900, "height": 2400, "scale": 1, "check": js}]}), encoding="utf-8")  # fmt: skip
+        r = subprocess.run([shutil.which("node"), str(settings.root / "scripts" / "page_shots.mjs"), str(f)], capture_output=True, text=True, encoding="utf-8", timeout=120)  # fmt: skip
+    return json.loads(next(x for x in r.stdout.splitlines() if "[" in x).split("x.png ", 1)[1])
+
+
 def pdf(settings: Settings, pages: dict[Path, Path]) -> None:
     """HTML files -> PDF files, page size from the style of each file."""
     _node(settings.root, {"parallel": 3, "jobs": [{"url": a.resolve().as_uri(), "out": str(b), "pdf": True} for a, b in pages.items()]})  # fmt: skip

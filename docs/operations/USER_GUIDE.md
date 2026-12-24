@@ -36,10 +36,14 @@ The brief said: 2.7% dearer than usual, 2.5 points should be gone in five tradin
 
 | Question | Page |
 |---|---|
+| Is a gold or silver ETF dear right now, while I can still act? How old are the prices? | **Now** (first page) |
 | How are our two funds tonight? | Mirae's funds |
 | Which fund costs least tonight? Which ones are dear? | All funds |
 | How likely is a lasting breakdown of this fund, and why? | Risk screen |
 | Should a gold fund hold metal or the MCX future? | Metal or future |
+| I hold a dear ETF: does selling it and buying the future pay? | Contra trade (no, not a day later) |
+| How many new units would have calmed GOLDETF or SILVERAG? | Units needed |
+| Oil rose, why did USO not follow? How far will it fall behind? | US oil and gas ETFs |
 | Why did gold in India move differently from the world? | Why did the price move? (any fund, any two dates; can be saved as a web page and sent) |
 | Did the alarm come before the storms? How often was it false? | Market alarm |
 | What did premiums cost buyers? What did *this* purchase cost? | Money (with a calculator) |
@@ -54,7 +58,8 @@ The date on the left shows any evening since January 2024 as it was known then. 
 "HIGH, 28%" on the risk screen means: in about 28 of 100 such situations the price should stay far from its usual level for three days or longer. In 72 it should not.
 
 - It says nothing about the direction, up or down.
-- **Silver:** at HIGH the chance has been right on average, but nearly all breakdowns came in the two storms. In a calm market HIGH was nearly always followed by nothing.
+- **Take HIGH seriously only while the whole market of that metal is tense** (alarm at PRESSURE or ALARM). In a calm market HIGH was nearly always followed by nothing. This reading was found after the result and has a price; both stand on the page.
+- **Silver:** nearly all breakdowns came in the two storms.
 - **Gold:** at HIGH the chance has been far too high. Read it as "restless market", not as a forecast. The page says so each time.
 
 ## Five mistakes to avoid

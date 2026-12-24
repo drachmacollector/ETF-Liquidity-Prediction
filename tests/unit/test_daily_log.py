@@ -128,3 +128,21 @@ def test_the_laptop_stays_awake_during_the_run():
         state(0x80000000) & 0x00000001
     )  # returns the state before: "system required" was set; now it is cleared
     assert not state(0x80000000) & 0x00000001
+
+
+def test_the_scorecard_over_all_logs_is_saved_only_when_it_changed(repo, monkeypatch):
+    real, out = dl.call, {"text": ""}
+
+    def fake(args, root=repo, timeout=900, env=None):
+        return real(args, root, timeout, env) if args[0] == "git" else dl.subprocess.CompletedProcess(args, 0, out["text"], "")  # fmt: skip
+
+    monkeypatch.setattr(dl, "call", fake)
+    p = repo / dl.SAVED_ALL[0]
+    p.parent.mkdir(parents=True)
+    p.write_text("one\n", encoding="utf-8")
+    out["text"] = "{'day': '2026-12-24', 'changed': False, 'problems': []}\n"
+    assert dl.all_logs(repo) == "" and "all_logs.md" not in _git(repo, "log", "--name-only")
+    out["text"] = "{'day': '2026-12-24', 'changed': True, 'problems': []}\n"
+    assert dl.all_logs(repo) == "" and "All logs: 2026-12-24" in _git(repo, "log", "--name-only")
+    monkeypatch.setattr(dl, "call", lambda a, *k, **q: dl.subprocess.CompletedProcess(a, 1, "", "boom"))
+    assert "not made" in dl.all_logs(repo)

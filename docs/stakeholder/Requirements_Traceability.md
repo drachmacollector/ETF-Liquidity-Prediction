@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SH-03 |
-| Version | 1.1 (23 Dec 2026): final state of every row in section 4 |
+| Version | 1.2 (24 Dec 2026, P27): section 4 brought up to date with P23 to P26 |
 | Sources | [Meeting summary](Meeting_2026-12-16_Summary.md) (S*, N*, U* items), [Pitch deck summary](Pitch_Deck_Summary.md) (P01–P08) |
 | Rule | Every requirement maps to a System Specification section, a phase task and an acceptance criterion. P22 (AC-22.4) audits this table: each row must end as DELIVERED, CHANGED (decision ID) or NOT DELIVERED (reason). |
 | Standing directive | D-034: these are the minimum. Better methods found during the build may replace the planned ones after justification and user approval. |
@@ -56,7 +56,7 @@ Spec = [System Specification v2.0](../technical/00_System_Specification.md). Pha
 | B04 | Senior-management deck | §10.4 | P22 T22.3 | AC-22.3 |
 | B05 | Opportunity heat map across all Indian gold/silver ETFs (which fund is cheapest to buy today vs peers and vs the FoF route) | §4.19.4 | P20 T20.4; P21 | AC-20.4 |
 
-## 4. Final state (P22, 23 December 2026)
+## 4. Final state (P22, 23 December 2026; brought up to date in P27, 24 December 2026)
 
 Checked row by row by a separate reviewer: DELIVERED only if the thing exists and does what the row asks (AC-22.4). Results, with sources and limits: [final report](../../reports/final/Technical_Report.md).
 
@@ -64,31 +64,31 @@ Checked row by row by a separate reviewer: DELIVERED only if the thing exists an
 |---|---|---|
 | R01 | **DELIVERED** | Premium call for 1, 3 and 5 days (`esw.value.premium_call`), dashboard "All funds". Limit: which gaps close is told no better than by a simple table |
 | R02 | **DELIVERED** | `reports/evaluation/lockbox_report_v2.md` section 7. The opposite of the panel's view came out: other Indian funds are easier to forecast than gold and silver |
-| R03 | **CHANGED** (D-075) | US results are one background page, no headline: 99% of unusual US commodity gaps close by themselves. New since P26 (24 December 2026): why USO, BNO and UNG do not follow the price in the news, exact to the cent, and how far they will fall behind (`reports/oilgas/oilgas_tests.md`); goes onto the dashboard in P27 |
-| R04 | **CHANGED** (D-055, D-080) | Fair value, mispricing and curve for MCX and COMEX (`reports/pricing/basis_report.md`, page "Metal or future"); daily gold signal. T-bill yield instead of MIBOR. Forecast for oil and gas spot dropped, because their official prices come ten days late (F27). Since P26: distance between two futures contracts says how far an oil or gas ETF will fall behind; met for gas, for oil only outside 2020 to 2023 (F111, F112) |
+| R03 | **CHANGED** (D-075) | US results are one background page, no headline: 99% of unusual US commodity gaps close by themselves. New since P26 (24 December 2026): why USO, BNO and UNG do not follow the price in the news, exact for any two dates, and how far they will fall behind (`reports/oilgas/oilgas_tests.md`, dashboard "US oil and gas ETFs", live log). Forecast met for gas; for oil only with a limit (D-094) |
+| R04 | **CHANGED** (D-055, D-080) | Fair value, mispricing and curve for MCX and COMEX (`reports/pricing/basis_report.md`, page "Metal or future"); daily gold signal. T-bill yield instead of MIBOR. Forecast for oil and gas spot dropped, because their official prices come ten days late (F27). Since P26: the distance between two futures contracts says how far an oil or gas ETF will fall behind; met for gas, missed for oil in 2020 to March 2024 (F111, F112). No pair of funds earns it |
 | R05 | **DELIVERED** | Price chain for any fund and dates (`esw value chain`, page "Why did the price move?"); street, spot and future in `reports/pricing/waterfall_report.md` |
 | R06 | **DELIVERED** | Supply and demand signs built and tested (D-049). No forecast card uses them; the alarm\* uses ETF trading and the price of metal in India |
 | R07 | **DELIVERED** (D-027) | Commodity first, in the end gold and silver in India |
-| R08 | **DELIVERED**, with a negative answer | Contra trade built and tested with costs: did not hold (H-TRADE). What helps a buyer is another gold ETF\* |
-| R09 | **DELIVERED** for buyer, holder and Mirae | Brief and first dashboard page. The route through funds of funds is not covered: their NAVs were not collected (D-048) |
-| R10 | **DELIVERED** | Signal sheet and table with record, horizon, reasons, past case and risk (`outputs/samples/`) |
+| R08 | **DELIVERED**, with a negative answer | Contra trade tested twice, the second time with prices of the same hour (P24): a day after the signal it does not pay. Average earning and where the money goes: dashboard "Contra trade". Watched on paper without money. What helps a buyer is another gold ETF |
+| R09 | **DELIVERED** for buyer, holder and Mirae | Brief, dashboard pages "Now" (2:32 PM, while one can still act) and "Mirae's funds"; for the fund house "Units needed": how many new units would have calmed GOLDETF and SILVERAG. The route through funds of funds is not covered: their NAVs were not collected (D-048) |
+| R10 | **DELIVERED** | Afternoon signal (P23) and evening signals; signal sheet and table with record, horizon, reasons, past case and risk (`outputs/samples/`) |
 | R11 | **DELIVERED** without the deck | Brief, dashboard, two-page summary and final report with GOLDETF and SILVERAG first. Deck: see B04 |
 | R12 | **DELIVERED** | Points cards, every signal shows its points; rule-based score as a yardstick (`config/b_rule_annex.md`) |
 | R13 | **DELIVERED** in part | `reports/features/feature_evidence.csv` for all catalogue signs. Most signs of the final cards were built later in P17; their evidence is the selection log and the points, not this file |
 | R14 | **DELIVERED** (D-030) | Points cards; trees tried and never clearly better (`reports/models/model_dev_report_v2.md`) |
 | R15 | **DELIVERED** | Macro signs built; two of them (expected gold swings, US credit) are in the breakdown card |
 | R16 | **DELIVERED** for costs | Orders of Rs 1 lakh and Rs 10 lakh with measured costs. The largest possible order was not worked out |
-| R17 | **DELIVERED** | Results on years the cards had not seen, with every failure |
-| R18 | **CHANGED** (D-075) | One page on US commodity ETFs, no US signals |
+| R17 | **DELIVERED** | Results on years the cards had not seen, with every failure, also those of P23 to P26 (final report, sections 6.7 to 6.11 and 8) |
+| R18 | **CHANGED** (D-075) | One page on US commodity ETFs and, since P27, one on oil and gas ETFs with a daily line per fund; no buy or sell signals |
 | P01 | **DELIVERED** | Chances for 1, 3 and 5 days on the risk screen |
 | P02 | **CHANGED** (Specification 4.17.4) | The label with stopped unit creation is reported beside the main one; the risk screen shows the main one |
 | P03 | **CHANGED** (D-047) | For US gold and silver. In India it changes little, for US oil and grain funds it is not possible |
 | P04 | **CHANGED** (D-041) | Corn, wheat and soybean funds instead; no free daily NAV history for the three |
 | P05 | **CHANGED** (D-P17-PREREG-B) | WATCH from 5.6%, HIGH from 14.7% within five days, instead of the 15% and 30% of the example |
-| P06 | **DELIVERED** | Alarm: better since 2024, worse in 2014 to 2023. Risk screen: scores higher (final report, section 6.3), but its chances are not honest in gold and in calm silver; HIGH counts only in a tense market (P25, `reports/screen/screen_tests.md`) |
+| P06 | **DELIVERED** | Alarm: better since 2024, worse in 2014 to 2023. Risk screen: scores higher (final report, section 6.3), but its chances are not honest in gold and in calm silver; HIGH counts only in a tense market, a reading found after the result (P25, `reports/screen/screen_tests.md`) |
 | P07 | **DELIVERED** | Dates verified and tested as signs; no card uses them. The brief names coming dates |
 | P08 | **DELIVERED** | Dashboard page "Risk screen" |
-| B01 | **DELIVERED**, running | Live log with scorecard. All lines before 23 December 2026 were written late and are no proof |
+| B01 | **DELIVERED**, running | Five live logs (evening, afternoon, paper, US oil and gas, corrected chances) with one scorecard over all, `reports/forward/all_logs.md`. Lines of the evening log before 23 December 2026 were written late and are no proof |
 | B02 | **NOT DELIVERED** | Nothing to compare: India publishes no daily units, and the US card does not use them. Possible with Mirae's own data |
 | B03 | **DELIVERED** | Page "Why did the price move?", can be saved and sent |
 | B04 | **POSTPONED** by the user (D-078) | The deck is made when the second presentation comes near |

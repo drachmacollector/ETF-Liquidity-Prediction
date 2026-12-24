@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from esw.brief import dates, desk, exam, records, scorecard
+from esw.brief import added, dates, desk, exam, logs, records, scorecard
 from esw.brief import evening as ev
 from esw.config import Settings, get_settings
 from esw.value import market_alarm as ma
@@ -94,6 +94,8 @@ def build(settings: Settings | None = None, d: dict | None = None) -> Ledger:
     _evenings(led, d, settings)
     _live(led, d, settings)
     _us(led, d, settings)
+    _later(led, settings)
+    _all_logs(led, d, settings)
     return led
 
 
@@ -1284,6 +1286,101 @@ def _us(led: Ledger, d: dict, settings: Settings) -> None:
     x = d["us_exam"]
     led.add("us_gaps", len(x), whole(len(x)), "data/desk/us_exam.parquet", "rows")
     led.add("us_closed", x["y"].mean(), share(x["y"].mean()), "data/desk/us_exam.parquet", "mean of y")
+
+
+def _later(led: Ledger, settings: Settings) -> None:
+    """P23 to P26, by the reading rules of D-087, D-091, D-094 and D-096."""
+    A, C, O, S = "data/derived/afternoon/table.csv", "data/derived/contra", "data/derived/oilgas", "data/derived/screen"  # fmt: skip
+    f, E1 = added.afternoon(settings), "test E1, all cases, both metals"
+    led.add("noon_episodes", f["episodes"], whole(f["episodes"]), A, f"{E1}, now_same_20, episodes")
+    led.add("noon_better", f["better"], whole(f["better"]), A, f"{E1}, now_same_20, better")
+    led.add("noon_better_later", f["better_later"], whole(f["better_later"]), A, f"{E1}, next_20, better")
+    led.add("noon_gold", f["gold_episodes"], whole(f["gold_episodes"]), A, "test E1, all cases, gold, now_same_20, episodes")  # fmt: skip
+    led.add("noon_same", f["same_day"], added.hundred(f["same_day"]), A, f"{E1}, now_same_20, rupees", "to the nearest Rs 100")  # fmt: skip
+    led.add("noon_later", f["day_later"], added.hundred(f["day_later"]), A, f"{E1}, next_20, rupees", "to the nearest Rs 100")  # fmt: skip
+    led.add("noon_worst", f["worst"], f"-Rs {tens(f['worst'])}", A, f"{E1}, now_same_20, worst episode")
+
+    t, T = added.contra(settings), f"{C}/trade_table.csv"
+    for name, k in (("contra_old", ("A", "choice", "all")), ("contra_new", ("A", "second", "all")), ("same_recent", ("B", "choice", "2021 to 2023")), ("same_april", ("B", "second", "since 1 April 2026")), ("same_rest", ("B", "second", "without the three best episodes, without the storms"))):  # fmt: skip
+        r, where = t[k], f"Rs 1 lakh, rule {k[0]}, {added.YEARS[k[1]]}, {k[2]}"
+        led.add(name, r["rupees"], added.rs(r["rupees"]), T, f"{where}, rupees")
+        led.add(f"{name}_n", int(r["episodes"]), whole(r["episodes"]), T, f"{where}, episodes")
+        led.add(f"{name}_gain", int(r["positive"]), whole(r["positive"]), T, f"{where}, positive")
+        if np.isfinite(r["low"]):
+            led.add(f"{name}_low", r["low"], added.rs(r["low"]), T, f"{where}, low")
+            led.add(f"{name}_high", r["high"], added.rs(r["high"]), T, f"{where}, high")
+    p = added.contra_parts(settings)
+    for k in ("gap", "gap_closed", "interest", "rest", "cost"):
+        led.add(f"contra_{k}", p.at[k, "choice"], f"Rs {abs(round(p.at[k, 'choice'])):,.0f}", f"{C}/parts_table.csv", f"Rs 1 lakh, rule A, both metals, all, 2015 to 2023, {k}")  # fmt: skip
+    n = added.units(settings)
+    for fund in ("GOLDETF", "SILVERAG"):
+        u, U = added.units_facts(n, fund), f"{C}/units_needed.parquet"
+        led.add(f"units_days_{fund}", u["days"], whole(u["days"]), U, f"{fund}, rows")
+        led.add(f"units_quiet_{fund}", u["quiet"], whole(u["quiet"]), U, f"{fund}, to 2024, rows")
+        led.add(f"units_one_{fund}", u["one"], whole(u["one"]), U, f"{fund}, to 2024, one block enough by both ways")  # fmt: skip
+        led.add(f"units_block_{fund}", u["block_kg"], f"{u['block_kg']} kg", "reference/creation_rules_in.csv", f"{fund}, block")  # fmt: skip
+    w = added.units_facts(n, "GOLDETF")["worst"]
+    led.add("units_worst_low", w["kg_least"], whole(w["kg_least"]), f"{C}/units_needed.parquet", "GOLDETF, 21 Jan 2026, smaller of kg_book and kg_day")  # fmt: skip
+    led.add("units_worst_high", w["kg_most"], whole(w["kg_most"]), f"{C}/units_needed.parquet", "GOLDETF, 21 Jan 2026, larger of kg_book and kg_day")  # fmt: skip
+    q = added.units_paper(settings)
+    for k in ("rupees", "low", "high"):
+        led.add(f"maker_{k}", q[k], added.rs(q[k]), f"{C}/unit_table.csv", f"rule, 2015 to 2023, both, before costs, {k}")  # fmt: skip
+
+    s = added.screen(settings)
+    for m in ("gold", "silver"):
+        for k in ("calm", "tense"):
+            a, b = s["cells"][(m, "HIGH", k)], s["outside"][(m, "HIGH", k)]
+            led.add(f"read_{m}_{k}", a[1], whole(a[1]), f"{S}/cases.parquet", f"{m}, HIGH, {k} market, sum of y")
+            led.add(f"read_{m}_{k}_n", a[0], whole(a[0]), f"{S}/cases.parquet", f"{m}, HIGH, {k} market, rows")
+            led.add(f"read_{m}_{k}_out", b[1], "none" if b[1] == 0 else whole(b[1]), f"{S}/cases.parquet", f"{m}, HIGH, {k} market, outside the storms, sum of y")  # fmt: skip
+            led.add(f"read_{m}_{k}_out_n", b[0], whole(b[0]), f"{S}/cases.parquet", f"{m}, HIGH, {k} market, outside the storms, rows")  # fmt: skip
+    g = sum(s["cells"][("gold", "HIGH", k)][2] for k in ("calm", "tense"))
+    led.add("read_gold_real", g, whole(g), f"{S}/cases.parquet", "gold, HIGH, sum of y_real", "without breakdowns that need an old NAV")  # fmt: skip
+    a, b, R = s["today"], s["reading"], f"{S}/after_readings.parquet"
+    for name, col in (("evenings", "false evenings outside"), ("warnings", "false warnings outside")):
+        led.add(f"false_{name}", int(a[col]), whole(a[col]), R, f"today's screen, {col}")
+        led.add(f"false_{name}_read", int(b[col]), whole(b[col]), R, f"HIGH only in a tense market, {col}")
+    led.add("read_storm", int(b["storm warned"]), whole(b["storm warned"]), R, "HIGH only in a tense market, storm warned")  # fmt: skip
+    for name, col in (("other", "other warned"), ("older", "older warned")):
+        led.add(f"read_lost_{name}", int(a[col] - b[col]), whole(a[col] - b[col]), R, f"{col}, today less reading")  # fmt: skip
+        led.add(f"read_of_{name}", int(a[col]), whole(a[col]), R, f"today's screen, {col}")
+
+    from esw.oilgas.forecast import HORIZON
+
+    led.add("og_days", HORIZON, whole(HORIZON), "src/esw/oilgas/forecast.py", "HORIZON", "trading days ahead")
+    led.add("og_big", 1.0, "1%", "src/esw/oilgas/tables.py", "score: said >= 1.0", "from here on it counts as a warning")  # fmt: skip
+    led.add("units_from", 100.0, "1%", "src/esw/contra/units.py", "units_needed: gap >= 100 bps", "a day counts as dear from here on")  # fmt: skip
+    x, F = added.oilgas(settings), f"{O}/forecasts.parquet"
+    for (fund, src), r in x.items():
+        if (fund, src) == ("UNG", "E2"):
+            continue
+        k = f"og_{fund}_{src}"
+        led.add(k, r["error"], f"{r['error']:.2f}", F, f"{fund}, {src}, average of |behind - said|")
+        led.add(f"{k}_simple", r["simple error"], f"{r['simple error']:.2f}", F, f"{fund}, {src}, best simple method ({r['best simple']})")  # fmt: skip
+        led.add(f"{k}_n", r["cases"], whole(r["cases"]), F, f"{fund}, {src}, rows")
+    r = x[("UNG", "E1")]
+    led.add("og_ung_true", r["came true"], whole(r["came true"]), F, "UNG, E1, said 1 or more and behind 0.5 or more")  # fmt: skip
+    led.add("og_ung_said", r["said 1 or more"], whole(r["said 1 or more"]), F, "UNG, E1, said 1 or more")
+    for k, v in added.oilgas_already(settings).items():
+        led.add(f"og_already_{k[-4:]}", v, f"{v:.0f}%", F, f"USO, {k}: share already in the next contract on the day of the forecast")  # fmt: skip
+    for w_, r in added.pair(settings).items():
+        for c, col in (("", "net"), ("_low", "low"), ("_high", "high")):
+            led.add(f"pair_{w_}{c}", r[col], f"{r[col]:+.2f}%", f"{O}/pairs_all.parquet", f"{w_}, rule A, to 2019, {col}, % a month")  # fmt: skip
+    from esw.oilgas import split
+
+    z = pd.read_parquet(settings.path("derived") / "oilgas" / "split_daily.parquet")
+    rows = []
+    for fund, a_, b_ in (("USO", "2009-01-02", "2009-12-31"), ("USO", "2016-02-08", "2016-03-08"), ("UNG", "2019-12-31", "2020-12-31"), ("USO", "2025-12-31", "2026-11-16")):  # fmt: skip
+        v, end = split.printed(split.split(z[z["fund"].eq(fund)].set_index("date"), a_, b_))
+        rows.append({"fund": fund, "from": pd.Timestamp(a_), "to": pd.Timestamp(b_), **v, "end": end})
+    led.table("og_split", pd.DataFrame(rows), f"{O}/split_daily.parquet", "dollars on $100, steps as printed")
+
+
+def _all_logs(led: Ledger, d: dict, settings: Settings) -> None:
+    """All five live logs, as of the evening of the desk tables."""
+    last = pd.Timestamp(d["meta"]["built_utc"]).tz_convert("Asia/Kolkata").tz_localize(None)
+    r = logs.build(d, settings, last.to_pydatetime())
+    led.table("live_all", logs.counts(r["states"]), "reports/forward/all_logs.md", "days per log")
 
 
 __all__ = ["Figure", "Ledger", "build"]

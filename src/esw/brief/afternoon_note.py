@@ -11,6 +11,7 @@ from esw.brief.now import number
 from esw.config import Settings, get_settings
 
 RESULTS = "afternoon_results.csv"
+SHOW = 2  # dear funds told one by one, Mirae first as in the log; the brief stays on one page
 
 
 def _clock(row: pd.Series) -> str:
@@ -39,12 +40,15 @@ def said(rows: pd.DataFrame, funds: pd.DataFrame) -> list[str]:
             text += " The same at the close: no premium call."
         out.append(text)
     gap = funds.set_index("fund")["gap_bps"] if len(funds) else pd.Series(dtype=float)
-    for _, r in rows[rows["kind"].eq("dear")].iterrows():
+    dear = rows[rows["kind"].eq("dear")]
+    for _, r in dear.head(SHOW).iterrows():
         text = f"{when} {r['fund']} was {number(r['dearer_pct']):.1f}% dearer than usual against the other {r['metal']} ETFs{late}"  # fmt: skip
         text += f"; buy candidate instead: {r['other']}." if r["other"] else "; no other fund was clearly less dear."  # fmt: skip
         text += f" At the close {r['fund']} {_off(float(gap.get(r['fund'], np.nan)))}"
         text += f", {r['other']} {_off(float(gap.get(r['other'], np.nan)))}." if r["other"] else "."
         out.append(text)
+    if len(dear) > SHOW:
+        out.append(f"{len(dear) - SHOW} more dear in the afternoon: {', '.join(dear['fund'].iloc[SHOW:])}.")
     for m in rows.loc[rows["kind"].eq("not possible"), "metal"]:
         out.append(f"{when} no answer was possible for {m}.")
     return out

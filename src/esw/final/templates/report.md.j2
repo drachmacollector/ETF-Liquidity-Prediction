@@ -1,7 +1,7 @@
 {% macro src(name) %}`{{ source(name) }}`{% endmacro %}
 # Gold and silver ETFs in India: final report
 
-*For the quant and product teams of Mirae Asset. Results on January 2024 to 16 November 2026; live log up to {{ n("live_last") }}. {{ disclaimer }}*
+*Internal memory of the project, not made for Mirae yet (D-082). Brought up to date in P27 with P23 to P26. Results on January 2024 to 16 November 2026; live log up to {{ n("live_last") }}. {{ disclaimer }}*
 
 An asterisk (\*) marks the two signals that were found after 2024 to 2026 had been looked at: the market alarm and "another gold ETF". Their proof can only be the live log that began on 23 December 2026. Later changes to the premium call carry no asterisk; they stand in section 3. "Dearer than usual" always means: the premium to NAV minus the fund's own middle premium of the {{ n("rule_usual") }} trading days before.
 
@@ -10,9 +10,9 @@ An asterisk (\*) marks the two signals that were found after 2024 to 2026 had be
 1. **Will a high premium come down?** Yes. {{ n("calls_right") }} of {{ n("calls") }} called premiums were lower five trading days later, from {{ n("before") }} above usual to {{ n("after") }}. Mirae's two funds: {{ n("mirae_right") }} of {{ n("mirae_calls") }}. The ETF's own price was lower in only {{ n("price_lower") }} of cases.
 2. **Could October 2025 and January 2026 be seen coming?** The silver alarm\* had been on for {{ n("alarm_october") }} trading days when silver ETFs broke away on 8 October 2025, and on {{ n("alarm_january") }} of the {{ n("alarm_january_of") }} evenings before 20 January 2026. In October only its younger part gave warning, two signs picked after both storms; the part fixed beforehand came on the day of the break itself. Over both metals the alarm came on {{ n("alarm_on") }} times since 2024: {{ n("alarm_right") }} right, {{ n("alarm_false") }} false, {{ n("alarm_with") }} with or after a break.
 3. **What did it cost?** Buyers paid {{ n("overpaid_exact") }} too much, {{ n("storm_share") }} of it in two storms.
-4. **Can money be made?** Saved rather than earned: a buyer who takes another gold ETF\* instead of the dear one had {{ n("buyer_rs") }} more on Rs 1 lakh per episode. The contra trade against futures did not hold.
+4. **Can money be made?** Saved rather than earned: a buyer who takes another gold ETF\* instead of the dear one had {{ n("buyer_rs") }} more on Rs 1 lakh per episode since 2024. On the older years 2010 to 2023, with a rule fixed before, it was about {{ n("noon_later") }} (bought a day later) to {{ n("noon_same") }} (bought the same afternoon), better in {{ n("noon_better") }} of {{ n("noon_episodes") }} episodes, {{ n("noon_gold") }} of them gold (section 6.7). The contra trade against futures does not pay a day after the signal (section 6.8).
 5. **Why does India move differently?** The price chain splits any move of any fund into world price, rupee, duty, price in India, NAV and ETF premium. The parts add up exactly.
-6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven.
+6. **Spot or futures?** A daily signal tells a gold fund when futures are dear. A gain over holding metal is not proven. In the US the distance between two contracts says beforehand how far a gas ETF falls behind the gas price; nobody earns by it (section 6.11).
 7. **And the tests fixed beforehand?** {{ n("tests_met") }} of {{ n("tests_all") }} are met, {{ n("main_met") }} of the {{ n("main_tests") }} main ones (section 7). The answers above rest on other questions, the ones asked in December.
 
 ## 2. Every claim, its source and its limits
@@ -38,6 +38,17 @@ Files are named from the root of the project; `V/` stands for `runs/{{ n("value_
 | C15 | Our forecast of the size of a change is better than a simple method | average miss {{ n("miss_ours") }} instead of {{ n("miss_simple") }} points, {{ n("miss_gain") }} smaller | {{ src("miss_gain") }} | All unusual gaps of gold and silver ETFs, dear and cheap. On the dear ones "all of it goes" was better still (C3) |
 | C16 | In US commodity ETFs a daily warning adds little | {{ n("us_closed") }} of {{ n("us_gaps") }} unusual gaps since 2020 were half gone on at least one of the next five days (after exactly five days: {{ n("us_after_five") }}) | {{ src("us_gaps") }} | Every fund and day counted. Part of such a gap is only the different closing hour. All US funds together still had {{ n("us_breakdowns") }} lasting breakdowns, most of them in spring 2020, the largest in commodity funds (USO, April 2020) |
 
+Added by P23 to P26, on data and questions of their own:
+
+| | Claim | Figure | Source | Limit |
+|---|---|---|---|---|
+| C17 | Said in the afternoon, "take another ETF" is worth more | about {{ n("noon_later") }} (a day later) to {{ n("noon_same") }} (same day) on Rs 1 lakh, {{ n("noon_better") }} of {{ n("noon_episodes") }} episodes, 2010 to 2023 | {{ src("noon_same") }} | Gold only: {{ n("noon_gold") }} of the episodes. Not a profit, a smaller loss or a larger gain. The signal uses the day's average price, which contains the closing half hour. A confirmation, no blind exam: the evening rule had been seen on these years |
+| C18 | The contra trade a day later does not pay | {{ n("contra_old") }} on Rs 1 lakh in 2015 to 2023 ({{ n("contra_old_low") }} to {{ n("contra_old_high") }}), {{ n("contra_new") }} since 2024 | {{ src("contra_old") }} | Prices of the future at 3:15 PM are an estimate. Tax is left out |
+| C19 | In quiet markets one block of units was missing | {{ n("units_one_GOLDETF") }} of {{ n("units_quiet_GOLDETF") }} dear days of GOLDETF up to 2024 | {{ src("units_one_GOLDETF") }} | Two rough ways; not true in a storm |
+| C20 | HIGH on the risk screen counts only while the whole market is tense | silver: {{ n("read_silver_calm") }} of {{ n("read_silver_calm_n") }} cases in a calm market, {{ n("read_silver_tense") }} of {{ n("read_silver_tense_n") }} in a tense one | {{ src("read_silver_tense") }} | **Found after the result.** Outside the two storms only {{ n("read_silver_tense_out") }} of {{ n("read_silver_tense_out_n") }} in a tense market. Its price stands in section 6.10 |
+| C21 | Why USO, BNO and UNG do not follow the price in the news | exact split between any two days | {{ src("og_UNG_E1") }} | Since April 2024, and for Brent always, the change of contracts is read from the NAV |
+| C22 | How far UNG falls behind in {{ n("og_days") }} trading days is known beforehand | average miss {{ n("og_UNG_E1") }} points against {{ n("og_UNG_E1_simple") }} of the best simple method, January 2020 to March 2024 | {{ src("og_UNG_E1") }} | Arithmetic that futures traders know. For USO only with the limit of section 6.11 |
+
 ## 3. What was fixed when
 
 This table matters more than any result. The held-out years were opened on 23 December 2026: the US once, India in two parts. January 2024 to June 2025 was then computed again together with the rest, with the same result.
@@ -55,6 +66,11 @@ This table matters more than any result. The held-out years were opened on 23 De
 | How the rupees are counted | D-072, D-073, D-076 | **No.** It is a measurement, no forecast |
 | Counting on which side the gold signal stood at each contract change | P21 | **No** |
 | Buy another gold ETF\* | D-068, D-073 | **No**, found last |
+| Afternoon signal | D-086, `config/afternoon_rule.md` | After 2024 to 2026 had been seen, but before any result of its own test on 2010 to 2023 |
+| Contra trade with prices of the same hour, creating units | D-089, `config/contra_rule.md` | After. Judged on 2015 to 2023, before any of its results |
+| US oil and gas ETFs | D-093, `config/oilgas_rule.md` | Before any result of 2020 to 2026 on these questions |
+| Corrected chances of the risk screen | D-095, `config/screen_rule.md` | **No**, a second look |
+| "HIGH counts only in a tense market" | D-096 | **No**, found after the result by the reviewer |
 
 **What had been seen before.** Some Indian values of 2024 to 2026 were known from early data checks (D-033), and both storms were in the news. The assistant (AI) that wrote the code knows public news about all these years too. The signs and settings of the cards were chosen on older years only; the points are fitted again each January on all years before.
 
@@ -207,6 +223,56 @@ The import duty went from {{ n("duty_before") }} to {{ n("duty_after") }} on 13 
 
 As a rule for a gold fund, all costs in: {{ n("gold_rule") }} a year against metal over {{ n("gold_months") }} months, range {{ n("gold_low") }} to {{ n("gold_high") }}. Always holding the future: {{ n("gold_always") }} a year. All of the gain came in 2024 ({{ n("gold_2024") }}; 2025 {{ n("gold_2025") }}, 2026 {{ n("gold_2026") }}). The value is a loss avoided, and only for a fund that would have used futures.
 
+### 6.7 The afternoon signal (P23)
+
+At 2:32 PM all gold ETFs, and all silver ETFs, are compared with each other per gram of metal, on prices of about 2:15 PM. A fund that is clearly dearer than usual against the others is named, and a less dear one beside it. Tested on NSE's day files of 2010 to 2023: whoever took the other fund had about {{ n("noon_same") }} more on Rs 1 lakh when buying at that day's close and about {{ n("noon_later") }} when buying a day later, after {{ n("rule_hold") }} trading days and all trading costs. Better in {{ n("noon_better") }} and {{ n("noon_better_later") }} of {{ n("noon_episodes") }} episodes; the worst one {{ n("noon_worst") }}. {{ n("noon_gold") }} of the episodes are gold, so nothing is proven in silver. Any big fund would have done as well: the value lies in leaving the dear one. Full tables: `reports/afternoon/afternoon_tests.md`.
+
+### 6.8 The contra trade with prices of the same hour (P24)
+
+The trade tests of section 7 compared an afternoon price of the ETF with a night price of the future. Repaired, the answer stays: a day after the signal {{ n("contra_old") }} on Rs 1 lakh in 2015 to 2023, a gain in {{ n("contra_old_gain") }} of {{ n("contra_old_n") }} episodes, and {{ n("contra_new") }} in 2024 to 2026, {{ n("contra_new_gain") }} of {{ n("contra_new_n") }}. **Where the money goes:** of a gap of {{ n("contra_gap") }} on Rs 1 lakh only {{ n("contra_gap_closed") }} goes away while the trade is open; the cash earns {{ n("contra_interest") }}, the future takes {{ n("contra_rest") }}, trading costs {{ n("contra_cost") }}.
+
+Trading at the close of the same day looked better in the older years and met its written mark, but it is not firm and is recommended to nobody: {{ n("same_recent") }} on average in 2021 to 2023, a gain in {{ n("same_april_gain") }} of {{ n("same_april_n") }} episodes since April 2026, and {{ n("same_rest") }} since 2024 outside the storms without its three best episodes. A paper log without money watches it. Full tables: `reports/contra/contra_tests.md`.
+
+### 6.9 New units (P24)
+
+GOLDETF closed {{ n("units_from") }} or more above its value on {{ n("units_days_GOLDETF") }} days, SILVERAG on {{ n("units_days_SILVERAG") }}. Up to the end of 2024 one block would have been enough on {{ n("units_one_GOLDETF") }} of {{ n("units_quiet_GOLDETF") }} days for GOLDETF ({{ n("units_block_GOLDETF") }} of gold) and on {{ n("units_one_SILVERAG") }} of {{ n("units_quiet_SILVERAG") }} for SILVERAG ({{ n("units_block_SILVERAG") }} of silver). On 21 January 2026 GOLDETF would have needed {{ n("units_worst_low") }} to {{ n("units_worst_high") }} kg. For a market maker public prices show no reliable earning: {{ n("maker_rupees") }} on Rs 1 lakh before all costs in 2015 to 2023, range {{ n("maker_low") }} to {{ n("maker_high") }}.
+
+### 6.10 How to read HIGH (P25)
+
+The chances of the risk screen could not be made honest from the past: none of three written marks was met. What helps is the reading. ETFs at HIGH since 2024, how often a lasting breakdown followed:
+
+| | Calm market | Tense market (PRESSURE or ALARM) | Tense, outside the storms |
+|---|--:|--:|--:|
+| Silver | {{ n("read_silver_calm") }} of {{ n("read_silver_calm_n") }} | {{ n("read_silver_tense") }} of {{ n("read_silver_tense_n") }} | {{ n("read_silver_tense_out") }} of {{ n("read_silver_tense_out_n") }} |
+| Gold | {{ n("read_gold_calm") }} of {{ n("read_gold_calm_n") }} | {{ n("read_gold_tense") }} of {{ n("read_gold_tense_n") }} | {{ n("read_gold_tense_out") }} of {{ n("read_gold_tense_out_n") }} |
+
+(Without the old NAV of 1 February 2026 only {{ n("read_gold_real") }} gold cases are left.) Counting HIGH only in a tense market cuts the false evenings outside the storms from {{ n("false_evenings") }} to {{ n("false_evenings_read") }} and whole false warnings from {{ n("false_warnings") }} to {{ n("false_warnings_read") }}, and keeps all {{ n("read_storm") }} warnings of breakdowns inside the storms. **It was found after the result, and it has a price:** {{ n("read_lost_other") }} of {{ n("read_of_other") }} other warnings since 2024 and {{ n("read_lost_older") }} of {{ n("read_of_older") }} in 2016 to 2023 would be lost. The card, its levels and the alarm stay as they are; a trial log judges the reading. Full tables: `reports/screen/screen_tests.md`.
+
+### 6.11 US oil and gas ETFs (P26)
+
+"Oil rose, why did USO rise less?" Because the fund changes its futures contract every month. A hundred dollars in the fund:
+
+{% call traced("og_split") %}
+| Fund | From | To | Price in the news | Change of contracts | Interest | Fee | Rest | Price against value | The ETF |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|
+{% for _, r in table("og_split").iterrows() %}
+| {{ r["fund"] }} | {{ day(r["from"]) }} | {{ day(r["to"]) }} | {{ r["oil"]|signed }} | {{ r["contracts_change"]|signed }} | {{ r["interest"]|signed }} | {{ r["fee"]|signed }} | {{ r["rest"]|signed }} | {{ r["gap"]|signed }} | **{{ r["end"]|signed }}** |
+{% endfor %}
+{% endcall %}
+
+The last line has no free prices of the single contracts: the change of contracts is what the NAV leaves, so its rest is zero by construction.
+
+How far the fund will fall behind in the next {{ n("og_days") }} trading days is the distance between two contracts today, less interest, plus the fee; nothing is estimated.
+
+| Fund and years | Months | Average miss, points | Best simple method |
+|---|--:|--:|--:|
+| UNG, January 2020 to March 2024 | {{ n("og_UNG_E1_n") }} | {{ n("og_UNG_E1") }} | {{ n("og_UNG_E1_simple") }} |
+| USO, January 2020 to March 2024 (mark missed) | {{ n("og_USO_E1_n") }} | {{ n("og_USO_E1") }} | {{ n("og_USO_E1_simple") }} |
+| USO, since April 2024 | {{ n("og_USO_E2_n") }} | {{ n("og_USO_E2") }} | {{ n("og_USO_E2_simple") }} |
+| BNO, since August 2023 | {{ n("og_BNO_E2_n") }} | {{ n("og_BNO_E2") }} | {{ n("og_BNO_E2_simple") }} |
+
+UNG was said to fall {{ n("og_big") }} or more behind in {{ n("og_ung_said") }} months and did so in {{ n("og_ung_true") }}. **Limit for USO:** in 2020 to 2023 it held several months at once, and since 2024 it had already changed {{ n("og_already_2025") }} (2024 and 2025) and {{ n("og_already_2026") }} (2026) of its money on the day of the forecast, so its good figures are mostly arithmetic. **No pair earns the distance:** selling the near fund and buying the one that holds twelve months left {{ n("pair_oil") }} a month in oil ({{ n("pair_oil_low") }} to {{ n("pair_oil_high") }}) and {{ n("pair_gas") }} in gas ({{ n("pair_gas_low") }} to {{ n("pair_gas_high") }}) up to 2019. Full tables: `reports/oilgas/oilgas_tests.md`.
+
 ## 7. The tests that were fixed beforehand
 
 {{ n("tests_met") }} of {{ n("tests_all") }} are met, and {{ n("main_met") }} of the {{ n("main_tests") }} main ones. The figures of the ranking tests lie between zero and one, higher is better. With so many tests one can be met by luck; the ranges are not widened for that.
@@ -223,7 +289,10 @@ Runs: `{{ n("us_run") }}`, `{{ n("exam_run") }}`. Full tables: `reports/evaluati
 
 ## 8. What did not work
 
-- **Contra trade: dear ETF against the future.** {{ n("trade_rs") }} a trade on Rs 1 lakh over {{ n("trade_n") }} trades, but {{ n("trade_calm_rs") }} without October 2025 and February 2026. In wild weeks the hours between the afternoon price of the ETF and the night price of the future swamp the gap.
+- **Contra trade: dear ETF against the future.** {{ n("trade_rs") }} a trade on Rs 1 lakh over {{ n("trade_n") }} trades, but {{ n("trade_calm_rs") }} without October 2025 and February 2026. In wild weeks the hours between the afternoon price of the ETF and the night price of the future swamp the gap. Tested again with prices of the same hour: still no (section 6.8).
+- **Creating units and selling them dear.** Not reliably above zero even before costs, on public prices (section 6.9).
+- **Honest chances on the risk screen.** All three written marks were missed (section 6.10). Learning the card again with both storms among its lessons did not help reliably either, nor did other versions of the alarm.
+- **Earning the distance between two oil or gas contracts.** No rule tried was reliably above zero (section 6.11).
 - **The same in gold only.** Added before the last months were opened, because silver had lost. It lost {{ n("trade2_rs") }} a trade over {{ n("trade2_n") }} trades, most of them in January 2026.
 - **Trading every {{ n("rule_switch") }} gap.** {{ n("every_rs") }} a trade, so the test is met. Without two wild months {{ n("every_calm_rs") }}, range {{ n("every_calm_low") }} to {{ n("every_calm_high") }}, and larger orders do not pass either: not used.
 - **Gold always through the future.** Paid until the middle of 2025, then the future became dear. {{ n("gold_always") }} a year since January 2024.
@@ -283,12 +352,25 @@ The live test begins with the evening of 23 December 2026. The last complete eve
 
 These are counts, not results. First judgement after {{ n("first_calls") }} calls in {{ n("first_events") }} events, {{ n("first_alarms") }} alarms and {{ n("first_episodes") }} episodes. Only lines written before 8:00 AM of the next trading day count; the time of arrival is noted by GitHub, not by us. The project there is private, so the list can be shown on a screen, not looked up.
 
+**All five live logs** (since P23 to P26 the system writes five):
+
+{% call traced("live_all") %}
+| Log | Since | In time | Late | No answer possible | Missing | Still to come |
+|---|---|--:|--:|--:|--:|--:|
+{% for _, r in table("live_all").iterrows() %}
+| {{ r["log"] }} | {{ r["since"] }} | {{ r["in time"] }} | {{ r["late"] }} | {{ r["not possible"] }} | {{ r["missing"] }} | {{ r["still to come"] }} |
+{% endfor %}
+{% endcall %}
+
+Newest state, and what became of every line: `reports/forward/all_logs.md`.
+
 ## 12. How it was checked
 
 - **One opening.** Rules, limits and pass marks were written down and sealed with a checksum before the held-out years were opened; the code opens them a second time only with a logged reason.
 - **Reviews by separate AI assistants**, not the one that wrote the code, before each of the last phases was called done. **No person has recomputed the figures yet**; Mirae's quant would be the first. The reviewers worked from the raw tables and found, among others: gaps that were only an old NAV, rupees counted on the money instead of the metal, a comparison that favoured Mirae. All corrected before this report.
 - **Knowledge of the day.** For five past evenings all later data were removed; the brief stayed the same letter for letter.
-- **For this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
+- **P23 to P26** had one independent reviewer each, with own code from the raw files. Found and repaired among others: world prices one hour off in summer and a NAV moved from the wrong day (P24), the calendar of Brent prices (P26), unfavourable figures that had been left out (P25). Lists: D-087, D-091, D-094, D-096.
+- **For the first version of this report** two more: one recomputed figures of summary and report from the raw tables with own code, one checked every sentence against code and records. What they found and what was changed: `records/acceptance/P22_acceptance.md`.
 - **From scratch:** in a clean copy with a new environment all tables were built again from the downloaded files, and the test years were computed again. All data tables, forecasts, trades and rupee sums came out the same; only the names of similar past incidents differ on some days (I-034).
 
 To repeat it: `python -m esw value build` (rupees, calls, alarm), `python -m esw daily --no-update` (brief, dashboard, scorecard), `python -m esw report final` (this report). Runs: `{{ n("value_run") }}`, `{{ n("exam_run") }}`, `{{ n("us_run") }}`.

@@ -158,6 +158,8 @@ def lines_of(e: dict) -> float:
 def size_class(e: dict) -> str:
     """Print size of the brief, so that it stays on one page (tested on the fullest evenings since 2024)."""
     n = lines_of(e)
+    if e["afternoon"] and n > 29:
+        return "packed"
     return "" if n <= 13 else "busy" if n <= 17 else "full" if n <= 23 else "crowded"
 
 

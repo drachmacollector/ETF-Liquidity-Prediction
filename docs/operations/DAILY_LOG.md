@@ -1,6 +1,6 @@
 # The daily run of the forward log
 
-The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop. It downloads the newest prices, writes the signals of the day into `outputs/forward_log/monitors.csv`, commits that file with its run records (nothing else) and pushes to `origin main`. After that it makes the daily brief, the dashboard tables and the scorecard (20 seconds) and commits the text version of the brief. If that part fails, the log is already saved. A Windows notification says what happened.
+The Windows task **ESW forward log** runs `scripts/daily_log.py` on this laptop. It downloads the newest prices, writes the signals of the day into `outputs/forward_log/monitors.csv`, commits that file with its run records (nothing else) and pushes to `origin main`. After that it makes the daily brief, the dashboard tables and the scorecard (20 seconds) and commits the text version of the brief. If that part fails, the log is already saved. Then come the paper log, the oil and gas log, the corrected chances and, last, one scorecard over all five logs (`reports/forward/all_logs.md`); each can fail without harm to the others. A Windows notification says what happened.
 
 | When | Why |
 |---|---|
