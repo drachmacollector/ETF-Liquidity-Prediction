@@ -1,7 +1,7 @@
 """Do the data sources answer this computer? One small request per source with the project's own download code (P28, step 1).
 
 Writes only into a temporary folder. Prints one line per source and ends with `{'failed': {...}}`. Needs no key: Tiingo counts as
-reached when it answers that the key is missing."""
+reached when it answers that the key is missing. "(extra)": known to refuse (Invesco, I-061) or not needed (NSE website)."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ JOBS = {
     "SPDR Gold": lambda: ok(ui.fetch_spdr_gold(["GLD"], s, f)),
     "iShares": lambda: ok(ui.fetch_ishares(list(FUNDS), s, f)),
     "USCF": lambda: ok(ui.fetch_uscf(["USO"], s, f)),
-    "Invesco": lambda: ok(ui.fetch_invesco(["DBC"], s, f)),
+    "Invesco (extra)": lambda: ok(ui.fetch_invesco(["DBC"], s, f)),
     "Teucrium": lambda: ok({"all": ui.fetch_teucrium(s, f)}),
     "Fed (FRED)": lambda: ok(market.fetch_series(["ust3m"], s, "probe")),
     "Yahoo days": lambda: ok(market.fetch_series(["gold_usd_fut", "usdinr_yf"], s, "probe")),
