@@ -1,0 +1,44 @@
+name: daily-log              # the runs of docs/operations/CLOUD_MOVE.md. Started by cron-job.org or by hand, never by GitHub's own timer
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: daily = evening and morning, afternoon = 2:32 PM
+        type: choice
+        options: [daily, afternoon]
+        default: daily
+permissions:
+  contents: write
+concurrency: daily-log       # never two at a time
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+      ESW_CLOUD: "1"
+      ESW_LOG_BRANCH: cloud-test    # trial week; becomes main at the switch (step 7)
+      SCRIPT: ${{ inputs.run == 'afternoon' && 'afternoon_log.py' || 'daily_log.py' }}
+      GH_TOKEN: ${{ github.token }}
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.ESW_LOG_BRANCH }}
+      - name: Install
+        run: |
+          git config user.name "Nakul"
+          git config user.email "173299798+drachmacollector@users.noreply.github.com"
+          pip install -q uv
+          uv sync --frozen --python 3.11 --extra fallback -q &
+          (which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)) > /dev/null &
+          wait %1; wait %2
+      - name: Fetch the data
+        run: python3 scripts/cloud_store.py get "$RUNNER_TEMP/packs"
+      - name: Run and keep the data          # code 1: broken off, the old data stay; code 3: written, but please check
+        run: |
+          code=0
+          .venv/bin/python -W ignore "scripts/$SCRIPT" || code=$?
+          cat logs/daily_log.txt
+          if [ $code -ne 1 ]; then python3 scripts/cloud_store.py put "$RUNNER_TEMP/new"; fi
+          exit $code
