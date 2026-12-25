@@ -1,40 +1,40 @@
 # All five live logs in one place
 
-As of 24 December 2026, 11:37 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 25 December 2026, 10:04 AM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
 | log                                | since       | in time   | partly   | late   | not possible   | missing   | still to come   | most in a row   |
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
 | Evening signals                    | 23 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 0               | 2               |
-| Evening: metal or future           | 23 Dec 2026 | 0         | 0        | 1      | 0              | 0         | 1               | 0               |
+| Evening: metal or future           | 23 Dec 2026 | 1         | 0        | 1      | 0              | 0         | 0               | 1               |
 | Afternoon signal                   | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
-| Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 0              | 0         | 1               | 0               |
-| US oil and gas ETFs                | 24 Dec 2026 | 0         | 0        | 0      | 0              | 0         | 1               | 0               |
+| Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 1              | 0         | 0               | 0               |
+| US oil and gas ETFs                | 24 Dec 2026 | 0         | 1        | 0      | 0              | 0         | 0               | 1               |
 | Corrected chances (on trial)       | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
 
-Evening: metal or future: 23 Dec 2026 (late). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
+Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future: 24 Dec 2026 (no answer possible). US oil and gas ETFs: 24 Dec 2026 (partly answered). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
 
 ## What they said, and what became of it
 
-| log                                | signal                                 | said   | judged   | right   | result   | first judgement after                          | enough    |
-|:-----------------------------------|:---------------------------------------|:-------|:---------|:--------|:---------|:-----------------------------------------------|:----------|
-| Evening signals                    | Premium call                           | 0      | 0        | 0       |          | 20 calls in 5 events                           | too early |
-| Evening signals                    | Market alarm*                          | 0      | 0        | 0       |          | 5 times on                                     | too early |
-| Evening signals                    | Another gold ETF*                      | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| Evening signals                    | Another silver ETF*                    | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| Evening signals                    | Metal or future                        | 0      | 0        | 0       |          | no limit set, counts only                      | too early |
-| Afternoon signal                   | Another gold ETF                       | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| Afternoon signal                   | Another silver ETF                     | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| Paper log: dear ETF against future | Future instead of a dear gold ETF      | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| Paper log: dear ETF against future | Future instead of a dear silver ETF    | 0      | 0        | 0       |          | 10 episodes                                    | too early |
-| US oil and gas ETFs                | USO: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
-| US oil and gas ETFs                | BNO: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
-| US oil and gas ETFs                | UNG: how far behind in 20 trading days | 0      | 0        |         |          | 20 lines are about one case; counts only       | too early |
-| Corrected chances (on trial)       | Gold at HIGH, calm market              | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
-| Corrected chances (on trial)       | Gold at HIGH, tense market             | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
-| Corrected chances (on trial)       | Silver at HIGH, calm market            | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
-| Corrected chances (on trial)       | Silver at HIGH, tense market           | 0      | 0        | 0       |          | 5 tense spells or 20 warnings in a calm market | too early |
+| log                                | signal                                 | said   | judged   | right   | result                                            | first judgement after                          | enough    |
+|:-----------------------------------|:---------------------------------------|:-------|:---------|:--------|:--------------------------------------------------|:-----------------------------------------------|:----------|
+| Evening signals                    | Premium call                           | 0      | 0        | 0       |                                                   | 20 calls in 5 events                           | too early |
+| Evening signals                    | Market alarm*                          | 0      | 0        | 0       |                                                   | 5 times on                                     | too early |
+| Evening signals                    | Another gold ETF*                      | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| Evening signals                    | Another silver ETF*                    | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| Evening signals                    | Metal or future                        | 1      | 0        | 0       | no change: 1 (evenings); judged once per contract | no limit set, counts only                      | too early |
+| Afternoon signal                   | Another gold ETF                       | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| Afternoon signal                   | Another silver ETF                     | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| Paper log: dear ETF against future | Future instead of a dear gold ETF      | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| Paper log: dear ETF against future | Future instead of a dear silver ETF    | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
+| US oil and gas ETFs                | USO: how far behind in 20 trading days | 1      | 0        |         |                                                   | 20 lines are about one case; counts only       | too early |
+| US oil and gas ETFs                | BNO: how far behind in 20 trading days | 0      | 0        |         |                                                   | 20 lines are about one case; counts only       | too early |
+| US oil and gas ETFs                | UNG: how far behind in 20 trading days | 0      | 0        |         |                                                   | 20 lines are about one case; counts only       | too early |
+| Corrected chances (on trial)       | Gold at HIGH, calm market              | 0      | 0        | 0       |                                                   | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Gold at HIGH, tense market             | 0      | 0        | 0       |                                                   | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Silver at HIGH, calm market            | 0      | 0        | 0       |                                                   | 5 tense spells or 20 warnings in a calm market | too early |
+| Corrected chances (on trial)       | Silver at HIGH, tense market           | 0      | 0        | 0       |                                                   | 5 tense spells or 20 warnings in a calm market | too early |
 
 Only lines in time. "Said": calls, times on, evenings; for another fund and the paper log episodes (signals of one metal close together count once); for oil and gas and the corrected chances single lines. "Judged": the outcome is known. "Right": the premium came down (premium call), a break followed (alarm), the other fund or the future did better after costs (episodes), a lasting breakdown followed (corrected chances: a count, not a score). Until "enough" says yes these are counts, not results.
 
