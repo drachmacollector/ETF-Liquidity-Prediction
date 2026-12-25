@@ -4,13 +4,13 @@ The live test began with the evening of 23 December 2026. Up to 24 December 2026
 
 ## Written before the outcome: the evidence
 
-| signal              | said   | judged   | right   | open   | result   | enough to judge   |
-|:--------------------|:-------|:---------|:--------|:-------|:---------|:------------------|
-| Premium call        | 0      | 0        | 0       | 0      |          | too early         |
-| Market alarm*       | 0      | 0        | 0       | 0      |          | too early         |
-| Another gold ETF*   | 0      | 0        | 0       | 0      |          | too early         |
-| Another silver ETF* | 0      | 0        | 0       | 0      |          | too early         |
-| Metal or future     | 0      | 0        | 0       | 0      |          | too early         |
+| signal              | said   | judged   | right   | open   | result                                            | enough to judge   |
+|:--------------------|:-------|:---------|:--------|:-------|:--------------------------------------------------|:------------------|
+| Premium call        | 0      | 0        | 0       | 0      |                                                   | too early         |
+| Market alarm*       | 0      | 0        | 0       | 0      |                                                   | too early         |
+| Another gold ETF*   | 0      | 0        | 0       | 0      |                                                   | too early         |
+| Another silver ETF* | 0      | 0        | 0       | 0      |                                                   | too early         |
+| Metal or future     | 1      | 0        | 0       | 0      | no change: 1 (evenings); judged once per contract | too early         |
 
 "Said": calls, times on, episodes or evenings. "Judged": the outcome is known. How each signal is judged: `src/esw/brief/scorecard.py`. First judgement after 20 calls in 5 events, 5 times on, 10 episodes; until then these are counts, not results.
 
