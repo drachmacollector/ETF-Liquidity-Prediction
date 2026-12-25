@@ -338,3 +338,15 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 - 24 December 2026, gold and silver. Yahoo holds no 5-minute prices of world gold and silver from 10:25 AM to 8:00 PM India time of that day (asked three times, also with the prices outside main hours). The rule needs a price before 3:00 PM and writes "not possible" without it. The same gap explains the empty own estimate of the afternoon (I-050).
 - Not a fault of the code, nothing changed; the line stays. If it happens on a normal day too, look for a second source.
 - The oil and gas log answered only for USO on that day: Yahoo's quoted price of Brent and US gas had already gone over to the next contract, and the rule says "not possible" then. Expect this every month in the last days before a contract ends.
+
+### I-061 — Invesco does not answer GitHub's computers [ACCEPTED 2026-12-25]
+- HTTP 406 with an empty page, with and without a browser's name; from the laptop the same request works. In the cloud the NAVs of DBC, DBA and DBO are missing (D-102).
+- The run does not report it: `esw.monitors.live._us` only counts files and names a source only when it breaks off. The same would hold for another US issuer that refuses. Look at the number of US funds in the run summary (16 on the evening of 24 December, 19 two days later with Invesco).
+
+### I-062 — The data file in the release `live` had a time in its name that had not come yet [RESOLVED 2026-12-25]
+- The first upload was named 6:00 AM UTC, but made at 5:24 AM UTC. The newest name is taken, so the next run would have started from the old file. No line was written from it. The file was removed; the next run took the right one.
+- Lesson: names of data files carry the real UTC time; `cloud_store.py put` does that by itself.
+
+### I-063 — Yahoo corrects the quoted oil and gas prices about an hour later [OPEN, small]
+- Morning of 25 December 2026: at 10:04 AM Yahoo's quoted price of Brent and US gas for 24 December was that of the next contract, at 10:55 AM that of the near one. So BNO and UNG were "not possible" in the log, and possible an hour later. The lines stay (missed lines are never filled in).
+- This corrects I-060, which put it down to the change of contract alone. Watch whether it happens at 7:15 AM too. A second try later in the morning would be a change of the live run and needs a logged decision.

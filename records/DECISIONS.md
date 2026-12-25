@@ -774,3 +774,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Changed in `docs/operations/CLOUD_MOVE.md`:** all three runs move together, also the 2:32 PM run; the timer is cron-job.org (free), because GitHub's own timer started other projects 4 to 9 hours late in the week before Christmas; folders of P23 to P27 added; what must be carried from run to run; commits in the user's name (D-099).
 - **Rejected:** a rented server (costs money); Oracle's free server (asks for a payment card, may be switched off when idle), unless the user wants it.
 - If a data source refuses GitHub's computers and there is no other free way, the runs stay on the laptop and gaps are accepted.
+
+### D-102 — The cloud move has started; how the trial is run
+- Date: 2026-12-25 · Decided by: user ("start the cloud move", which was also the yes to uploading the data of the guide to the private project); the details by the agent.
+- **Trial first.** The cloud writes to the branch `cloud-test`, the laptop to `main`. After five trading days side by side the user decides about the switch.
+- **Invesco refuses GitHub's computers (HTTP 406). Accepted, no trick around it**, as with MCX. Lost: the NAVs of DBC, DBA and DBO, which never had a line of their own. A trial without them gave the same lines for 24 December. Rejected: imitating a browser more closely; staying on the laptop because of three side funds.
+- A cloud run with a problem ends as failed, so that GitHub sends a mail. The missing line on metal or future in the evening is normal and is no failure.
+- The packed data keep their last 4 versions; a run that breaks off does not replace them.
+- Morning run at 7:15 AM as on the laptop, not at 7:05 AM: a run takes under 2 minutes there.

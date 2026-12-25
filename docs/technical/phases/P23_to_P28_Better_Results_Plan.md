@@ -279,7 +279,7 @@ The result of Part B is an earning on paper for a professional. Label it so. The
 
 ### P28. Off the laptop
 
-Only when the user says "start the cloud move". Guide: [`docs/operations/CLOUD_MOVE.md`](../../operations/CLOUD_MOVE.md) (MI-16). Brought up to date on 25 December 2026 (D-101): everything free, all three runs move together, started by a free outside timer because GitHub's own timer is hours late.
+Started on the user's word on 25 December 2026 (D-102), on trial. Guide: [`docs/operations/CLOUD_MOVE.md`](../../operations/CLOUD_MOVE.md) (MI-16). Brought up to date on 25 December 2026 (D-101): everything free, all three runs move together, started by a free outside timer because GitHub's own timer is hours late.
 
 ---
 

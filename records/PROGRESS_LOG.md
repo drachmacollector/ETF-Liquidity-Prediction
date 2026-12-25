@@ -329,3 +329,11 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 ## 2026-12-25 — plan of the cloud move checked (late morning)
 - Read again at GitHub: free amount, price, storage, terms. Looked at the public runs of two projects that fetch NSE files on GitHub's computers: NSE's archive answers, GitHub's timer is hours late. Plan brought up to date (D-101). Nothing uploaded, nothing switched on.
 - The user finds the two-page summary too dense and wants to study the technical and financial background first, topic by topic, in very simple words, in a later chat. No files made for it now, on the user's wish.
+
+## 2026-12-25 — P28 — cloud move started (10:45 to about 11:15 AM)
+- Sources tested from GitHub's computers: 17 of 18 answer, Invesco refuses (I-061).
+- Data packed and uploaded to two releases of the private project (checked before: private, no `.env`, no stakeholder files): `store` 326 MB, `live` 73 MB.
+- Evening of 24 December replayed with only these files, on the laptop and on GitHub: same signals, same brief; other differences come from the later hour (I-063). Without the key the US lines are missing there. Afternoon of 24 December replayed on GitHub: same lines.
+- Workflow `daily-log` on `main`, started by hand once for each kind of run: both went through, 1.5 minutes and 1 minute. The first ended as "please check", as it should, because the key for US prices is not there yet.
+- Tests: 17 passed (`test_cloud.py`, `test_daily_log.py`). The laptop's tasks and scripts were not changed.
+- Waits for the user: MI-16, guide section 2, steps 1 to 5.
