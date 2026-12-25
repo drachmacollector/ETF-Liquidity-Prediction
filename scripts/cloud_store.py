@@ -64,7 +64,9 @@ def _gh(*args: str) -> str:
 def names(release: str) -> list[str]:
     """Files of a release, oldest first (the time is in the name)."""
     a = json.loads(_gh("release", "view", release, "--json", "assets"))["assets"]
-    return sorted(x["name"] for x in a if x["name"].startswith(f"{release}-") and x["name"].endswith(".tar.gz"))
+    return sorted(
+        x["name"] for x in a if x["name"].startswith(f"{release}-") and x["name"].endswith(".tar.gz")
+    )
 
 
 def get(folder: Path) -> list[str]:

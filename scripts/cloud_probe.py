@@ -60,7 +60,12 @@ def tiingo():
 
 def samco():
     sess = PoliteSession(s, timeout=60)
-    form = {"start_date": f"{DAY:%Y-%m}-01", "end_date": str(DAY), "show_or_down": "2", "bhavcopy_data[]": "MCX"}
+    form = {
+        "start_date": f"{DAY:%Y-%m}-01",
+        "end_date": str(DAY),
+        "show_or_down": "2",
+        "bhavcopy_data[]": "MCX",
+    }
     r = sess.session.post(mcx.SAMCO, data=form, timeout=60)
     if r.content[:2] != b"PK":
         raise RuntimeError(f"HTTP {r.status_code}: {r.content[:80]!r}")
@@ -86,9 +91,13 @@ def nse_site():
 
 JOBS = {
     "NSE day files": bhav,
-    "AMFI": lambda: ok({str(k): "ok" if k == "ok" else "failed" for k in india.fetch_amfi_report([DAY], s, "probe")}),
+    "AMFI": lambda: ok(
+        {str(k): "ok" if k == "ok" else "failed" for k in india.fetch_amfi_report([DAY], s, "probe")}
+    ),
     "IBJA": lambda: f"days to {ibja.fetch_current(s, 'probe')['date'].max().date()}",
-    "RBI": lambda: f"{len(rates_in.rbi_auctions(s, 'probe', pd.Timestamp('2026-12-01'), DAY, tmp / 'rbi'))} auctions",
+    "RBI": lambda: (
+        f"{len(rates_in.rbi_auctions(s, 'probe', pd.Timestamp('2026-12-01'), DAY, tmp / 'rbi'))} auctions"
+    ),
     "T-bill file": lambda: f"{rates_in.fetch_and_stage(s, 'probe')} rows",
     "Samco (MCX)": samco,
     "Tiingo": tiingo,

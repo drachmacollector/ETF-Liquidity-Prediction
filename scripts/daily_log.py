@@ -55,6 +55,7 @@ SAVED_OILGAS = (
 )
 DISCLAIMER = "Model estimate for internal research. Not investment advice."
 CLOUD = os.environ.get("ESW_CLOUD") == "1"
+CHECK = 3  # exit code in the cloud: the logs are written, but somebody should look
 BRANCH = os.environ.get("ESW_LOG_BRANCH", "main")
 NORMAL = "no line yet for metal_or_future"  # every evening: MCX's file comes in the morning
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -324,7 +325,7 @@ def main() -> int:
         "Forward log" if not problems else "Forward log: please check",
         text + (" Problem: " + "; ".join(problems) + "." if problems else ""),
     )
-    return int(CLOUD and any(not p.startswith(NORMAL) for p in problems))
+    return CHECK if CLOUD and any(not p.startswith(NORMAL) for p in problems) else 0
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ def main() -> int:
             "Afternoon signal" if not problems and r["in_time"] else "Afternoon signal: please check",
             r["say"][:350] + (" Problem: " + "; ".join(problems) + "." if problems else ""),
         )
-        failed = int(dl.CLOUD and (bool(problems) or not r["in_time"]))
+        failed = dl.CHECK if dl.CLOUD and (problems or not r["in_time"]) else 0
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         dl.tell("Afternoon signal FAILED", f"{type(e).__name__}: {e}")
         return 1
