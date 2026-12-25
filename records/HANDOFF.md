@@ -2,12 +2,12 @@
 
 Paste the block below into a new chat. Update this file at the end of every phase.
 
-**The project is finished (user, 25 December 2026, D-100; tag `v3.0-research-complete`). Open: five live afternoons in a row (P23). The user studies the project now and may ask for explanations, repairs and improvements. P28 (cloud) and the deck only on the user's word. For the cloud move: `docs/operations/CLOUD_MOVE.md`, start with the test of the sources, and mind that the 2:32 PM run needs exact timing.**
+**The project is finished (user, 25 December 2026, D-100; tag `v3.0-research-complete`). Open: five live afternoons in a row (P23). The user studies the project now and may ask for explanations, repairs and improvements. P28 (cloud) and the deck only on the user's word. For the cloud move: `docs/operations/CLOUD_MOVE.md`, start with the test of the sources, everything must be free (D-101).**
 
 **Commit IDs changed on 25 December 2026 (D-099): old IDs in logs and records are looked up in `records/commit_ids_2026-12-25.csv`. A cloud session must set the user's git name before its first commit (I-058).**
 
 ```
-Continue the ETF Arbitrage-Stress project in this repository. The project is finished (tag v3.0-research-complete). I am studying it before I make the presentation: explain in plain words with rupee examples, and repair or improve what I ask for. This chat also looks after the live logs. Do not start P28 (cloud), a deck or any new search unless I say so.
+Continue the ETF Arbitrage-Stress project in this repository. The project is finished (tag v3.0-research-complete). I am studying it before I make the presentation. The two-page summary is too dense for me: I first need the financial and technical background, one topic at a time, explained as to a 10-year-old, with rupee examples; go on to the next topic only when I say so. Also repair or improve what I ask for. This chat also looks after the live logs. Do not start P28 (cloud), a deck or any new search unless I say so.
 
 Read first: CLAUDE.md; records/STATUS.md; records/PROJECT_STATE.md; reports/forward/all_logs.md; logs/daily_log.txt; decisions D-082 to D-100; findings F95 to F124; issues I-030, I-050 and I-054 to I-060; docs/operations/RUNBOOK.md and AFTERNOON.md.
 

@@ -767,3 +767,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - MI-12 part C done, P22 and P27 VERIFIED, tag `v3.0-research-complete`. P23 stays IMPLEMENTED until five afternoons in a row were in time.
 - What the yes does not say: that the user has read report and summary in full. They will study every part before making the presentation, and may ask for repairs and improvements. The tag marks a state, it closes nothing. A change after it is logged as before; a new release gets a new tag (`v3.1-...`), the old one is not moved.
 - The rules stay: lockboxes used up, live logs only grow, nothing for Mirae before the user asks.
+
+### D-101 — The cloud move must be free; what the check of the plan changed
+- Date: 2026-12-25 · Decided by: user ("wont be paying any money, everything has to be free"); the rest by the agent. The move itself has **not** been started.
+- **Free: yes.** GitHub gives 12 dollars' worth of computing a month to a private project on the free plan; we need about half of it (an estimate). Without a payment card nothing can be billed, the runs just stop. Never add a card.
+- **Changed in `docs/operations/CLOUD_MOVE.md`:** all three runs move together, also the 2:32 PM run; the timer is cron-job.org (free), because GitHub's own timer started other projects 4 to 9 hours late in the week before Christmas; folders of P23 to P27 added; what must be carried from run to run; commits in the user's name (D-099).
+- **Rejected:** a rented server (costs money); Oracle's free server (asks for a payment card, may be switched off when idle), unless the user wants it.
+- If a data source refuses GitHub's computers and there is no other free way, the runs stay on the laptop and gaps are accepted.

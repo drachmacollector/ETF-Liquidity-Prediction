@@ -325,3 +325,7 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - The user called the project finished (D-100). P22 and P27 VERIFIED, MI-12 done, tag `v3.0-research-complete`.
 - The late morning run (9:56 AM) worked: metal or future of 24 December in time. First lines of the paper log and the oil and gas log looked at (I-060): no fault.
 - The user asked how to do without the 7:15 AM run and what happens when they travel. Cause found: the laptop is switched off at night (I-054 corrected). Recommended: the cloud move (MI-16), in a chat of its own.
+
+## 2026-12-25 — plan of the cloud move checked (late morning)
+- Read again at GitHub: free amount, price, storage, terms. Looked at the public runs of two projects that fetch NSE files on GitHub's computers: NSE's archive answers, GitHub's timer is hours late. Plan brought up to date (D-101). Nothing uploaded, nothing switched on.
+- The user finds the two-page summary too dense and wants to study the technical and financial background first, topic by topic, in very simple words, in a later chat. No files made for it now, on the user's wish.

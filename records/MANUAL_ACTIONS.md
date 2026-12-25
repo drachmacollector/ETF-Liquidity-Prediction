@@ -21,7 +21,7 @@ Statuses: `NOT_NEEDED_YET` · `REQUESTED` · `IN_PROGRESS_USER` · `DONE` · `VE
 | MI-13 | MCX futures by hand | P12 | Fallback, not needed any more | VERIFIED | 2026-12-22 | 2026-12-22 | 2026-12-22 | The user's 2023 export confirmed the public sources exactly (254 of 254 days). Gold and silver are complete from public sources (D-042, D-046) |
 | MI-14 | Mirae input on trades, costs, signal wording, alert budgets | Before the P16 freeze | Optional, recommended | DECLINED (for now) | 2026-12-17 | | | Guide MI-14: eight questions for the Head of ETF Products / Quant Analyst; answers go into Part A v2 | User, 2026-12-22: Mirae can only be asked after the second presentation, once the project is built. Until then every other source and stated assumptions are used (D-043) |
 | MI-15 | Gold trading-cost screenshots | P18, before MI-11 | Optional, recommended | DONE (round 1); round 2 optional | 2026-12-23 | 2026-12-23 | 2026-12-23 | Guide MI-15; details below | |
-| MI-16 | Move the daily run from the laptop to GitHub | after P22 | Optional, recommended | RECOMMENDED 2026-12-25, waits for "start the cloud move" | | | | Guide: [`docs/operations/CLOUD_MOVE.md`](../docs/operations/CLOUD_MOVE.md) §2. The project is private since 2026-12-23 |
+| MI-16 | Move the daily run from the laptop to GitHub | after P22 | Optional, recommended | RECOMMENDED 2026-12-25, waits for "start the cloud move"; must be free (D-101) | | | | Guide: [`docs/operations/CLOUD_MOVE.md`](../docs/operations/CLOUD_MOVE.md) §2. The project is private since 2026-12-23 |
 
 ## Item lists
 
