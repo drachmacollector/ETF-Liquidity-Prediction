@@ -1,0 +1,24 @@
+name: cloud-probe            # step 1 of docs/operations/CLOUD_MOVE.md: do the sources answer? Reads only, writes nothing
+on:
+  push:
+    branches: [cloud-test]
+    paths: [scripts/cloud_probe.py, .github/workflows/cloud-probe.yml]
+permissions:
+  contents: read
+concurrency: cloud-probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - run: |
+          pip install -q uv
+          uv sync --frozen --python 3.11 --extra fallback -q &
+          (which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)) > /dev/null &
+          wait %1; wait %2
+          which pdftotext; nproc; free -g | head -2; df -h / | tail -1; date
+      - run: .venv/bin/python scripts/cloud_probe.py
