@@ -20,6 +20,7 @@ LATEST = dt.time(18, 0)  # a run made up for later in the evening would only wri
 
 def main() -> int:
     dl.note("Afternoon start")
+    failed = 0
     if dt.datetime.now().time() > LATEST:
         dl.note("Afternoon: too late today, counted as missed")
         return 0
@@ -38,6 +39,7 @@ def main() -> int:
             "Afternoon signal" if not problems and r["in_time"] else "Afternoon signal: please check",
             r["say"][:350] + (" Problem: " + "; ".join(problems) + "." if problems else ""),
         )
+        failed = int(dl.CLOUD and (bool(problems) or not r["in_time"]))
     except Exception as e:  # noqa: BLE001 - nobody watches this run: every failure must reach the notification
         dl.tell("Afternoon signal FAILED", f"{type(e).__name__}: {e}")
         return 1
@@ -55,7 +57,7 @@ def main() -> int:
             dl.note(f"Afternoon scorecard: {p}")
     except Exception as e:  # noqa: BLE001 - the signal is written and saved
         dl.note(f"Afternoon scorecard failed: {type(e).__name__}: {e}")
-    return 0
+    return failed
 
 
 if __name__ == "__main__":

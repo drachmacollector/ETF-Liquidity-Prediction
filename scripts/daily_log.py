@@ -11,6 +11,9 @@
 8. Last of all, one scorecard over all five logs and the split of the US funds up to yesterday (`esw.brief.together`, P27). They can fail
    without harm.
 9. A Windows notification says what happened, also when something failed. Details: `logs/daily_log.txt`.
+
+On GitHub's computers (`ESW_CLOUD=1`, docs/operations/CLOUD_MOVE.md) the message goes into the summary of the run instead, and a run with
+a problem ends as failed, so that GitHub sends a mail. `ESW_LOG_BRANCH` names the branch that is written to, normally `main`.
 """
 
 from __future__ import annotations
@@ -51,6 +54,9 @@ SAVED_OILGAS = (
     "data/manifests/ingest_log.jsonl",
 )
 DISCLAIMER = "Model estimate for internal research. Not investment advice."
+CLOUD = os.environ.get("ESW_CLOUD") == "1"
+BRANCH = os.environ.get("ESW_LOG_BRANCH", "main")
+NORMAL = "no line yet for metal_or_future"  # every evening: MCX's file comes in the morning
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 QUIET_GIT = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}  # never wait for a password window
 TOAST = """
@@ -156,8 +162,8 @@ def write_latest(root: Path = ROOT) -> Path:
 def save(day: str, root: Path = ROOT, what: str = "Forward log", saved=SAVED, runs: str = "monitors") -> str:
     """Commit the log and its run records, nothing else, and push. Returns a problem, or an empty string."""
     git = lambda *a: call(["git", *a], root, 180, QUIET_GIT)  # noqa: E731
-    if git("branch", "--show-current").stdout.strip() != "main":
-        return "not saved to GitHub: the project is not on branch main"
+    if git("branch", "--show-current").stdout.strip() != BRANCH:
+        return f"not saved to GitHub: the project is not on branch {BRANCH}"
     paths = [p for p in saved if (root / p).exists()]
     paths += [f"runs/{p.name}" for p in (root / "runs").glob(f"*_{runs}") if p.is_dir() and any(p.iterdir())]
     git("add", "--", *paths)
@@ -165,7 +171,7 @@ def save(day: str, root: Path = ROOT, what: str = "Forward log", saved=SAVED, ru
     if r.returncode:
         note(f"commit: {r.stdout[-500:]} {r.stderr[-500:]}", root)
         return "commit failed"
-    r = git("push", "origin", "main")
+    r = git("push", "origin", BRANCH)
     if r.returncode:
         note(f"push: {r.stderr[-500:]}", root)
         return "saved here, but the push to GitHub failed"
@@ -249,6 +255,11 @@ def all_logs(root: Path = ROOT) -> str:
 
 def tell(title: str, text: str) -> None:
     note(f"{title} | {text}")
+    if CLOUD:
+        if p := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(p, "a", encoding="utf-8") as f:
+                f.write(f"**{title}**\n\n{text}\n\n{DISCLAIMER}\n")
+        return
     try:
         call(
             ["powershell", "-NoProfile", "-Command", TOAST],
@@ -313,7 +324,7 @@ def main() -> int:
         "Forward log" if not problems else "Forward log: please check",
         text + (" Problem: " + "; ".join(problems) + "." if problems else ""),
     )
-    return 0
+    return int(CLOUD and any(not p.startswith(NORMAL) for p in problems))
 
 
 if __name__ == "__main__":
