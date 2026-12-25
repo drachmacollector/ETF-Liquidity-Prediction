@@ -328,3 +328,7 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 ### I-058 — Claude was listed as a contributor on GitHub [RESOLVED 2026-12-25]
 - Found by the user. Cause: a session in the cloud (18 December 2026) commits under its own name; the attribution setting of the laptop only removes lines in the message. Fix: D-099.
 - Lesson: before the first commit of any cloud session, also for the cloud move (P28, MI-16), set `git config user.name` and `user.email` to the user's, and check with `git log -1 --format='%an | %cn'`.
+
+### I-059 — A test of P23 broke with every new trading day [RESOLVED 2026-12-25]
+- The results page of the afternoon exam counts the fund-days of its price check (17,599). The count was taken from the price store, which grows every evening (17,638 after 24 December), so page and code no longer agreed. No result was touched. The check now stops at 23 December 2026, the last day of the exam; the page is unchanged.
+- Lesson: a page about a finished exam must read its data up to a fixed day.

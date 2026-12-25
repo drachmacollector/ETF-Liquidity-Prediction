@@ -57,10 +57,17 @@ def side(t: pd.DataFrame, items: list[tuple[str, str, str, str]]) -> str:
     return pd.DataFrame(out).to_markdown(index=False, disable_numparse=True)
 
 
+EXAM_DATA_TO = pd.Timestamp("2026-12-23")  # the page tells the exam as run; the price store grows daily
+
+
+def _until_exam(x: pd.DataFrame) -> pd.DataFrame:
+    return x[pd.to_datetime(x["date"]) <= EXAM_DATA_TO]
+
+
 def source_check() -> dict:
     s = get_settings()
     px = pd.read_parquet(live_settings(s).path("curated") / "px_daily.parquet", columns=["instrument_id", "date", "high", "low", "close", "volume"])  # fmt: skip
-    m = compare_with_nse(pd.read_parquet(store_dir(s) / "in_hours.parquet"), px)
+    m = compare_with_nse(_until_exam(pd.read_parquet(store_dir(s) / "in_hours.parquet")), px)
     b = m[m["where"].eq("both")]
     q = b["d_close"].abs()
     return {"days": len(b), "missing": int(m["where"].eq("left_only").sum()), "missing_dates": m.loc[m["where"].eq("left_only"), "date"].nunique(), "over": (q > 20).mean(), "far": (q > 100).mean(), "middle": q.median(), "funds": b["instrument_id"].nunique()}  # fmt: skip
@@ -68,7 +75,7 @@ def source_check() -> dict:
 
 def closing_share() -> tuple[float, float]:
     """Share of the day's money traded from 3:00 PM on, middle and average fund-day, 5-minute bars since September 2026."""
-    m = pd.read_parquet(store_dir(get_settings()) / "in_minutes.parquet")
+    m = _until_exam(pd.read_parquet(store_dir(get_settings()) / "in_minutes.parquet"))
     v = m["volume"] * (m["high"] + m["low"] + m["close"]) / 3
     k = [m["fund"], m["date"]]
     x = v.where(m["hm"].ge("15:00"), 0).groupby(k).sum() / v.groupby(k).sum().where(lambda z: z > 0)
