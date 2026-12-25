@@ -754,3 +754,10 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Requirement table made stricter:** R13 and R16 CHANGED, B04 NOT DELIVERED (postponed by the user), the missing fund-of-funds route named in R09.
 - Taken over from the reviewers: everything they called must-fix, and nearly all smaller points.
 
+### D-099 — Three commits of 18 December now carry the user's name; new commit IDs
+- Date: 2026-12-25 · Decided by: user (the aim: Claude no longer in the list of contributors on GitHub).
+- Three commits of 18 December 2026 came from a Claude Code session in the cloud, which commits as "Claude". Their author is now Nakul. `main` and the tag `fallback-2026-12-23` were force-pushed, the old branch `claude/nifty-lamport-evokiw` (fully part of `main`) was deleted on GitHub.
+- **Every commit since then has a new ID: 166 of 199.** Files, dates and messages are the same in every commit (compared one by one). Only author names and IDs changed.
+- **IDs written before 25 December 2026** (live logs, `runs/`, manifests, records) stay as written; a record is not changed afterwards. `records/commit_ids_2026-12-25.csv` gives the new ID for each old one.
+- The complete old history is kept outside the repository: `D:\Code\Mirae\ESW_old_history_2026-12-25.bundle` (open with `git clone <file>`). Never push it: Claude would be listed again.
+- Rejected: changing the old IDs inside the logs (they are evidence); a `.mailmap` file (GitHub does not use it for its list).

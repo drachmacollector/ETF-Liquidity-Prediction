@@ -315,3 +315,8 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Two independent reviewers: figures with own code, all but two statements agreed; sentences, 15 must-fix points. All repaired (D-098, I-055, I-056).
 - Nothing was searched, no rule, card or live log was changed.
 - **P27 IMPLEMENTED.** The user decides whether the project is finished.
+
+## 2026-12-25 — session 14, continued (morning)
+- The user did not answer yet whether the project is finished; first the list of contributors on GitHub was put right (D-099, I-058): three commits now carry the user's name, 166 commits have new IDs, list of old and new IDs in `records/commit_ids_2026-12-25.csv`.
+- The run of 24 December, 11:30 PM, worked. The 7:15 AM run of 25 December had not come by 9:50 AM (laptop asleep, as in I-054); the line on metal or future for 24 December was still open then. 25 December is an NSE holiday, so its time ends on 28 December, 8:00 AM.
+- No code, rule, card or live log was changed.

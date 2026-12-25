@@ -325,3 +325,6 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 ### I-057 — On a new computer the risk screen of P25 needs the desk tables first [RESOLVED 2026-12-24]
 - Found by building everything in a clean copy: `esw.screen.run` stops without `data/desk/`. The order stands in the runbook: `esw value build`, `esw desk --base`, then `esw.screen.run`.
 
+### I-058 — Claude was listed as a contributor on GitHub [RESOLVED 2026-12-25]
+- Found by the user. Cause: a session in the cloud (18 December 2026) commits under its own name; the attribution setting of the laptop only removes lines in the message. Fix: D-099.
+- Lesson: before the first commit of any cloud session, also for the cloud move (P28, MI-16), set `git config user.name` and `user.email` to the user's, and check with `git log -1 --format='%an | %cn'`.

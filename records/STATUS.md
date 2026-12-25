@@ -11,6 +11,8 @@ Single source of truth for **actual** progress. Status vocabulary and update rul
 **Next:** the user's answer to one question: is the project finished? On a yes: MI-12, P22 and P27 to VERIFIED, tag `v3.0-research-complete`. P23 becomes VERIFIED after five afternoons in a row in time (AC-23.4; 1 so far, 31 December 2026 at the earliest). Then the logs grow; P28 (cloud) and the deck wait for the user's word. Prompt for a later chat: [`HANDOFF.md`](HANDOFF.md).
 **Waiting on user:** is the project finished? Two open questions that block nothing: is the laptop awake at 2:30 PM and 7:15 AM (OQ-42), can Mirae's people buy another house's ETF (OQ-43)? Advice: a backup of `data/` on another disk. Cloud move only when the user says so (D-077, MI-16). MI-14 waits until after the second Mirae presentation (D-043).
 **Commit policy:** commit and push regularly with 2–3 line messages; phase commits after each verified phase (D-003; user instruction 17 Dec 2026).
+
+**Commit IDs changed on 25 December 2026 (D-099).** IDs written before that day are looked up in `records/commit_ids_2026-12-25.csv`. Do not push the old history (`ESW_old_history_2026-12-25.bundle`).
 **Guiding directive:** D-034 (results over the plan; propose better alternatives with evidence and approval).
 
 ## Phases

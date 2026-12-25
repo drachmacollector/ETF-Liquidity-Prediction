@@ -4,6 +4,8 @@ Paste the block below into a new chat. Update this file at the end of every phas
 
 **P00 to P27 are built. Open: the user's yes that the project is finished (MI-12, P22, P27, tag), and five live afternoons in a row (P23). No phase is waiting to be built; P28 (cloud) and the deck only on the user's word.**
 
+**Commit IDs changed on 25 December 2026 (D-099): old IDs in logs and records are looked up in `records/commit_ids_2026-12-25.csv`. A cloud session must set the user's git name before its first commit (I-058).**
+
 ```
 Continue the ETF Arbitrage-Stress project in this repository. P00 to P27 are built and checked. This chat looks after the live logs and closes what is still open. Do not start P28 (cloud), a deck or any new search unless I say so.
 
