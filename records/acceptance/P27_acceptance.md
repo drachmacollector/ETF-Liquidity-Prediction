@@ -4,7 +4,7 @@
 |---|---|
 | Phase | P27 (plan D-084; D-097, D-098) |
 | Prepared | Claude Code, 2026-12-24 |
-| Overall result | **PASS**, the user's word is open (T27.6) |
+| Overall result | **PASS**, the user called the project finished on 25 December 2026 (T27.6) |
 
 ## 1. Tasks
 
@@ -15,7 +15,7 @@
 | T27.3 | One scorecard over all five logs | PASS | `reports/forward/all_logs.md`, last step of both daily runs; the logs are only read (tested by checksum) |
 | T27.4 | Clean copy, all tests, two independent reviewers | PASS | Sections 2 to 4 |
 | T27.5 | Report and summary as internal memory, requirement table | PASS | `reports/final/` (sections 6.7 to 6.11, claims C17 to C22; no typed figure; nothing cut off on the two pages, tested); `docs/stakeholder/Requirements_Traceability.md` 1.2 |
-| T27.6 | Ask the user whether the project is finished | OPEN | MI-12 part C. Only on a yes: MI-12, P22, P27 VERIFIED, tag |
+| T27.6 | Ask the user whether the project is finished | PASS | Yes on 25 December 2026 (D-100): MI-12, P22, P27 VERIFIED, tag `v3.0-research-complete` |
 | | Rule files, cards, live logs unchanged | PASS | `config/` and the logs without a change since the start of the phase |
 
 ## 2. Clean copy

@@ -318,5 +318,10 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 
 ## 2026-12-25 — session 14, continued (morning)
 - The user did not answer yet whether the project is finished; first the list of contributors on GitHub was put right (D-099, I-058): three commits now carry the user's name, 166 commits have new IDs, list of old and new IDs in `records/commit_ids_2026-12-25.csv`.
-- The run of 24 December, 11:30 PM, worked. The 7:15 AM run of 25 December had not come by 9:50 AM (laptop asleep, as in I-054); the line on metal or future for 24 December was still open then. 25 December is an NSE holiday, so its time ends on 28 December, 8:00 AM.
+- The run of 24 December, 11:30 PM, worked. The 7:15 AM run of 25 December had not come by 9:50 AM (laptop switched off, as in I-054); the line on metal or future for 24 December was still open then. 25 December is an NSE holiday, so its time ends on 28 December, 8:00 AM.
 - One line of code changed: the page of the afternoon exam reads its price check up to 23 December only (I-059). No rule, card or live log was changed. Acceptance tests P22 to P25 and P27 pass.
+
+## 2026-12-25 — closing
+- The user called the project finished (D-100). P22 and P27 VERIFIED, MI-12 done, tag `v3.0-research-complete`.
+- The late morning run (9:56 AM) worked: metal or future of 24 December in time. First lines of the paper log and the oil and gas log looked at (I-060): no fault.
+- The user asked how to do without the 7:15 AM run and what happens when they travel. Cause found: the laptop is switched off at night (I-054 corrected). Recommended: the cloud move (MI-16), in a chat of its own.

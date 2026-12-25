@@ -20,6 +20,6 @@
 | Data terms | Named in data card, report and dashboard. **Mirae needs its own licences for more than research** | `reports/final/data_card.md` |
 | Backup of `data/` | **Not made.** The data exist only on this laptop | advice to the user |
 | Deck | **Postponed by the user** | D-078 |
-| Sign-off of summary and report | **Open** | MI-12 part C |
+| Sign-off of summary and report | Done, 25 December 2026 (D-100) | MI-12 part C |
 | Hosting of the dashboard | **Open**, recommendation: no | MI-12 part B |
-| Tag `v2.0-research-complete` | Set after the sign-off | |
+| Tag | `v3.0-research-complete`, set on 25 December 2026; it includes P23 to P27, so there is no v2.0 tag | D-100 |

@@ -14,7 +14,7 @@
 | T22.2 trace and consistency | One list of figures, each with file and place; the build refuses typed numbers. Specification compared with the code (section 15) |
 | T22.3 deliverables | Two-page summary, final report with 16 claims and their limits, model card, data card, user guide, project state. **No deck and no speaker notes** (D-078) |
 | T22.4 requirements | Every row has a final state |
-| T22.5 readiness | Checklist written; tag waits for the sign-off |
+| T22.5 readiness | Checklist written; signed off on 25 December 2026, tag `v3.0-research-complete` |
 
 ## 2. Surprises
 

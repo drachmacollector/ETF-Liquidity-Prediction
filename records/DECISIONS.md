@@ -761,3 +761,9 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **IDs written before 25 December 2026** (live logs, `runs/`, manifests, records) stay as written; a record is not changed afterwards. `records/commit_ids_2026-12-25.csv` gives the new ID for each old one.
 - The complete old history is kept outside the repository: `D:\Code\Mirae\ESW_old_history_2026-12-25.bundle` (open with `git clone <file>`). Never push it: Claude would be listed again.
 - Rejected: changing the old IDs inside the logs (they are evidence); a `.mailmap` file (GitHub does not use it for its list).
+
+### D-100 — The project is finished; study and improvements follow
+- Date: 2026-12-25 · Decided by: user: "well yeah i guess the project is finished but i only know like 10% of it".
+- MI-12 part C done, P22 and P27 VERIFIED, tag `v3.0-research-complete`. P23 stays IMPLEMENTED until five afternoons in a row were in time.
+- What the yes does not say: that the user has read report and summary in full. They will study every part before making the presentation, and may ask for repairs and improvements. The tag marks a state, it closes nothing. A change after it is logged as before; a new release gets a new tag (`v3.1-...`), the old one is not moved.
+- The rules stay: lockboxes used up, live logs only grow, nothing for Mirae before the user asks.

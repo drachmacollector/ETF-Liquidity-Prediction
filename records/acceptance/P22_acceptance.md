@@ -5,7 +5,7 @@
 | Phase | P22 (scope changed by the user: no deck now, D-078) |
 | Prepared | Claude Code, 2026-12-23 |
 | Commit evaluated | d76b2ef |
-| Overall result | **PASS**, sign-off by the user open (MI-12 part C) |
+| Overall result | **PASS**, signed off by the user on 25 December 2026 (MI-12 part C, D-100) |
 
 ## 1. Criteria
 
@@ -15,7 +15,7 @@
 | AC-22.2 | Report complete, every table and figure traced, audit of at least 20 figures | PASS | `reports/final/Technical_Report.md`; `traceability.csv` (figure, exact value, file, place); a typed number stops the build; about 60 figures and tables recomputed by a reviewer (section 3) |
 | AC-22.3 | Summary complete, every claim backed by the report | PASS without the deck (D-078) | `reports/final/Summary_2page.pdf`, two pages; 16 claims with source and limits in section 2 of the report |
 | AC-22.4 | Every requirement has a final state with evidence | PASS | `docs/stakeholder/Requirements_Traceability.md` section 4: 31 rows; 1 not delivered (B02), 1 postponed (B04) |
-| AC-22.5 | Readiness list complete, sign-off recorded | PASS except the sign-off | [`P22_readiness_checklist.md`](P22_readiness_checklist.md); MI-12 part C requested |
+| AC-22.5 | Readiness list complete, sign-off recorded | PASS | [`P22_readiness_checklist.md`](P22_readiness_checklist.md); MI-12 part C done on 25 December 2026 |
 
 ## 2. From scratch (AC-22.1)
 

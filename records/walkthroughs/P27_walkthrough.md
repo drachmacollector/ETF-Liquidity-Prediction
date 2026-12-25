@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Phase | P27 |
-| Status | IMPLEMENTED. VERIFIED only on the user's yes to "is the project finished?" |
+| Status | VERIFIED on 25 December 2026 (D-100) |
 | Period | 2026-12-24, 4:15 PM to about 5:00 PM |
 | Author | Claude Code (helpers: two independent reviewers) |
 
@@ -48,6 +48,6 @@ R03, R04, R08, R09, R10, R17, R18, P06 and B01 brought up to date; R13, R16 and 
 
 ## 7. Open
 
-- The user's answer: is the project finished? Only on a yes: MI-12, P22 and P27 to VERIFIED and the tag `v3.0-research-complete`.
+- Answered on 25 December 2026: the project is finished (D-100).
 - P23 stays IMPLEMENTED until five afternoons in a row were in time (1 so far, 31 December 2026 at the earliest).
 - First lines of the paper log, the oil and gas log and the corrected chances are due tonight and tomorrow morning.

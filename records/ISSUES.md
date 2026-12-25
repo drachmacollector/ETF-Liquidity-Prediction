@@ -312,7 +312,8 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 - 6 of the 8 gold and 1 of the 16 silver breakdowns that began in 2026 need Sunday, 1 February 2026 (London closed, old NAV); one silver breakdown of 31 December 2025 needs 1 January 2026. The definition is frozen and stays; P25 shows figures with and without them. Gold at HIGH since 2024: 9 of 236 with, 3 without. F74 and F82 count them.
 
 ### I-054 — The 7:15 AM run of 24 December came at 11:58 AM [OPEN]
-- The laptop slept. The evening log of 23 December was safe since 11:36 PM, but its line on metal or future waits for MCX's file of the morning and was written at 12:04 PM: late, no evidence. Found by the reviewer of P27, because no scorecard counted this line. Now it is counted apart.
+- **Corrected on 25 December 2026:** the laptop did not sleep, it was switched off (Windows' own record: off from 2:14 AM to 11:49 AM; the same on 23 and 25 December). No setting can wake it then. Harm: one line of six, metal or future, on Monday to Thursday evenings; after a Friday or before a holiday there is time until 8:00 AM of the next trading day. Way out: MI-16.
+- The evening log of 23 December was safe since 11:36 PM, but its line on metal or future waits for MCX's file of the morning and was written at 12:04 PM: late, no evidence. Found by the reviewer of P27, because no scorecard counted this line. Now it is counted apart.
 - The paper log (3:30 PM) and the oil and gas log (8:00 PM) have more time. The remedy is the same as in I-030: laptop awake at 7:15 AM, or the move to the cloud (MI-16).
 
 ### I-055 — Two statements of the first P27 texts were wrong [RESOLVED 2026-12-24]
@@ -332,3 +333,8 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 ### I-059 — A test of P23 broke with every new trading day [RESOLVED 2026-12-25]
 - The results page of the afternoon exam counts the fund-days of its price check (17,599). The count was taken from the price store, which grows every evening (17,638 after 24 December), so page and code no longer agreed. No result was touched. The check now stops at 23 December 2026, the last day of the exam; the page is unchanged.
 - Lesson: a page about a finished exam must read its data up to a fixed day.
+
+### I-060 — The first paper line of the contra trade says "no answer possible" [ACCEPTED 2026-12-25]
+- 24 December 2026, gold and silver. Yahoo holds no 5-minute prices of world gold and silver from 10:25 AM to 8:00 PM India time of that day (asked three times, also with the prices outside main hours). The rule needs a price before 3:00 PM and writes "not possible" without it. The same gap explains the empty own estimate of the afternoon (I-050).
+- Not a fault of the code, nothing changed; the line stays. If it happens on a normal day too, look for a second source.
+- The oil and gas log answered only for USO on that day: Yahoo's quoted price of Brent and US gas had already gone over to the next contract, and the rule says "not possible" then. Expect this every month in the last days before a contract ends.

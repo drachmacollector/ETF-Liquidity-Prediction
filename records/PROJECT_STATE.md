@@ -1,6 +1,6 @@
 # Project state: for whoever goes on with it
 
-*Written at the end of P22, brought up to date in P27, 24 December 2026. What is true today stands in [STATUS.md](STATUS.md); this page explains the whole.*
+*Written at the end of P22, brought up to date on 25 December 2026, when the user called the project finished. What is true today stands in [STATUS.md](STATUS.md); this page explains the whole.*
 
 ## In five lines
 
@@ -51,7 +51,7 @@ Data are not on GitHub. They exist only on the user's laptop. **A backup of the 
 P23 to P27 of the plan `docs/technical/phases/P23_to_P28_Better_Results_Plan.md` are built; P28 (cloud) waits for the user's word.
 
 1. **Let the live logs grow** and judge them at 20 calls in 5 events, 5 alarms, 10 episodes; corrected chances at 5 tense spells or 20 warnings in a calm market. Not before.
-2. **Move the daily run to GitHub's computers** (MI-16, `docs/operations/CLOUD_MOVE.md`), when the user says so. A sleeping laptop is the weakest point today (I-030).
+2. **Move the daily run to GitHub's computers** (MI-16, `docs/operations/CLOUD_MOVE.md`), when the user says so. The laptop is off at night and when the user travels; that is the weakest point today (I-030, I-054).
 3. **Deck for the second presentation**, when the user asks.
 4. **Mirae's own data**: units created and redeemed, market makers' quotes. Does pressure show earlier? Possible only after the second presentation.
 5. **What a contract change and a metal trade cost a fund** (MI-15, a broker, a dealer). It decides whether the gold signal is worth 1% a year or nothing.
