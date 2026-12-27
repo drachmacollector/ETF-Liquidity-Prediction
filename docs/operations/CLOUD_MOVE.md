@@ -33,7 +33,7 @@
 
 **Step 1. No payment card.** GitHub, your picture, **Settings**, **Billing and licensing**, **Payment information**: no card should be there.
 
-**Step 2. The key for US prices.** GitHub, project page, **Settings**, **Secrets and variables**, **Actions**, **New repository secret**. Name: `TIINGO_API_KEY`. Secret: the text after `TIINGO_API_KEY=` in the file `.env` on the laptop. **Add secret**. Never paste it into a chat.
+**Step 2. The key for US prices. DONE on 27 December 2026, tested: a cloud run went through without any problem.** GitHub, project page, **Settings**, **Secrets and variables**, **Actions**, **New repository secret**. Name: `TIINGO_API_KEY`. Secret: the text after `TIINGO_API_KEY=` in the file `.env` on the laptop. **Add secret**. Never paste it into a chat.
 
 **Step 3. A token that can only start the runs.** GitHub, your picture, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
 - Name: `esw timer`. Expiration: the longest offered, at most one year. Note the date: after it the runs stop.
@@ -86,7 +86,7 @@ GitHub does not take such files in the project itself (they are in `.gitignore`,
 | 2. Upload the data | **Done** 25 December 2026: releases `store` (fixed part) and `live` (made new by every run, the newest 4 files are kept). `scripts/cloud_store.py` packs, fetches and puts back; it refuses `.env` and stakeholder files |
 | 3. Changes in the run scripts | **Done** on branch `cloud-test`: message in the summary of the run, a problem ends the run as failed (GitHub sends a mail), commits in the user's name, branch from `ESW_LOG_BRANCH`. On the laptop nothing changes |
 | 4. Workflow | **Done**: `.github/workflows/daily-log.yml` on `main`, started by hand or by the timer only |
-| 5. Key and timer | **Waits for the user**, section 2, steps 1 to 5. Then one run by hand: it must not report `us_files` any more |
+| 5. Key and timer | Key **done** (27 December 2026, a run by hand reported no problem). Token and timer **wait for the user**, section 2, steps 1, 3 and 4 |
 | 6. Five trading days side by side | Due 28 December 2026 to 1 January 2027 if the timer is set before 2:30 PM on 28 December. `python scripts/cloud_compare.py 2026-12-28` (branch `cloud-test`) shows line by line what is the same and when each side wrote it |
 | 7. The switch | Below |
 | 8. Dashboard and guides | Below |

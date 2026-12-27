@@ -337,3 +337,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 - Workflow `daily-log` on `main`, started by hand once for each kind of run: both went through, 1.5 minutes and 1 minute. The first ended as "please check", as it should, because the key for US prices is not there yet.
 - Tests: 17 passed (`test_cloud.py`, `test_daily_log.py`). The laptop's tasks and scripts were not changed.
 - Waits for the user: MI-16, guide section 2, steps 1 to 5.
+
+## 2026-12-27 — P28 — key for US prices set
+- The user added the key at GitHub. Cloud run by hand at 10:14 PM: all sources, no problem reported, under 2 minutes, nothing new to write (last day 24 December). Token and timer are still open (MI-16).
