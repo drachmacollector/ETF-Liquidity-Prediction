@@ -15,7 +15,7 @@ Tell me in a few plain lines:
 1. The five live logs (`python -m esw.brief.together` makes reports/forward/all_logs.md new): days in time, late, partly, missing, and why. An evening that is missing: `python -m esw daily`, but not while a Windows task runs (2:32 PM, 11:30 PM, 7:15 AM). A missed afternoon, and a missed line of the oil and gas log or the corrected chances, is never filled in later.
 2. How NSE's live fund value compared with the NAV of the same days, and how often our own estimate was empty (I-050).
 3. What any signal said, and what became of it. Counts, not results, until the scorecard says "enough".
-4. The cloud trial, once I have set key and timer: did all runs come and in time (gh run list -w daily-log)? `git show cloud-test:scripts/cloud_compare.py` compares both logs line by line; run it from a copy of that branch. After five trading days: tell me plainly whether to switch, and wait for my yes.
+4. The cloud trial (key and timer set on 27 December 2026): did all runs come and in time (gh run list -w daily-log)? `git show cloud-test:scripts/cloud_compare.py` compares both logs line by line; run it from a copy of that branch. After five trading days: tell me plainly whether to switch, and wait for my yes.
 
 Then:
 - If five afternoons in a row were in time: close AC-23.4 (records/acceptance/P23_acceptance.md) and set P23 to VERIFIED.

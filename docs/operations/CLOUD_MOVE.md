@@ -1,6 +1,6 @@
 # Moving the daily run from the laptop to GitHub
 
-**Status on 25 December 2026: started, on trial (D-102).** The runs work on GitHub's computers when they are started by hand. They write to the branch `cloud-test`, not to `main`. The laptop still does the runs that count ([DAILY_LOG.md](DAILY_LOG.md), [AFTERNOON.md](AFTERNOON.md)). Open: the user's steps in section 2, then five trading days side by side, then the switch.
+**Status on 25 December 2026: started, on trial (D-102).** The runs work on GitHub's computers when they are started by hand. They write to the branch `cloud-test`, not to `main`. The laptop still does the runs that count ([DAILY_LOG.md](DAILY_LOG.md), [AFTERNOON.md](AFTERNOON.md)). Key, token and timer are set since 27 December 2026. Open: five trading days side by side from 28 December, then the switch.
 
 **Everything must be free (user, 25 December 2026, D-101).** No rented server, no paid plan, no payment card. If the free way does not work, the runs stay on the laptop.
 
@@ -86,8 +86,8 @@ GitHub does not take such files in the project itself (they are in `.gitignore`,
 | 2. Upload the data | **Done** 25 December 2026: releases `store` (fixed part) and `live` (made new by every run, the newest 4 files are kept). `scripts/cloud_store.py` packs, fetches and puts back; it refuses `.env` and stakeholder files |
 | 3. Changes in the run scripts | **Done** on branch `cloud-test`: message in the summary of the run, a problem ends the run as failed (GitHub sends a mail), commits in the user's name, branch from `ESW_LOG_BRANCH`. On the laptop nothing changes |
 | 4. Workflow | **Done**: `.github/workflows/daily-log.yml` on `main`, started by hand or by the timer only |
-| 5. Key and timer | Key **done** (27 December 2026, a run by hand reported no problem). Token and timer **wait for the user**, section 2, steps 1, 3 and 4 |
-| 6. Five trading days side by side | Due 28 December 2026 to 1 January 2027 if the timer is set before 2:30 PM on 28 December. `python scripts/cloud_compare.py 2026-12-28` (branch `cloud-test`) shows line by line what is the same and when each side wrote it |
+| 5. Key and timer | Key **done** (27 December 2026, a run by hand reported no problem). Token and timer **set by the user** (27 December 2026); a test from cron-job.org started a daily run at 10:32 PM, no problem. Not seen yet: the afternoon job, and whether all three come at their time |
+| 6. Five trading days side by side | Due 28 December 2026 to 1 January 2027 (timer set on 27 December). `python scripts/cloud_compare.py 2026-12-28` (branch `cloud-test`) shows line by line what is the same and when each side wrote it |
 | 7. The switch | Below |
 | 8. Dashboard and guides | Below |
 
