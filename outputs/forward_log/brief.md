@@ -1,6 +1,6 @@
 # Gold and silver ETFs in India, 24 Dec 2026
 
-**No gold or silver ETF with a NAV is unusually dear, and the market alarm is off for both metals. 1 of 39 funds have no NAV for this evening.**
+**A quiet evening. No gold or silver ETF is unusually dear, and the market alarm is off for both metals.**
 
 | Mirae | Price, NAV | Against usual | Expected to go in 1, 3, 5 days | Lasting breakdown within 5 days |
 |---|---|---|---|---|
