@@ -1,6 +1,6 @@
 # Scorecard of the live log
 
-The live test began with the evening of 23 December 2026. Up to 24 December 2026: 2 evenings written in time, 0 late, 0 missing.
+The live test began with the evening of 23 December 2026. Up to 28 December 2026: 3 evenings written in time, 0 late, 0 missing.
 
 ## Written before the outcome: the evidence
 
@@ -23,7 +23,7 @@ No evidence, because the outcome could have been known. Rules were not chosen on
 | Premium call        | 15     | 15       | 15      | 0      | 1.9% dearer, 1.9 said, 2.5 gone after 5 days                 | too early         |
 | Market alarm*       | 2      | 2        | 0       | 0      | 2 false, 0 with or after a break                             | too early         |
 | Another gold ETF*   | 0      | 0        | 0       | 0      |                                                              | too early         |
-| Another silver ETF* | 1      | 0        | 0       | 1      |                                                              | too early         |
+| Another silver ETF* | 1      | 1        | 1       | 0      | Rs +170 on Rs 1 lakh                                         | too early         |
 | Metal or future     | 26     | 0        | 0       | 0      | metal: 24, no change: 2 (evenings); judged once per contract | too early         |
 
 ## Every premium call of the log
