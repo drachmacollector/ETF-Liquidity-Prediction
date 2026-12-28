@@ -1,17 +1,17 @@
 # All five live logs in one place
 
-As of 25 December 2026, 10:04 AM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 28 December 2026, 7:17 AM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
 | log                                | since       | in time   | partly   | late   | not possible   | missing   | still to come   | most in a row   |
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
-| Evening signals                    | 23 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 0               | 2               |
-| Evening: metal or future           | 23 Dec 2026 | 1         | 0        | 1      | 0              | 0         | 0               | 1               |
-| Afternoon signal                   | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
-| Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 1              | 0         | 0               | 0               |
-| US oil and gas ETFs                | 24 Dec 2026 | 0         | 1        | 0      | 0              | 0         | 0               | 1               |
-| Corrected chances (on trial)       | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 0               | 1               |
+| Evening signals                    | 23 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 1               | 2               |
+| Evening: metal or future           | 23 Dec 2026 | 1         | 0        | 1      | 0              | 0         | 1               | 1               |
+| Afternoon signal                   | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 1               | 1               |
+| Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 1              | 0         | 1               | 0               |
+| US oil and gas ETFs                | 24 Dec 2026 | 0         | 1        | 0      | 0              | 0         | 1               | 1               |
+| Corrected chances (on trial)       | 24 Dec 2026 | 1         | 0        | 0      | 0              | 0         | 1               | 1               |
 
 Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future: 24 Dec 2026 (no answer possible). US oil and gas ETFs: 24 Dec 2026 (partly answered). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
 
