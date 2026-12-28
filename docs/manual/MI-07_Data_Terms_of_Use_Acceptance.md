@@ -33,5 +33,5 @@ Configures each source accordingly (disables scripted access for manual-only or 
 
 ## Guidance (not legal advice)
 
-- Research use and no redistribution of raw data are the safe defaults. The repository never contains raw vendor files.
+- Changed on 29 December 2026 (D-103): small extracts of prices and tables made from them may be in the project, also when it is public. Whole price sets (`data/`, the packed files `store` and `live`) are not in the project files. Whether the packed files may become public is the user's decision; the terms of Tiingo and NSE do not allow passing raw data on.
 - Outputs shown to Mirae Asset (charts, aggregated statistics) are derived results; if anything is to be published externally, re-check the terms then.

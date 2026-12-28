@@ -58,7 +58,8 @@ def test_reports_exist():
 
 def test_fixtures_exist_for_ok_sources():
     fx = ROOT / "tests" / "fixtures"
-    for sid in ("us_px_tiingo", "us_iss_spdr_gold", "us_iss_ishares", "us_iss_ssga", "in_bhav_udiff",
+    # us_px_tiingo is kept locally only: its prices may not be passed on (D-103)
+    for sid in ("us_iss_spdr_gold", "us_iss_ishares", "us_iss_ssga", "in_bhav_udiff",
                 "in_bhav_legacy", "in_amfi_navall", "in_amfi_hist", "in_mfapi", "mkt_fred", "mkt_eia"):  # fmt: skip
         assert any((fx / sid).glob("*")), f"no fixture for {sid}"
 

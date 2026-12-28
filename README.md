@@ -31,4 +31,4 @@ Built and checked (P00 to P27, December 2026). At 2:32 PM a Windows task names g
 | Do something only you can do (downloads, reviews, sign-offs) | [`docs/manual/MI-00_Index.md`](docs/manual/MI-00_Index.md) |
 | Run a Claude Code session on this repo | [`CLAUDE.md`](CLAUDE.md) |
 
-Full document map: [`docs/00_INDEX.md`](docs/00_INDEX.md). Superseded material: [`archive/`](archive/README.md).
+Full document map: [`docs/00_INDEX.md`](docs/00_INDEX.md). Superseded early drafts are not part of the public project.

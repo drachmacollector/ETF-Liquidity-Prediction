@@ -6,6 +6,8 @@ Paste the block below into a new chat. Update this file at the end of every phas
 
 **Commit IDs changed on 25 December 2026 (D-099): old IDs in logs and records are looked up in `records/commit_ids_2026-12-25.csv`. A cloud session must set the user's git name before its first commit (I-058).**
 
+**The user wants this project public (D-103). Do not switch it before the user has decided on the two data releases (I-064).**
+
 ```
 Continue the ETF Arbitrage-Stress project in this repository. The project is finished (tag v3.0-research-complete). I am studying it before I make the presentation. The two-page summary is too dense for me: I first need the financial and technical background, one topic at a time, explained as to a 10-year-old, with rupee examples; go on to the next topic only when I say so. Also repair or improve what I ask for. This chat also looks after the live logs. Do not start a deck or any new search unless I say so. The cloud move (P28) is on trial: go on where docs/operations/CLOUD_MOVE.md, section 4, says.
 

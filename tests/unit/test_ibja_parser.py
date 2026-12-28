@@ -10,8 +10,14 @@ from esw.ingest import ibja
 FIX = Path(__file__).parents[1] / "fixtures" / "ibja"
 
 
+def _file(name: str) -> bytes:
+    if not (FIX / name).exists():
+        pytest.skip(f"{name}: IBJA pages are kept locally only (D-103)")
+    return (FIX / name).read_bytes()
+
+
 def _page(name: str, ts: str) -> tuple[pd.DataFrame, list[str]]:
-    return ibja.parse_page((FIX / name).read_bytes(), ts)
+    return ibja.parse_page(_file(name), ts)
 
 
 def _get(df, metal, day, session, purity=999, origin=None):
@@ -100,7 +106,7 @@ def test_2026_tabs_and_chart():
 
 
 def test_pdf_rows_holidays_and_missing_pm():
-    df, notes = ibja.parse_pdf_text((FIX / "pdf_30days.txt").read_text())
+    df, notes = ibja.parse_pdf_text(_file("pdf_30days.txt").decode())
     assert not notes
     assert _get(df, "gold", "2026-11-16", "PM") == [134971.0]
     assert _get(df, "gold", "2026-11-16", "PM", purity=995) == [134431.0]

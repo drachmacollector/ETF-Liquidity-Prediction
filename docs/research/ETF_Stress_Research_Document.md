@@ -8,7 +8,7 @@
 | Research as-of date | 17 November 2026 (v1.1 evidence); 17 December 2026 (v2.0 additions) |
 | Status | **Active: single source of truth for the "why" and "what"**. The "how" lives in [`docs/technical/`](../technical/). |
 | Source proposals | [`docs/source/ETF Arbitrage-Stress Early Warning System.pdf`](../source/) (the proposal), [`docs/source/ETF_Stress_Early_Warning_Brief.pdf`](../source/) (the one-page brief prepared for the Mirae Asset ETF team), and the 16 Dec 2026 review: [`docs/stakeholder/`](../stakeholder/) |
-| Supersedes | Everything in [`archive/`](../../archive/) |
+| Supersedes | Everything in `archive/` (kept locally, D-103) |
 | Change control | Edits after the first build phase begins must be logged in [`records/DECISIONS.md`](../../records/DECISIONS.md) and bump the minor version. |
 
 ### Evidence grading

@@ -350,3 +350,9 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 ### I-063 — Yahoo corrects the quoted oil and gas prices about an hour later [OPEN, small]
 - Morning of 25 December 2026: at 10:04 AM Yahoo's quoted price of Brent and US gas for 24 December was that of the next contract, at 10:55 AM that of the near one. So BNO and UNG were "not possible" in the log, and possible an hour later. The lines stay (missed lines are never filled in).
 - This corrects I-060, which put it down to the change of contract alone. Watch whether it happens at 7:15 AM too. A second try later in the morning would be a change of the live run and needs a logged decision.
+
+### I-064 — Making the project public would publish data that may not be passed on [OPEN]
+- The releases `store` (310 MB) and `live` (4 files of 70 MB) become public together with the project. Old versions of the files removed in D-103, and two private mail addresses of the author, stay in the history.
+- Before the switch, the user decides on the releases: move them to a second, private project (the cloud runs then need one more token), delete them (ends the cloud trial, the laptop goes on), or publish them against the terms of Tiingo and NSE.
+- Optional: rewrite the history of `main`, `cloud-test` and the tags without the old drafts and with the GitHub no-reply address, force-push. All commit IDs change again (as in D-099).
+- No password or key was found in the present files or in the history (29 December 2026).

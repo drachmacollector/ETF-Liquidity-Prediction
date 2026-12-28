@@ -341,3 +341,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 ## 2026-12-27 — P28 — key for US prices set
 - The user added the key at GitHub. Cloud run by hand at 10:14 PM: all sources, no problem reported, under 2 minutes, nothing new to write (last day 24 December). Token and timer are still open (MI-16).
 - Later that evening the user set token and timer at cron-job.org. Its test started a daily run at 10:32 PM: no problem. The afternoon job was not tested; its first real run is due on 28 December, 2:32 PM. First run by the clock: 28 December, 7:15 AM.
+
+## 2026-12-29 — preparing the project to become public
+- Looked for keys, names, mail addresses and prices in files, history and releases. Files that should not be public taken out and put in `.gitignore` (D-103). Releases and history still open (I-064). The project is still private.

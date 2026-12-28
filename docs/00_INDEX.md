@@ -19,7 +19,7 @@
 
 ## 2. Phase documents
 
-P00–P11 (v1.2 plan) were reused. P12–P22 are the v2.0 plan (D-031), all built; the old P12–P17 are in [`archive/v2_breakdown_only_phases/`](../archive/v2_breakdown_only_phases/).
+P00–P11 (v1.2 plan) were reused. P12–P22 are the v2.0 plan (D-031), all built; the old P12–P17 are in `archive/v2_breakdown_only_phases/` (kept locally, D-103).
 
 | Phase | Document | Depends on |
 |---|---|---|

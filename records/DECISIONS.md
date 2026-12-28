@@ -197,7 +197,7 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 
 ### D-027 — Commodity-first scope
 - Date: 2026-12-17 · Phase: between P11 and P12 · Decided by: user
-- User's choice: "Commodity-first (Recommended)": "Core = US commodity ETFs (gold, silver, oil, gas, broad) + all Indian gold/silver ETFs. Bond, international and control ETFs stay only as contrast/control for the breakdown-warning module. Indian international ETFs (incl. Mirae FANG+) become a deterministic premium monitor, not a model target. We also test Siddharth's 'where it works' claim empirically."
+- User's choice: "Commodity-first (Recommended)": "Core = US commodity ETFs (gold, silver, oil, gas, broad) + all Indian gold/silver ETFs. Bond, international and control ETFs stay only as contrast/control for the breakdown-warning module. Indian international ETFs (incl. Mirae FANG+) become a deterministic premium monitor, not a model target. We also test the Head of ETF Products' 'where it works' claim empirically."
 - Why: the Head of ETF Products argued that premiums in commodity ETFs (US and Indian gold/silver) are driven by supply and demand, while Indian equity ETF premiums are steered by market-maker funding (meeting items S2–S4, S9, S10).
 - Consequences: universe tiers in System Specification v2.0 §5; new phases P12–P22; the "where it works" hypothesis (H-WHERE) is pre-registered so the claim is tested, not assumed.
 - Reversible: yes (D-034)
@@ -782,3 +782,11 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - A cloud run with a problem ends as failed, so that GitHub sends a mail. The missing line on metal or future in the evening is normal and is no failure.
 - The packed data keep their last 4 versions; a run that breaks off does not replace them.
 - Morning run at 7:15 AM as on the laptop, not at 7:05 AM: a run takes under 2 minutes there.
+
+### D-103 — The project is to become public; what is kept on the laptop only
+- Date: 2026-12-29 · Decided by: user ("just gitignore all the important stuff that shouldnt be made public. I need to make this particular repo public only"). Changes D-077 once the switch is made. **Not public yet.**
+- **Taken out of the project, local copies kept, in `.gitignore`:** `archive/` (old drafts, some name people of Mirae); test files with prices of IBJA, MCX and Tiingo; `runs/*/units_signal_days.csv` (daily prices with domestic spot). One first name in an older entry of this file was replaced by the role.
+- **Rule on data eased** (user, same day: "the project rule seems dumb really you can edit it"; changes the sentence "never committed or redistributed" of D-004): small extracts and tables made from prices are no obstacle, so old versions of them in the history need no cleaning. The sources' own terms do not change with our rule; for the whole price sets in the releases the user decides.
+- **Stays, on the user's word:** the summary of the meeting of 16 December (roles only, no names).
+- **`.gitignore` does not reach** the old versions in the history or the two releases with the packed data (`store`, `live`), which the cloud trial needs. The releases need a decision before the switch; cleaning the history is optional (I-064).
+- Tests that need the removed files are skipped where the files are missing; the P01 test no longer asks for the Tiingo file.

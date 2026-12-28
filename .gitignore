@@ -46,6 +46,15 @@ logs/
 docs/ETF early warning presentation.pdf
 docs/Meeting transcript*.md
 
+# Kept on this computer only, because the project is to become public (D-103)
+# Old drafts that name people of Mirae
+/archive/
+# Prices that are free for research but may not be passed on (IBJA, MCX, Tiingo)
+tests/fixtures/ibja/
+tests/fixtures/in_spot_mcx/
+tests/fixtures/us_px_tiingo/
+runs/*/units_signal_days.csv
+
 # OS
 desktop.ini
 Thumbs.db
