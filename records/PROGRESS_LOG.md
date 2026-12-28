@@ -344,3 +344,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 
 ## 2026-12-29 — preparing the project to become public
 - Looked for keys, names, mail addresses and prices in files, history and releases. Files that should not be public taken out and put in `.gitignore` (D-103). Releases and history still open (I-064). The project is still private.
+
+## 2026-12-29 — project public
+- The user made the project public and wants the rest left alone (D-104). Looked only: releases, key for US prices and the last four cloud runs are in order. No code, signal, log or result changed.

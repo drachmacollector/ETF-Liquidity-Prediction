@@ -1,6 +1,6 @@
 # Checking the daily log from the phone
 
-The laptop does the work, the phone only checks and helps out. **The GitHub project is private since 23 December 2026 (D-077).** A link to it opens only for someone signed in to GitHub with access. The older way, Claude Duet reading the public link, no longer works: Anthropic's pages name no way for Duet to read a private GitHub project. If you had set up that daily task in Duet, delete it.
+The laptop does the work, the phone only checks and helps out. **The GitHub project was private from 23 to 29 December 2026 and is public now (D-104); what is said below about signing in was written before.** A link to it opens only for someone signed in to GitHub with access. The older way, Claude Duet reading the public link, no longer works: Anthropic's pages name no way for Duet to read a private GitHub project. If you had set up that daily task in Duet, delete it.
 
 | | What it does | Laptop must be on |
 |---|---|---|

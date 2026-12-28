@@ -790,3 +790,8 @@ Context for D-027 to D-034: on 16 Dec 2026 the project was presented to Mirae As
 - **Stays, on the user's word:** the summary of the meeting of 16 December (roles only, no names).
 - **`.gitignore` does not reach** the old versions in the history or the two releases with the packed data (`store`, `live`), which the cloud trial needs. The releases need a decision before the switch; cleaning the history is optional (I-064).
 - Tests that need the removed files are skipped where the files are missing; the P01 test no longer asks for the Tiingo file.
+
+### D-104 — The project is public; everything else stays as it is
+- Date: 2026-12-29 · Decided by: user ("just leave it as it is, the repo has been made public, dont break anything now, i do not want to ruin our results"). The user made the switch. Replaces the private part of D-077.
+- The two data releases and the history are left as they are; the open choices were put to the user before. The cloud trial goes on unchanged.
+- From now on everything pushed, and the protocol of every cloud run, can be read by anyone.

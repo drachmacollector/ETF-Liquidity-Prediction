@@ -60,7 +60,7 @@ The same in all three:
 
 **Step 6.** After five trading days side by side: say yes or no to switching off the laptop's tasks.
 
-**Keep the project private.** Some prices in the data are free for research only (IBJA, republished MCX files). Whoever is added under **Collaborators** can download them too, so do not add anyone from Mirae without thinking of that; send files instead.
+**The project is public since 29 December 2026 (D-104); what follows was written before.** Some prices in the data are free for research only (IBJA, republished MCX files). Whoever is added under **Collaborators** can download them too, so do not add anyone from Mirae without thinking of that; send files instead.
 
 ## 3. The files
 
