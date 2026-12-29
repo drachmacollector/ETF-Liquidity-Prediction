@@ -19,6 +19,9 @@ import yaml
 
 from esw.config import Settings, get_settings
 
+# the unattended runs have no console, so every git call would flash its own window (I-065)
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s run=%(run_id)s | %(message)s"
 
 REGISTRY_COLUMNS = [
@@ -91,14 +94,15 @@ def iso_utc(dt: datetime | None = None) -> str:
 
 def git_commit(root: Path) -> str:
     """`<hash>` or `<hash>+dirty`; `unknown` if git is unavailable."""
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=root, capture_output=True, text=True, check=True, creationflags=NO_WINDOW
+        ).stdout.strip()
+
     try:
-        h = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
-        ).stdout.strip()
-        dirty = subprocess.run(
-            ["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True, check=True
-        ).stdout.strip()
-        return f"{h}+dirty" if dirty else h
+        h = git("rev-parse", "HEAD")
+        return f"{h}+dirty" if git("status", "--porcelain") else h
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
 

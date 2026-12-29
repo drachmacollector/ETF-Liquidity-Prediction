@@ -356,3 +356,8 @@ Open: I-030 (sleeping laptop; solved by the move to GitHub's computers, MI-16). 
 - Before the switch, the user decides on the releases: move them to a second, private project (the cloud runs then need one more token), delete them (ends the cloud trial, the laptop goes on), or publish them against the terms of Tiingo and NSE.
 - Optional: rewrite the history of `main`, `cloud-test` and the tags without the old drafts and with the GitHub no-reply address, force-push. All commit IDs change again (as in D-099).
 - No password or key was found in the present files or in the history (29 December 2026).
+
+### I-065 — Windows flashed on the screen during the afternoon run [RESOLVED 2026-12-29]
+- Seen by the user at 2:32 PM. The task runs without a console, and `esw.runlog.git_commit` called git twice without hiding it; each call most likely opened its own window for a moment. No log or result was touched.
+- Fix: both calls now use the same "no window" setting as `scripts/daily_log.py`. Same commit ID returned when run without a console; 8 tests of `test_runlog.py` pass. To be confirmed by eye on 30 December, 2:32 PM.
+- Lesson: every program started from an unattended run needs the "no window" setting.

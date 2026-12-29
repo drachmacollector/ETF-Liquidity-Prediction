@@ -347,3 +347,6 @@ Format and rules: [`docs/process/Documentation_Logging_and_Phase_Gates.md`](../d
 
 ## 2026-12-29 — project public
 - The user made the project public and wants the rest left alone (D-104). Looked only: releases, key for US prices and the last four cloud runs are in order. No code, signal, log or result changed.
+
+## 2026-12-29 — no more flashing windows
+- The two git calls of `esw.runlog` are hidden now (I-065). No signal, log or result changed.
