@@ -1,6 +1,6 @@
 # Scorecard of the afternoon signal
 
-Since 24 December 2026: 2 afternoons written in time, 0 not.
+Since 24 December 2026: 3 afternoons written in time, 0 not.
 
 | metal   | signals   | episodes   | judged   | other fund better   | on Rs 1 lakh   | enough to judge   |
 |:--------|:----------|:-----------|:---------|:--------------------|:---------------|:------------------|
