@@ -1,6 +1,6 @@
 # All five live logs in one place
 
-As of 29 December 2026, 11:38 AM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 29 December 2026, 2:34 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
@@ -8,7 +8,7 @@ As of 29 December 2026, 11:38 AM. A line counts only when it was written before 
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
 | Evening signals                    | 23 Dec 2026 | 3         | 0        | 0      | 0              | 0         | 1               | 3               |
 | Evening: metal or future           | 23 Dec 2026 | 1         | 0        | 2      | 0              | 0         | 1               | 1               |
-| Afternoon signal                   | 24 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 1               | 2               |
+| Afternoon signal                   | 24 Dec 2026 | 3         | 0        | 0      | 0              | 0         | 0               | 3               |
 | Paper log: dear ETF against future | 24 Dec 2026 | 0         | 0        | 0      | 2              | 0         | 1               | 0               |
 | US oil and gas ETFs                | 24 Dec 2026 | 1         | 1        | 0      | 0              | 0         | 1               | 2               |
 | Corrected chances (on trial)       | 24 Dec 2026 | 2         | 0        | 0      | 0              | 0         | 1               | 2               |
@@ -40,7 +40,7 @@ Only lines in time. "Said": calls, times on, evenings; for another fund and the 
 
 ## NSE's live fund value in the afternoon
 
-GOLDETF: 2 afternoons, NSE's live value in the middle 0.05% away from the NAV of the day, at most 0.06%; SILVERAG: 2 afternoons, NSE's live value in the middle 0.14% away from the NAV of the day, at most 0.21%. Our own estimate was empty in 4 of 4 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
+GOLDETF: 2 afternoons, NSE's live value in the middle 0.05% away from the NAV of the day, at most 0.06%; SILVERAG: 2 afternoons, NSE's live value in the middle 0.14% away from the NAV of the day, at most 0.21%. 1 afternoon still without a NAV. Our own estimate was empty in 4 of 6 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
 
 | afternoon   | fund     | price on NSE   | NSE's live value   | our estimate   | NAV of the day   | live value off by, %   | estimate off by, %   |
 |:------------|:---------|:---------------|:-------------------|:---------------|:-----------------|:-----------------------|:---------------------|
@@ -48,6 +48,8 @@ GOLDETF: 2 afternoons, NSE's live value in the middle 0.05% away from the NAV of
 | 24 Dec 2026 | SILVERAG | 144.37         | 144.42             | empty          | 144.32           | +0.07                  |                      |
 | 28 Dec 2026 | GOLDETF  | 120.50         | 120.58             | empty          | 120.62           | -0.04                  |                      |
 | 28 Dec 2026 | SILVERAG | 142.38         | 142.35             | empty          | 142.65           | -0.21                  |                      |
+| 29 Dec 2026 | GOLDETF  | 121.10         | 121.18             | 121.31         | not out yet      |                        |                      |
+| 29 Dec 2026 | SILVERAG | 145.29         | 145.38             | 146.75         | not out yet      |                        |                      |
 
 Single scorecards beside this file: `scorecard.md`, `afternoon_scorecard.md`, `contra_paper_scorecard.md`, `oilgas_scorecard.md`, `screen_scorecard.md`. \* Rule found after 2024 to 2026 had been looked at. The paper log and the corrected chances are trials and recommend nothing.
 
