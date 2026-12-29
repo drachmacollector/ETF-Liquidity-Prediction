@@ -1,3 +1,5 @@
 date,written_at,in_time,metal,kind,fund,dearer_pct,etf_price,future,future_price,one_way_cost_pct,text,code,disclaimer
 2026-12-24,2026-12-25 10:03:15 AM,True,gold,not possible,,,,,,,"No answer for gold: no world price at MCX's opening or in the afternoon, or no NAV of the day before.",f53cf62,Model estimate for internal research. Not investment advice.
 2026-12-24,2026-12-25 10:03:15 AM,True,silver,not possible,,,,,,,"No answer for silver: no world price at MCX's opening or in the afternoon, or no NAV of the day before.",f53cf62,Model estimate for internal research. Not investment advice.
+2026-12-28,2026-12-29 07:17:16 AM,True,gold,not possible,,,,,,,"No answer for gold: no world price at MCX's opening or in the afternoon, or no NAV of the day before.",d6a46ba,Model estimate for internal research. Not investment advice.
+2026-12-28,2026-12-29 07:17:16 AM,True,silver,not possible,,,,,,,"No answer for silver: no world price at MCX's opening or in the afternoon, or no NAV of the day before.",d6a46ba,Model estimate for internal research. Not investment advice.
