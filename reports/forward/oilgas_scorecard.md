@@ -4,8 +4,8 @@ Lines from 24 December 2026 on, written after the US settlement and before the n
 
 | fund   | lines in time   | late   | judged   | said on average, %   | true, %   | average error, points   |
 |:-------|:----------------|:-------|:---------|:---------------------|:----------|:------------------------|
-| USO    | 2               | 0      | 0        |                      |           |                         |
-| UNG    | 2               | 0      | 0        |                      |           |                         |
-| BNO    | 2               | 0      | 0        |                      |           |                         |
+| USO    | 3               | 0      | 0        |                      |           |                         |
+| UNG    | 3               | 0      | 0        |                      |           |                         |
+| BNO    | 3               | 0      | 0        |                      |           |                         |
 
 Model estimate for internal research. Not investment advice.
