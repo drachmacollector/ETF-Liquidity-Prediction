@@ -1,6 +1,6 @@
 # Gold and silver ETFs in India, 30 Dec 2026
 
-**No gold or silver ETF with a NAV is unusually dear, and the market alarm is off for both metals. 3 of 39 funds have no NAV for this evening.**
+**A quiet evening. No gold or silver ETF is unusually dear, and the market alarm is off for both metals.**
 
 | Mirae | Price, NAV | Against usual | Expected to go in 1, 3, 5 days | Lasting breakdown within 5 days |
 |---|---|---|---|---|
@@ -33,9 +33,11 @@ GOLDETF: Rs 1 lakh buys Rs 110 less metal than in GOLDBEES (typical day: Rs 10 l
 
 World price: New York close of the evening before; later moves appear under "price in India".
 
+**Gold fund: keep what you hold.** Over the last 10 days the MCX gold future Feb 2027 was on average 0.2% (Rs 162 on Rs 1 lakh) cheaper than metal, T-bill interest included, too little to pay for a change.
+
 **Coming dates:** 1 Feb 2027 Union Budget (expected, not announced yet), 5 Feb 2027 MCX gold contract ends. Import duty on gold changed 10 times since 2012, 6 of them without a Budget. No price shows that in advance.
 
-**Mirae's overseas ETFs** (watched, nothing forecast): MAFANG no NAV for this evening, MAHKTECH +30% to NAV (usual +35%), MASPTOP50 no NAV for this evening.
+**Mirae's overseas ETFs** (watched, nothing forecast): MAFANG +37% to NAV (usual +51%), MAHKTECH +30% to NAV (usual +35%), MASPTOP50 +37% to NAV (usual +51%).
 
 | Record up to this evening | |
 |---|---|
