@@ -33,6 +33,8 @@ GOLDETF: Rs 1 lakh buys Rs 110 less metal than in GOLDBEES (typical day: Rs 10 l
 
 World price: New York close of the evening before; later moves appear under "price in India".
 
+**Gold fund: keep what you hold.** Over the last 10 days the MCX gold future Feb 2027 was on average 0.2% (Rs 162 on Rs 1 lakh) cheaper than metal, T-bill interest included, too little to pay for a change.
+
 **Coming dates:** 1 Feb 2027 Union Budget (expected, not announced yet), 5 Feb 2027 MCX gold contract ends. Import duty on gold changed 10 times since 2012, 6 of them without a Budget. No price shows that in advance.
 
 **Mirae's overseas ETFs** (watched, nothing forecast): MAFANG no NAV for this evening, MAHKTECH +30% to NAV (usual +35%), MASPTOP50 no NAV for this evening.
