@@ -2,6 +2,6 @@
 
 - Written 31 Dec 2026, 11:32 PM India time. ON TIME: before 8:00 AM of the next trading day.
 - 2026-12-31: gold calm, silver calm. No dear fund.
-- Last US day: 2026-12-30
+- Last US day: 2026-12-31
 
 Model estimate for internal research. Not investment advice.
