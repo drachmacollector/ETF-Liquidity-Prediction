@@ -1,17 +1,17 @@
 # All five live logs in one place
 
-As of 1 January 2027, 2:33 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 1 January 2027, 11:32 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
 | log                                | since       | in time   | partly   | late   | not possible   | missing   | still to come   | most in a row   |
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
-| Evening signals                    | 23 Dec 2026 | 6         | 0        | 0      | 0              | 0         | 1               | 6               |
+| Evening signals                    | 23 Dec 2026 | 7         | 0        | 0      | 0              | 0         | 0               | 7               |
 | Evening: metal or future           | 23 Dec 2026 | 5         | 0        | 1      | 0              | 0         | 1               | 5               |
 | Afternoon signal                   | 24 Dec 2026 | 6         | 0        | 0      | 0              | 0         | 0               | 6               |
 | Paper log: dear ETF against future | 24 Dec 2026 | 1         | 0        | 0      | 4              | 0         | 1               | 1               |
 | US oil and gas ETFs                | 24 Dec 2026 | 1         | 4        | 0      | 0              | 0         | 0               | 5               |
-| Corrected chances (on trial)       | 24 Dec 2026 | 5         | 0        | 0      | 0              | 0         | 1               | 5               |
+| Corrected chances (on trial)       | 24 Dec 2026 | 6         | 0        | 0      | 0              | 0         | 0               | 6               |
 
 Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future: 24 Dec 2026 (no answer possible), 28 Dec 2026 (no answer possible), 30 Dec 2026 (no answer possible), 31 Dec 2026 (no answer possible). US oil and gas ETFs: 24 Dec 2026 (partly answered), 28 Dec 2026 (partly answered), 29 Dec 2026 (partly answered), 30 Dec 2026 (partly answered). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
 
@@ -40,7 +40,7 @@ Only lines in time. "Said": calls, times on, evenings; for another fund and the 
 
 ## NSE's live fund value in the afternoon
 
-GOLDETF: 5 afternoons, NSE's live value in the middle 0.36% away from the NAV of the day, at most 0.56%; SILVERAG: 5 afternoons, NSE's live value in the middle 0.22% away from the NAV of the day, at most 0.35%. 1 afternoon still without a NAV. Our own estimate was empty in 6 of 12 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
+GOLDETF: 6 afternoons, NSE's live value in the middle 0.21% away from the NAV of the day, at most 0.56%; SILVERAG: 6 afternoons, NSE's live value in the middle 0.21% away from the NAV of the day, at most 0.35%. Our own estimate was empty in 6 of 12 cases. Part of the difference is the metal's own move between 2:32 PM and the hour of the NAV.
 
 | afternoon   | fund     | price on NSE   | NSE's live value   | our estimate   | NAV of the day   | live value off by, %   | estimate off by, %   |
 |:------------|:---------|:---------------|:-------------------|:---------------|:-----------------|:-----------------------|:---------------------|
@@ -54,8 +54,8 @@ GOLDETF: 5 afternoons, NSE's live value in the middle 0.36% away from the NAV of
 | 30 Dec 2026 | SILVERAG | 140.90         | 141.35             | 140.63         | 140.91           | +0.32                  | -0.19                |
 | 31 Dec 2026 | GOLDETF  | 119.55         | 119.74             | 119.63         | 119.22           | +0.44                  | +0.34                |
 | 31 Dec 2026 | SILVERAG | 143.87         | 143.55             | 144.99         | 143.24           | +0.22                  | +1.22                |
-| 1 Jan 2027  | GOLDETF  | 119.89         | 119.89             | empty          | not out yet      |                        |                      |
-| 1 Jan 2027  | SILVERAG | 144.05         | 144.18             | empty          | not out yet      |                        |                      |
+| 1 Jan 2027  | GOLDETF  | 119.89         | 119.89             | empty          | 119.91           | -0.01                  |                      |
+| 1 Jan 2027  | SILVERAG | 144.05         | 144.18             | empty          | 144.16           | +0.01                  |                      |
 
 Single scorecards beside this file: `scorecard.md`, `afternoon_scorecard.md`, `contra_paper_scorecard.md`, `oilgas_scorecard.md`, `screen_scorecard.md`. \* Rule found after 2024 to 2026 had been looked at. The paper log and the corrected chances are trials and recommend nothing.
 
