@@ -1,0 +1,28 @@
+{
+  "basis": 3048,
+  "bill_date": "2026-09-23",
+  "breakdowns": 79,
+  "built_utc": "2027-01-01T05:34:38Z",
+  "calls": 7895,
+  "cards_fitted_before": 2026,
+  "chain": 67245,
+  "check": [
+    "the last T-bill auction in the data is of 23 Sep 2026: is the RBI page still read?"
+  ],
+  "closing": 1148,
+  "days": 5224,
+  "exam_risk": 79133,
+  "exam_run": "20261223-092953_lockbox_in_all",
+  "funds": 29892,
+  "gold": 3073,
+  "gold_book": 70,
+  "last_day": "2026-11-16",
+  "last_evening": "2026-12-31",
+  "other": 346,
+  "research_end": "2026-11-16",
+  "risk": 27523,
+  "stages": 5355,
+  "us": 14307,
+  "us_exam": 1974,
+  "value_run": "20261223-161539_value"
+}
