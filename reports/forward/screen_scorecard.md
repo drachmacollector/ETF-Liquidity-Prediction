@@ -4,7 +4,7 @@ Lines from 24 December 2026 on, written before 8:00 AM of the next trading day: 
 
 | metal   | level   | market   | lines in time   | judged   | warnings   | followed   | the card said, %   | corrected, %   | true, %   |
 |:--------|:--------|:---------|:----------------|:---------|:-----------|:-----------|:-------------------|:---------------|:----------|
-| gold    | NORMAL  | calm     | 5               | 0        | 0          | 0          |                    |                |           |
-| silver  | NORMAL  | calm     | 5               | 0        | 0          | 0          |                    |                |           |
+| gold    | NORMAL  | calm     | 6               | 0        | 0          | 0          |                    |                |           |
+| silver  | NORMAL  | calm     | 6               | 0        | 0          | 0          |                    |                |           |
 
 Model estimate for internal research. Not investment advice.
