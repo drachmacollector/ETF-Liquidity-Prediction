@@ -1,0 +1,8 @@
+{
+  "days": "{'US': 0, 'IN': 1}",
+  "failed_sources": "{'tbill_auctions': 'OSError: RBI press releases of 2026-09: HTTP 200'}",
+  "incomplete_days": "{'US': [], 'IN': []}",
+  "lines_written": "1",
+  "missing": "[]",
+  "value_signals": "ok"
+}
