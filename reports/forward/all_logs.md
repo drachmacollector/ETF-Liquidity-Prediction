@@ -1,19 +1,19 @@
 # All five live logs in one place
 
-As of 1 January 2027, 11:32 PM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
+As of 2 January 2027, 7:17 AM. A line counts only when it was written before its outcome could be known: before the deadline in the text below the table. Lines are added, never changed.
 
 ## Were they written in time?
 
 | log                                | since       | in time   | partly   | late   | not possible   | missing   | still to come   | most in a row   |
 |:-----------------------------------|:------------|:----------|:---------|:-------|:---------------|:----------|:----------------|:----------------|
 | Evening signals                    | 23 Dec 2026 | 7         | 0        | 0      | 0              | 0         | 0               | 7               |
-| Evening: metal or future           | 23 Dec 2026 | 5         | 0        | 1      | 0              | 0         | 1               | 5               |
+| Evening: metal or future           | 23 Dec 2026 | 6         | 0        | 1      | 0              | 0         | 0               | 6               |
 | Afternoon signal                   | 24 Dec 2026 | 6         | 0        | 0      | 0              | 0         | 0               | 6               |
-| Paper log: dear ETF against future | 24 Dec 2026 | 1         | 0        | 0      | 4              | 0         | 1               | 1               |
+| Paper log: dear ETF against future | 24 Dec 2026 | 1         | 0        | 0      | 5              | 0         | 0               | 1               |
 | US oil and gas ETFs                | 24 Dec 2026 | 1         | 4        | 0      | 0              | 0         | 0               | 5               |
 | Corrected chances (on trial)       | 24 Dec 2026 | 6         | 0        | 0      | 0              | 0         | 0               | 6               |
 
-Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future: 24 Dec 2026 (no answer possible), 28 Dec 2026 (no answer possible), 30 Dec 2026 (no answer possible), 31 Dec 2026 (no answer possible). US oil and gas ETFs: 24 Dec 2026 (partly answered), 28 Dec 2026 (partly answered), 29 Dec 2026 (partly answered), 30 Dec 2026 (partly answered). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
+Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future: 24 Dec 2026 (no answer possible), 28 Dec 2026 (no answer possible), 30 Dec 2026 (no answer possible), 31 Dec 2026 (no answer possible), 1 Jan 2027 (no answer possible). US oil and gas ETFs: 24 Dec 2026 (partly answered), 28 Dec 2026 (partly answered), 29 Dec 2026 (partly answered), 30 Dec 2026 (partly answered). Deadlines: evening and corrected chances 8:00 AM of the next trading day; afternoon 2:45 PM; paper log 3:30 PM of the next trading day (its rule leaves no choice, its result comes 20 trading days later); oil and gas the next US opening. "Partly": only one metal or some of the funds were answered in time. "Still to come": the time for that day is not over. "Most in a row": trading days in time one after the other.
 
 ## What they said, and what became of it
 
@@ -23,7 +23,7 @@ Evening: metal or future: 23 Dec 2026 (late). Paper log: dear ETF against future
 | Evening signals                    | Market alarm*                          | 0      | 0        | 0       |                                                   | 5 times on                                     | too early |
 | Evening signals                    | Another gold ETF*                      | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
 | Evening signals                    | Another silver ETF*                    | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
-| Evening signals                    | Metal or future                        | 5      | 0        | 0       | no change: 5 (evenings); judged once per contract | no limit set, counts only                      | too early |
+| Evening signals                    | Metal or future                        | 6      | 0        | 0       | no change: 6 (evenings); judged once per contract | no limit set, counts only                      | too early |
 | Afternoon signal                   | Another gold ETF                       | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
 | Afternoon signal                   | Another silver ETF                     | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
 | Paper log: dear ETF against future | Future instead of a dear gold ETF      | 0      | 0        | 0       |                                                   | 10 episodes                                    | too early |
